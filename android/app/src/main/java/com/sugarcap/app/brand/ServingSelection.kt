@@ -5,6 +5,7 @@ import com.sugarcap.app.catalog.Drink
 import com.sugarcap.app.catalog.Serving
 import com.sugarcap.app.model.Entry
 import com.sugarcap.app.today.CupSide
+import java.text.NumberFormat
 import java.time.Instant
 
 /**
@@ -81,6 +82,17 @@ data class ServingSelection(
         const val MAX_QUANTITY = 99
     }
 }
+
+/** 브랜드 메뉴 수. 천 단위 구분을 살린다. */
+fun menuCount(count: Int): String = "메뉴 ${NumberFormat.getIntegerInstance().format(count)}"
+
+/** 목록 행의 온도 표기. `BOTH`는 브랜드가 온도를 구분하지 않았다는 뜻이라 비워 둔다. */
+val Drink.temperatureLabel: String?
+    get() = when (temperature) {
+        Drink.Temperature.HOT -> "HOT"
+        Drink.Temperature.ICED -> "ICED"
+        Drink.Temperature.BOTH -> null
+    }
 
 fun Drink.matches(query: String): Boolean {
     val parsed = DrinkQuery(query)

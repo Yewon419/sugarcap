@@ -31,6 +31,55 @@ val bundleCatalogs = tasks.register<BundleCatalogs>("bundleCatalogs") {
     catalogs.from(catalogFiles)
 }
 
+// 글꼴·컵 사진 SSOT는 iOS SugarCap/Resources다. 리소스 이름 규칙(소문자·밑줄)에 맞춰 이름만 바꿔 가져간다.
+val iosResources: File = rootDir.resolve("../SugarCap/Resources").canonicalFile
+val appFonts = listOf(
+    "Pretendard-Regular.otf", "Pretendard-Medium.otf", "Pretendard-SemiBold.otf", "Pretendard-Bold.otf",
+    "Pretendard-Black.otf", "ArchivoBlack-Regular.ttf", "Anton-Regular.ttf",
+)
+val cupSets = listOf("strawberry-latte", "iced-americano")
+val cupKinds = listOf("cutout")
+val cupSteps = listOf(0, 30, 50, 80, 100)
+
+abstract class BundleIosResources : DefaultTask() {
+    @get:InputFiles
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val fonts: ConfigurableFileCollection
+
+    /** xcassets의 `<이름>.imageset` 폴더들. 폴더마다 PNG가 하나다. */
+    @get:InputFiles
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val imageSets: ConfigurableFileCollection
+
+    @get:OutputDirectory
+    abstract val outputDir: DirectoryProperty
+
+    @TaskAction
+    fun copy() {
+        fun resourceName(name: String) = name.lowercase().replace('-', '_')
+        val out = outputDir.get().asFile
+        out.deleteRecursively()
+        val fontDir = out.resolve("font").apply { mkdirs() }
+        fonts.forEach { it.copyTo(fontDir.resolve(resourceName(it.name))) }
+        // 사진은 937×1666 한 장이라 밀도별로 나누지 않는다.
+        val drawableDir = out.resolve("drawable-nodpi").apply { mkdirs() }
+        imageSets.forEach { set ->
+            val pngs = set.listFiles { file -> file.extension == "png" }.orEmpty()
+            require(pngs.size == 1) { "${set.name}: PNG가 ${pngs.size}개(1개여야 함)" }
+            pngs[0].copyTo(drawableDir.resolve(resourceName(set.name.removeSuffix(".imageset")) + ".png"))
+        }
+    }
+}
+
+val bundleIosResources = tasks.register<BundleIosResources>("bundleIosResources") {
+    fonts.from(appFonts.map { iosResources.resolve("Fonts/$it") })
+    imageSets.from(
+        cupSets.flatMap { set ->
+            cupKinds.flatMap { kind -> cupSteps.map { iosResources.resolve("Assets.xcassets/$kind-$set-$it.imageset") } }
+        },
+    )
+}
+
 android {
     namespace = "com.sugarcap.app"
     compileSdk = 37
@@ -63,6 +112,7 @@ room3 {
 androidComponents {
     onVariants { variant ->
         variant.sources.assets?.addGeneratedSourceDirectory(bundleCatalogs, BundleCatalogs::outputDir)
+        variant.sources.res?.addGeneratedSourceDirectory(bundleIosResources, BundleIosResources::outputDir)
     }
 }
 
@@ -77,6 +127,10 @@ dependencies {
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.material3:material3")
     implementation("androidx.activity:activity-compose:1.13.0")
+    implementation("androidx.navigation3:navigation3-runtime:1.2.2")
+    implementation("androidx.navigation3:navigation3-ui:1.2.2")
+    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.11.1")
+    implementation("androidx.lifecycle:lifecycle-runtime-compose:2.11.1")
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
     implementation("androidx.room3:room3-runtime:3.0.3")

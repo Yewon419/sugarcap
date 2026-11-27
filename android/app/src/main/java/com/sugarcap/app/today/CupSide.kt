@@ -13,6 +13,12 @@ enum class CupSide(val code: String) {
     CAFFEINE("caffeine"),
     ;
 
+    val label: String
+        get() = when (this) {
+            SUGAR -> "당"
+            CAFFEINE -> "카페인"
+        }
+
     val unit: String
         get() = when (this) {
             SUGAR -> "g"

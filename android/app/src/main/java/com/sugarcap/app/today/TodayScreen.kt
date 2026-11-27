@@ -48,12 +48,15 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
@@ -68,6 +71,7 @@ import com.sugarcap.app.design.pressScale
 import com.sugarcap.app.design.tapTarget
 import com.sugarcap.app.idle.IdleCompanions
 import com.sugarcap.app.idle.IdleSprite
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
@@ -85,6 +89,8 @@ fun TodayScreen(
     hasAnyEntry: Boolean,
     todayCount: Int,
     companions: IdleCompanions?,
+    notice: String?,
+    onNoticeDone: () -> Unit,
     onRecord: () -> Unit,
     onDayLog: () -> Unit,
     onSettings: () -> Unit,
@@ -115,6 +121,16 @@ fun TodayScreen(
     LaunchedEffect(todayCount) {
         if (todayCount > lastCount) haptic.performHapticFeedback(HapticFeedbackType.Confirm)
         lastCount = todayCount
+    }
+
+    // 안내 한 줄은 3.5초 보여 준 뒤 지운다. 둘 다 있으면 차례로(iOS TodayView `shownNotice`).
+    // 첫 실행엔 컵 사진을 읽는 몇 초 동안 숫자(와 안내)가 아직 안 그려진다. 숫자 자리가 잡힌 뒤부터 센다.
+    val currentNoticeDone by rememberUpdatedState(onNoticeDone)
+    val heroDrawn = numberFrames[side] != null
+    LaunchedEffect(notice, heroDrawn) {
+        if (notice == null || !heroDrawn) return@LaunchedEffect
+        delay(NOTICE_MILLIS)
+        currentNoticeDone()
     }
 
     val widest = widestNumber(tracked.map { Amount.number(it.remaining(totals)) })
@@ -217,6 +233,7 @@ fun TodayScreen(
                         overflow = cupSide.overflow(totals),
                         widest = widest,
                         day = day,
+                        notice = notice,
                     ),
                     topInset = topInset,
                     onNumberFrame = { numberFrames[cupSide] = it },
@@ -243,6 +260,16 @@ fun TodayScreen(
         )
 
         NumberProxy(side, totals, limits, tracked, numberFrames[side], onDayLog, onSwitch = ::show)
+
+        // 안내는 캔버스에 그려서 TalkBack이 못 읽는다. 바뀔 때 읽어 주도록 보이지 않는 칸을 둔다.
+        notice?.let { line ->
+            Box(
+                Modifier.size(1.dp).semantics {
+                    contentDescription = line
+                    liveRegion = LiveRegionMode.Polite
+                },
+            )
+        }
 
         // 처음 한 번만: 기록 버튼이 따로 없으니 컵을 누르면 된다고 알려 준다. 첫 기록을 남기면 사라진다.
         if (!hasAnyEntry) {
@@ -344,6 +371,8 @@ private fun lastSide(context: Context): CupSide {
 private fun saveLastSide(context: Context, side: CupSide) {
     context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(LAST_SIDE_KEY, side.code).apply()
 }
+
+private const val NOTICE_MILLIS = 3_500L
 
 /** spring(response 0.45) = (2π / 0.45)². */
 private const val STRIP_STIFFNESS = 195f

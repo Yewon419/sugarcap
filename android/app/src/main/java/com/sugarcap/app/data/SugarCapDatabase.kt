@@ -1,20 +1,33 @@
 package com.sugarcap.app.data
 
 import android.content.Context
+import androidx.room3.AutoMigration
 import androidx.room3.ColumnTypeConverters
 import androidx.room3.Database
 import androidx.room3.Room
 import androidx.room3.RoomDatabase
 import androidx.sqlite.driver.AndroidSQLiteDriver
+import com.sugarcap.app.model.Affinity
 import com.sugarcap.app.model.AppSettings
+import com.sugarcap.app.model.DaySettlement
 import com.sugarcap.app.model.Entry
 
-@Database(entities = [Entry::class, AppSettings::class], version = 1, exportSchema = true)
+// 2: 정산 행·호감도 표 추가(A2c). 새 표만 생겨 자동 마이그레이션으로 된다.
+@Database(
+    entities = [Entry::class, AppSettings::class, DaySettlement::class, Affinity::class],
+    version = 2,
+    exportSchema = true,
+    autoMigrations = [AutoMigration(from = 1, to = 2)],
+)
 @ColumnTypeConverters(InstantConverters::class)
 abstract class SugarCapDatabase : RoomDatabase() {
     abstract fun entries(): EntryDao
 
     abstract fun settings(): SettingsDao
+
+    abstract fun settlements(): SettlementDao
+
+    abstract fun affinity(): AffinityDao
 
     companion object {
         const val FILE_NAME = "sugarcap.db"

@@ -1,6 +1,7 @@
 package com.sugarcap.app.app
 
 import android.app.Application
+import android.content.Context
 import android.database.SQLException
 import android.util.Log
 import androidx.lifecycle.AndroidViewModel
@@ -15,6 +16,10 @@ import com.sugarcap.app.day.DayKey
 import com.sugarcap.app.model.AppSettings
 import com.sugarcap.app.model.Entry
 import com.sugarcap.app.model.MenuCountry
+import com.sugarcap.app.settlement.FeedResult
+import com.sugarcap.app.settlement.SettlementPlan
+import com.sugarcap.app.settlement.SettlementPlanner
+import com.sugarcap.app.settlement.SettlementStore
 import com.sugarcap.app.today.CupSide
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -23,6 +28,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.flatMapLatest
@@ -57,6 +63,8 @@ class AppModel(application: Application) : AndroidViewModel(application) {
 
     private val _failure = MutableStateFlow<String?>(null)
     private val settingsLock = Mutex()
+    private val settlementLock = Mutex()
+    private val preferences = application.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE)
 
     /** 저장 실패 안내. 화면이 보여 준 뒤 [clearFailure]로 지운다. */
     val failure: StateFlow<String?> = _failure.asStateFlow()
@@ -103,9 +111,71 @@ class AppModel(application: Application) : AndroidViewModel(application) {
     val hasAnyEntry: StateFlow<Boolean> = database.entries().observeAny()
         .stateIn(viewModelScope, SharingStarted.Eagerly, true)
 
+    private val _prompt = MutableStateFlow<SettlementPlan.Prompt?>(null)
+
+    /** 앱을 열면 먼저 물을 어제 일(어제 먹이기 · "안 마셨나요?"). */
+    val prompt: StateFlow<SettlementPlan.Prompt?> = _prompt.asStateFlow()
+
+    /** 이번에 확정·적립한 결과. 안내 한 줄을 띄운 뒤 지운다. */
+    private val creditNotice = MutableStateFlow<List<FeedResult>?>(null)
+
+    /** "어젯밤 이후 마신 만큼 빠졌어요"를 지운 날(어제 rawValue). 앱을 다시 열어도 또 띄우지 않는다. */
+    private val dismissedShrankDay = MutableStateFlow(preferences.getString(KEY_DISMISSED_SHRANK_DAY, "") ?: "")
+
+    private val yesterdayRow = day.filterNotNull()
+        .flatMapLatest { database.settlements().observe(it.shifted(-1).rawValue) }
+
+    /**
+     * 큰 숫자 라벨 위에 잠깐 뜨는 안내 한 줄(iOS TodayView `noticeLine`). 반영 알림이 먼저.
+     * 단계가 오른 건 여기 말고 무대 연출로 알린다(SPEC §4.9 결정 4).
+     */
+    val notice: StateFlow<String?> = combine(day, settings, yesterdayRow, creditNotice, dismissedShrankDay) { day, settings, row, credited, dismissed ->
+        when {
+            credited != null -> "지난밤 먹인 음료가 반영됐어요"
+            day == null || settings == null -> null
+            row?.shrankAfterClose(settings.trackedSides) == true && dismissed != day.shifted(-1).rawValue -> "어젯밤 이후 마신 만큼 빠졌어요"
+            else -> null
+        }
+    }.stateIn(viewModelScope, SharingStarted.Eagerly, null)
+
     init {
         // 설정 화면을 열기 전에도 기본값 행이 있어야 한다.
         viewModelScope.launch { database.settings().current(regionCode) }
+        // 오늘이 바뀔 때마다(앱을 켤 때 포함) 정산한다.
+        viewModelScope.launch { dayAndBoundary.collect { (day, _) -> refreshSettlement(day) } }
+    }
+
+    /**
+     * 오늘 행을 만들고(앱을 연 날 표시), 마감한 지난 날을 확정·적립하고, 어제에 대해 물을 것을 고른다
+     * (iOS TodayView `refreshSettlement`). 선물·감소 목표·통계 묶음은 2차라 뺐다.
+     */
+    private suspend fun refreshSettlement(today: DayKey) = settlementLock.withLock {
+        try {
+            val settings = database.settings().current(regionCode)
+            SettlementStore.row(database, today)
+            val plan = SettlementPlanner.plan(today, SettlementStore.records(database))
+            val credited = plan.finalize.flatMap { day ->
+                SettlementStore.finalize(
+                    database, day, settings.limits, settings.dayBoundaryHour, zone, settings.trackedSides, IS_PRO, Instant.now(),
+                )
+            }
+            _prompt.value = plan.prompt
+            if (credited.isNotEmpty()) creditNotice.value = credited
+        } catch (error: SQLException) {
+            Log.e(TAG, "정산 실패(${today.rawValue}): $error", error)
+            _failure.value = "지난 기록을 정리하지 못했어요. 앱을 다시 열어 주세요."
+        }
+    }
+
+    /** 안내 한 줄을 지운다. 반영 알림이 떠 있으면 그것만, 아니면 어제 빠짐 안내를 그날 동안 지운다. */
+    fun dismissNotice() {
+        if (creditNotice.value != null) {
+            creditNotice.value = null
+            return
+        }
+        val yesterday = day.value?.shifted(-1)?.rawValue ?: return
+        preferences.edit().putString(KEY_DISMISSED_SHRANK_DAY, yesterday).apply()
+        dismissedShrankDay.value = yesterday
     }
 
     private suspend fun loadCatalog(country: MenuCountry): CatalogState = withContext(Dispatchers.IO) {
@@ -183,5 +253,10 @@ class AppModel(application: Application) : AndroidViewModel(application) {
 
     private companion object {
         const val TAG = "SugarCap"
+        const val PREFERENCES = "sugarcap"
+        const val KEY_DISMISSED_SHRANK_DAY = "dismissedShrankNoticeDay"
+
+        /** 2026년은 전부 무료다(SPEC §9.11, iOS `LaunchPricing.everythingFree`). 호감도가 무료 단계 제한 없이 쌓인다. */
+        const val IS_PRO = true
     }
 }

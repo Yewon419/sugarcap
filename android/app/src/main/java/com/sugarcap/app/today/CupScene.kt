@@ -7,6 +7,8 @@ import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.CubicBezierEasing
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Box
@@ -95,6 +97,8 @@ data class CupHeroModel(
     val widest: String,
     /** 날짜 머리기사의 날. null이면 그리지 않는다. */
     val day: DayKey?,
+    /** 큰 숫자 라벨 위에 잠깐 뜨는 안내 한 줄. 떠 있는 동안 상식 줄을 접는다. */
+    val notice: String?,
 )
 
 /**
@@ -293,11 +297,21 @@ private fun CupHero(
     val measurer = rememberTextMeasurer()
     val digits = Amount.number(hero.remaining)
     val roll = rememberNumberRoll(digits)
+    // 안내가 사라지는 동안에도 글자를 그려야 해서 마지막 안내를 들고 있는다.
+    var lastNotice by remember { mutableStateOf(hero.notice) }
+    if (hero.notice != null) lastNotice = hero.notice
+    val noticeShown by animateFloatAsState(
+        if (hero.notice != null) 1f else 0f,
+        tween(300, easing = NOTICE_EASING),
+        label = "notice",
+    )
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val density = LocalDensity.current
-        val layout = remember(hero, digits, constraints, density, topInset, slotTop, photo) {
-            HeroLayout.of(hero, digits, constraints.maxWidth.toFloat(), photo, slotTop, topInset, measurer, density)
+        val shownHero = hero.copy(notice = lastNotice)
+        val layout = remember(shownHero, digits, constraints, density, topInset, slotTop, photo) {
+            HeroLayout.of(shownHero, digits, constraints.maxWidth.toFloat(), photo, slotTop, topInset, measurer, density)
         }
+        val rising = hero.notice != null
         LaunchedEffect(layout.numberFrame) { onNumberFrame(layout.numberFrame.translate(0f, slotTop)) }
         Canvas(
             Modifier
@@ -313,7 +327,7 @@ private fun CupHero(
                     )
                 },
         ) {
-            layout.draw(this, roll.previous?.let { measurer.measure(it, layout.digitStyle) }, roll.progress.value)
+            layout.draw(this, roll.previous?.let { measurer.measure(it, layout.digitStyle) }, roll.progress.value, noticeShown, rising)
         }
     }
 }
@@ -355,6 +369,7 @@ private class HeroLayout(
     val date: TextLayoutResult?,
     /** 날짜 아래 상식 한 줄([CupFacts]). 머리기사 자리가 넉넉할 때만. */
     val fact: TextLayoutResult?,
+    val notice: TextLayoutResult?,
     val width: Float,
     val pad: Float,
     val baseline: Float,
@@ -368,6 +383,12 @@ private class HeroLayout(
     val mastheadTop: Float,
     val dateGap: Float,
     val factGap: Float,
+    val noticeGap: Float,
+    val dotSize: Float,
+    val dotSpacing: Float,
+    val noticeRise: Float,
+    /** 안내 한 줄이 머리기사(상식 줄을 접은 뒤)에 닿는다. 작은 화면·큰 글자에서 그렇다. 안내가 떠 있는 동안 머리기사를 흐린다. */
+    val noticeCollides: Boolean,
     val ruleGap: Float,
     val ruleWidth: Float,
     val ruleHeight: Float,
@@ -379,21 +400,28 @@ private class HeroLayout(
     /** 정렬 쪽 끝에서 [itemWidth]짜리를 놓을 x. */
     private fun x(itemWidth: Float): Float = if (leading) pad else width - pad - itemWidth
 
-    fun draw(scope: DrawScope, previous: TextLayoutResult?, progress: Float) = with(scope) {
-        weekday?.let { drawText(it, color = color, topLeft = Offset(x(it.size.width.toFloat()), mastheadTop)) }
+    /**
+     * @param noticeShown 안내 한 줄이 드러난 정도(0~1). 그만큼 상식 줄이 접히고 선이 따라 올라간다(iOS 0.3초).
+     * @param rising 안내가 나타나는 중. 나타날 때만 아래에서 6 올라오고, 사라질 때는 흐려지기만 한다.
+     */
+    fun draw(scope: DrawScope, previous: TextLayoutResult?, progress: Float, noticeShown: Float, rising: Boolean) = with(scope) {
+        val masthead = if (noticeCollides) 1 - noticeShown else 1f
+        weekday?.let { drawText(it, color = color, topLeft = Offset(x(it.size.width.toFloat()), mastheadTop), alpha = masthead) }
         date?.let { date ->
             val dateTop = mastheadTop + (weekday?.size?.height ?: 0) + dateGap
-            drawText(date, color = AppColors.ink, topLeft = Offset(x(date.size.width.toFloat()), dateTop))
+            drawText(date, color = AppColors.ink, topLeft = Offset(x(date.size.width.toFloat()), dateTop), alpha = masthead)
             var bottom = dateTop + date.size.height
             fact?.let {
                 val factTop = bottom + factGap
-                drawText(it, color = AppColors.ink.copy(alpha = 0.55f), topLeft = Offset(x(it.size.width.toFloat()), factTop))
-                bottom = factTop + it.size.height
+                val open = 1 - noticeShown
+                drawText(it, color = AppColors.ink.copy(alpha = 0.55f), topLeft = Offset(x(it.size.width.toFloat()), factTop), alpha = open * masthead)
+                bottom += (factGap + it.size.height) * open
             }
             drawRect(
                 AppColors.ink.copy(alpha = 0.5f),
                 topLeft = Offset(x(ruleWidth), bottom + ruleGap),
                 size = Size(ruleWidth, ruleHeight),
+                alpha = masthead,
             )
         }
 
@@ -401,6 +429,14 @@ private class HeroLayout(
         val overWidth = over?.let { labelSpacing + it.size.width } ?: 0f
         val labelX = x(label.size.width + overWidth)
         drawText(label, color = color, topLeft = Offset(labelX, labelBottom - label.size.height))
+        notice?.takeIf { noticeShown > 0 }?.let {
+            val rowWidth = dotSize + dotSpacing + it.size.width
+            val rowX = x(rowWidth)
+            val rise = if (rising) noticeRise * (1 - noticeShown) else 0f
+            val textTop = labelBottom - label.size.height - noticeGap - it.size.height + rise
+            drawCircle(color, radius = dotSize / 2, center = Offset(rowX + dotSize / 2, textTop + it.size.height / 2), alpha = noticeShown)
+            drawText(it, color = AppColors.secondaryLabel, topLeft = Offset(rowX + dotSize + dotSpacing, textTop), alpha = noticeShown)
+        }
         over?.let {
             drawText(it, color = AppColors.secondaryLabel, topLeft = Offset(labelX + label.size.width + labelSpacing, labelBottom - it.size.height))
         }
@@ -489,6 +525,30 @@ private class HeroLayout(
             val fact = day?.takeIf { fullFits }?.let {
                 factText(CupFacts.line(side, it), side, min(FACT_MAX_WIDTH * density.density, width - 2 * pad), measurer, density)
             }
+            val dotSize = NOTICE_DOT * density.density
+            val dotSpacing = 6 * density.density
+            val notice = hero.notice?.let {
+                measurer.measure(
+                    it,
+                    AppFont.style(12.sp, FontWeight.Medium),
+                    overflow = TextOverflow.Ellipsis,
+                    maxLines = 1,
+                    constraints = Constraints(maxWidth = max(0f, width - 2 * pad - dotSize - dotSpacing).roundToInt()),
+                )
+            }
+
+            // 상식 줄을 접은 머리기사 바닥(선 아래끝)과 안내 줄 위끝을 비교한다.
+            val dateGap = 2 * density.density
+            val ruleGap = 11 * density.density
+            val ruleHeight = 1 * density.density
+            val noticeGap = 8 * density.density
+            val noticeCollides = if (notice != null && date != null) {
+                val foldedBottom = mastheadTop + (weekday?.size?.height ?: 0) + dateGap + date.size.height + ruleGap + ruleHeight
+                val noticeTop = capTop - labelGap - label.size.height - noticeGap - notice.size.height
+                noticeTop < foldedBottom
+            } else {
+                false
+            }
 
             val unitSpacing = 6 * density.density
             val rowWidth = if (side == CupSide.SUGAR) {
@@ -509,6 +569,7 @@ private class HeroLayout(
                 weekday = weekday,
                 date = date,
                 fact = fact,
+                notice = notice,
                 width = width,
                 pad = pad,
                 baseline = baseline,
@@ -520,11 +581,16 @@ private class HeroLayout(
                 labelSpacing = 8 * density.density,
                 unitSpacing = unitSpacing,
                 mastheadTop = mastheadTop,
-                dateGap = 2 * density.density,
+                dateGap = dateGap,
                 factGap = 6 * density.density,
-                ruleGap = 11 * density.density,
+                noticeGap = noticeGap,
+                dotSize = dotSize,
+                dotSpacing = dotSpacing,
+                noticeRise = NOTICE_RISE * density.density,
+                noticeCollides = noticeCollides,
+                ruleGap = ruleGap,
                 ruleWidth = 132 * density.density,
-                ruleHeight = 1 * density.density,
+                ruleHeight = ruleHeight,
                 numberFrame = Rect(rowLeft, frameTop, rowLeft + rowWidth, baseline),
             )
         }
@@ -618,6 +684,13 @@ private const val FACT_MAX_WIDTH = 260f
 private const val FACT_LINE_RATIO = 1.2f
 private const val FACT_LINE_SPACING = 3f
 private val FACT_SCALES = listOf(1f, 0.95f, 0.9f, 0.85f)
+
+/** 안내 한 줄 점 지름과 나타날 때 올라오는 거리(dp). */
+private const val NOTICE_DOT = 5f
+private const val NOTICE_RISE = 6f
+
+/** iOS `.timingCurve(0.23, 1, 0.32, 1)`. */
+private val NOTICE_EASING = CubicBezierEasing(0.23f, 1f, 0.32f, 1f)
 
 /** spring(response 0.4) = (2π / 0.4)². */
 private const val NUMBER_STIFFNESS = 246.7f

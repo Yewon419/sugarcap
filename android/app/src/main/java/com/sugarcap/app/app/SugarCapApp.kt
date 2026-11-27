@@ -170,6 +170,7 @@ private fun Record(
                     )
                 }
                 else -> NavEntry(key) {
+                    val notice by model.notice.collectAsStateWithLifecycle()
                     TodayScreen(
                         totals = currentTotals,
                         limits = currentSettings.limits,
@@ -178,6 +179,8 @@ private fun Record(
                         hasAnyEntry = currentHasAnyEntry,
                         todayCount = currentCount,
                         companions = currentCompanions,
+                        notice = notice,
+                        onNoticeDone = model::dismissNotice,
                         onRecord = { isRecordOpen = true },
                         onDayLog = { isDayLogOpen = true },
                         onSettings = { backStack.add(SettingsRoute) },

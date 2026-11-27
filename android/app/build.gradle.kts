@@ -35,10 +35,10 @@ val bundleCatalogs = tasks.register<BundleCatalogs>("bundleCatalogs") {
 val iosResources: File = rootDir.resolve("../SugarCap/Resources").canonicalFile
 val appFonts = listOf(
     "Pretendard-Regular.otf", "Pretendard-Medium.otf", "Pretendard-SemiBold.otf", "Pretendard-Bold.otf",
-    "Pretendard-Black.otf", "ArchivoBlack-Regular.ttf", "Anton-Regular.ttf",
+    "Pretendard-ExtraBold.otf", "Pretendard-Black.otf", "ArchivoBlack-Regular.ttf", "Anton-Regular.ttf",
 )
 val cupSets = listOf("strawberry-latte", "iced-americano")
-val cupKinds = listOf("cutout")
+val cupKinds = listOf("cup", "cupwide", "rimline", "cutout")
 val cupSteps = listOf(0, 30, 50, 80, 100)
 
 abstract class BundleIosResources : DefaultTask() {
@@ -46,7 +46,7 @@ abstract class BundleIosResources : DefaultTask() {
     @get:PathSensitive(PathSensitivity.RELATIVE)
     abstract val fonts: ConfigurableFileCollection
 
-    /** xcassets의 `<이름>.imageset` 폴더들. 폴더마다 PNG가 하나다. */
+    /** xcassets의 `<이름>.imageset` 폴더들. 폴더마다 그림(PNG, 넓힌 사진은 JPG)이 하나다. */
     @get:InputFiles
     @get:PathSensitive(PathSensitivity.RELATIVE)
     abstract val imageSets: ConfigurableFileCollection
@@ -64,9 +64,10 @@ abstract class BundleIosResources : DefaultTask() {
         // 사진은 937×1666 한 장이라 밀도별로 나누지 않는다.
         val drawableDir = out.resolve("drawable-nodpi").apply { mkdirs() }
         imageSets.forEach { set ->
-            val pngs = set.listFiles { file -> file.extension == "png" }.orEmpty()
-            require(pngs.size == 1) { "${set.name}: PNG가 ${pngs.size}개(1개여야 함)" }
-            pngs[0].copyTo(drawableDir.resolve(resourceName(set.name.removeSuffix(".imageset")) + ".png"))
+            val images = set.listFiles { file -> file.extension == "png" || file.extension == "jpg" }.orEmpty()
+            require(images.size == 1) { "${set.name}: 그림이 ${images.size}개(1개여야 함)" }
+            val image = images[0]
+            image.copyTo(drawableDir.resolve(resourceName(set.name.removeSuffix(".imageset")) + "." + image.extension))
         }
     }
 }

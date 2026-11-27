@@ -15,7 +15,37 @@ import kotlin.math.roundToInt
 
 /** 빌드가 SugarCap/Resources에서 가져온 컵 사진(`bundleIosResources`). 이름은 iOS 에셋 이름의 `-`를 `_`로. */
 object CupImages {
-    private val cutouts: Map<String, Int> = mapOf(
+    private val images: Map<String, Int> = mapOf(
+        "cup-strawberry-latte-0" to R.drawable.cup_strawberry_latte_0,
+        "cup-strawberry-latte-30" to R.drawable.cup_strawberry_latte_30,
+        "cup-strawberry-latte-50" to R.drawable.cup_strawberry_latte_50,
+        "cup-strawberry-latte-80" to R.drawable.cup_strawberry_latte_80,
+        "cup-strawberry-latte-100" to R.drawable.cup_strawberry_latte_100,
+        "cup-iced-americano-0" to R.drawable.cup_iced_americano_0,
+        "cup-iced-americano-30" to R.drawable.cup_iced_americano_30,
+        "cup-iced-americano-50" to R.drawable.cup_iced_americano_50,
+        "cup-iced-americano-80" to R.drawable.cup_iced_americano_80,
+        "cup-iced-americano-100" to R.drawable.cup_iced_americano_100,
+        "cupwide-strawberry-latte-0" to R.drawable.cupwide_strawberry_latte_0,
+        "cupwide-strawberry-latte-30" to R.drawable.cupwide_strawberry_latte_30,
+        "cupwide-strawberry-latte-50" to R.drawable.cupwide_strawberry_latte_50,
+        "cupwide-strawberry-latte-80" to R.drawable.cupwide_strawberry_latte_80,
+        "cupwide-strawberry-latte-100" to R.drawable.cupwide_strawberry_latte_100,
+        "cupwide-iced-americano-0" to R.drawable.cupwide_iced_americano_0,
+        "cupwide-iced-americano-30" to R.drawable.cupwide_iced_americano_30,
+        "cupwide-iced-americano-50" to R.drawable.cupwide_iced_americano_50,
+        "cupwide-iced-americano-80" to R.drawable.cupwide_iced_americano_80,
+        "cupwide-iced-americano-100" to R.drawable.cupwide_iced_americano_100,
+        "rimline-strawberry-latte-0" to R.drawable.rimline_strawberry_latte_0,
+        "rimline-strawberry-latte-30" to R.drawable.rimline_strawberry_latte_30,
+        "rimline-strawberry-latte-50" to R.drawable.rimline_strawberry_latte_50,
+        "rimline-strawberry-latte-80" to R.drawable.rimline_strawberry_latte_80,
+        "rimline-strawberry-latte-100" to R.drawable.rimline_strawberry_latte_100,
+        "rimline-iced-americano-0" to R.drawable.rimline_iced_americano_0,
+        "rimline-iced-americano-30" to R.drawable.rimline_iced_americano_30,
+        "rimline-iced-americano-50" to R.drawable.rimline_iced_americano_50,
+        "rimline-iced-americano-80" to R.drawable.rimline_iced_americano_80,
+        "rimline-iced-americano-100" to R.drawable.rimline_iced_americano_100,
         "cutout-strawberry-latte-0" to R.drawable.cutout_strawberry_latte_0,
         "cutout-strawberry-latte-30" to R.drawable.cutout_strawberry_latte_30,
         "cutout-strawberry-latte-50" to R.drawable.cutout_strawberry_latte_50,
@@ -28,11 +58,22 @@ object CupImages {
         "cutout-iced-americano-100" to R.drawable.cutout_iced_americano_100,
     )
 
+    private fun image(name: String): Int = images[name] ?: error("번들에 없는 컵 사진: $name")
+
+    /** 오늘 화면 컵 장면(배경까지 든 원본 사진). */
     @DrawableRes
-    fun cutout(setId: String, step: Int): Int {
-        val name = CupLevel.cutoutName(setId, step)
-        return cutouts[name] ?: error("번들에 없는 컵 사진: $name")
-    }
+    fun photo(setId: String, step: Int): Int = image(CupLevel.assetName(setId, step))
+
+    /** 넘기기 이음매용으로 좌우를 넓힌 사진. */
+    @DrawableRes
+    fun wide(setId: String, step: Int): Int = image(CupLevel.wideName(setId, step))
+
+    /** 큰 숫자를 끊는 유리 선. */
+    @DrawableRes
+    fun rimLine(setId: String, step: Int): Int = image(CupLevel.rimLineName(setId, step))
+
+    @DrawableRes
+    fun cutout(setId: String, step: Int): Int = image(CupLevel.cutoutName(setId, step))
 }
 
 /**

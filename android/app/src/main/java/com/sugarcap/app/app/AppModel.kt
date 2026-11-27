@@ -27,6 +27,7 @@ import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.shareIn
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -73,16 +74,26 @@ class AppModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    /** 오늘 기록, 기록 시각 순. */
-    val today: StateFlow<List<Entry>> = settings.filterNotNull()
+    /** 오늘(하루 경계 기준)과 그 경계 시각. */
+    private val dayAndBoundary = settings.filterNotNull()
         .map { it.dayBoundaryHour }
         .distinctUntilChanged()
-        .flatMapLatest { boundary ->
-            minutes.map { DayKey.at(it, boundary, zone) }
-                .distinctUntilChanged()
-                .flatMapLatest { day -> database.entries().observeDay(day, boundary, zone) }
-        }
+        .flatMapLatest { boundary -> minutes.map { DayKey.at(it, boundary, zone) to boundary } }
+        .distinctUntilChanged()
+        .shareIn(viewModelScope, SharingStarted.Eagerly, replay = 1)
+
+    /** 오늘 화면 날짜 머리기사에 쓴다. */
+    val day: StateFlow<DayKey?> = dayAndBoundary.map { it.first }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, null)
+
+    /** 오늘 기록, 기록 시각 순. */
+    val today: StateFlow<List<Entry>> = dayAndBoundary
+        .flatMapLatest { (day, boundary) -> database.entries().observeDay(day, boundary, zone) }
         .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
+
+    /** 한 잔이라도 기록한 적이 있는지(오늘만이 아니라 전체). 처음 켰을 때는 아직 모르니 있다고 본다. */
+    val hasAnyEntry: StateFlow<Boolean> = database.entries().observeAny()
+        .stateIn(viewModelScope, SharingStarted.Eagerly, true)
 
     init {
         // 설정 화면이 없는 1차에서도 기본값 행이 있어야 한다.

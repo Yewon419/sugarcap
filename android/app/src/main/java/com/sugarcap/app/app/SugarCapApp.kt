@@ -1,19 +1,10 @@
 package com.sugarcap.app.app
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -25,11 +16,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation3.runtime.NavEntry
@@ -37,23 +24,19 @@ import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
-import com.sugarcap.app.R
 import com.sugarcap.app.brand.BrandMenuScreen
 import com.sugarcap.app.catalog.CatalogIndex
+import com.sugarcap.app.day.DayKey
 import com.sugarcap.app.day.DayMath
-import com.sugarcap.app.day.DayTotals
 import com.sugarcap.app.design.AppColors
-import com.sugarcap.app.design.AppFont
 import com.sugarcap.app.design.AppText
-import com.sugarcap.app.design.Kicker
-import com.sugarcap.app.design.pressScale
 import com.sugarcap.app.manual.ManualEntrySheet
 import com.sugarcap.app.model.AppSettings
 import com.sugarcap.app.model.Entry
-import com.sugarcap.app.today.Amount
 import com.sugarcap.app.today.DayLogSheet
 import com.sugarcap.app.today.LocalTrackedSides
 import com.sugarcap.app.today.RecordSheet
+import com.sugarcap.app.today.TodayScreen
 import kotlinx.serialization.Serializable
 import java.time.Instant
 
@@ -69,6 +52,8 @@ fun SugarCapApp(model: AppModel = viewModel()) {
     val catalogState by model.catalog.collectAsStateWithLifecycle()
     val settings by model.settings.collectAsStateWithLifecycle()
     val entries by model.today.collectAsStateWithLifecycle()
+    val day by model.day.collectAsStateWithLifecycle()
+    val hasAnyEntry by model.hasAnyEntry.collectAsStateWithLifecycle()
     val failure by model.failure.collectAsStateWithLifecycle()
 
     val loaded = settings
@@ -79,7 +64,7 @@ fun SugarCapApp(model: AppModel = viewModel()) {
         }
         is CatalogState.Ready -> if (loaded != null) {
             CompositionLocalProvider(LocalTrackedSides provides loaded.trackedSides) {
-                Record(state.index, loaded, entries, model)
+                Record(state.index, loaded, entries, day, hasAnyEntry, model)
             }
         }
     }
@@ -95,7 +80,14 @@ fun SugarCapApp(model: AppModel = viewModel()) {
 
 /** 오늘 화면 + 기록 흐름(기록 시트 → 브랜드 메뉴·검색 패널·직접 입력, 하루 기록). */
 @Composable
-private fun Record(catalog: CatalogIndex, settings: AppSettings, entries: List<Entry>, model: AppModel) {
+private fun Record(
+    catalog: CatalogIndex,
+    settings: AppSettings,
+    entries: List<Entry>,
+    day: DayKey?,
+    hasAnyEntry: Boolean,
+    model: AppModel,
+) {
     val backStack = rememberNavBackStack(TodayRoute)
     var isRecordOpen by rememberSaveable { mutableStateOf(false) }
     var isManualOpen by rememberSaveable { mutableStateOf(false) }
@@ -106,6 +98,8 @@ private fun Record(catalog: CatalogIndex, settings: AppSettings, entries: List<E
     val currentTotals by rememberUpdatedState(totals)
     val currentSettings by rememberUpdatedState(settings)
     val currentCount by rememberUpdatedState(entries.size)
+    val currentDay by rememberUpdatedState(day)
+    val currentHasAnyEntry by rememberUpdatedState(hasAnyEntry)
 
     /** 기록하면 오늘로 돌아간다(§4.2). */
     fun record(entry: Entry) {
@@ -135,7 +129,16 @@ private fun Record(catalog: CatalogIndex, settings: AppSettings, entries: List<E
                     }
                 }
                 else -> NavEntry(key) {
-                    TodayPlaceholder(currentTotals, currentSettings, currentCount, onRecord = { isRecordOpen = true }, onDayLog = { isDayLogOpen = true })
+                    TodayScreen(
+                        totals = currentTotals,
+                        limits = currentSettings.limits,
+                        tracked = currentSettings.trackedSides,
+                        day = currentDay,
+                        hasAnyEntry = currentHasAnyEntry,
+                        todayCount = currentCount,
+                        onRecord = { isRecordOpen = true },
+                        onDayLog = { isDayLogOpen = true },
+                    )
                 }
             }
         },
@@ -166,47 +169,5 @@ private fun Record(catalog: CatalogIndex, settings: AppSettings, entries: List<E
             onDismiss = { isDayLogOpen = false },
             onDelete = model::delete,
         )
-    }
-}
-
-/**
- * 임시 오늘 화면(A1b). 컵 사진·큰 숫자·넘기기는 A1c에서 이 자리를 바꾼다.
- * 남은 양을 누르면 하루 기록, `+`는 기록 시트.
- */
-@Composable
-private fun TodayPlaceholder(totals: DayTotals, settings: AppSettings, count: Int, onRecord: () -> Unit, onDayLog: () -> Unit) {
-    Box(Modifier.fillMaxSize().background(AppColors.wall).windowInsetsPadding(WindowInsets.safeDrawing)) {
-        Column(
-            Modifier.align(Alignment.Center).pressScale(onDayLog).padding(24.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            Kicker(if (count > 0) "오늘 · ${count}잔" else "오늘")
-            for (side in settings.trackedSides) {
-                Row(verticalAlignment = Alignment.Bottom) {
-                    Text(
-                        Amount.number(side.remaining(totals)),
-                        Modifier.alignByBaseline(),
-                        style = AppFont.style(56.sp, FontWeight.Bold, (-1.5).sp).copy(fontFeatureSettings = AppFont.TABULAR),
-                    )
-                    Text(
-                        "${side.unit} 남은 ${side.label}",
-                        Modifier.padding(start = 6.dp).alignByBaseline(),
-                        style = AppFont.style(15.sp, FontWeight.Medium, color = AppColors.secondaryLabel),
-                    )
-                }
-            }
-        }
-        Box(
-            Modifier
-                .align(Alignment.BottomCenter)
-                .padding(bottom = 24.dp)
-                .size(64.dp)
-                .pressScale(onRecord)
-                .background(AppColors.accent, CircleShape),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(painterResource(R.drawable.ic_add), contentDescription = "기록", Modifier.size(28.dp), tint = Color.White)
-        }
     }
 }

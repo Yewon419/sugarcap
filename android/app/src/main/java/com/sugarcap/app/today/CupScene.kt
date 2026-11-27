@@ -17,6 +17,8 @@ import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -44,6 +46,9 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
@@ -51,6 +56,9 @@ import androidx.compose.ui.unit.sp
 import com.sugarcap.app.day.DayKey
 import com.sugarcap.app.design.AppColors
 import com.sugarcap.app.design.AppFont
+import com.sugarcap.app.idle.IdleCharacterLayer
+import com.sugarcap.app.idle.IdleCompanions
+import com.sugarcap.app.idle.IdleSprite
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.time.LocalDate
@@ -96,6 +104,7 @@ data class CupHeroModel(
  *
  * @param topInset 상태 표시줄 높이(px). 머리기사가 그 아래 버튼 줄과 겹치면 숨긴다.
  * @param onNumberFrame 숫자 칸(라벨 위 조금 ~ 숫자 바닥)의 화면 자리(px). 누르면 하루 기록이 열린다.
+ * @param idle 사진 칸 안 대기 캐릭터. 그림 정보를 다 읽기 전이면 null.
  */
 @Composable
 fun CupPage(
@@ -105,6 +114,7 @@ fun CupPage(
     hero: CupHeroModel,
     topInset: Float,
     onNumberFrame: (Rect) -> Unit,
+    idle: CupIdle?,
     modifier: Modifier = Modifier,
 ) {
     BoxWithConstraints(modifier.fillMaxSize()) {
@@ -117,6 +127,8 @@ fun CupPage(
         val photo = PhotoRect.inSlot(width, slotHeight)
         val wing = WING_RATIO * photo.width
         val images = rememberCupImages(setId, step)
+        // 캐릭터 테두리를 두를 큰 숫자 자리(사진 칸 px).
+        var halo by remember { mutableStateOf<Rect?>(null) }
         with(density) {
             Box(
                 Modifier
@@ -160,16 +172,51 @@ fun CupPage(
                         photo = photo,
                         slotTop = slotTop,
                         topInset = topInset,
-                        onNumberFrame = onNumberFrame,
+                        onNumberFrame = {
+                            halo = it.translate(0f, -slotTop)
+                            onNumberFrame(it)
+                        },
                     )
+                    // 숫자 위에 둔다. 캐릭터가 숫자 앞을 지나간다(iOS도 같은 순서).
+                    idle?.let { idle ->
+                        IdleCharacterLayer(
+                            companions = idle.companions,
+                            side = hero.side,
+                            step = step,
+                            active = idle.active,
+                            reduceMotion = idle.reduceMotion,
+                            guest = idle.guest,
+                            halo = halo,
+                            cutout = it.cutout,
+                            width = width,
+                            height = slotHeight,
+                            onSprites = idle.onSprites,
+                        )
+                    }
                 }
             }
         }
     }
 }
 
-/** 한 단계의 사진 세 장(넓힌 사진·원래 사진·유리 선). */
-private class CupStepImages(val wide: ImageBitmap, val main: ImageBitmap, val rim: ImageBitmap)
+/**
+ * 컵 장면 한 장의 대기 캐릭터 설정. [active]가 아니면 멈춘다(옆 장이거나 넘기는 중).
+ * @param guest 한 면만 켰을 때 구경하는 꺼진 쪽.
+ * @param onSprites 지금 그리는 켜진 쪽·구경꾼 그림(누르기 판정용).
+ */
+class CupIdle(
+    val companions: IdleCompanions,
+    val active: Boolean,
+    val reduceMotion: Boolean,
+    val guest: CupSide?,
+    val onSprites: (IdleSprite?, IdleSprite?) -> Unit,
+)
+
+/** 사진 칸 위끝(장면 맨 위에서, px). 오늘 화면이 누른 자리를 사진 칸 좌표로 바꿀 때 쓴다. */
+fun cupSlotTop(height: Float): Float = height * (1 - HEIGHT_RATIO - LIFT_RATIO)
+
+/** 한 단계의 사진 네 장(넓힌 사진·원래 사진·유리 선·누끼). */
+private class CupStepImages(val wide: ImageBitmap, val main: ImageBitmap, val rim: ImageBitmap, val cutout: ImageBitmap)
 
 /**
  * 단계 사진을 IO 스레드에서 읽는다. 사진 한 장이 937×1666(넓힌 사진은 1537×1666)이라 메인 스레드에서 읽으면
@@ -189,6 +236,7 @@ private fun rememberCupImages(setId: String, step: Int): CupStepImages? {
                 wide = load(CupImages.wide(setId, step)),
                 main = load(CupImages.photo(setId, step)),
                 rim = load(CupImages.rimLine(setId, step)),
+                cutout = load(CupImages.cutout(setId, step)),
             )
         }
     }
@@ -305,6 +353,8 @@ private class HeroLayout(
     val over: TextLayoutResult?,
     val weekday: TextLayoutResult?,
     val date: TextLayoutResult?,
+    /** 날짜 아래 상식 한 줄([CupFacts]). 머리기사 자리가 넉넉할 때만. */
+    val fact: TextLayoutResult?,
     val width: Float,
     val pad: Float,
     val baseline: Float,
@@ -317,6 +367,7 @@ private class HeroLayout(
     val unitSpacing: Float,
     val mastheadTop: Float,
     val dateGap: Float,
+    val factGap: Float,
     val ruleGap: Float,
     val ruleWidth: Float,
     val ruleHeight: Float,
@@ -333,9 +384,15 @@ private class HeroLayout(
         date?.let { date ->
             val dateTop = mastheadTop + (weekday?.size?.height ?: 0) + dateGap
             drawText(date, color = AppColors.ink, topLeft = Offset(x(date.size.width.toFloat()), dateTop))
+            var bottom = dateTop + date.size.height
+            fact?.let {
+                val factTop = bottom + factGap
+                drawText(it, color = AppColors.ink.copy(alpha = 0.55f), topLeft = Offset(x(it.size.width.toFloat()), factTop))
+                bottom = factTop + it.size.height
+            }
             drawRect(
                 AppColors.ink.copy(alpha = 0.5f),
-                topLeft = Offset(x(ruleWidth), dateTop + date.size.height + ruleGap),
+                topLeft = Offset(x(ruleWidth), bottom + ruleGap),
                 size = Size(ruleWidth, ruleHeight),
             )
         }
@@ -408,11 +465,14 @@ private class HeroLayout(
                 null
             }
 
-            // 머리기사는 라벨 위에 붙여 두고, 버튼 줄(상태 표시줄 + 50) 아래에 다 들어갈 때만 그린다.
+            // 머리기사는 라벨 위에 붙여 두고, 버튼 줄(상태 표시줄 + 50) 아래에 들어가는 만큼만 그린다.
+            // 상식 줄까지 들어가면 다 그리고, 요일·날짜·선만 들어가면 상식을 접고, 그것도 안 되면 머리기사를 숨긴다.
             val mastheadBottom = capTop - labelGap - LABEL_HEIGHT * density.density - MASTHEAD_GAP * density.density
-            val mastheadTop = mastheadBottom - MASTHEAD_SHORT_HEIGHT * density.density
-            val fits = mastheadTop + slotTop >= topInset + MASTHEAD_INSET * density.density
-            val day = hero.day?.takeIf { fits }
+            val buttonsBottom = topInset + MASTHEAD_INSET * density.density
+            val fullFits = mastheadBottom - MASTHEAD_HEIGHT * density.density + slotTop >= buttonsBottom
+            val shortFits = mastheadBottom - MASTHEAD_SHORT_HEIGHT * density.density + slotTop >= buttonsBottom
+            val mastheadTop = mastheadBottom - (if (fullFits) MASTHEAD_HEIGHT else MASTHEAD_SHORT_HEIGHT) * density.density
+            val day = hero.day?.takeIf { shortFits }
             val weekday = day?.let {
                 measurer.measure(
                     weekdayText(it),
@@ -424,6 +484,10 @@ private class HeroLayout(
                     monthDayText(it),
                     AppFont.style((28 * density.density).toSp(), FontWeight.ExtraBold, (-0.4f * density.density).toSp()),
                 )
+            }
+
+            val fact = day?.takeIf { fullFits }?.let {
+                factText(CupFacts.line(side, it), side, min(FACT_MAX_WIDTH * density.density, width - 2 * pad), measurer, density)
             }
 
             val unitSpacing = 6 * density.density
@@ -444,6 +508,7 @@ private class HeroLayout(
                 over = over,
                 weekday = weekday,
                 date = date,
+                fact = fact,
                 width = width,
                 pad = pad,
                 baseline = baseline,
@@ -456,6 +521,7 @@ private class HeroLayout(
                 unitSpacing = unitSpacing,
                 mastheadTop = mastheadTop,
                 dateGap = 2 * density.density,
+                factGap = 6 * density.density,
                 ruleGap = 11 * density.density,
                 ruleWidth = 132 * density.density,
                 ruleHeight = 1 * density.density,
@@ -463,6 +529,26 @@ private class HeroLayout(
             )
         }
     }
+}
+
+/**
+ * 상식 한 줄. 큰 글자 설정을 따르지 않는 12.5 글자, 두 줄까지. 넘치면 85%까지 줄여 보고(iOS `minimumScaleFactor`),
+ * 그래도 넘치면 말줄임. 당은 왼쪽, 카페인은 오른쪽 정렬.
+ */
+private fun factText(text: String, side: CupSide, maxWidth: Float, measurer: TextMeasurer, density: Density): TextLayoutResult = with(density) {
+    val align = if (side == CupSide.SUGAR) TextAlign.Start else TextAlign.End
+    val constraints = Constraints(maxWidth = max(0f, maxWidth).roundToInt())
+    fun measure(scale: Float): TextLayoutResult = measurer.measure(
+        text,
+        AppFont.style((FACT_SIZE * scale * density.density).toSp(), FontWeight.Normal).copy(
+            lineHeight = ((FACT_SIZE * FACT_LINE_RATIO * scale + FACT_LINE_SPACING) * density.density).toSp(),
+            textAlign = align,
+        ),
+        overflow = TextOverflow.Ellipsis,
+        maxLines = 2,
+        constraints = constraints,
+    )
+    return FACT_SCALES.asSequence().map(::measure).firstOrNull { !it.hasVisualOverflow } ?: measure(FACT_SCALES.last())
 }
 
 private fun weekdayText(day: DayKey): String {
@@ -519,8 +605,19 @@ private const val LABEL_HEIGHT = 16f
 private const val MASTHEAD_INSET = 50f
 private const val MASTHEAD_GAP = 10f
 
-/** 요일·날짜·선만 있는 머리기사 높이. 상식 한 줄(CupFacts)은 A2에서 붙는다. */
+/** 상식 한 줄까지 있는 머리기사 높이. */
+private const val MASTHEAD_HEIGHT = 104f
+
+/** 요일·날짜·선만 있는 머리기사 높이. */
 private const val MASTHEAD_SHORT_HEIGHT = 64f
+
+private const val FACT_SIZE = 12.5f
+private const val FACT_MAX_WIDTH = 260f
+
+/** Pretendard 한 줄 높이(ascent 0.952 + descent 0.24) ≈ 1.2em. iOS `lineSpacing(3)`은 그 위에 3을 더한다. */
+private const val FACT_LINE_RATIO = 1.2f
+private const val FACT_LINE_SPACING = 3f
+private val FACT_SCALES = listOf(1f, 0.95f, 0.9f, 0.85f)
 
 /** spring(response 0.4) = (2π / 0.4)². */
 private const val NUMBER_STIFFNESS = 246.7f

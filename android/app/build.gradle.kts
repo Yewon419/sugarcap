@@ -79,6 +79,17 @@ val bundleIosResources = tasks.register<BundleIosResources>("bundleIosResources"
             cupKinds.flatMap { kind -> cupSteps.map { iosResources.resolve("Assets.xcassets/$kind-$set-$it.imageset") } }
         },
     )
+    // 대기 자세 조각(`idle-<캐릭터>-<그림>-<조각>`). 0.2배로 줄여 둔 PNG를 그림 정보(idle-rig.json)의 틀 크기로 늘려 그린다.
+    imageSets.from(
+        iosResources.resolve("Idle.xcassets").listFiles { file -> file.name.endsWith(".imageset") }.orEmpty().sortedBy { it.name },
+    )
+}
+
+// 대기 자세 그림 정보·자세 정의(iOS 번들과 같은 파일, `design/assets/characters` → `export_ios.py`).
+val idleDataFiles = files(iosResources.resolve("idle-rig.json"), iosResources.resolve("idle-poses.json"))
+
+val bundleIdleData = tasks.register<BundleCatalogs>("bundleIdleData") {
+    catalogs.from(idleDataFiles)
 }
 
 android {
@@ -115,6 +126,7 @@ room3 {
 androidComponents {
     onVariants { variant ->
         variant.sources.assets?.addGeneratedSourceDirectory(bundleCatalogs, BundleCatalogs::outputDir)
+        variant.sources.assets?.addGeneratedSourceDirectory(bundleIdleData, BundleCatalogs::outputDir)
         variant.sources.res?.addGeneratedSourceDirectory(bundleIosResources, BundleIosResources::outputDir)
     }
 }
@@ -122,6 +134,8 @@ androidComponents {
 tasks.withType<Test>().configureEach {
     inputs.files(catalogFiles).withPathSensitivity(PathSensitivity.NAME_ONLY)
     systemProperty("sugarcap.catalogDir", catalogDir.absolutePath)
+    inputs.files(idleDataFiles).withPathSensitivity(PathSensitivity.NAME_ONLY)
+    systemProperty("sugarcap.iosResourcesDir", iosResources.absolutePath)
     maxHeapSize = "2g"
 }
 

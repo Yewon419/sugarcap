@@ -66,6 +66,8 @@ import com.sugarcap.app.design.AppColors
 import com.sugarcap.app.design.AppFont
 import com.sugarcap.app.design.pressScale
 import com.sugarcap.app.design.tapTarget
+import com.sugarcap.app.idle.IdleCompanions
+import com.sugarcap.app.idle.IdleSprite
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
@@ -82,6 +84,7 @@ fun TodayScreen(
     day: DayKey?,
     hasAnyEntry: Boolean,
     todayCount: Int,
+    companions: IdleCompanions?,
     onRecord: () -> Unit,
     onDayLog: () -> Unit,
     onSettings: () -> Unit,
@@ -98,6 +101,8 @@ fun TodayScreen(
     // 띠 위치(장 단위). 0 = 첫 장, 1 = 둘째 장. 끄는 동안 손가락을 따르고 놓으면 가까운 장으로 붙는다.
     val position = remember { Animatable(index.toFloat()) }
     val numberFrames = remember { mutableStateMapOf<CupSide, Rect>() }
+    // 면마다 지금 그리는 켜진 쪽·구경꾼 그림. 누르기 판정에만 써서 State로 두지 않는다.
+    val sprites = remember { HashMap<CupSide, Pair<IdleSprite?, IdleSprite?>>() }
     val currentSide by rememberUpdatedState(side)
     val currentTracked by rememberUpdatedState(tracked)
 
@@ -136,6 +141,19 @@ fun TodayScreen(
         fun settle(step: Int) = show(neighbor(currentSide, step, currentTracked))
 
         fun tap(x: Float, y: Float) {
+            // 캐릭터가 숫자 앞에 있으니 캐릭터를 먼저 본다. 빗나가면 컵 누르기로 넘긴다.
+            val idle = companions
+            val drawn = sprites[currentSide]
+            if (idle != null && drawn != null) {
+                val slop = with(density) { POKE_SLOP.toPx() }.toDouble()
+                val poked = idle.stage(currentSide).poke(
+                    idle.library, drawn.first, drawn.second, x.toDouble(), (y - cupSlotTop(height)).toDouble(), slop,
+                )
+                if (poked) {
+                    haptic.performHapticFeedback(HapticFeedbackType.SegmentTick)
+                    return
+                }
+            }
             if (numberFrames[currentSide]?.contains(Offset(x, y)) == true) {
                 haptic.performHapticFeedback(HapticFeedbackType.ContextClick)
                 onDayLog()
@@ -202,6 +220,15 @@ fun TodayScreen(
                     ),
                     topInset = topInset,
                     onNumberFrame = { numberFrames[cupSide] = it },
+                    idle = companions?.let {
+                        CupIdle(
+                            companions = it,
+                            active = cupSide == side && !position.isRunning && position.value == page.toFloat(),
+                            reduceMotion = reduceMotion,
+                            guest = if (tracked.size == 1 && it.hasOnlooker) cupSide.other else null,
+                            onSprites = { host, guest -> sprites[cupSide] = host to guest },
+                        )
+                    },
                     modifier = Modifier.offset { IntOffset(((page - position.value) * width).roundToInt(), 0) },
                 )
             }
@@ -320,3 +347,6 @@ private fun saveLastSide(context: Context, side: CupSide) {
 
 /** spring(response 0.45) = (2π / 0.45)². */
 private const val STRIP_STIFFNESS = 195f
+
+/** 캐릭터 누르기 손가락 여유(iOS 8pt). */
+private val POKE_SLOP = 8.dp

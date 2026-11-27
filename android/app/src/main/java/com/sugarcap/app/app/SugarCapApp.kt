@@ -30,6 +30,7 @@ import com.sugarcap.app.day.DayKey
 import com.sugarcap.app.day.DayMath
 import com.sugarcap.app.design.AppColors
 import com.sugarcap.app.design.AppText
+import com.sugarcap.app.idle.rememberIdleCompanions
 import com.sugarcap.app.limits.LimitScreen
 import com.sugarcap.app.manual.ManualEntrySheet
 import com.sugarcap.app.model.AppSettings
@@ -116,6 +117,9 @@ private fun Record(
     val currentHasAnyEntry by rememberUpdatedState(hasAnyEntry)
     val currentCountry by rememberUpdatedState(country)
     val currentCatalog by rememberUpdatedState(catalog)
+    // 대기 캐릭터 자세는 설정·브랜드 화면을 다녀와도 그대로여야 해서 화면 묶음 바깥에서 들고 있다.
+    val companions = rememberIdleCompanions()
+    val currentCompanions by rememberUpdatedState(companions)
 
     /** 기록하면 오늘로 돌아간다(§4.2). */
     fun record(entry: Entry) {
@@ -173,6 +177,7 @@ private fun Record(
                         day = currentDay,
                         hasAnyEntry = currentHasAnyEntry,
                         todayCount = currentCount,
+                        companions = currentCompanions,
                         onRecord = { isRecordOpen = true },
                         onDayLog = { isDayLogOpen = true },
                         onSettings = { backStack.add(SettingsRoute) },

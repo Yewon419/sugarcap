@@ -30,9 +30,13 @@ import com.sugarcap.app.day.DayKey
 import com.sugarcap.app.day.DayMath
 import com.sugarcap.app.design.AppColors
 import com.sugarcap.app.design.AppText
+import com.sugarcap.app.limits.LimitScreen
 import com.sugarcap.app.manual.ManualEntrySheet
 import com.sugarcap.app.model.AppSettings
 import com.sugarcap.app.model.Entry
+import com.sugarcap.app.model.MenuCountry
+import com.sugarcap.app.settings.SettingsScreen
+import com.sugarcap.app.today.CupSide
 import com.sugarcap.app.today.DayLogSheet
 import com.sugarcap.app.today.LocalTrackedSides
 import com.sugarcap.app.today.RecordSheet
@@ -47,6 +51,13 @@ data object TodayRoute : NavKey
 @Serializable
 data class BrandRoute(val brandId: String, val menuQuery: String = "") : NavKey
 
+@Serializable
+data object SettingsRoute : NavKey
+
+/** 하루 기준 화면. `side`는 `CupSide.code`. */
+@Serializable
+data class LimitRoute(val side: String) : NavKey
+
 @Composable
 fun SugarCapApp(model: AppModel = viewModel()) {
     val catalogState by model.catalog.collectAsStateWithLifecycle()
@@ -55,16 +66,18 @@ fun SugarCapApp(model: AppModel = viewModel()) {
     val day by model.day.collectAsStateWithLifecycle()
     val hasAnyEntry by model.hasAnyEntry.collectAsStateWithLifecycle()
     val failure by model.failure.collectAsStateWithLifecycle()
+    val country by model.menuCountry.collectAsStateWithLifecycle()
 
     val loaded = settings
+    val loadedCountry = country
     when (val state = catalogState) {
         CatalogState.Loading -> Box(Modifier.fillMaxSize().background(AppColors.wall))
         is CatalogState.Failed -> Box(Modifier.fillMaxSize().background(AppColors.wall), contentAlignment = Alignment.Center) {
             Text(state.message, Modifier.padding(24.dp), style = AppText.caption)
         }
-        is CatalogState.Ready -> if (loaded != null) {
+        is CatalogState.Ready -> if (loaded != null && loadedCountry != null) {
             CompositionLocalProvider(LocalTrackedSides provides loaded.trackedSides) {
-                Record(state.index, loaded, entries, day, hasAnyEntry, model)
+                Record(state.index, loaded, loadedCountry, entries, day, hasAnyEntry, model)
             }
         }
     }
@@ -78,11 +91,12 @@ fun SugarCapApp(model: AppModel = viewModel()) {
     }
 }
 
-/** 오늘 화면 + 기록 흐름(기록 시트 → 브랜드 메뉴·검색 패널·직접 입력, 하루 기록). */
+/** 오늘 화면 + 기록 흐름(기록 시트 → 브랜드 메뉴·검색 패널·직접 입력, 하루 기록) + 설정(→ 하루 기준). */
 @Composable
 private fun Record(
     catalog: CatalogIndex,
     settings: AppSettings,
+    country: MenuCountry,
     entries: List<Entry>,
     day: DayKey?,
     hasAnyEntry: Boolean,
@@ -100,6 +114,8 @@ private fun Record(
     val currentCount by rememberUpdatedState(entries.size)
     val currentDay by rememberUpdatedState(day)
     val currentHasAnyEntry by rememberUpdatedState(hasAnyEntry)
+    val currentCountry by rememberUpdatedState(country)
+    val currentCatalog by rememberUpdatedState(catalog)
 
     /** 기록하면 오늘로 돌아간다(§4.2). */
     fun record(entry: Entry) {
@@ -128,6 +144,27 @@ private fun Record(
                         )
                     }
                 }
+                is SettingsRoute -> NavEntry(key) {
+                    SettingsScreen(
+                        settings = currentSettings,
+                        country = currentCountry,
+                        catalog = currentCatalog.catalog,
+                        onTracks = model::setTracks,
+                        onLimit = { backStack.add(LimitRoute(it.code)) },
+                        onMenuCountry = model::setMenuCountry,
+                        onBack = { backStack.removeAt(backStack.lastIndex) },
+                    )
+                }
+                is LimitRoute -> NavEntry(key) {
+                    val side = CupSide.entries.first { it.code == key.side }
+                    LimitScreen(
+                        side = side,
+                        initial = side.limit(currentSettings.limits),
+                        country = currentCountry,
+                        onLimit = { model.setLimit(side, it) },
+                        onBack = { backStack.removeAt(backStack.lastIndex) },
+                    )
+                }
                 else -> NavEntry(key) {
                     TodayScreen(
                         totals = currentTotals,
@@ -138,6 +175,7 @@ private fun Record(
                         todayCount = currentCount,
                         onRecord = { isRecordOpen = true },
                         onDayLog = { isDayLogOpen = true },
+                        onSettings = { backStack.add(SettingsRoute) },
                     )
                 }
             }

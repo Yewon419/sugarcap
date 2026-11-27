@@ -14,6 +14,22 @@ enum class MenuCountry(val code: String) {
             TW -> "catalog-tw"
         }
 
+    /** 설정 메뉴 국가 줄에 보이는 이름. */
+    val label: String
+        get() = when (this) {
+            KR -> "한국"
+            US -> "미국"
+            TW -> "대만"
+        }
+
+    /** 카페인 하루 권고량 칩에 붙는 근거 기관(SPEC §3, 미국·대만은 §9.9). 당 50g은 세 나라 다 WHO. */
+    val caffeineAdviceNote: String
+        get() = when (this) {
+            KR -> "식약처 권고"
+            US -> "FDA 권고"
+            TW -> "대만 식약서 권고"
+        }
+
     /** 카페인 하루 권고량. 한국 식약처·미국 FDA 400mg, 대만 식약서 300mg. */
     val caffeineAdviceMg: Double
         get() = when (this) {

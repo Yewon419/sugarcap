@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -45,6 +46,7 @@ import androidx.compose.ui.input.pointer.util.VelocityTracker
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -56,18 +58,21 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.sugarcap.app.R
 import com.sugarcap.app.day.DailyLimits
 import com.sugarcap.app.day.DayKey
 import com.sugarcap.app.day.DayTotals
 import com.sugarcap.app.design.AppColors
 import com.sugarcap.app.design.AppFont
+import com.sugarcap.app.design.pressScale
+import com.sugarcap.app.design.tapTarget
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
 /**
  * 오늘 화면(iOS TodayView.swift `stage`·`cupStrip`). 당·카페인 컵 장면을 옆으로 붙여 두고 손가락을 따라 통째로 민다.
  * 놓으면 끈 거리·속도로 가까운 쪽에 붙고, 끝에서는 고무줄처럼 덜 끌린다. 컵을 누르면 기록 시트, 큰 숫자를 누르면 하루 기록.
- * 캐릭터·얼음 루프·마감·오른쪽 위 버튼은 A2에서 붙는다.
+ * 오른쪽 위 원 버튼은 설정. 캐릭터·얼음 루프·마감은 A2 뒤 단계에서 붙는다.
  */
 @Composable
 fun TodayScreen(
@@ -79,6 +84,7 @@ fun TodayScreen(
     todayCount: Int,
     onRecord: () -> Unit,
     onDayLog: () -> Unit,
+    onSettings: () -> Unit,
 ) {
     val context = LocalContext.current
     val haptic = LocalHapticFeedback.current
@@ -218,6 +224,26 @@ fun TodayScreen(
                 Modifier.statusBarsPadding().padding(start = 24.dp, end = 196.dp, top = 14.dp).clearAndSetSemantics {},
                 style = AppFont.style(15.sp, FontWeight.SemiBold, color = AppColors.secondaryLabel),
             )
+        }
+
+        // 오른쪽 위 원 버튼(iOS cornerButtons). 보이는 원은 36, 누르는 영역은 44. 스탬프·추이·Pro는 2차.
+        Box(
+            Modifier
+                .align(Alignment.TopEnd)
+                .statusBarsPadding()
+                .padding(end = 12.dp, top = 2.dp)
+                .tapTarget()
+                .pressScale(onSettings),
+            contentAlignment = Alignment.Center,
+        ) {
+            Box(Modifier.size(36.dp).background(Color.White.copy(alpha = 0.22f), CircleShape), contentAlignment = Alignment.Center) {
+                Icon(
+                    painterResource(R.drawable.ic_nav_settings),
+                    contentDescription = "설정",
+                    Modifier.size(20.dp),
+                    tint = Color.Black.copy(alpha = 0.7f),
+                )
+            }
         }
 
         // 컵이 하나면(한 면만 기록) 점도 없다.

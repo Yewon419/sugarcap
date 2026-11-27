@@ -102,6 +102,8 @@ android {
 
     buildFeatures {
         compose = true
+        // 설정 각주의 앱 버전.
+        buildConfig = true
     }
 }
 

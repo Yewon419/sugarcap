@@ -3,10 +3,14 @@ package com.sugarcap.app.design
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -15,10 +19,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
@@ -129,4 +135,17 @@ fun Modifier.tapTarget(): Modifier = defaultMinSize(minWidth = 44.dp, minHeight 
 @Composable
 fun Kicker(text: String, modifier: Modifier = Modifier) {
     Text(text, modifier = modifier, style = AppText.kicker)
+}
+
+/** 밀려 들어온 화면 왼쪽 위 뒤로 버튼(브랜드 메뉴와 같은 모양). */
+@Composable
+fun BackButton(onBack: () -> Unit) {
+    Box(Modifier.padding(start = 8.dp).tapTarget().pressScale(onBack), contentAlignment = Alignment.Center) {
+        Icon(
+            painterResource(R.drawable.ic_chevron_right),
+            contentDescription = "뒤로",
+            Modifier.size(28.dp).graphicsLayer { scaleX = -1f },
+            tint = AppColors.accent,
+        )
+    }
 }

@@ -39,7 +39,7 @@ data class AppSettings(
 
     val limits: DailyLimits get() = DailyLimits(sugarG = sugarLimitG, caffeineMg = caffeineLimitMg)
 
-    /** 감소 목표가 주마다 하루 기준을 낮출 때 쓴다(SPEC §9.5). */
+    /** 하루 기준 화면에서 고를 때와 감소 목표가 주마다 낮출 때(SPEC §9.5) 쓴다. */
     fun withLimit(value: Double, side: CupSide): AppSettings = when (side) {
         CupSide.SUGAR -> copy(sugarLimitG = value)
         CupSide.CAFFEINE -> copy(caffeineLimitMg = value)

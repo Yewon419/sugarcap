@@ -220,7 +220,7 @@ struct InventoryView: View {
             .padding(.top, 16)
             .padding(.bottom, 12)
             .padding(.horizontal, 6)
-            .frame(maxWidth: .infinity, minHeight: Self.tileHeight)
+            .frame(maxWidth: .infinity, minHeight: Self.cupTileHeight, alignment: .top)
             .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
             .overlay {
                 if selected {
@@ -236,14 +236,15 @@ struct InventoryView: View {
         .accessibilityIdentifier("inventory-cup-\(tile.setID)")
     }
 
-    /// 아직 없는 컵 스킨: 누끼 실루엣 + 다음 거래 가격. 누르는 동작은 없다(거래는 캐릭터가 들고 온다).
+    /// 아직 없는 컵 스킨: 흑백으로 흐린 누끼 + 다음 거래 가격. 누르는 동작은 없다(거래는 캐릭터가 들고 온다).
+    /// 잔 모양이 다 같아 실루엣만으로는 무엇인지 구분이 안 됐다(2026-11-28 CI 스크린샷).
     private func lockedCupTile(_ item: TradeItem) -> some View {
         VStack(spacing: 8) {
             Image(CupLevel.cutoutName(setID: item.id, step: 80))
                 .resizable()
-                .renderingMode(.template)
                 .scaledToFit()
-                .foregroundStyle(Color(.tertiaryLabel))
+                .saturation(0)
+                .opacity(0.35)
                 .frame(height: Self.cupHeight)
             HStack(spacing: 4) {
                 Image(systemName: "seal.fill")
@@ -257,7 +258,7 @@ struct InventoryView: View {
         .padding(.top, 16)
         .padding(.bottom, 12)
         .padding(.horizontal, 6)
-        .frame(maxWidth: .infinity, minHeight: Self.tileHeight, alignment: .top)
+        .frame(maxWidth: .infinity, minHeight: Self.cupTileHeight, alignment: .top)
         .background(Color(.quaternarySystemFill), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(verbatim: item.name))
@@ -266,7 +267,10 @@ struct InventoryView: View {
     }
 
     static let cupHeight: CGFloat = 96
-    static let tileHeight: CGFloat = 176
+    /// 컵 칸: 위 16 + 사진 96 + 이름 두 줄 34 + 「사용 중」 약 20 + 사이 8·8 + 아래 12. 가진 칸·없는 칸이 같아야 줄이 맞는다.
+    static let cupTileHeight: CGFloat = 196
+    /// 물건 칸.
+    static let tileHeight: CGFloat = 150
 
     /// 병뚜껑 잔액(§4.10). Debug `-screenshotCaps <n>`이면 그 값(추이 탭과 같은 인자).
     private var caps: Int {

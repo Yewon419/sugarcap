@@ -1,7 +1,6 @@
 package com.sugarcap.app.app
 
 import android.app.Application
-import android.content.Context
 import android.database.SQLException
 import android.util.Log
 import androidx.lifecycle.AndroidViewModel
@@ -16,6 +15,7 @@ import com.sugarcap.app.day.DayKey
 import com.sugarcap.app.model.AppSettings
 import com.sugarcap.app.model.Entry
 import com.sugarcap.app.model.MenuCountry
+import com.sugarcap.app.reminder.CloseReminder
 import com.sugarcap.app.settlement.AffinityMath
 import com.sugarcap.app.settlement.CloseWindow
 import com.sugarcap.app.settlement.FeedResult
@@ -27,6 +27,7 @@ import com.sugarcap.app.settlement.SettlementPlan
 import com.sugarcap.app.settlement.SettlementPlanner
 import com.sugarcap.app.settlement.SettlementStore
 import com.sugarcap.app.settlement.YesterdayGate
+import com.sugarcap.app.shared.Nickname
 import com.sugarcap.app.today.CupSide
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -72,7 +73,7 @@ class AppModel(application: Application) : AndroidViewModel(application) {
     private val _failure = MutableStateFlow<String?>(null)
     private val settingsLock = Mutex()
     private val settlementLock = Mutex()
-    private val preferences = application.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE)
+    private val preferences = AppPreferences.of(application)
 
     /** 저장 실패 안내. 화면이 보여 준 뒤 [clearFailure]로 지운다. */
     val failure: StateFlow<String?> = _failure.asStateFlow()
@@ -181,7 +182,21 @@ class AppModel(application: Application) : AndroidViewModel(application) {
     /** 아직 안 본 단계 상승 무대(넣은 순서). 오늘 화면이 하나씩 띄우고 [finishLevelUp]으로 뺀다. */
     val levelUps: StateFlow<List<LevelUpCue>> = _levelUps.asStateFlow()
 
+    private val _reminderOn = MutableStateFlow(CloseReminder.isEnabled(application))
+
+    /** 하루 알림 스위치(설정). */
+    val reminderOn: StateFlow<Boolean> = _reminderOn.asStateFlow()
+
+    private val _asksReminder = MutableStateFlow(false)
+
+    /** 첫 먹이기를 마치고 먹이기 화면이 닫히면 한 번 알림을 묻는다(iOS `askReminderAfterFirstFeed`). */
+    val asksReminder: StateFlow<Boolean> = _asksReminder.asStateFlow()
+
+    /** 이번에 띄운 먹이기에서 실제로 먹였는지. 화면이 닫힐 때 알림 질문을 정한다. */
+    private var didFeed = false
+
     init {
+        Nickname.load(preferences, CupSide.entries.map { it.characterId })
         // 설정 화면을 열기 전에도 기본값 행이 있어야 한다.
         viewModelScope.launch { database.settings().current(regionCode) }
         // 오늘이 바뀔 때마다(앱을 켤 때 포함) 정산한다.
@@ -227,6 +242,8 @@ class AppModel(application: Application) : AndroidViewModel(application) {
                 val today = DayKey.at(now, settings.dayBoundaryHour, zone)
                 val totals = SettlementStore.dayTotals(database, today, settings.limits, settings.dayBoundaryHour, zone)
                 SettlementStore.close(database, today, totals, now)
+                CloseReminder.markFed(getApplication(), today)
+                didFeed = true
                 enqueueLevelUps(LevelUpQueue.firstMeetings(settings.trackedSides, stagedSides(), ::newCueId))
                 emptyList()
             }
@@ -236,6 +253,7 @@ class AppModel(application: Application) : AndroidViewModel(application) {
                 )
                 _prompt.value = null
                 _gate.value = null
+                didFeed = true
                 enqueueLevelUps(LevelUpQueue.raised(results, ::newCueId))
                 enqueueLevelUps(LevelUpQueue.firstMeetings(settings.trackedSides, stagedSides(), ::newCueId))
                 results
@@ -246,6 +264,42 @@ class AppModel(application: Application) : AndroidViewModel(application) {
     fun markCompanionIntroSeen() {
         preferences.edit().putBoolean(KEY_COMPANION_INTRO_SEEN, true).apply()
         _companionIntroSeen.value = true
+    }
+
+    /** 먹이기 화면이 닫혔다. 처음 먹였고 알림을 물은 적도 켠 적도 없으면 묻는다. */
+    fun feedingClosed() {
+        if (!didFeed) return
+        didFeed = false
+        if (preferences.getBoolean(CloseReminder.ASKED_KEY, false) || _reminderOn.value) return
+        preferences.edit().putBoolean(CloseReminder.ASKED_KEY, true).apply()
+        _asksReminder.value = true
+    }
+
+    fun reminderAsked() {
+        _asksReminder.value = false
+    }
+
+    /** 앱이 앞으로 올 때마다. 앞으로 며칠치만 날짜별로 예약해 두므로 다시 채운다. */
+    fun refreshReminder() {
+        _reminderOn.value = CloseReminder.refresh(getApplication())
+    }
+
+    /** 알림 권한이 정해진 뒤에 부른다. 켜졌는지 돌려준다. */
+    fun enableReminder(): Boolean {
+        val isOn = CloseReminder.enable(getApplication())
+        _reminderOn.value = isOn
+        return isOn
+    }
+
+    fun disableReminder() {
+        CloseReminder.disable(getApplication())
+        _reminderOn.value = false
+    }
+
+    /** 알림 문구는 예약할 때 굳으니 별명을 바꾸면 다시 예약한다(꺼져 있으면 아무것도 안 함). */
+    fun saveNickname(side: CupSide, text: String) {
+        Nickname.save(preferences, text, side.characterId)
+        refreshReminder()
     }
 
     /** 본 무대를 줄에서 뺀다. */
@@ -396,7 +450,6 @@ class AppModel(application: Application) : AndroidViewModel(application) {
 
     private companion object {
         const val TAG = "SugarCap"
-        const val PREFERENCES = "sugarcap"
         const val KEY_DISMISSED_SHRANK_DAY = "dismissedShrankNoticeDay"
 
         /** iOS `CompanionIntro.seenKey`와 같은 이름. */

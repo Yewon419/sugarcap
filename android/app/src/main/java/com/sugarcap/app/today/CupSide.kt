@@ -3,6 +3,8 @@ package com.sugarcap.app.today
 import com.sugarcap.app.catalog.Drink
 import com.sugarcap.app.day.DailyLimits
 import com.sugarcap.app.day.DayTotals
+import com.sugarcap.app.shared.Josa
+import com.sugarcap.app.shared.Nickname
 
 /**
  * 컵 한 면. 당은 로슈, 카페인은 카인이 맡는다(SPEC §2.2·§9.3).
@@ -32,23 +34,27 @@ enum class CupSide(val code: String) {
             CAFFEINE -> "kain"
         }
 
-    /** 캐릭터 이름(iOS `characterName`). 애칭(Lv7)은 A2c-4에서 붙는다. */
-    val characterName: String
+    /** 원래 캐릭터 이름. 별명 칸에서 별명 없을 때 보인다. */
+    val defaultCharacterName: String
         get() = when (this) {
             SUGAR -> "로슈"
             CAFFEINE -> "카인"
         }
 
-    /** 주격 조사를 붙인 이름("로슈가" · "카인이"). */
+    /** 화면에 쓰는 이름(iOS `characterName`). 별명(Lv7)이 있으면 별명. */
+    val characterName: String
+        get() = Nickname.stored(characterId) ?: defaultCharacterName
+
+    /** 주격 조사를 붙인 이름("로슈가" · "카인이"). 별명이면 끝 글자 받침으로 고른다. */
     val characterNameWithIga: String
-        get() = when (this) {
+        get() = Nickname.stored(characterId)?.let(Josa::withIga) ?: when (this) {
             SUGAR -> "로슈가"
             CAFFEINE -> "카인이"
         }
 
-    /** 공동격 조사를 붙인 이름("로슈와" · "카인과"). */
+    /** 공동격 조사를 붙인 이름("로슈와" · "카인과"). 별명이면 끝 글자 받침으로 고른다. */
     val characterNameWithGwa: String
-        get() = when (this) {
+        get() = Nickname.stored(characterId)?.let(Josa::withGwa) ?: when (this) {
             SUGAR -> "로슈와"
             CAFFEINE -> "카인과"
         }

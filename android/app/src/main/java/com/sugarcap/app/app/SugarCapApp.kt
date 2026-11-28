@@ -1,6 +1,11 @@
 package com.sugarcap.app.app
 
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
 import android.provider.Settings
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -19,8 +24,12 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation3.runtime.NavEntry
@@ -33,6 +42,7 @@ import com.sugarcap.app.catalog.CatalogIndex
 import com.sugarcap.app.day.DayKey
 import com.sugarcap.app.day.DayMath
 import com.sugarcap.app.design.AppColors
+import com.sugarcap.app.design.AppFont
 import com.sugarcap.app.design.AppText
 import com.sugarcap.app.idle.rememberIdleCompanions
 import com.sugarcap.app.limits.LimitScreen
@@ -157,8 +167,38 @@ private fun Record(
     // 어제 화면·먹이기에 가려져 있으면 안내 한 줄을 띄우지 않는다. 뒤에서 시간이 흘러 못 보고 지나가지 않게.
     val isCovered = feeding != null || gate != null
     val currentCovered by rememberUpdatedState(isCovered)
-    // 단계 상승 무대는 시트·다른 화면이 떠 있어도 기다린다.
-    val currentStageBlocked by rememberUpdatedState(isCovered || isRecordOpen || isManualOpen || isDayLogOpen || backStack.size > 1)
+    val asksReminder by model.asksReminder.collectAsStateWithLifecycle()
+    val reminderOn by model.reminderOn.collectAsStateWithLifecycle()
+    val currentReminderOn by rememberUpdatedState(reminderOn)
+    // 단계 상승 무대는 시트·다른 화면·알림 질문이 떠 있어도 기다린다.
+    val currentStageBlocked by rememberUpdatedState(
+        isCovered || isRecordOpen || isManualOpen || isDayLogOpen || backStack.size > 1 || asksReminder,
+    )
+    // 하루 알림은 앞으로 며칠치만 날짜별로 예약해 두므로 앱이 앞으로 올 때마다 다시 채운다.
+    LifecycleStartEffect(Unit) {
+        model.refreshReminder()
+        onStopOrDispose {}
+    }
+    // 설정 스위치로 켰는데 막혀 있으면 기기 설정을 안내한다. 첫 마감 뒤 질문에서 거절하면 조용히 넘어간다.
+    var reminderBlocked by remember { mutableStateOf(false) }
+    var asksFromSettings by remember { mutableStateOf(false) }
+    val notificationPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        val isOn = if (granted) model.enableReminder() else false
+        if (!granted) model.disableReminder()
+        if (!isOn && asksFromSettings) reminderBlocked = true
+    }
+
+    /** Android 13부터는 알림 권한부터 묻고, 허락되면 켠다. */
+    fun turnOnReminder(fromSettings: Boolean) {
+        asksFromSettings = fromSettings
+        val needsPermission = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+        if (needsPermission) {
+            notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+        } else if (!model.enableReminder() && fromSettings) {
+            reminderBlocked = true
+        }
+    }
     val close = when {
         isTodayClosed -> CloseControl.CLOSED
         isCloseWindowOpen -> CloseControl.OPEN
@@ -202,6 +242,10 @@ private fun Record(
                         onTracks = model::setTracks,
                         onLimit = { backStack.add(LimitRoute(it.code)) },
                         onMenuCountry = model::setMenuCountry,
+                        reminderOn = currentReminderOn,
+                        onReminder = { if (it) turnOnReminder(fromSettings = true) else model.disableReminder() },
+                        affinityLevels = currentAffinity,
+                        onNickname = model::saveNickname,
                         onBack = { backStack.removeAt(backStack.lastIndex) },
                     )
                 }
@@ -259,7 +303,10 @@ private fun Record(
                 onFeed = model::feed,
                 onAddDrink = model::addDrink,
                 onIntroSeen = model::markCompanionIntroSeen,
-                onClose = { feeding = null },
+                onClose = {
+                    feeding = null
+                    model.feedingClosed()
+                },
             )
         }
     } else if (shownGate != null) {
@@ -268,6 +315,44 @@ private fun Record(
             opening = opening,
             onStart = { request, how -> feeding = FeedingPresentation(request, how) },
             onDrank = { model.dismissPastDay(shownGate.day) },
+        )
+    }
+
+    if (asksReminder) {
+        AlertDialog(
+            onDismissRequest = model::reminderAsked,
+            containerColor = Color.White,
+            title = { Text("밤 10시에 마감을 알려 줄까요?", style = AppFont.style(17.sp, FontWeight.SemiBold, color = AppColors.label)) },
+            text = {
+                Text(
+                    "아침 8시 반·오후 2시엔 기록을 알려 줘요. 설정에서 끌 수 있어요.",
+                    style = AppFont.style(14.sp, FontWeight.Normal, color = AppColors.secondaryLabel).copy(lineHeight = 20.sp),
+                )
+            },
+            confirmButton = {
+                TextButton({
+                    model.reminderAsked()
+                    turnOnReminder(fromSettings = false)
+                }) { Text("알려 줘요", style = AppFont.style(16.sp, FontWeight.SemiBold, color = AppColors.accent)) }
+            },
+            dismissButton = {
+                TextButton(model::reminderAsked) { Text("괜찮아요", style = AppFont.style(16.sp, FontWeight.Normal, color = AppColors.accent)) }
+            },
+        )
+    }
+    if (reminderBlocked) {
+        AlertDialog(
+            onDismissRequest = { reminderBlocked = false },
+            containerColor = Color.White,
+            confirmButton = {
+                TextButton({ reminderBlocked = false }) { Text("확인", style = AppFont.style(16.sp, FontWeight.SemiBold, color = AppColors.accent)) }
+            },
+            text = {
+                Text(
+                    "휴대전화 설정 > 애플리케이션 > 슈가캡 > 알림에서 알림을 허용해 주세요.",
+                    style = AppFont.style(15.sp, FontWeight.Normal, color = AppColors.label).copy(lineHeight = 21.sp),
+                )
+            },
         )
     }
 

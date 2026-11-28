@@ -22,6 +22,10 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
@@ -29,20 +33,28 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -56,6 +68,7 @@ import com.sugarcap.app.design.BackButton
 import com.sugarcap.app.design.rowPress
 import com.sugarcap.app.model.AppSettings
 import com.sugarcap.app.model.MenuCountry
+import com.sugarcap.app.shared.Nickname
 import com.sugarcap.app.today.Amount
 import com.sugarcap.app.today.CupSide
 import java.time.format.DateTimeFormatter
@@ -64,7 +77,7 @@ import java.util.Locale
 /**
  * 설정(iOS Settings/SettingsView.swift, SPEC §4.4). 오늘 화면 오른쪽 위 버튼으로 밀려 들어온다.
  * 벽 색 위 흰 그룹 목록 하나: 기록할 것 → 하루 기준 → 메뉴 국가 → 버전·출처 각주.
- * 하루 경계·마감 시각은 iOS처럼 고정이라 줄이 없다(2026-11-03). 알림·별명·사용설명서·앱 소개는 A2 뒤 단계에서 붙는다.
+ * 하루 경계·마감 시각은 iOS처럼 고정이라 줄이 없다(2026-11-03). 그 아래 알림, 별명(Lv7부터). 사용설명서·앱 소개는 A2 뒤 단계에서 붙는다.
  */
 @Composable
 fun SettingsScreen(
@@ -74,8 +87,15 @@ fun SettingsScreen(
     onTracks: (CupSide, Boolean) -> Unit,
     onLimit: (CupSide) -> Unit,
     onMenuCountry: (MenuCountry) -> Unit,
+    reminderOn: Boolean,
+    onReminder: (Boolean) -> Unit,
+    affinityLevels: Map<CupSide, Int>,
+    onNickname: (CupSide, String) -> Unit,
     onBack: () -> Unit,
 ) {
+    var namingSide by remember { mutableStateOf<CupSide?>(null) }
+    // 별명을 붙일 수 있는 캐릭터(호감도 Lv7 이상).
+    val nameableSides = CupSide.entries.filter { (affinityLevels[it] ?: 1) >= Nickname.UNLOCK_LEVEL }
     Column(Modifier.fillMaxSize().background(AppColors.wall).windowInsetsPadding(WindowInsets.safeDrawing)) {
         Box(Modifier.fillMaxWidth()) {
             BackButton(onBack)
@@ -106,9 +126,83 @@ fun SettingsScreen(
             Section(footer = "브랜드와 메뉴가 이 나라 것으로 바뀌어요. 지난 기록은 그대로예요.") {
                 CountryRow(country, onMenuCountry)
             }
+            Section(footer = "아침 8시 30분과 오후 2시엔 기록을, 저녁 8시엔 마감을, 밤 10시엔 아직 안 먹였으면 먹이기를 알려 줘요.") {
+                SwitchRow("알림", reminderOn, enabled = true, onChange = onReminder)
+            }
+            if (nameableSides.isNotEmpty()) {
+                Section(header = "별명") {
+                    nameableSides.forEachIndexed { index, side ->
+                        if (index > 0) RowDivider()
+                        LinkRow(side.defaultCharacterName, Nickname.stored(side.characterId) ?: "별명 붙이기") { namingSide = side }
+                    }
+                }
+            }
             VersionNote(catalog)
         }
     }
+    namingSide?.let { side ->
+        NicknameDialog(side, onSave = { onNickname(side, it) }, onDismiss = { namingSide = null })
+    }
+}
+
+/** 별명 입력(iOS 설정 "별명" 알림창). [Nickname.MAX_LENGTH]자 넘게 치면 저장할 때 자른다. */
+@Composable
+private fun NicknameDialog(side: CupSide, onSave: (String) -> Unit, onDismiss: () -> Unit) {
+    // 고칠 때 바로 이어 쓰게 커서를 끝에 둔다(iOS와 같음).
+    var draft by remember(side) {
+        val stored = Nickname.stored(side.characterId).orEmpty()
+        mutableStateOf(TextFieldValue(stored, selection = TextRange(stored.length)))
+    }
+    val focus = remember { FocusRequester() }
+    LaunchedEffect(Unit) { focus.requestFocus() }
+    val fieldStyle = AppFont.style(17.sp, FontWeight.Normal, color = AppColors.label)
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        containerColor = Color.White,
+        title = { Text("별명", style = AppFont.style(17.sp, FontWeight.SemiBold, color = AppColors.label)) },
+        text = {
+            Column {
+                Text(
+                    "${Nickname.MAX_LENGTH}자까지예요. 비워 두면 원래 이름(${side.defaultCharacterName})으로 돌아가요.",
+                    style = AppFont.style(14.sp, FontWeight.Normal, color = AppColors.secondaryLabel).copy(lineHeight = 20.sp),
+                )
+                Spacer(Modifier.height(16.dp))
+                BasicTextField(
+                    value = draft,
+                    onValueChange = { draft = it },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .focusRequester(focus)
+                        .background(AppColors.wall, RoundedCornerShape(10.dp))
+                        .heightIn(min = 48.dp)
+                        .padding(horizontal = 14.dp, vertical = 13.dp),
+                    textStyle = fieldStyle,
+                    singleLine = true,
+                    cursorBrush = SolidColor(AppColors.accent),
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                    keyboardActions = KeyboardActions(onDone = {
+                        onSave(draft.text)
+                        onDismiss()
+                    }),
+                    decorationBox = { inner ->
+                        Box {
+                            if (draft.text.isEmpty()) Text(side.defaultCharacterName, style = fieldStyle.copy(color = AppColors.tertiaryLabel))
+                            inner()
+                        }
+                    },
+                )
+            }
+        },
+        confirmButton = {
+            TextButton({
+                onSave(draft.text)
+                onDismiss()
+            }) { Text("저장", style = AppFont.style(16.sp, FontWeight.SemiBold, color = AppColors.accent)) }
+        },
+        dismissButton = {
+            TextButton(onDismiss) { Text("취소", style = AppFont.style(16.sp, FontWeight.Normal, color = AppColors.accent)) }
+        },
+    )
 }
 
 @Composable

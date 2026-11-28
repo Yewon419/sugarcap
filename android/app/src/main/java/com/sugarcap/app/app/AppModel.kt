@@ -29,6 +29,7 @@ import com.sugarcap.app.settlement.SettlementStore
 import com.sugarcap.app.settlement.YesterdayGate
 import com.sugarcap.app.shared.Nickname
 import com.sugarcap.app.today.CupSide
+import com.sugarcap.app.today.DrinkTutorial
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
@@ -186,6 +187,11 @@ class AppModel(application: Application) : AndroidViewModel(application) {
 
     /** 첫 실행 온보딩을 마쳤는지. 기기 단위 플래그라 기기 설정에 둔다(iOS `OnboardingView.completedKey`). */
     val onboardingCompleted: StateFlow<Boolean> = _onboardingCompleted.asStateFlow()
+
+    private val _drinkTutorialPending = MutableStateFlow(preferences.getBoolean(DrinkTutorial.PENDING_KEY, false))
+
+    /** 첫 기록 안내를 아직 끝까지 안 봤다. 온보딩을 마치면 켜고 안내를 끝내면 끈다(중간에 앱을 닫으면 다음에 처음부터). */
+    val drinkTutorialPending: StateFlow<Boolean> = _drinkTutorialPending.asStateFlow()
 
     private val _reminderOn = MutableStateFlow(CloseReminder.isEnabled(application))
 
@@ -426,9 +432,16 @@ class AppModel(application: Application) : AndroidViewModel(application) {
         it.withLimit(sugarG, CupSide.SUGAR).withLimit(caffeineMg, CupSide.CAFFEINE)
     }
 
+    /** 설정 "앱 소개 다시 보기"는 이걸 부르지 않는다. 첫 기록 안내는 첫 온보딩 뒤에만 저절로 뜬다. */
     fun completeOnboarding() {
-        preferences.edit().putBoolean(KEY_ONBOARDING_COMPLETED, true).apply()
+        preferences.edit().putBoolean(KEY_ONBOARDING_COMPLETED, true).putBoolean(DrinkTutorial.PENDING_KEY, true).apply()
+        _drinkTutorialPending.value = true
         _onboardingCompleted.value = true
+    }
+
+    fun finishDrinkTutorial() {
+        preferences.edit().putBoolean(DrinkTutorial.PENDING_KEY, false).apply()
+        _drinkTutorialPending.value = false
     }
 
     fun clearFailure() {

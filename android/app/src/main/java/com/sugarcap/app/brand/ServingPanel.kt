@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
@@ -32,8 +33,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.contentDescription
@@ -62,8 +67,11 @@ import com.sugarcap.app.today.AppSheet
 import com.sugarcap.app.today.CupCrop
 import com.sugarcap.app.today.CupImages
 import com.sugarcap.app.today.CupLevel
+import com.sugarcap.app.today.CoachMark
 import com.sugarcap.app.today.CupSide
+import com.sugarcap.app.today.DrinkTutorialStep
 import com.sugarcap.app.today.HeaderAction
+import com.sugarcap.app.today.LocalDrinkTutorial
 import com.sugarcap.app.today.LocalRecordCup
 import com.sugarcap.app.today.LocalTrackedSides
 
@@ -82,7 +90,27 @@ fun ServingPanel(
     onAdd: (ServingSelection) -> Unit,
 ) {
     var selection by remember(drink.id) { mutableStateOf(ServingSelection(drink)) }
-    AppSheet(onDismiss = onDismiss, fullHeight = false) { close ->
+    // 첫 기록 안내에서 밝힐 추가 버튼(창 좌표)과 맨 아래 안내 끝. 안내 글을 패널 내용 대신 그 아래 빈 자리에 둔다.
+    var addFrame by remember { mutableStateOf(Rect.Zero) }
+    var noteBottom by remember { mutableStateOf<Float?>(null) }
+    val tutorial = LocalDrinkTutorial.current
+    val density = LocalDensity.current
+    val coach: (@Composable (close: (then: () -> Unit) -> Unit) -> Unit)? = if (tutorial != null) {
+        { close ->
+            if (tutorial == DrinkTutorialStep.RECORD) {
+                val inset = with(density) { 6.dp.toPx() }
+                CoachMark(
+                    if (addFrame == Rect.Zero) Rect.Zero else addFrame.inflate(inset),
+                    "추가를 탭하면 기록돼요",
+                    onTap = { close { onAdd(selection) } },
+                    textTop = noteBottom?.let { it + with(density) { 24.dp.toPx() } },
+                )
+            }
+        }
+    } else {
+        null
+    }
+    AppSheet(onDismiss = onDismiss, fullHeight = false, coach = coach) { close ->
         Column(
             Modifier
                 .verticalScroll(rememberScrollState())
@@ -118,6 +146,7 @@ fun ServingPanel(
                     Modifier
                         .weight(1f)
                         .heightIn(min = 56.dp)
+                        .onGloballyPositioned { addFrame = it.boundsInWindow() }
                         .pressScale({ close { onAdd(selection) } })
                         .background(AppColors.accent, CircleShape),
                     contentAlignment = Alignment.Center,
@@ -128,12 +157,16 @@ fun ServingPanel(
 
             Text(
                 brand.servingNote,
-                Modifier.padding(top = 12.dp),
+                Modifier.padding(top = 12.dp).onGloballyPositioned { noteBottom = it.boundsInWindow().bottom },
                 style = AppFont.style(12.sp, FontWeight.Normal, color = AppColors.secondaryLabel),
             )
+            // 안내 글이 들어갈 자리(iOS는 패널이 중간 높이로 떠서 아래가 비어 있다).
+            if (tutorial != null) Spacer(Modifier.height(COACH_TEXT_ROOM))
         }
     }
 }
+
+private val COACH_TEXT_ROOM = 72.dp
 
 private fun kicker(selection: ServingSelection): String {
     val size = selection.serving.sizeLabel.takeIf { it != "기본" }

@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -24,15 +25,22 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInWindow
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -70,17 +78,47 @@ fun DayLogSheet(
     onDelete: (Entry) -> Unit,
 ) {
     var isEditing by rememberSaveable { mutableStateOf(false) }
+    // 첫 기록 안내에서 밝힐 자리(창 좌표): 편집 버튼 → 맨 위 줄 지우기 → 닫기. 안내 글은 합계 숫자 대신 기록 줄 끝 아래 빈 자리에 둔다.
+    val tutorial = LocalDrinkTutorial.current
+    var editFrame by remember { mutableStateOf(Rect.Zero) }
+    var deleteFrame by remember { mutableStateOf(Rect.Zero) }
+    var closeFrame by remember { mutableStateOf(Rect.Zero) }
+    var listEnd by remember { mutableStateOf<Float?>(null) }
+    val density = LocalDensity.current
     LaunchedEffect(entries.isEmpty()) { if (entries.isEmpty()) isEditing = false }
     val totals = DayMath.totals(entries.map { it.consumption }, limits)
     val tracked = LocalTrackedSides.current
     val title = if (entries.isEmpty()) "오늘 기록" else "오늘 기록 · ${entries.size}잔"
     val time = DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).withZone(zone)
 
-    AppSheet(onDismiss = onDismiss, fullHeight = true) { close ->
+    val coach: (@Composable (close: (then: () -> Unit) -> Unit) -> Unit)? = if (tutorial != null) {
+        { close ->
+            val textTop = listEnd?.let { it + with(density) { 16.dp.toPx() } }
+            val first = entries.firstOrNull()
+            when {
+                tutorial == DrinkTutorialStep.LOG && !isEditing ->
+                    CoachMark(editFrame, "편집을 탭하세요", onTap = { isEditing = true }, textTop = textTop)
+                tutorial == DrinkTutorialStep.LOG && first != null ->
+                    CoachMark(deleteFrame, "빨간 동그라미를 탭하면 지워져요", onTap = { onDelete(first) }, radius = 22.dp, textTop = textTop)
+                tutorial == DrinkTutorialStep.CLOSE ->
+                    CoachMark(closeFrame, "닫기를 탭하세요", onTap = { close {} }, textTop = textTop)
+            }
+        }
+    } else {
+        null
+    }
+
+    AppSheet(onDismiss = onDismiss, fullHeight = true, coach = coach) { close ->
         Column(Modifier.fillMaxHeight()) {
             SheetHeader(title) {
-                if (entries.isNotEmpty()) HeaderAction(if (isEditing) "완료" else "편집", { isEditing = !isEditing })
-                HeaderAction("닫기", { close {} })
+                if (entries.isNotEmpty()) {
+                    HeaderAction(
+                        if (isEditing) "완료" else "편집",
+                        { isEditing = !isEditing },
+                        modifier = Modifier.onGloballyPositioned { editFrame = it.boundsInWindow() },
+                    )
+                }
+                HeaderAction("닫기", { close {} }, modifier = Modifier.onGloballyPositioned { closeFrame = it.boundsInWindow() })
             }
             LazyColumn(Modifier.fillMaxWidth().weight(1f), contentPadding = PaddingValues(bottom = 40.dp)) {
                 item(key = "figures") {
@@ -103,13 +141,20 @@ fun DayLogSheet(
                 } else {
                     items(entries, key = { it.id }) { entry ->
                         Row(Modifier.animateItem(fadeInSpec = tween(220), fadeOutSpec = tween(220), placementSpec = tween(220))) {
-                            EntryRow(entry, catalog, time, isEditing) { onDelete(entry) }
+                            val onFrame: ((Rect) -> Unit)? = if (entry == entries.first()) ({ deleteFrame = it }) else null
+                            EntryRow(entry, catalog, time, isEditing, onFrame) { onDelete(entry) }
                         }
                     }
                     if (isEditing) {
                         item(key = "edit-note") {
                             CaptionNote("지운 음료만큼 컵이 다시 차요.", Modifier.padding(top = 6.dp).animateItem())
                         }
+                    }
+                }
+                if (tutorial != null) {
+                    item(key = "end") {
+                        DisposableEffect(Unit) { onDispose { listEnd = null } }
+                        Spacer(Modifier.fillMaxWidth().onGloballyPositioned { listEnd = it.positionInWindow().y })
                     }
                 }
             }
@@ -140,7 +185,14 @@ private fun Figure(totals: DayTotals, side: CupSide, limits: DailyLimits) {
 }
 
 @Composable
-private fun EntryRow(entry: Entry, catalog: CatalogIndex, time: DateTimeFormatter, isEditing: Boolean, onDelete: () -> Unit) {
+private fun EntryRow(
+    entry: Entry,
+    catalog: CatalogIndex,
+    time: DateTimeFormatter,
+    isEditing: Boolean,
+    onDeleteFrame: ((Rect) -> Unit)?,
+    onDelete: () -> Unit,
+) {
     val name = when {
         entry.halfCup -> "${entry.drinkName} ×½"
         entry.quantity > 1 -> "${entry.drinkName} ×${entry.quantity}"
@@ -164,7 +216,10 @@ private fun EntryRow(entry: Entry, catalog: CatalogIndex, time: DateTimeFormatte
                 exit = scaleOut(tween(180), targetScale = 0.6f) + fadeOut(tween(180)),
             ) {
                 Box(
-                    Modifier.tapTarget().pressScale(onDelete),
+                    Modifier
+                        .then(if (onDeleteFrame != null) Modifier.onGloballyPositioned { onDeleteFrame(it.boundsInWindow()) } else Modifier)
+                        .tapTarget()
+                        .pressScale(onDelete),
                     contentAlignment = Alignment.Center,
                 ) {
                     Box(Modifier.size(24.dp).background(AppColors.destructive, CircleShape), contentAlignment = Alignment.Center) {

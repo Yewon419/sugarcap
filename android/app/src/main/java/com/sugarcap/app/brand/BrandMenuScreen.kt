@@ -1,5 +1,6 @@
 package com.sugarcap.app.brand
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -27,9 +28,12 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
@@ -51,9 +55,12 @@ import com.sugarcap.app.design.pressScale
 import com.sugarcap.app.design.rowPress
 import com.sugarcap.app.design.tapTarget
 import com.sugarcap.app.today.CaptionNote
+import com.sugarcap.app.today.CoachMark
 import com.sugarcap.app.today.CupSide
 import com.sugarcap.app.today.DrinkFigure
 import com.sugarcap.app.today.DrinkLine
+import com.sugarcap.app.today.DrinkTutorialStep
+import com.sugarcap.app.today.LocalDrinkTutorial
 import com.sugarcap.app.today.LocalRecordCup
 import com.sugarcap.app.today.LocalTrackedSides
 import com.sugarcap.app.today.PillButton
@@ -87,6 +94,9 @@ fun BrandMenuScreen(
     var query by rememberSaveable { mutableStateOf(menuQuery) }
     var category by rememberSaveable { mutableStateOf(ALL_CATEGORY) }
     var panelDrink by remember { mutableStateOf<Drink?>(null) }
+    // 첫 기록 안내에서 밝힐 맨 위 음료 줄(창 좌표).
+    var firstDrinkFrame by remember { mutableStateOf(Rect.Zero) }
+    val tutorial = LocalDrinkTutorial.current
     val recordCup = LocalRecordCup.current
     val tracked = LocalTrackedSides.current
     val focus = LocalFocusManager.current
@@ -104,51 +114,65 @@ fun BrandMenuScreen(
     // 브랜드 잔 기준 안내가 짧으면 소제목으로, 길면 메뉴 수로(길면 줄이 넘친다).
     val kicker = if (brand.servingNote.length <= 20) brand.servingNote else menuCount(drinks.size)
 
-    Column(Modifier.fillMaxSize().background(AppColors.wall).windowInsetsPadding(WindowInsets.safeDrawing)) {
-        Box(Modifier.padding(start = 8.dp).tapTarget().pressScale(onBack), contentAlignment = Alignment.Center) {
-            Icon(
-                painterResource(R.drawable.ic_chevron_right),
-                contentDescription = "뒤로",
-                Modifier.size(28.dp).graphicsLayer { scaleX = -1f },
-                tint = AppColors.accent,
-            )
-        }
-        LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 40.dp)) {
-            item {
-                Column(Modifier.padding(start = 24.dp, end = 24.dp, top = 2.dp, bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Kicker(kicker)
-                    Text(
-                        brand.name,
-                        Modifier.semantics { heading() },
-                        style = AppFont.style(34.sp, FontWeight.Bold, (-0.7).sp),
+    // 안내 중에는 뒤로 가기를 숨기고 막아 안내 밖으로 못 나가게 한다(iOS `navigationBarBackButtonHidden`).
+    BackHandler(enabled = tutorial != null) {}
+    Box(Modifier.fillMaxSize()) {
+        Column(Modifier.fillMaxSize().background(AppColors.wall).windowInsetsPadding(WindowInsets.safeDrawing)) {
+            Box(
+                Modifier.padding(start = 8.dp).tapTarget().then(if (tutorial == null) Modifier.pressScale(onBack) else Modifier),
+                contentAlignment = Alignment.Center,
+            ) {
+                if (tutorial == null) {
+                    Icon(
+                        painterResource(R.drawable.ic_chevron_right),
+                        contentDescription = "뒤로",
+                        Modifier.size(28.dp).graphicsLayer { scaleX = -1f },
+                        tint = AppColors.accent,
                     )
                 }
             }
-            item {
-                SearchField(
-                    prompt = if (isSearchFirst) "제품 이름 검색" else "메뉴 검색",
-                    text = query,
-                    onText = { query = it },
-                    modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 8.dp),
-                )
-            }
-            if (isSearchFirst) {
-                if (DrinkQuery(query).isEmpty) {
-                    item { CaptionNote("제품 이름으로 찾아 주세요. 띄어쓰기는 상관없어요. 예: 바나나맛우유") }
-                } else {
-                    val found = results()
-                    menuList(found.take(SEARCH_FIRST_LIMIT), onManualEntry) { focus.clearFocus(); panelDrink = it }
-                    if (found.size > SEARCH_FIRST_LIMIT) {
-                        item {
-                            val total = NumberFormat.getIntegerInstance().format(found.size)
-                            CaptionNote("${total}개 중 ${SEARCH_FIRST_LIMIT}개만 보여요. 이름을 더 입력해 주세요.")
-                        }
+            LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 40.dp)) {
+                item {
+                    Column(Modifier.padding(start = 24.dp, end = 24.dp, top = 2.dp, bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Kicker(kicker)
+                        Text(
+                            brand.name,
+                            Modifier.semantics { heading() },
+                            style = AppFont.style(34.sp, FontWeight.Bold, (-0.7).sp),
+                        )
                     }
                 }
-            } else {
-                item { Chips(listOf(ALL_CATEGORY) + catalog.categories(brand.id), category) { category = it } }
-                menuList(results(), onManualEntry) { focus.clearFocus(); panelDrink = it }
+                item {
+                    SearchField(
+                        prompt = if (isSearchFirst) "제품 이름 검색" else "메뉴 검색",
+                        text = query,
+                        onText = { query = it },
+                        modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 8.dp),
+                    )
+                }
+                if (isSearchFirst) {
+                    if (DrinkQuery(query).isEmpty) {
+                        item { CaptionNote("제품 이름으로 찾아 주세요. 띄어쓰기는 상관없어요. 예: 바나나맛우유") }
+                    } else {
+                        val found = results()
+                        menuList(found.take(SEARCH_FIRST_LIMIT), onManualEntry) { focus.clearFocus(); panelDrink = it }
+                        if (found.size > SEARCH_FIRST_LIMIT) {
+                            item {
+                                val total = NumberFormat.getIntegerInstance().format(found.size)
+                                CaptionNote("${total}개 중 ${SEARCH_FIRST_LIMIT}개만 보여요. 이름을 더 입력해 주세요.")
+                            }
+                        }
+                    }
+                } else {
+                    item { Chips(listOf(ALL_CATEGORY) + catalog.categories(brand.id), category) { category = it } }
+                    menuList(results(), onManualEntry, onFirstFrame = { firstDrinkFrame = it }) { focus.clearFocus(); panelDrink = it }
+                }
             }
+        }
+        // 첫 기록 안내: 맨 위 음료만 밝힌다.
+        val first = if (tutorial == DrinkTutorialStep.RECORD && panelDrink == null) results().firstOrNull() else null
+        if (first != null) {
+            CoachMark(firstDrinkFrame, "마신 음료를 탭하세요", onTap = { panelDrink = first })
         }
     }
 
@@ -160,7 +184,12 @@ fun BrandMenuScreen(
     }
 }
 
-private fun LazyListScope.menuList(found: List<Drink>, onManualEntry: () -> Unit, onDrink: (Drink) -> Unit) {
+private fun LazyListScope.menuList(
+    found: List<Drink>,
+    onManualEntry: () -> Unit,
+    onFirstFrame: (Rect) -> Unit = {},
+    onDrink: (Drink) -> Unit,
+) {
     if (found.isEmpty()) {
         item {
             Column {
@@ -170,12 +199,15 @@ private fun LazyListScope.menuList(found: List<Drink>, onManualEntry: () -> Unit
         }
         return
     }
-    items(found, key = { it.id }) { drink -> MenuRow(drink, meta(drink)) { onDrink(drink) } }
+    items(found, key = { it.id }) { drink ->
+        val frame = if (drink == found.first()) Modifier.onGloballyPositioned { onFirstFrame(it.boundsInWindow()) } else Modifier
+        MenuRow(drink, meta(drink), frame) { onDrink(drink) }
+    }
 }
 
 /** 메뉴 한 줄. 목록 수치는 첫 serving 기준이다(§4.2). */
 @Composable
-fun MenuRow(drink: Drink, meta: String, onClick: () -> Unit) {
+fun MenuRow(drink: Drink, meta: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
     val first = drink.servings.firstOrNull()
     DrinkLine(
         title = drink.name,
@@ -191,7 +223,7 @@ fun MenuRow(drink: Drink, meta: String, onClick: () -> Unit) {
             )
         },
         liquid = drink.liquid,
-        modifier = Modifier.rowPress(onClick),
+        modifier = modifier.rowPress(onClick),
     )
 }
 

@@ -37,6 +37,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
@@ -47,6 +48,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.util.VelocityTracker
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -71,6 +74,7 @@ import com.sugarcap.app.day.DayKey
 import com.sugarcap.app.day.DayTotals
 import com.sugarcap.app.design.AppColors
 import com.sugarcap.app.design.AppFont
+import com.sugarcap.app.design.coachCupRect
 import com.sugarcap.app.design.pressScale
 import com.sugarcap.app.design.tapTarget
 import com.sugarcap.app.idle.IdleCompanions
@@ -78,6 +82,7 @@ import com.sugarcap.app.idle.IdleSprite
 import com.sugarcap.app.settlement.AffinityMath
 import com.sugarcap.app.settlement.LevelUpCue
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
@@ -90,6 +95,7 @@ import kotlin.math.roundToInt
  *
  * @param isCovered 먹이기·어제 화면·시트가 덮고 있다. 그동안은 무대를 열지 않는다.
  * @param onLevelUpDone 무대 하나를 다 봤다(줄에서 뺀다).
+ * @param tutorial 첫 기록 안내 단계. 이 화면은 컵 넘겨 보이기·컵·줄어든 컵·큰 숫자 단계의 덮개를 띄우고, 저절로 넘어가는 단계를 [onTutorial]로 넘긴다.
  */
 @Composable
 fun TodayScreen(
@@ -112,6 +118,8 @@ fun TodayScreen(
     levelUps: List<LevelUpCue>,
     isCovered: Boolean,
     onLevelUpDone: (String) -> Unit,
+    tutorial: DrinkTutorialStep?,
+    onTutorial: (DrinkTutorialStep) -> Unit,
 ) {
     val context = LocalContext.current
     val haptic = LocalHapticFeedback.current
@@ -157,7 +165,9 @@ fun TodayScreen(
     val widest = widestNumber(tracked.map { Amount.number(it.remaining(totals)) })
     val topInset = WindowInsets.statusBars.getTop(LocalDensity.current).toFloat()
 
-    BoxWithConstraints(Modifier.fillMaxSize().background(AppColors.cupWall)) {
+    // 덮개 구멍은 창 좌표라 이 화면이 창 어디에 놓였는지 잰다.
+    var origin by remember { mutableStateOf(Offset.Zero) }
+    BoxWithConstraints(Modifier.fillMaxSize().background(AppColors.cupWall).onGloballyPositioned { origin = it.positionInWindow() }) {
         val width = constraints.maxWidth.toFloat()
         val height = constraints.maxHeight.toFloat()
         val density = LocalDensity.current
@@ -212,6 +222,32 @@ fun TodayScreen(
             if (shown.holds) return@LaunchedEffect
             delay((LevelUpTimeline.duration(reduceMotion) * 1000).toLong())
             finishLevelUp(shown.cue.id)
+        }
+
+        // 저절로 넘어가는 안내 단계. 컵 넘겨 보이기는 당에서 시작해 카페인을 잠깐 보이고 돌아온다(동작 줄이기면 `show`가 짧게 넘긴다).
+        val currentTutorial by rememberUpdatedState(tutorial)
+        val currentOnTutorial by rememberUpdatedState(onTutorial)
+        LaunchedEffect(tutorial) {
+            when (tutorial) {
+                DrinkTutorialStep.SLIDE -> {
+                    if (CupSide.SUGAR in currentTracked && CupSide.CAFFEINE in currentTracked) {
+                        // 숫자는 컵 사진이 온 뒤에 그려진다. 두 컵이 다 보일 때 넘긴다(느린 기기에서 빈 장만 넘어가지 않게).
+                        snapshotFlow { currentTracked.all { numberFrames[it] != null } }.first { it }
+                        show(CupSide.SUGAR)
+                        delay(1_000)
+                        show(CupSide.CAFFEINE)
+                        delay(1_600)
+                        show(CupSide.SUGAR)
+                        delay(900)
+                    }
+                    if (currentTutorial == DrinkTutorialStep.SLIDE) currentOnTutorial(DrinkTutorialStep.CUP)
+                }
+                DrinkTutorialStep.DROP -> {
+                    delay(2_200)
+                    if (currentTutorial == DrinkTutorialStep.DROP) currentOnTutorial(DrinkTutorialStep.NUMBER)
+                }
+                else -> Unit
+            }
         }
 
         fun tap(x: Float, y: Float) {
@@ -312,6 +348,8 @@ fun TodayScreen(
                     stage = levelUp?.takeIf { it.cue.side == cupSide }?.let { shown ->
                         companions?.let { { LevelUpStageLayer(shown, it, reduceMotion) } }
                     },
+                    // 컵 누르기·줄어든 컵 안내 글이 잔 위 숫자 자리에 오므로 그 두 단계 동안 숫자를 숨긴다(iOS와 같음).
+                    hidesHero = tutorial == DrinkTutorialStep.CUP || tutorial == DrinkTutorialStep.DROP,
                 )
             }
         }
@@ -387,6 +425,36 @@ fun TodayScreen(
                     )
                 }
             }
+        }
+
+        when (tutorial) {
+            // 넘기는 동안 누르기·끌기만 막는다.
+            DrinkTutorialStep.SLIDE -> Box(Modifier.fillMaxSize().pointerInput(Unit) { detectTapGestures {} }.clearAndSetSemantics {})
+            DrinkTutorialStep.CUP, DrinkTutorialStep.DROP -> {
+                val cup = coachCupRect(width, height, side, CupLevel.step(side.remaining(totals), side.limit(limits))).translate(origin)
+                if (tutorial == DrinkTutorialStep.CUP) {
+                    CoachMark(cup, "음료를 기록하려면 컵을 탭하세요", radius = 28.dp, onTap = {
+                        haptic.performHapticFeedback(HapticFeedbackType.ContextClick)
+                        onTutorial(DrinkTutorialStep.RECORD)
+                        onRecord()
+                    })
+                } else {
+                    CoachMark(cup, "마신 만큼 컵이 줄었어요", radius = 28.dp, onTap = null)
+                }
+            }
+            DrinkTutorialStep.NUMBER -> {
+                val frame = numberFrames[side]?.let {
+                    val dx = with(density) { 12.dp.toPx() }
+                    val dy = with(density) { 8.dp.toPx() }
+                    Rect(it.left - dx, it.top - dy, it.right + dx, it.bottom + dy).translate(origin)
+                }
+                CoachMark(frame ?: Rect.Zero, "음료 기록을 수정하려면 여기를 탭하세요", onTap = {
+                    haptic.performHapticFeedback(HapticFeedbackType.ContextClick)
+                    onTutorial(DrinkTutorialStep.LOG)
+                    onDayLog()
+                })
+            }
+            else -> Unit
         }
 
         levelUp?.let { shown ->

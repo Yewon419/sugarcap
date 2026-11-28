@@ -1,6 +1,8 @@
 package com.sugarcap.app.settings
 
 import android.text.format.DateFormat
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -39,6 +41,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -51,6 +54,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -77,7 +81,7 @@ import java.util.Locale
 /**
  * 설정(iOS Settings/SettingsView.swift, SPEC §4.4). 오늘 화면 오른쪽 위 버튼으로 밀려 들어온다.
  * 벽 색 위 흰 그룹 목록 하나: 기록할 것 → 하루 기준 → 메뉴 국가 → 버전·출처 각주.
- * 하루 경계·마감 시각은 iOS처럼 고정이라 줄이 없다(2026-11-03). 그 아래 알림, 별명(Lv7부터), 앱 소개 다시 보기. 사용설명서는 A2d-2에서 붙는다.
+ * 하루 경계·마감 시각은 iOS처럼 고정이라 줄이 없다(2026-11-03). 그 아래 알림, 별명(Lv7부터), 사용설명서, 앱 소개 다시 보기.
  */
 @Composable
 fun SettingsScreen(
@@ -92,9 +96,11 @@ fun SettingsScreen(
     affinityLevels: Map<CupSide, Int>,
     onNickname: (CupSide, String) -> Unit,
     onReplayOnboarding: () -> Unit,
+    onDrinkGuide: () -> Unit,
     onBack: () -> Unit,
 ) {
     var namingSide by remember { mutableStateOf<CupSide?>(null) }
+    var showsManual by rememberSaveable { mutableStateOf(false) }
     // 별명을 붙일 수 있는 캐릭터(호감도 Lv7 이상).
     val nameableSides = CupSide.entries.filter { (affinityLevels[it] ?: 1) >= Nickname.UNLOCK_LEVEL }
     Column(Modifier.fillMaxSize().background(AppColors.wall).windowInsetsPadding(WindowInsets.safeDrawing)) {
@@ -136,6 +142,14 @@ fun SettingsScreen(
                         if (index > 0) RowDivider()
                         LinkRow(side.defaultCharacterName, Nickname.stored(side.characterId) ?: "별명 붙이기") { namingSide = side }
                     }
+                }
+            }
+            // 사용설명서(iOS DisclosureGroup). 펼치면 안내를 연습 음료로 다시 본다. "하루 마감법"은 첫 마감 뒤에 붙는다.
+            Section {
+                DisclosureRow("사용설명서", showsManual) { showsManual = !showsManual }
+                if (showsManual) {
+                    RowDivider()
+                    LinkRow("음료 기록법", "", onDrinkGuide)
                 }
             }
             Section {
@@ -277,6 +291,29 @@ private fun LinkRow(label: String, value: String, onClick: () -> Unit) {
         Text(value, style = rowText.copy(color = AppColors.secondaryLabel, fontFeatureSettings = AppFont.TABULAR))
         Spacer(Modifier.width(6.dp))
         Icon(painterResource(R.drawable.ic_chevron_right), contentDescription = null, Modifier.size(18.dp), tint = AppColors.tertiaryLabel)
+    }
+}
+
+/** 펼치는 줄. 꺾쇠가 펼치면 아래로 돈다. */
+@Composable
+private fun DisclosureRow(label: String, isExpanded: Boolean, onToggle: () -> Unit) {
+    val turn by animateFloatAsState(if (isExpanded) 90f else 0f, tween(200), label = "disclosure")
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .heightIn(min = 52.dp)
+            .rowPress(onToggle)
+            .semantics { stateDescription = if (isExpanded) "펼침" else "접힘" }
+            .padding(horizontal = 16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(label, Modifier.weight(1f), style = rowText)
+        Icon(
+            painterResource(R.drawable.ic_chevron_right),
+            contentDescription = null,
+            Modifier.size(18.dp).graphicsLayer { rotationZ = turn },
+            tint = AppColors.accent,
+        )
     }
 }
 

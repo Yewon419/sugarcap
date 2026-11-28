@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import com.sugarcap.app.catalog.Brand
 import com.sugarcap.app.design.AppColors
 import com.sugarcap.app.design.AppFont
+import com.sugarcap.app.today.DrinkTutorial
 import kotlin.math.abs
 
 /**
@@ -101,8 +102,10 @@ class BrandBadgeDesign(val background: Color, val ink: Color, val marks: List<Ba
 
         private val starbucks = make("#00A862", "#FFFFFF", listOf(BadgeMark.Ring(36f, 4f), BadgeMark.Star))
 
-        /** 색·모양은 2026-11-10 각 브랜드 앱스토어 아이콘과 맞췄다(iOS 표와 같다). 연습 브랜드(첫 기록 안내)는 A2에서 옮긴다. */
+        /** 색·모양은 2026-11-10 각 브랜드 앱스토어 아이콘과 맞췄다(iOS 표와 같다). */
         private val table: Map<String, BrandBadgeDesign> = mapOf(
+            // 첫 기록 안내의 연습 브랜드.
+            DrinkTutorial.BRAND_ID to make("#5B84AA", "#FFFFFF", listOf(BadgeMark.Text("슈", BadgeFace.PRETENDARD_BLACK, 48f, dy = 2f))),
             // 기본 메뉴(세 나라)는 브랜드가 아니라 앱 아이콘이 없다. 먹색 바탕에 이름 글자.
             "basic" to make("#2C2C2E", "#FFFFFF", listOf(BadgeMark.Text("기본", BadgeFace.PRETENDARD_BLACK, 30f, dy = 1f))),
             "starbucks" to starbucks,

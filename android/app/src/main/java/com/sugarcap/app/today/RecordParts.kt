@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
@@ -20,14 +21,17 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.ModalBottomSheetProperties
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
@@ -172,8 +176,8 @@ fun DrinkFigure(
 
 /** 시트 머리글 글자 버튼(편집·닫기). 제목(kicker)과 같은 글자. */
 @Composable
-fun HeaderAction(text: String, onClick: () -> Unit, color: Color = AppColors.label) {
-    Box(Modifier.tapTarget().pressScale(onClick), contentAlignment = Alignment.Center) {
+fun HeaderAction(text: String, onClick: () -> Unit, color: Color = AppColors.label, modifier: Modifier = Modifier) {
+    Box(modifier.tapTarget().pressScale(onClick), contentAlignment = Alignment.Center) {
         Text(text, style = AppFont.style(11.sp, FontWeight.SemiBold, 1.3.sp, color))
     }
 }
@@ -288,12 +292,16 @@ fun SearchField(prompt: String, text: String, onText: (String) -> Unit, modifier
 /**
  * 앱 시트. 바탕은 벽색, 위 모서리 28. `close(then)`은 내리는 애니메이션이 끝난 뒤 `onDismiss`와 `then`을 부른다
  * (다른 시트로 넘어가거나 화면을 밀 때 겹쳐 보이지 않게).
+ *
+ * @param coach 첫 기록 안내 덮개. 있으면 시트 전체(끌기 손잡이 자리 포함) 위에 덮고, 끌기·바깥 누르기·뒤로로 닫히지 않는다
+ *   (iOS `interactiveDismissDisabled`). 덮개가 손잡이까지 어둡게 덮도록 손잡이 대신 같은 높이 빈칸을 둔다.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AppSheet(
     onDismiss: () -> Unit,
     fullHeight: Boolean,
+    coach: (@Composable (close: (then: () -> Unit) -> Unit) -> Unit)? = null,
     content: @Composable ColumnScope.(close: (then: () -> Unit) -> Unit) -> Unit,
 ) {
     val state = rememberModalBottomSheetState(skipPartiallyExpanded = fullHeight)
@@ -312,8 +320,21 @@ fun AppSheet(
         shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
         containerColor = AppColors.wall,
         contentColor = AppColors.label,
-        contentWindowInsets = { WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom) },
+        // 아래 inset은 안쪽에서 띄운다. 덮개가 내비게이션 바 자리까지 덮게.
+        contentWindowInsets = { WindowInsets(0, 0, 0, 0) },
+        sheetGesturesEnabled = coach == null,
+        dragHandle = if (coach == null) ({ BottomSheetDefaults.DragHandle() }) else null,
+        properties = ModalBottomSheetProperties(shouldDismissOnBackPress = coach == null, shouldDismissOnClickOutside = coach == null),
     ) {
-        content(close)
+        Box {
+            Column(Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom))) {
+                if (coach != null) Spacer(Modifier.height(DRAG_HANDLE_HEIGHT))
+                content(close)
+            }
+            if (coach != null) Box(Modifier.matchParentSize()) { coach(close) }
+        }
     }
 }
+
+/** M3 끌기 손잡이 높이(막대 4 + 위아래 22). */
+private val DRAG_HANDLE_HEIGHT = 48.dp

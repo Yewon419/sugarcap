@@ -110,6 +110,7 @@ data class CupHeroModel(
  * @param onNumberFrame 숫자 칸(라벨 위 조금 ~ 숫자 바닥)의 화면 자리(px). 누르면 하루 기록이 열린다.
  * @param idle 사진 칸 안 대기 캐릭터. 그림 정보를 다 읽기 전이면 null.
  * @param stage 단계 상승 무대에 선 캐릭터(사진 칸 안). 있으면 대기 캐릭터 대신 이게 캐릭터다.
+ * @param hidesHero 큰 숫자(와 머리기사)를 숨긴다. 첫 기록 안내 글이 그 자리에 올 때. 자리는 계속 잰다.
  */
 @Composable
 fun CupPage(
@@ -122,6 +123,7 @@ fun CupPage(
     idle: CupIdle?,
     modifier: Modifier = Modifier,
     stage: (@Composable () -> Unit)? = null,
+    hidesHero: Boolean = false,
 ) {
     BoxWithConstraints(modifier.fillMaxSize()) {
         val density = LocalDensity.current
@@ -178,17 +180,19 @@ fun CupPage(
             ) {
                 // 유리 선이 오기 전에는 숫자를 그리지 않는다(끊기지 않은 숫자가 한 번 비치지 않게).
                 images?.let {
-                    CupHero(
-                        hero = hero,
-                        rim = it.rim,
-                        photo = photo,
-                        slotTop = slotTop,
-                        topInset = topInset,
-                        onNumberFrame = {
-                            halo = it.translate(0f, -slotTop)
-                            onNumberFrame(it)
-                        },
-                    )
+                    Box(Modifier.fillMaxSize().graphicsLayer { alpha = if (hidesHero) 0f else 1f }) {
+                        CupHero(
+                            hero = hero,
+                            rim = it.rim,
+                            photo = photo,
+                            slotTop = slotTop,
+                            topInset = topInset,
+                            onNumberFrame = {
+                                halo = it.translate(0f, -slotTop)
+                                onNumberFrame(it)
+                            },
+                        )
+                    }
                     // 숫자 위에 둔다. 캐릭터가 숫자 앞을 지나간다(iOS도 같은 순서).
                     stage?.invoke()
                     if (stage == null) idle?.let { idle ->

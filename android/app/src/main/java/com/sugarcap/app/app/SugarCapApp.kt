@@ -15,6 +15,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
@@ -60,9 +61,13 @@ import com.sugarcap.app.settlement.YesterdayGateScreen
 import com.sugarcap.app.today.CloseControl
 import com.sugarcap.app.today.CupSide
 import com.sugarcap.app.today.DayLogSheet
+import com.sugarcap.app.today.DrinkTutorial
+import com.sugarcap.app.today.DrinkTutorialStep
+import com.sugarcap.app.today.LocalDrinkTutorial
 import com.sugarcap.app.today.LocalTrackedSides
 import com.sugarcap.app.today.RecordSheet
 import com.sugarcap.app.today.TodayScreen
+import kotlinx.coroutines.delay
 import kotlinx.serialization.Serializable
 import java.time.Instant
 
@@ -144,19 +149,29 @@ private fun Record(
     var isRecordOpen by rememberSaveable { mutableStateOf(false) }
     var isManualOpen by rememberSaveable { mutableStateOf(false) }
     var isDayLogOpen by rememberSaveable { mutableStateOf(false) }
+    // 첫 기록 안내(iOS TodayView `tutorial`). 연습 음료는 저장하지 않고 오늘 기록 맨 끝(최신)에만 얹는다.
+    var tutorial by remember { mutableStateOf<DrinkTutorialStep?>(null) }
+    var tutorialEntry by remember { mutableStateOf<Entry?>(null) }
+    val tutorialPending by model.drinkTutorialPending.collectAsStateWithLifecycle()
+    val shownEntries = tutorialEntry?.let { entries + it } ?: entries
+    // 안내 중에는 기록 시트·브랜드 메뉴가 연습 카탈로그를 본다.
+    val menuCatalog = if (tutorial != null) DrinkTutorial.catalog else catalog
     val limits = settings.limits
-    val totals = DayMath.totals(entries.map { it.consumption }, limits)
+    val totals = DayMath.totals(shownEntries.map { it.consumption }, limits)
     // NavDisplay는 entry 내용을 처음 만든 람다로 계속 그린다. 바뀌는 값은 State로 읽어야 기록 직후 화면이 따라온다.
     val currentTotals by rememberUpdatedState(totals)
     val currentSettings by rememberUpdatedState(settings)
-    val currentCount by rememberUpdatedState(entries.size)
+    val currentCount by rememberUpdatedState(shownEntries.size)
     val currentDay by rememberUpdatedState(day)
     val currentHasAnyEntry by rememberUpdatedState(hasAnyEntry)
     val currentCountry by rememberUpdatedState(country)
     val currentCatalog by rememberUpdatedState(catalog)
+    val currentMenuCatalog by rememberUpdatedState(menuCatalog)
+    val currentTutorial by rememberUpdatedState(tutorial)
     // 대기 캐릭터 자세는 설정·브랜드 화면을 다녀와도 그대로여야 해서 화면 묶음 바깥에서 들고 있다.
     val companions = rememberIdleCompanions()
-    val currentCompanions by rememberUpdatedState(companions)
+    // 안내 중(과 안내를 기다리는 동안)에는 대기 캐릭터를 숨긴다(iOS `hidesCharacters`).
+    val currentCompanions by rememberUpdatedState(companions.takeIf { tutorial == null && !tutorialPending })
     val context = LocalContext.current
     val reduceMotion = remember(context) {
         Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
@@ -188,7 +203,8 @@ private fun Record(
     // 설정 "앱 소개 다시 보기". 완료 플래그는 건드리지 않는다.
     var replaysOnboarding by rememberSaveable { mutableStateOf(false) }
     val currentStageBlocked by rememberUpdatedState(
-        isCovered || isRecordOpen || isManualOpen || isDayLogOpen || backStack.size > 1 || asksReminder || replaysOnboarding,
+        isCovered || isRecordOpen || isManualOpen || isDayLogOpen || backStack.size > 1 || asksReminder || replaysOnboarding ||
+            tutorial != null || tutorialPending,
     )
     // 하루 알림은 앞으로 며칠치만 날짜별로 예약해 두므로 앱이 앞으로 올 때마다 다시 채운다.
     LifecycleStartEffect(Unit) {
@@ -223,89 +239,139 @@ private fun Record(
     val currentClose by rememberUpdatedState(close)
     val currentOpening by rememberUpdatedState(opening)
 
-    /** 기록하면 오늘로 돌아간다(§4.2). */
-    fun record(entry: Entry) {
-        model.record(entry)
+    fun popToToday() {
         while (backStack.size > 1) backStack.removeAt(backStack.lastIndex)
     }
 
-    NavDisplay(
-        backStack = backStack,
-        onBack = { backStack.removeAt(backStack.lastIndex) },
-        entryDecorators = listOf(rememberSaveableStateHolderNavEntryDecorator()),
-        entryProvider = { key ->
-            when (key) {
-                is BrandRoute -> NavEntry(key) {
-                    val brand = catalog.brand(key.brandId)
-                    if (brand != null) {
-                        BrandMenuScreen(
-                            brand = brand,
-                            catalog = catalog,
-                            todayTotals = currentTotals,
-                            limits = currentSettings.limits,
-                            menuQuery = key.menuQuery,
+    /** 기록하면 오늘로 돌아간다(§4.2). */
+    fun record(entry: Entry) {
+        model.record(entry)
+        popToToday()
+    }
+
+    fun startTutorial() {
+        tutorialEntry = null
+        popToToday()
+        tutorial = DrinkTutorialStep.SLIDE
+    }
+
+    fun addTutorialEntry(entry: Entry) {
+        tutorialEntry = entry
+        popToToday()
+        tutorial = DrinkTutorialStep.DROP
+    }
+
+    /** 하루 기록 시트의 지우기. 연습 음료면 저장소를 건드리지 않고 비운다. */
+    fun deleteFromLog(entry: Entry) {
+        if (entry.id == tutorialEntry?.id) {
+            tutorialEntry = null
+            if (tutorial == DrinkTutorialStep.LOG) tutorial = DrinkTutorialStep.CLOSE
+            return
+        }
+        model.delete(entry)
+    }
+
+    /** 하루 기록 시트가 닫히면 안내가 끝난다. 첫날 스탬프판은 2차. */
+    fun finishTutorial() {
+        if (tutorial != DrinkTutorialStep.LOG && tutorial != DrinkTutorialStep.CLOSE) return
+        tutorial = null
+        tutorialEntry = null
+        model.finishDrinkTutorial()
+    }
+
+    // 온보딩 직후 첫 오늘 화면이 자리 잡고 0.6초 뒤에 연다. 먹이기·어제 화면에 가려져 있으면 걷힌 뒤에.
+    LaunchedEffect(tutorialPending, tutorial == null, isCovered) {
+        if (!tutorialPending || tutorial != null || isCovered) return@LaunchedEffect
+        delay(TUTORIAL_START_DELAY_MS)
+        startTutorial()
+    }
+
+    CompositionLocalProvider(LocalDrinkTutorial provides tutorial) {
+        NavDisplay(
+            backStack = backStack,
+            onBack = { backStack.removeAt(backStack.lastIndex) },
+            entryDecorators = listOf(rememberSaveableStateHolderNavEntryDecorator()),
+            entryProvider = { key ->
+                when (key) {
+                    is BrandRoute -> NavEntry(key) {
+                        val menu = currentMenuCatalog
+                        val brand = menu.brand(key.brandId)
+                        if (brand != null) {
+                            BrandMenuScreen(
+                                brand = brand,
+                                catalog = menu,
+                                todayTotals = currentTotals,
+                                limits = currentSettings.limits,
+                                menuQuery = key.menuQuery,
+                                onBack = { backStack.removeAt(backStack.lastIndex) },
+                                onAdd = {
+                                    val entry = it.makeEntry(brand.name, Instant.now())
+                                    if (currentTutorial != null) addTutorialEntry(entry) else record(entry)
+                                },
+                                onManualEntry = { isManualOpen = true },
+                            )
+                        }
+                    }
+                    is SettingsRoute -> NavEntry(key) {
+                        SettingsScreen(
+                            settings = currentSettings,
+                            country = currentCountry,
+                            catalog = currentCatalog.catalog,
+                            onTracks = model::setTracks,
+                            onLimit = { backStack.add(LimitRoute(it.code)) },
+                            onMenuCountry = model::setMenuCountry,
+                            reminderOn = currentReminderOn,
+                            onReminder = { if (it) turnOnReminder(fromSettings = true) else model.disableReminder() },
+                            affinityLevels = currentAffinity,
+                            onNickname = model::saveNickname,
+                            onReplayOnboarding = { replaysOnboarding = true },
+                            onDrinkGuide = ::startTutorial,
                             onBack = { backStack.removeAt(backStack.lastIndex) },
-                            onAdd = { record(it.makeEntry(brand.name, Instant.now())) },
-                            onManualEntry = { isManualOpen = true },
+                        )
+                    }
+                    is LimitRoute -> NavEntry(key) {
+                        val side = CupSide.entries.first { it.code == key.side }
+                        LimitScreen(
+                            side = side,
+                            initial = side.limit(currentSettings.limits),
+                            country = currentCountry,
+                            onLimit = { model.setLimit(side, it) },
+                            onBack = { backStack.removeAt(backStack.lastIndex) },
+                        )
+                    }
+                    else -> NavEntry(key) {
+                        val notice by model.notice.collectAsStateWithLifecycle()
+                        TodayScreen(
+                            totals = currentTotals,
+                            limits = currentSettings.limits,
+                            tracked = currentSettings.trackedSides,
+                            day = currentDay,
+                            hasAnyEntry = currentHasAnyEntry,
+                            todayCount = currentCount,
+                            companions = currentCompanions,
+                            notice = if (currentCovered) null else notice,
+                            onNoticeDone = model::dismissNotice,
+                            onRecord = { isRecordOpen = true },
+                            onDayLog = { isDayLogOpen = true },
+                            onSettings = { backStack.add(SettingsRoute) },
+                            close = currentClose,
+                            onCloseToday = {
+                                val request = FeedingRequest.of(FeedingKind.CloseToday, currentTotals, currentSettings.limits)
+                                feeding = FeedingPresentation(request, currentOpening)
+                            },
+                            introSeen = currentIntroSeen,
+                            affinityLevels = currentAffinity,
+                            levelUps = currentLevelUps,
+                            isCovered = currentStageBlocked,
+                            onLevelUpDone = model::finishLevelUp,
+                            tutorial = currentTutorial,
+                            onTutorial = { tutorial = it },
                         )
                     }
                 }
-                is SettingsRoute -> NavEntry(key) {
-                    SettingsScreen(
-                        settings = currentSettings,
-                        country = currentCountry,
-                        catalog = currentCatalog.catalog,
-                        onTracks = model::setTracks,
-                        onLimit = { backStack.add(LimitRoute(it.code)) },
-                        onMenuCountry = model::setMenuCountry,
-                        reminderOn = currentReminderOn,
-                        onReminder = { if (it) turnOnReminder(fromSettings = true) else model.disableReminder() },
-                        affinityLevels = currentAffinity,
-                        onNickname = model::saveNickname,
-                        onReplayOnboarding = { replaysOnboarding = true },
-                        onBack = { backStack.removeAt(backStack.lastIndex) },
-                    )
-                }
-                is LimitRoute -> NavEntry(key) {
-                    val side = CupSide.entries.first { it.code == key.side }
-                    LimitScreen(
-                        side = side,
-                        initial = side.limit(currentSettings.limits),
-                        country = currentCountry,
-                        onLimit = { model.setLimit(side, it) },
-                        onBack = { backStack.removeAt(backStack.lastIndex) },
-                    )
-                }
-                else -> NavEntry(key) {
-                    val notice by model.notice.collectAsStateWithLifecycle()
-                    TodayScreen(
-                        totals = currentTotals,
-                        limits = currentSettings.limits,
-                        tracked = currentSettings.trackedSides,
-                        day = currentDay,
-                        hasAnyEntry = currentHasAnyEntry,
-                        todayCount = currentCount,
-                        companions = currentCompanions,
-                        notice = if (currentCovered) null else notice,
-                        onNoticeDone = model::dismissNotice,
-                        onRecord = { isRecordOpen = true },
-                        onDayLog = { isDayLogOpen = true },
-                        onSettings = { backStack.add(SettingsRoute) },
-                        close = currentClose,
-                        onCloseToday = {
-                            val request = FeedingRequest.of(FeedingKind.CloseToday, currentTotals, currentSettings.limits)
-                            feeding = FeedingPresentation(request, currentOpening)
-                        },
-                        introSeen = currentIntroSeen,
-                        affinityLevels = currentAffinity,
-                        levelUps = currentLevelUps,
-                        isCovered = currentStageBlocked,
-                        onLevelUpDone = model::finishLevelUp,
-                    )
-                }
-            }
-        },
-    )
+            },
+        )
+    }
 
     // 먹이기를 도중에 닫으면(지난 날) 어제 화면이 남아 있어 다시 보인다.
     val shownFeeding = feeding
@@ -386,30 +452,38 @@ private fun Record(
         )
     }
 
-    if (isRecordOpen) {
-        RecordSheet(
-            catalog = catalog,
-            todayTotals = totals,
-            limits = limits,
-            todayCount = entries.size,
-            onDismiss = { isRecordOpen = false },
-            onBrand = { brandId, menuQuery -> backStack.add(BrandRoute(brandId, menuQuery)) },
-            onManualEntry = { isManualOpen = true },
-            onAdd = { selection, brand -> record(selection.makeEntry(brand.name, Instant.now())) },
-            onTodayLog = { isDayLogOpen = true },
-        )
-    }
-    if (isManualOpen) {
-        ManualEntrySheet(onDismiss = { isManualOpen = false }, onSave = ::record)
-    }
-    if (isDayLogOpen) {
-        DayLogSheet(
-            entries = entries.asReversed(),
-            limits = limits,
-            catalog = catalog,
-            zone = model.zone,
-            onDismiss = { isDayLogOpen = false },
-            onDelete = model::delete,
-        )
+    CompositionLocalProvider(LocalDrinkTutorial provides tutorial) {
+        if (isRecordOpen) {
+            RecordSheet(
+                catalog = menuCatalog,
+                todayTotals = totals,
+                limits = limits,
+                todayCount = shownEntries.size,
+                onDismiss = { isRecordOpen = false },
+                onBrand = { brandId, menuQuery -> backStack.add(BrandRoute(brandId, menuQuery)) },
+                onManualEntry = { isManualOpen = true },
+                onAdd = { selection, brand -> record(selection.makeEntry(brand.name, Instant.now())) },
+                onTodayLog = { isDayLogOpen = true },
+            )
+        }
+        if (isManualOpen) {
+            ManualEntrySheet(onDismiss = { isManualOpen = false }, onSave = ::record)
+        }
+        if (isDayLogOpen) {
+            DayLogSheet(
+                entries = shownEntries.asReversed(),
+                limits = limits,
+                catalog = catalog,
+                zone = model.zone,
+                onDismiss = {
+                    isDayLogOpen = false
+                    finishTutorial()
+                },
+                onDelete = ::deleteFromLog,
+            )
+        }
     }
 }
+
+/** 온보딩을 마친 첫 오늘 화면이 자리 잡을 틈(iOS 0.6초). */
+private const val TUTORIAL_START_DELAY_MS = 600L

@@ -32,10 +32,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -82,11 +86,33 @@ fun RecordSheet(
 ) {
     var query by rememberSaveable { mutableStateOf("") }
     var panelDrink by remember { mutableStateOf<Drink?>(null) }
+    // 첫 기록 안내에서 밝힐 첫 브랜드 칸(창 좌표).
+    var firstBrandFrame by remember { mutableStateOf(Rect.Zero) }
+    // 큰 글자에서는 칸이 한 줄에 하나라 첫 칸 바로 아래에 다른 칸이 온다. 안내 글은 격자 아래에 둔다.
+    var gridBottom by remember { mutableStateOf<Float?>(null) }
+    val tutorial = LocalDrinkTutorial.current
     val focus = LocalFocusManager.current
+    val density = LocalDensity.current
     val listState = rememberLazyListState()
     LaunchedEffect(query.isBlank()) { listState.scrollToItem(0) }
 
-    AppSheet(onDismiss = onDismiss, fullHeight = true) { close ->
+    // 첫 기록 안내: 연습용 브랜드 칸만 밝힌다.
+    val firstBrand = catalog.catalog.brands.firstOrNull()
+    val coach: (@Composable (close: (then: () -> Unit) -> Unit) -> Unit)? = if (tutorial != null && firstBrand != null) {
+        { close ->
+            if (tutorial == DrinkTutorialStep.RECORD) {
+                CoachMark(
+                    firstBrandFrame,
+                    "마신 음료의 브랜드를 탭하세요",
+                    onTap = { close { onBrand(firstBrand.id, "") } },
+                    textTop = gridBottom?.let { it + with(density) { 24.dp.toPx() } },
+                )
+            }
+        }
+    } else {
+        null
+    }
+    AppSheet(onDismiss = onDismiss, fullHeight = true, coach = coach) { close ->
         Column(Modifier.fillMaxHeight().imePadding()) {
             val closeAction: @Composable RowScope.() -> Unit = {
                 HeaderAction("닫기", { close {} })
@@ -105,7 +131,13 @@ fun RecordSheet(
             )
             LazyColumn(Modifier.fillMaxWidth().weight(1f), state = listState, contentPadding = PaddingValues(bottom = 40.dp)) {
                 if (query.isBlank()) {
-                    brandGrid(catalog, onBrand = { close { onBrand(it, "") } }, onManualEntry = { close(onManualEntry) })
+                    brandGrid(
+                        catalog,
+                        onBrand = { close { onBrand(it, "") } },
+                        onManualEntry = { close(onManualEntry) },
+                        onFirstFrame = { firstBrandFrame = it },
+                        onGridBottom = { gridBottom = it },
+                    )
                 } else {
                     searchResults(
                         catalog,
@@ -127,17 +159,27 @@ fun RecordSheet(
     }
 }
 
-private fun LazyListScope.brandGrid(catalog: CatalogIndex, onBrand: (String) -> Unit, onManualEntry: () -> Unit) {
+private fun LazyListScope.brandGrid(
+    catalog: CatalogIndex,
+    onBrand: (String) -> Unit,
+    onManualEntry: () -> Unit,
+    onFirstFrame: (Rect) -> Unit,
+    onGridBottom: (Float) -> Unit,
+) {
     item { SectionKicker("브랜드", topPadding = 6.dp) }
     val cards: List<Brand?> = catalog.catalog.brands + listOf(null)
     // 큰 글자에서는 한 줄에 하나.
     item(key = "grid") {
         val columns = if (isLargeText()) 1 else 2
-        Column(Modifier.padding(horizontal = 20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Column(
+            Modifier.padding(horizontal = 20.dp).onGloballyPositioned { onGridBottom(it.boundsInWindow().bottom) },
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
             for (row in cards.chunked(columns)) {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     for (brand in row) {
-                        Box(Modifier.weight(1f)) {
+                        val isFirst = brand != null && brand == cards.first()
+                        Box(Modifier.weight(1f).then(if (isFirst) Modifier.onGloballyPositioned { onFirstFrame(it.boundsInWindow()) } else Modifier)) {
                             if (brand == null) {
                                 BrandCard("＋ 직접 입력", "목록에 없을 때", brand = null, onClick = onManualEntry)
                             } else {

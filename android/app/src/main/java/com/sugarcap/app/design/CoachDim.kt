@@ -1,6 +1,7 @@
 package com.sugarcap.app.design
 
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.AnimationVector1D
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
@@ -37,12 +38,7 @@ data class CoachHole(val rect: Rect, val radius: Float)
  */
 @Composable
 fun CoachDim(holes: List<CoachHole>, revealKey: String, modifier: Modifier = Modifier) {
-    val reveal = remember { Animatable(0f) }
-    LaunchedEffect(revealKey) {
-        reveal.snapTo(0f)
-        delay(REVEAL_PAUSE_MS)
-        reveal.animateTo(1f, tween(REVEAL_MS, easing = FastOutSlowInEasing))
-    }
+    val reveal = rememberCoachReveal(revealKey)
     val feather = FEATHER_DP * LocalDensity.current.density
     Canvas(
         modifier
@@ -75,6 +71,18 @@ fun CoachDim(holes: List<CoachHole>, revealKey: String, modifier: Modifier = Mod
             }
         }
     }
+}
+
+/** 단계(키)가 바뀔 때마다 0에서 0.6초 쉬었다가 0.35초에 1로 오르는 불투명도(iOS `CoachReveal`). 덮개와 안내 글이 같이 쓴다. */
+@Composable
+fun rememberCoachReveal(key: String): Animatable<Float, AnimationVector1D> {
+    val reveal = remember { Animatable(0f) }
+    LaunchedEffect(key) {
+        reveal.snapTo(0f)
+        delay(REVEAL_PAUSE_MS)
+        reveal.animateTo(1f, tween(REVEAL_MS, easing = FastOutSlowInEasing))
+    }
+    return reveal
 }
 
 /**

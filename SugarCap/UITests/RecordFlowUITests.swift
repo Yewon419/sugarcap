@@ -1338,3 +1338,30 @@ extension RecordFlowUITests {
         XCTAssertTrue(app.buttons["open-trends"].waitForExistence(timeout: 5), "뒤로 가기로 오늘에 안 돌아옴")
     }
 }
+
+extension RecordFlowUITests {
+    /// 사용설명서 「위젯 다는 법」(`WidgetGuide`): 누르면 다는 순서 시트가 뜨고 확인으로 닫힌다.
+    /// 세 번째 마감 뒤 자동으로 뜨는 길은 CI 스크린샷 `widget-guide`(데모 기록 위)로 본다.
+    @MainActor
+    func testWidgetGuideOpensFromManual() throws {
+        continueAfterFailure = false
+        let app = XCUIApplication.withTestSkips()
+        app.launch()
+        completeOnboardingIfPresented(app)
+        let ui = Driver(app: app)
+
+        app.buttons["open-settings"].tap()
+        let guide = app.buttons["사용설명서"]
+        ui.tap(guide.waitForExistence(timeout: 5) ? guide : app.staticTexts["사용설명서"])
+        let widgetGuide = app.buttons["guide-widget"]
+        XCTAssertTrue(widgetGuide.waitForExistence(timeout: 5), "사용설명서를 펼쳐도 위젯 다는 법이 없음")
+        ui.tap(widgetGuide)
+
+        let done = app.buttons["widget-guide-done"]
+        XCTAssertTrue(done.waitForExistence(timeout: 10), "위젯 다는 법 시트가 안 뜸")
+        XCTAssertEqual(app.descendants(matching: .any).matching(identifier: "widget-guide-step").count, 5, "다는 순서가 다섯 줄이 아님")
+        done.tap()
+        XCTAssertTrue(done.waitForNonExistence(timeout: 5), "확인을 눌렀는데 시트가 남음")
+        XCTAssertTrue(app.buttons["open-settings"].waitForExistence(timeout: 5), "오늘 화면으로 안 돌아옴")
+    }
+}

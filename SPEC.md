@@ -209,6 +209,7 @@ Entry는 기록 시점 값을 스냅샷한다. 카탈로그 갱신으로 과거 
   - 위젯은 카탈로그를 읽지 않는다. 앱이 선반 음료(값·색까지 푼 것)를 App Group 설정에 쓰고(`WidgetShelf`, 후보가 바뀔 때마다), 위젯은 그 값으로 기록한다.
   - 칸을 누르면 1잔을 바로 기록한다(`RecordShelfDrinkIntent`, App Group SwiftData). 그 칸은 약 10초 검은 원 "되돌리기"가 되고, 누르면 그 기록을 지운다(`UndoShelfDrinkIntent`). 10초 뒤 판은 타임라인 두 번째 항목이라 iOS가 늦게 바꿀 수 있다.
   - 이용 기록 `entry_logged`(`path`·`place` = `widget`)는 위젯이 보낼 수 없어 App Group에 쌓고 앱이 앞으로 올 때 보낸다.
+- **위젯 다는 법**(`Today/WidgetGuide.swift`, 대표님 2026-11-28 "위젯 안내도 만들어주고"·"세 번째 마감 뒤로"): 마감한 날이 3일 이상이고 오늘 화면이 비었을 때(컵 스킨 안내·체험 권유 페이월 다음, 이용 기록 동의 카드 앞) `WidgetCenter.getCurrentConfigurations`로 놓인 슈가캡 위젯을 센다. 0개면 시트를 한 번 띄우고, 있으면 띄우지 않는다. 둘 다 `widgetGuideSeen`을 참으로 둔다. 조회가 실패하면 로그를 남기고 이번 실행은 건너뛴 뒤 다음 실행에 다시 센다. 시트: 맨 위에 지금 잔 스킨·남은 양으로 그린 Medium 위젯, 아래 번호 다섯 줄 "홈 화면 빈 곳을 길게 눌러요 → 왼쪽 위 편집을 눌러요 → 위젯 추가를 눌러요 → 슈가캡을 찾아 눌러요 → 크기를 고르고 위젯 추가를 눌러요", 오른쪽 위 "확인". 설정 사용설명서 「위젯 다는 법」으로 다시 본다. Debug는 `-widgetGuide on|reset`일 때만 저절로 뜬다(`reset`은 본 기록을 지움). UI 테스트 `testWidgetGuideOpensFromManual`, CI 스크린샷 `widget-guide`(데모 기록 위).
 
 ### 4.7 마감·먹이기 (fullScreenCover)
 - 진입: 오늘 화면 "오늘 마감"(마감 가능 시각 ~ 하루 경계 전) 또는 다음 날 첫 실행 배너(전날 미마감).

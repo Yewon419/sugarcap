@@ -10207,6 +10207,102 @@
           }
         }
       }
+    },
+    "위젯 다는 법" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adding the widget"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "加入小工具的方法"
+          }
+        }
+      }
+    },
+    "홈 화면 빈 곳을 길게 눌러요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Touch and hold an empty area of the Home Screen"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按住主畫面的空白處"
+          }
+        }
+      }
+    },
+    "왼쪽 위 편집을 눌러요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap Edit in the top-left corner"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "點一下左上角的「編輯」"
+          }
+        }
+      }
+    },
+    "위젯 추가를 눌러요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap Add Widget"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "點一下「加入小工具」"
+          }
+        }
+      }
+    },
+    "슈가캡을 찾아 눌러요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Find SugarCap and tap it"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "找到 SugarCap 並點一下"
+          }
+        }
+      }
+    },
+    "크기를 고르고 위젯 추가를 눌러요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a size, then tap Add Widget"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選好大小後點一下「加入小工具」"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

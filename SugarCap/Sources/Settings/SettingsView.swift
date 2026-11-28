@@ -204,6 +204,12 @@ private struct SettingsContent: View {
                         linkRow(String(localized: "컵 스킨 바꾸는 법"), trailing: "chevron.right")
                     }
                     .accessibilityIdentifier("guide-cup-skin")
+                    Button {
+                        onTestAction(.widgetGuide)
+                    } label: {
+                        linkRow(String(localized: "위젯 다는 법"), trailing: "chevron.right")
+                    }
+                    .accessibilityIdentifier("guide-widget")
                     if settlements.contains(where: \.isClosed) {
                         Button {
                             onTestAction(.closeGuide)

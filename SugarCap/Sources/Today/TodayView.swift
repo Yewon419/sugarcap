@@ -118,6 +118,13 @@ struct TodayView: View {
     /// Debug `-screenshotCupSkinGuide trade`를 이번 실행에 이미 넣었는지.
     @State private var didPresentScreenshotCupSkinGuide = false
     @State private var settingsButtonFrame: CGRect = .zero
+    /// 위젯 다는 법 안내(`WidgetGuide`). 본 적 있는지(이미 위젯을 단 사람도 참), 시트가 떠 있는지.
+    @AppStorage(WidgetGuide.seenKey) private var widgetGuideSeen = false
+    @State private var isWidgetGuidePresented = false
+    /// 이번 실행에 놓인 위젯 조회가 실패했다. 다음 실행에 다시 본다(그동안 뒤 연출을 막지 않는다).
+    @State private var widgetGuideCheckFailed = false
+    /// Debug `-widgetGuide reset`을 이번 실행에 이미 넣었는지.
+    @State private var didResetScreenshotWidgetGuide = false
     /// CI 스크린샷·UI 테스트(Debug `-screenshotTrade`)와 테스트 카드 "거래 제안 바로 보기"의 제안. 저장소에 넣지 않는다.
     @State private var screenshotOffer: TradeOffer?
     /// CI 스크린샷(`-screenshotTrade apply`) 전용. 방울이 닿은 뒤 컷에서 보일 잔. 저장된 잔 세트는 바꾸지 않는다.
@@ -320,6 +327,9 @@ struct TodayView: View {
         }
         .sheet(isPresented: $isProPaywallPresented) {
             PaywallView(feature: nil, origin: proPaywallOrigin)
+        }
+        .sheet(isPresented: $isWidgetGuidePresented) {
+            WidgetGuideSheet(cups: widgetGuideCups)
         }
         .alert(
             failureMessage ?? "",
@@ -871,7 +881,7 @@ struct TodayView: View {
     private var trialPaywallCue: Bool {
         guard trialPaywallPending, !cupSkinGuideDue, cupSkinGuideStep == nil, cupSkinGuideStage == 0, trade == nil, tradeApply == nil, leavingOffer == nil, levelUp == nil, opening == nil, reveal == nil,
               feeding == nil, gate == nil, paywall == nil, !isProPaywallPresented, weekKept == nil, tutorial == nil,
-              !isStampCardPresented, !hasUnseenStamp
+              !isStampCardPresented, !hasUnseenStamp, !isWidgetGuidePresented
         else { return false }
         return isOnScreen && !isSliding && !isSettingsPresented && !isTrendsPresented && !isRecordSheetPresented
             && !isDayLogPresented && !isManualEntryPresented && path.isEmpty
@@ -966,6 +976,66 @@ struct TodayView: View {
         didPresentScreenshotCupSkinGuide = true
         cupSkinGuideAfterTrade = raw == "trade"
         cupSkinGuideReplay = true
+        #endif
+    }
+
+    // MARK: - 위젯 다는 법(WidgetGuide)
+
+    /// 세 번째 마감 뒤, 아직 안 봤을 때. Debug는 스크린샷·UI 테스트가 마감을 많이 남겨 `-widgetGuide on|reset`일 때만.
+    private var widgetGuideDue: Bool {
+        #if DEBUG
+        let mode = UserDefaults.standard.string(forKey: "widgetGuide")
+        guard mode == "on" || mode == "reset" else { return false }
+        #endif
+        return !widgetGuideSeen && !widgetGuideCheckFailed
+            && settlements.filter(\.isClosed).count >= WidgetGuide.closesNeeded
+    }
+
+    /// 컵 스킨 안내·체험 권유 페이월이 다 끝나고 오늘 화면이 비었을 때.
+    private var widgetGuideCue: Bool {
+        guard widgetGuideDue, !isWidgetGuidePresented, !cupSkinGuideDue, cupSkinGuideStep == nil, cupSkinGuideStage == 0,
+              !trialPaywallPending, trade == nil, tradeApply == nil, leavingOffer == nil, levelUp == nil, levelUpSide == nil,
+              opening == nil, reveal == nil, revealLead == nil, feeding == nil, gate == nil, paywall == nil,
+              !isProPaywallPresented, weekKept == nil, tutorial == nil, !tutorialPending, !isStampCardPresented,
+              !hasUnseenStamp, !asksReminder, !isConsentPresented
+        else { return false }
+        return isOnScreen && !isSliding && !isSettingsPresented && !isTrendsPresented && !isRecordSheetPresented
+            && !isDayLogPresented && !isManualEntryPresented && path.isEmpty
+    }
+
+    /// 놓인 위젯이 없을 때만 띄운다. 있으면 본 것으로 두고 다시 묻지 않는다. 조회가 실패하면 다음 기회에 다시 본다.
+    private func presentWidgetGuide() async {
+        try? await Task.sleep(for: .seconds(0.8))
+        guard !Task.isCancelled, widgetGuideCue else { return }
+        let installed: Int
+        do {
+            installed = try await WidgetGuide.installedCount()
+        } catch {
+            WidgetGuide.logFailure(error)
+            widgetGuideCheckFailed = true
+            return
+        }
+        guard !Task.isCancelled, widgetGuideCue else { return }
+        widgetGuideSeen = true
+        if installed == 0 { isWidgetGuidePresented = true }
+    }
+
+    /// 위젯 미리보기 잔: 기록하는 면의 지금 잔 스킨·남은 양.
+    private var widgetGuideCups: [WidgetCupModel] {
+        let totals = todayTotals(now: AppClock.now)
+        return trackedSides.map { cupSide in
+            WidgetCupModel(
+                side: cupSide, setID: cupSide.cupSetID, remaining: cupSide.remaining(totals), limit: cupSide.limit(limits)
+            )
+        }
+    }
+
+    /// CI 스크린샷·UI 테스트 전용(Debug `-widgetGuide reset`): 이번 실행에 한 번, 본 기록을 지운다.
+    private func resetScreenshotWidgetGuideIfRequested() {
+        #if DEBUG
+        guard !didResetScreenshotWidgetGuide, UserDefaults.standard.string(forKey: "widgetGuide") == "reset" else { return }
+        didResetScreenshotWidgetGuide = true
+        widgetGuideSeen = false
         #endif
     }
 
@@ -1298,6 +1368,7 @@ struct TodayView: View {
             presentScreenshotWeekKeptIfRequested(today: today)
             presentScreenshotTradeIfRequested()
             presentScreenshotCupSkinGuideIfRequested()
+            resetScreenshotWidgetGuideIfRequested()
         }
     }
 
@@ -1347,6 +1418,9 @@ struct TodayView: View {
         .animation(.easeOut(duration: 0.25), value: cupSkinGuideStep)
         .task(id: cupSkinGuideCue) {
             if cupSkinGuideCue { await presentCupSkinGuide() }
+        }
+        .task(id: widgetGuideCue) {
+            if widgetGuideCue { await presentWidgetGuide() }
         }
         .task(id: consentCue) {
             guard consentCue else { return }
@@ -1945,6 +2019,8 @@ struct TodayView: View {
         case .cupSkinGuide:
             cupSkinGuideAfterTrade = false
             cupSkinGuideReplay = true
+        case .widgetGuide:
+            isWidgetGuidePresented = true
         case .closeGuide:
             // 첫 마감 때 본 그대로: 로슈·카인 소개 → 안내 먹이기. 저장하지 않고 "처음 만난 사이" 무대도 없다.
             let todayTotals = todayTotals(now: now)
@@ -2214,7 +2290,8 @@ struct TodayView: View {
               !isConsentPresented, !hasUnseenStamp, !isStampCardPresented, levelUp == nil, levelUpSide == nil,
               giftWaitingSide == nil, opening == nil, reveal == nil, revealLead == nil, trade == nil, tradeApply == nil,
               leavingOffer == nil, !trialPaywallPending, feeding == nil, gate == nil, weekKept == nil, !asksReminder,
-              paywall == nil, !isProPaywallPresented, tutorial == nil, !tutorialPending, !isReviewDue
+              paywall == nil, !isProPaywallPresented, tutorial == nil, !tutorialPending, !isReviewDue,
+              !cupSkinGuideDue, cupSkinGuideStep == nil, cupSkinGuideStage == 0, !widgetGuideDue, !isWidgetGuidePresented
         else { return false }
         return isOnScreen && !isSliding && !isSettingsPresented && !isTrendsPresented && !isRecordSheetPresented
             && !isDayLogPresented && !isManualEntryPresented && path.isEmpty

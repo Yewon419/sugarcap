@@ -55,6 +55,8 @@ enum SettingsTestAction {
     case closeGuide
     /// 사용설명서 「컵 스킨 바꾸는 법」(모든 빌드). 오늘 화면 설정 버튼부터 보관함 컵 스킨 칸까지 안내를 다시 보여 준다(`CupSkinGuide`).
     case cupSkinGuide
+    /// 사용설명서 「위젯 다는 법」(모든 빌드). 위젯 다는 법 시트를 다시 연다(`WidgetGuide`).
+    case widgetGuide
     /// 기록·마감·선물·설정을 전부 지우고 온보딩부터(`DevData.reset`). 개발자 모드는 켜 둔다.
     case resetAll
     /// 지난 두 달 기록과 매일 밤 마감을 실제 규칙대로 채운다(`DevData.fill`).

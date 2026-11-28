@@ -77,7 +77,7 @@ import java.util.Locale
 /**
  * 설정(iOS Settings/SettingsView.swift, SPEC §4.4). 오늘 화면 오른쪽 위 버튼으로 밀려 들어온다.
  * 벽 색 위 흰 그룹 목록 하나: 기록할 것 → 하루 기준 → 메뉴 국가 → 버전·출처 각주.
- * 하루 경계·마감 시각은 iOS처럼 고정이라 줄이 없다(2026-11-03). 그 아래 알림, 별명(Lv7부터). 사용설명서·앱 소개는 A2 뒤 단계에서 붙는다.
+ * 하루 경계·마감 시각은 iOS처럼 고정이라 줄이 없다(2026-11-03). 그 아래 알림, 별명(Lv7부터), 앱 소개 다시 보기. 사용설명서는 A2d-2에서 붙는다.
  */
 @Composable
 fun SettingsScreen(
@@ -91,6 +91,7 @@ fun SettingsScreen(
     onReminder: (Boolean) -> Unit,
     affinityLevels: Map<CupSide, Int>,
     onNickname: (CupSide, String) -> Unit,
+    onReplayOnboarding: () -> Unit,
     onBack: () -> Unit,
 ) {
     var namingSide by remember { mutableStateOf<CupSide?>(null) }
@@ -136,6 +137,9 @@ fun SettingsScreen(
                         LinkRow(side.defaultCharacterName, Nickname.stored(side.characterId) ?: "별명 붙이기") { namingSide = side }
                     }
                 }
+            }
+            Section {
+                LinkRow("앱 소개 다시 보기", "", onReplayOnboarding)
             }
             VersionNote(catalog)
         }

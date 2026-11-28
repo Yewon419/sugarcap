@@ -82,6 +82,11 @@ val bundleIosResources = tasks.register<BundleIosResources>("bundleIosResources"
     )
     // 먹이기 방울(남은 양). 기본 잔 두 개 것만.
     imageSets.from(listOf("sugar", "caffeine").map { iosResources.resolve("Assets.xcassets/drop-$it.imageset") })
+    // 온보딩 메뉴 국가 단계의 국기·음료 방울과 소개 영상 끝 빼꼼.
+    imageSets.from(
+        listOf("flag-kr", "flag-us", "flag-tw", "drop-matcha", "drop-mango", "drop-grape", "onboarding-peek-kain", "onboarding-peek-roshu")
+            .map { iosResources.resolve("Assets.xcassets/$it.imageset") },
+    )
     // 컵 대기 루프(얼음 영상)를 겹칠 자리를 가리는 그림. 영상과 같은 단계만(0%는 빈 잔이라 없다).
     imageSets.from(
         cupSets.flatMap { set -> idleSteps.map { iosResources.resolve("Assets.xcassets/cup-$set-$it-idle-mask.imageset") } },
@@ -99,12 +104,12 @@ val bundleIdleData = tasks.register<BundleCatalogs>("bundleIdleData") {
     catalogs.from(idleDataFiles)
 }
 
-// 컵 대기 루프 영상·자리(`cup-<세트>-<단계>-idle.mp4`·`.json`)와 첫 마감 로슈·카인 소개 영상(한국어·영어·번체).
+// 컵 대기 루프 영상·자리(`cup-<세트>-<단계>-idle.mp4`·`.json`), 첫 마감 로슈·카인 소개 영상과 온보딩 영상(한국어·영어·번체).
 val videoFiles = files(
     cupSets.flatMap { set ->
         idleSteps.flatMap { step -> listOf("mp4", "json").map { iosResources.resolve("CupIdle/cup-$set-$step-idle.$it") } }
     },
-    listOf("ko", "en", "zh").map { iosResources.resolve("companion-intro-$it.mp4") },
+    listOf("ko", "en", "zh").flatMap { listOf(iosResources.resolve("companion-intro-$it.mp4"), iosResources.resolve("onboarding-$it.mp4")) },
 )
 
 val bundleVideos = tasks.register<BundleCatalogs>("bundleVideos") {

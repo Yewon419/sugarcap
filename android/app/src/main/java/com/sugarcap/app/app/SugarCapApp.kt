@@ -50,6 +50,7 @@ import com.sugarcap.app.manual.ManualEntrySheet
 import com.sugarcap.app.model.AppSettings
 import com.sugarcap.app.model.Entry
 import com.sugarcap.app.model.MenuCountry
+import com.sugarcap.app.onboarding.OnboardingScreen
 import com.sugarcap.app.settings.SettingsScreen
 import com.sugarcap.app.settlement.FeedingKind
 import com.sugarcap.app.settlement.FeedingOpening
@@ -92,9 +93,22 @@ fun SugarCapApp(model: AppModel = viewModel()) {
     val failure by model.failure.collectAsStateWithLifecycle()
     val country by model.menuCountry.collectAsStateWithLifecycle()
 
+    val onboardingCompleted by model.onboardingCompleted.collectAsStateWithLifecycle()
+
     val loaded = settings
     val loadedCountry = country
-    when (val state = catalogState) {
+    // 온보딩은 카탈로그를 쓰지 않는다. 나라를 고르면 카탈로그를 다시 읽으니 그 바깥에 둔다.
+    if (!onboardingCompleted && loaded != null && loadedCountry != null) {
+        OnboardingScreen(
+            country = loadedCountry,
+            limits = loaded.limits,
+            onCountry = model::chooseOnboardingCountry,
+            onFinish = { sugar, caffeine ->
+                model.saveOnboardingLimits(sugar, caffeine)
+                model.completeOnboarding()
+            },
+        )
+    } else when (val state = catalogState) {
         CatalogState.Loading -> Box(Modifier.fillMaxSize().background(AppColors.wall))
         is CatalogState.Failed -> Box(Modifier.fillMaxSize().background(AppColors.wall), contentAlignment = Alignment.Center) {
             Text(state.message, Modifier.padding(24.dp), style = AppText.caption)
@@ -171,8 +185,10 @@ private fun Record(
     val reminderOn by model.reminderOn.collectAsStateWithLifecycle()
     val currentReminderOn by rememberUpdatedState(reminderOn)
     // 단계 상승 무대는 시트·다른 화면·알림 질문이 떠 있어도 기다린다.
+    // 설정 "앱 소개 다시 보기". 완료 플래그는 건드리지 않는다.
+    var replaysOnboarding by rememberSaveable { mutableStateOf(false) }
     val currentStageBlocked by rememberUpdatedState(
-        isCovered || isRecordOpen || isManualOpen || isDayLogOpen || backStack.size > 1 || asksReminder,
+        isCovered || isRecordOpen || isManualOpen || isDayLogOpen || backStack.size > 1 || asksReminder || replaysOnboarding,
     )
     // 하루 알림은 앞으로 며칠치만 날짜별로 예약해 두므로 앱이 앞으로 올 때마다 다시 채운다.
     LifecycleStartEffect(Unit) {
@@ -246,6 +262,7 @@ private fun Record(
                         onReminder = { if (it) turnOnReminder(fromSettings = true) else model.disableReminder() },
                         affinityLevels = currentAffinity,
                         onNickname = model::saveNickname,
+                        onReplayOnboarding = { replaysOnboarding = true },
                         onBack = { backStack.removeAt(backStack.lastIndex) },
                     )
                 }
@@ -353,6 +370,19 @@ private fun Record(
                     style = AppFont.style(15.sp, FontWeight.Normal, color = AppColors.label).copy(lineHeight = 21.sp),
                 )
             },
+        )
+    }
+
+    if (replaysOnboarding) {
+        OnboardingScreen(
+            country = country,
+            limits = settings.limits,
+            onCountry = model::chooseOnboardingCountry,
+            onFinish = { sugar, caffeine ->
+                model.saveOnboardingLimits(sugar, caffeine)
+                replaysOnboarding = false
+            },
+            onClose = { replaysOnboarding = false },
         )
     }
 

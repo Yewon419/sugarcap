@@ -182,6 +182,11 @@ class AppModel(application: Application) : AndroidViewModel(application) {
     /** 아직 안 본 단계 상승 무대(넣은 순서). 오늘 화면이 하나씩 띄우고 [finishLevelUp]으로 뺀다. */
     val levelUps: StateFlow<List<LevelUpCue>> = _levelUps.asStateFlow()
 
+    private val _onboardingCompleted = MutableStateFlow(preferences.getBoolean(KEY_ONBOARDING_COMPLETED, false))
+
+    /** 첫 실행 온보딩을 마쳤는지. 기기 단위 플래그라 기기 설정에 둔다(iOS `OnboardingView.completedKey`). */
+    val onboardingCompleted: StateFlow<Boolean> = _onboardingCompleted.asStateFlow()
+
     private val _reminderOn = MutableStateFlow(CloseReminder.isEnabled(application))
 
     /** 하루 알림 스위치(설정). */
@@ -411,6 +416,21 @@ class AppModel(application: Application) : AndroidViewModel(application) {
     /** 카탈로그가 이 값을 따라 바뀐다. 지난 기록은 그대로다. */
     fun setMenuCountry(country: MenuCountry) = updateSettings("메뉴 국가 ${country.code}") { it.copy(menuCountryCode = country.code) }
 
+    /** 온보딩에서 고른 나라. 카페인 하루 기준도 그 나라 권고량으로 맞춘다(iOS `OnboardingView.setCountry`, 대표님 2026-11-06). */
+    fun chooseOnboardingCountry(country: MenuCountry) = updateSettings("온보딩 메뉴 국가 ${country.code}") {
+        it.copy(menuCountryCode = country.code, caffeineLimitMg = country.caffeineAdviceMg)
+    }
+
+    /** 온보딩 하루 기준 두 단계에서 고른 값. */
+    fun saveOnboardingLimits(sugarG: Double, caffeineMg: Double) = updateSettings("온보딩 하루 기준 $sugarG $caffeineMg") {
+        it.withLimit(sugarG, CupSide.SUGAR).withLimit(caffeineMg, CupSide.CAFFEINE)
+    }
+
+    fun completeOnboarding() {
+        preferences.edit().putBoolean(KEY_ONBOARDING_COMPLETED, true).apply()
+        _onboardingCompleted.value = true
+    }
+
     fun clearFailure() {
         _failure.value = null
     }
@@ -454,6 +474,9 @@ class AppModel(application: Application) : AndroidViewModel(application) {
 
         /** iOS `CompanionIntro.seenKey`와 같은 이름. */
         const val KEY_COMPANION_INTRO_SEEN = "companionIntroSeen"
+
+        /** iOS `OnboardingView.completedKey`와 같은 이름. */
+        const val KEY_ONBOARDING_COMPLETED = "onboardingCompleted"
         const val KEY_LEVEL_UPS = "levelUpQueue"
         const val KEY_LEVEL_UP_STAGED = "levelUpStagedSides"
 

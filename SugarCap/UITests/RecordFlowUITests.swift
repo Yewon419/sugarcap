@@ -1305,3 +1305,36 @@ extension RecordFlowUITests {
         walkFromSettingsButton()
     }
 }
+
+extension RecordFlowUITests {
+    /// 하루 기준 단계 따로 한 번(`TrendLimitCoach`): 첫 등장 없이 추이를 열면 그 단계만 뜨고, 넘긴 뒤 다시 열면 안 뜬다.
+    @MainActor
+    func testTrendLimitCoachShowsOnceOnLaterVisit() throws {
+        continueAfterFailure = false
+        let app = XCUIApplication.withTestSkips()
+        app.launchArguments += ["-trendsUnlocked", "YES", "-trendLimitCoach", "reset"]
+        app.launch()
+        completeOnboardingIfPresented(app)
+
+        let next = app.buttons["trend-coach-next"]
+        let message = app.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", "하루 기준은 여기서")).firstMatch
+        app.buttons["open-trends"].tap()
+        XCTAssertTrue(next.waitForExistence(timeout: 10), "하루 기준 안내가 안 뜸")
+        XCTAssertTrue(message.exists, "하루 기준 단계가 아님")
+        XCTAssertTrue(app.staticTexts["1 / 1"].exists, "하루 기준 단계만 떠야 함")
+        next.tap()
+        XCTAssertTrue(next.waitForNonExistence(timeout: 5), "확인을 눌렀는데 안내가 남음")
+
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(app.buttons["open-trends"].waitForExistence(timeout: 5), "뒤로 가기로 오늘에 안 돌아옴")
+        app.terminate()
+
+        app.launchArguments = app.launchArguments.map { $0 == "reset" ? "on" : $0 }
+        app.launch()
+        app.buttons["open-trends"].tap()
+        XCTAssertTrue(app.descendants(matching: .any)["trend-range"].waitForExistence(timeout: 5), "추이가 안 열림")
+        XCTAssertFalse(next.waitForExistence(timeout: 3), "본 하루 기준 안내가 다시 뜸")
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(app.buttons["open-trends"].waitForExistence(timeout: 5), "뒤로 가기로 오늘에 안 돌아옴")
+    }
+}

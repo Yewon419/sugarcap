@@ -266,6 +266,7 @@ jobs:
           shoot trends-coach-3 light large -initialTab trends -trendReveal sugar -trendRevealAt 5 -trendCoachStep 3
           shoot trends-coach-4 light large -initialTab trends -trendReveal sugar -trendRevealAt 5 -trendCoachStep 4
           shoot trends-coach-ax-xl light accessibility-extra-large -initialTab trends -trendReveal sugar -trendRevealAt 5
+          shoot trends-coach-limit light large -initialTab trends -trendLimitCoach reset
           shoot trends-reveal-kain light large -initialTab trends -trendReveal caffeine -trendRevealAt 1.65
           # 하루 기준 화면(추이에서 push). 줄이는 중 화면은 맨 끝에서 찍는다.
           shoot limit-sugar light large -initialTab trends -trendLimit sugar
@@ -546,6 +547,7 @@ jobs:
           shoot_en trends large -seedDemo YES -initialTab trends
           shoot_en trends-month large -seedDemo YES -mockProOwned YES -initialTab trends -trendRange month
           shoot_en trends-coach-1 large -initialTab trends -trendReveal sugar -trendRevealAt 5
+          shoot_en trends-coach-limit large -initialTab trends -trendLimitCoach reset
           shoot_en limit-sugar large -initialTab trends -trendLimit sugar
           shoot_en limit-caffeine large -initialTab trends -trendLimit caffeine
           shoot_en paywall large -mockPro YES -screenshotPaywall YES

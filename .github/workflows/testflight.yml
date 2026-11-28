@@ -223,6 +223,11 @@ jobs:
           shoot widget-large-more light large -screenshotWidget large-more
           shoot widget-large-glass light large -screenshotWidget large -cupSet.sugar glass-soda -cupSet.caffeine glass-beans
           shoot inventory light large -initialTab settings -screenshotInventory YES -screenshotCaps 12 -screenshotInventoryItems strawberry,coffee-bean,sugar-cube,cinnamon-stick
+          # 컵 스킨 바꾸는 법(대표님 2026-11-28): 첫 교환 맺음말 → 설정 버튼 구멍 → 설정 보관함 줄 → 보관함 컵 스킨 칸.
+          shoot coach-cupskin-trade light large -initialTab today -idleAt 0 -screenshotCupSkinGuide trade
+          shoot coach-cupskin-button light large -initialTab today -idleAt 0 -screenshotCupSkinGuide button
+          shoot coach-cupskin-settings light large -initialTab settings -cupSkinGuideStage 2 -cupSkinGuideCount 4
+          shoot coach-cupskin-inventory light large -initialTab settings -screenshotInventory YES -screenshotCaps 3 -cupSkinGuideStage 3 -cupSkinGuideCount 4
           # 첫 실행 언어·메뉴 국가 확인 → 온보딩 영상(한 시각에 멈춰, 21.9 = 빼꼼) + 하루 기준 두 단계(2 = 당, 3 = 카페인).
           shoot onboarding-locale light large -onboardingCompleted NO
           shoot onboarding-locale-type-ax-xl light accessibility-extra-large -onboardingCompleted NO
@@ -549,6 +554,8 @@ jobs:
           shoot_en trade-card-einspanner large -screenshotTrade card -screenshotTradeItem einspanner -giftRevealAt 3
           shoot_en gift-cap large -mockPro YES -screenshotGift weekKept -screenshotGiftCard YES -screenshotGiftContent cap -giftRevealAt 3
           shoot_en trade-card large -screenshotTrade card -giftRevealAt 3
+          shoot_en coach-cupskin-trade large -initialTab today -idleAt 0 -screenshotCupSkinGuide trade
+          shoot_en coach-cupskin-inventory large -initialTab settings -screenshotInventory YES -screenshotCaps 3 -cupSkinGuideStage 3 -cupSkinGuideCount 4
           shoot_en stamp-mid large -screenshotStamps 6
           shoot_en stamp-roulette large -screenshotStamps 14 -screenshotStampSeen 13 -screenshotStampInstant YES
           shoot_en stamp-early-stage large -screenshotStamps 7 -screenshotStampSeen 6 -earlyBird YES -screenshotStampInstant YES

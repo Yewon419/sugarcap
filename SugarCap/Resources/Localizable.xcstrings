@@ -10127,6 +10127,86 @@
           }
         }
       }
+    },
+    "컵 스킨 바꾸는 법" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Changing cup skins"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更換杯子造型"
+          }
+        }
+      }
+    },
+    "앞으로도 병뚜껑을 모아 친구들과 교환해요!" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep collecting bottle caps to trade with your friends!"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "繼續收集瓶蓋，和朋友們交換吧！"
+          }
+        }
+      }
+    },
+    "컵 스킨은 설정에서 바꿀 수 있어요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can change cup skins in Settings"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "可以在設定中更換杯子造型"
+          }
+        }
+      }
+    },
+    "보관함에 모은 컵 스킨이 있어요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your cup skins are in the Collection"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "收集到的杯子造型都在收藏裡"
+          }
+        }
+      }
+    },
+    "컵 스킨을 누르면 그 컵으로 바뀌어요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap a cup skin to use it"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "點一下杯子造型就會換上"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

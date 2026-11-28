@@ -12,6 +12,10 @@ struct InventoryView: View {
     @Query private var trades: [TradeOffer]
     /// 잔 선택은 기기 설정이라 바뀐 걸 다시 그리게 한다.
     @State private var cupChoice = 0
+    /// 컵 스킨 안내(`CupSkinGuide`) 마지막 단계. 첫 캐릭터 줄(이름 + 컵 칸)에 구멍을 낸다.
+    @AppStorage(CupSkinGuide.stageKey) private var cupSkinGuideStage = 0
+    @AppStorage(CupSkinGuide.countKey) private var cupSkinGuideCount = 3
+    @State private var firstSideFrame: CGRect = .zero
 
     static let hiddenSlots = 3
 
@@ -35,6 +39,9 @@ struct InventoryView: View {
                                 }
                             }
                         }
+                        .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame in
+                            if side == CupSide.allCases.first { firstSideFrame = frame }
+                        }
                     }
                 }
                 .padding(.horizontal, 16)
@@ -56,6 +63,14 @@ struct InventoryView: View {
         }
         // 설정 목록과 같은 벽 색.
         .background(Color.wall.ignoresSafeArea())
+        .overlay {
+            if cupSkinGuideStage == CupSkinGuide.inventoryStage, firstSideFrame != .zero {
+                CoachSpotlight(
+                    title: CupSkinGuide.title, index: cupSkinGuideCount - 1, count: cupSkinGuideCount,
+                    message: "컵 스킨을 누르면 그 컵으로 바뀌어요", hole: firstSideFrame
+                ) { cupSkinGuideStage = 0 }
+            }
+        }
         .navigationTitle("보관함")
         .navigationBarTitleDisplayMode(.inline)
     }

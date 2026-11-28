@@ -75,6 +75,10 @@ private struct SettingsContent: View {
     @State private var nicknameDraft = ""
     @State private var renamed = 0
     @State private var showsInventory = false
+    /// 컵 스킨 안내(`CupSkinGuide`) 설정 단계. 보관함 줄 자리(화면 좌표)에 구멍을 낸다.
+    @AppStorage(CupSkinGuide.stageKey) private var cupSkinGuideStage = 0
+    @AppStorage(CupSkinGuide.countKey) private var cupSkinGuideCount = 3
+    @State private var inventoryRowFrame: CGRect = .zero
     @State private var limitSide: CupSide?
     @Query private var goals: [ReductionGoal]
     @Query private var gifts: [GiftEvent]
@@ -87,6 +91,20 @@ private struct SettingsContent: View {
     @Environment(ProStore.self) private var pro
 
     private static let logger = Logger(subsystem: "com.sugarcap.app", category: "settings")
+
+    /// 컵 스킨 안내의 설정 단계: 보관함 줄을 짚고, 누르면 보관함으로 들어간다.
+    @ViewBuilder
+    private var cupSkinCoach: some View {
+        if cupSkinGuideStage == CupSkinGuide.settingsStage, !showsInventory, inventoryRowFrame != .zero {
+            CoachSpotlight(
+                title: CupSkinGuide.title, index: cupSkinGuideCount - 2, count: cupSkinGuideCount,
+                message: "보관함에 모은 컵 스킨이 있어요", hole: inventoryRowFrame
+            ) {
+                cupSkinGuideStage = CupSkinGuide.inventoryStage
+                showsInventory = true
+            }
+        }
+    }
 
     var body: some View {
         List {
@@ -108,6 +126,7 @@ private struct SettingsContent: View {
                     }
                     .rowText()
                     .contentShape(Rectangle())
+                    .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { inventoryRowFrame = $0 }
                 }
                 .accessibilityIdentifier("open-inventory")
             } footer: {
@@ -179,6 +198,12 @@ private struct SettingsContent: View {
                         linkRow(String(localized: "음료 기록법"), trailing: "chevron.right")
                     }
                     .accessibilityIdentifier("guide-drink")
+                    Button {
+                        onTestAction(.cupSkinGuide)
+                    } label: {
+                        linkRow(String(localized: "컵 스킨 바꾸는 법"), trailing: "chevron.right")
+                    }
+                    .accessibilityIdentifier("guide-cup-skin")
                     if settlements.contains(where: \.isClosed) {
                         Button {
                             onTestAction(.closeGuide)
@@ -261,6 +286,7 @@ private struct SettingsContent: View {
         }
         .scrollContentBackground(.hidden)
         .background(Color.wall.ignoresSafeArea())
+        .overlay { cupSkinCoach }
         .navigationDestination(isPresented: $showsInventory) { InventoryView() }
         .navigationDestination(item: $limitSide) { side in
             LimitDetailView(side: side)

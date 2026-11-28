@@ -105,6 +105,19 @@ struct TodayView: View {
     @State private var tradeApply: TradeApply?
     /// 첫 거래를 바꿨고 체험 권유 페이월을 아직 안 띄웠다. 앱을 닫았다 열어도 남는다.
     @AppStorage("trialPaywallPending") private var trialPaywallPending = false
+    /// 컵 스킨 바꾸는 법 안내(`CupSkinGuide`). 본 적 있는지, 지금 어느 화면 차례인지, 전체 단계 수.
+    @AppStorage(CupSkinGuide.seenKey) private var cupSkinGuideSeen = false
+    @AppStorage(CupSkinGuide.stageKey) private var cupSkinGuideStage = 0
+    @AppStorage(CupSkinGuide.countKey) private var cupSkinGuideCount = 3
+    /// 오늘 화면에 떠 있는 안내 단계(0부터). nil이면 안 떠 있다.
+    @State private var cupSkinGuideStep: Int?
+    /// 이번 실행에 저장된 거래를 바꿨다. 안내 맨 앞에 "앞으로도 병뚜껑을 모아…"를 붙인다.
+    @State private var cupSkinGuideAfterTrade = false
+    /// 사용설명서 「컵 스킨 바꾸는 법」으로 다시 보기.
+    @State private var cupSkinGuideReplay = false
+    /// Debug `-screenshotCupSkinGuide trade`를 이번 실행에 이미 넣었는지.
+    @State private var didPresentScreenshotCupSkinGuide = false
+    @State private var settingsButtonFrame: CGRect = .zero
     /// CI 스크린샷·UI 테스트(Debug `-screenshotTrade`)와 테스트 카드 "거래 제안 바로 보기"의 제안. 저장소에 넣지 않는다.
     @State private var screenshotOffer: TradeOffer?
     /// CI 스크린샷(`-screenshotTrade apply`) 전용. 방울이 닿은 뒤 컷에서 보일 잔. 저장된 잔 세트는 바꾸지 않는다.
@@ -211,7 +224,11 @@ struct TodayView: View {
                 if !shown { trendsReveal = nil }
             }
         }
-        .sheet(isPresented: $isSettingsPresented, onDismiss: runPendingTestAction) {
+        // 설정을 닫으면 컵 스킨 안내도 끝난다(보관함까지 안 갔어도 다시 띄우지 않는다).
+        .sheet(isPresented: $isSettingsPresented, onDismiss: {
+            cupSkinGuideStage = 0
+            runPendingTestAction()
+        }) {
             SettingsView(catalog: catalog.catalog) { action in
                 pendingTestAction = action
                 isSettingsPresented = false
@@ -850,8 +867,9 @@ struct TodayView: View {
     }
 
     /// 첫 거래를 바꾼 뒤 띄울 체험 권유 페이월(SPEC §6, 대표님 2026-10-31). 오늘 화면이 다른 연출·시트 없이 자리 잡았을 때만.
+    /// 컵 스킨 안내가 먼저다(대표님 2026-11-28 "체험 페이월은 안내 끝난 뒤").
     private var trialPaywallCue: Bool {
-        guard trialPaywallPending, trade == nil, tradeApply == nil, leavingOffer == nil, levelUp == nil, opening == nil, reveal == nil,
+        guard trialPaywallPending, !cupSkinGuideDue, cupSkinGuideStep == nil, cupSkinGuideStage == 0, trade == nil, tradeApply == nil, leavingOffer == nil, levelUp == nil, opening == nil, reveal == nil,
               feeding == nil, gate == nil, paywall == nil, !isProPaywallPresented, weekKept == nil, tutorial == nil,
               !isStampCardPresented, !hasUnseenStamp
         else { return false }
@@ -868,6 +886,87 @@ struct TodayView: View {
             proPaywallOrigin = .trialAfterTrade
             isProPaywallPresented = true
         }
+    }
+
+    // MARK: - 컵 스킨 바꾸는 법(CupSkinGuide)
+
+    /// 거래·스탬프로 받은 컵 스킨이 하나라도 있다(기본 잔 말고).
+    private var ownsCupSkin: Bool {
+        !TradeMath.ownedSets(trades: trades.map(\.record)).union(GiftContent.wonSets(in: gifts)).isEmpty
+    }
+
+    /// 띄울 차례다. 처음 가졌을 때 한 번, 또는 사용설명서로 다시 볼 때.
+    private var cupSkinGuideDue: Bool {
+        cupSkinGuideReplay || (!cupSkinGuideSeen && ownsCupSkin)
+    }
+
+    /// 오늘 화면이 다른 연출·시트 없이 자리 잡았을 때만(체험 권유 페이월과 같은 조건).
+    private var cupSkinGuideCue: Bool {
+        guard cupSkinGuideDue, cupSkinGuideStep == nil, trade == nil, tradeApply == nil, leavingOffer == nil, levelUp == nil,
+              levelUpSide == nil, opening == nil, reveal == nil, revealLead == nil, feeding == nil, gate == nil, paywall == nil,
+              !isProPaywallPresented, weekKept == nil, tutorial == nil, !tutorialPending, !isStampCardPresented,
+              !hasUnseenStamp, !asksReminder, !isConsentPresented
+        else { return false }
+        return isOnScreen && !isSliding && !isSettingsPresented && !isTrendsPresented && !isRecordSheetPresented
+            && !isDayLogPresented && !isManualEntryPresented && path.isEmpty
+    }
+
+    /// 오늘 화면 단계: 첫 교환 직후면 맺음말, 그다음 설정 버튼.
+    private var cupSkinGuideTodaySteps: [LocalizedStringKey] {
+        var steps: [LocalizedStringKey] = []
+        if cupSkinGuideAfterTrade { steps.append("앞으로도 병뚜껑을 모아 친구들과 교환해요!") }
+        steps.append("컵 스킨은 설정에서 바꿀 수 있어요")
+        return steps
+    }
+
+    private func presentCupSkinGuide() async {
+        try? await Task.sleep(for: .seconds(0.8))
+        guard !Task.isCancelled, cupSkinGuideCue else { return }
+        cupSkinGuideStep = 0
+    }
+
+    /// 맺음말은 구멍 없이 가운데, 설정 버튼 단계는 버튼에 구멍. 마지막(설정 버튼)에서 누르면 본 것으로 두고 설정을 연다.
+    @ViewBuilder
+    private func cupSkinGuideOverlay() -> some View {
+        if let step = cupSkinGuideStep {
+            let steps = cupSkinGuideTodaySteps
+            let index = min(step, steps.count - 1)
+            let pointsAtSettings = index == steps.count - 1
+            CoachSpotlight(
+                title: CupSkinGuide.title, index: index, count: steps.count + 2, message: steps[index],
+                hole: pointsAtSettings && settingsButtonFrame != .zero ? settingsButtonFrame : nil,
+                onNext: { advanceCupSkinGuide(steps: steps.count) }
+            )
+            .transition(.opacity)
+        }
+    }
+
+    private func advanceCupSkinGuide(steps: Int) {
+        guard let step = cupSkinGuideStep else { return }
+        if step + 1 < steps {
+            cupSkinGuideStep = step + 1
+            return
+        }
+        cupSkinGuideCount = steps + 2
+        cupSkinGuideSeen = true
+        cupSkinGuideReplay = false
+        cupSkinGuideAfterTrade = false
+        cupSkinGuideStep = nil
+        cupSkinGuideStage = CupSkinGuide.settingsStage
+        isSettingsPresented = true
+    }
+
+    /// CI 스크린샷·UI 테스트 전용(Debug `-screenshotCupSkinGuide trade|button`): `trade`는 첫 교환을 막 마친 것처럼
+    /// 맺음말부터, `button`은 사용설명서로 다시 본 것처럼 설정 버튼 단계부터 띄운다.
+    private func presentScreenshotCupSkinGuideIfRequested() {
+        #if DEBUG
+        guard !didPresentScreenshotCupSkinGuide,
+              let raw = UserDefaults.standard.string(forKey: "screenshotCupSkinGuide"), raw == "trade" || raw == "button"
+        else { return }
+        didPresentScreenshotCupSkinGuide = true
+        cupSkinGuideAfterTrade = raw == "trade"
+        cupSkinGuideReplay = true
+        #endif
     }
 
     /// 바꾸기. 저장한 뒤 무대를 닫고 그 면의 잔을 새 잔으로 바꾼다(`CupView`가 크로스페이드). 캐릭터는 대기 자세로 돌아온다.
@@ -894,6 +993,7 @@ struct TodayView: View {
                 return
             }
             if wasFirstTrade, !pro.isPro { trialPaywallPending = true }
+            cupSkinGuideAfterTrade = true
         } else {
             offer.accepted = true
         }
@@ -1197,6 +1297,7 @@ struct TodayView: View {
             presentScreenshotLevelUpIfRequested()
             presentScreenshotWeekKeptIfRequested(today: today)
             presentScreenshotTradeIfRequested()
+            presentScreenshotCupSkinGuideIfRequested()
         }
     }
 
@@ -1242,6 +1343,11 @@ struct TodayView: View {
         }
         .overlay { consentOverlay() }
         .animation(.easeOut(duration: 0.25), value: isConsentPresented)
+        .overlay { cupSkinGuideOverlay() }
+        .animation(.easeOut(duration: 0.25), value: cupSkinGuideStep)
+        .task(id: cupSkinGuideCue) {
+            if cupSkinGuideCue { await presentCupSkinGuide() }
+        }
         .task(id: consentCue) {
             guard consentCue else { return }
             try? await Task.sleep(for: .seconds(0.8))
@@ -1378,6 +1484,7 @@ struct TodayView: View {
                 .accessibilityLabel("추이")
                 .accessibilityIdentifier("open-trends")
             Button { isSettingsPresented = true } label: { cornerCircle(NavGlyphView(glyph: .settings)) }
+                .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { settingsButtonFrame = $0 }
                 .accessibilityLabel("설정")
                 .accessibilityIdentifier("open-settings")
                 .accessibilityValue(lockReasons)
@@ -1835,6 +1942,9 @@ struct TodayView: View {
             pickedSide = item.side
         case .drinkGuide:
             startTutorial()
+        case .cupSkinGuide:
+            cupSkinGuideAfterTrade = false
+            cupSkinGuideReplay = true
         case .closeGuide:
             // 첫 마감 때 본 그대로: 로슈·카인 소개 → 안내 먹이기. 저장하지 않고 "처음 만난 사이" 무대도 없다.
             let todayTotals = todayTotals(now: now)

@@ -121,6 +121,10 @@ class AppModel(application: Application) : AndroidViewModel(application) {
     val hasAnyEntry: StateFlow<Boolean> = database.entries().observeAny()
         .stateIn(viewModelScope, SharingStarted.Eagerly, true)
 
+    /** 한 번이라도 마감했는지(iOS 설정 `settlements.contains(where: \.isClosed)`). 처음 켰을 때는 모르니 안 했다고 본다. */
+    val hasClosedDay: StateFlow<Boolean> = database.settlements().observeAnyClosed()
+        .stateIn(viewModelScope, SharingStarted.Eagerly, false)
+
     private val _prompt = MutableStateFlow<SettlementPlan.Prompt?>(null)
 
     /** 앱을 열면 먼저 물을 어제 일(어제 먹이기 · "안 마셨나요?"). */

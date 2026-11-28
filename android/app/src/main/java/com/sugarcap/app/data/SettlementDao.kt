@@ -20,6 +20,10 @@ interface SettlementDao {
     @Query("SELECT * FROM settlements")
     suspend fun all(): List<DaySettlement>
 
+    /** 한 번이라도 마감한 날이 있는지. 설정 사용설명서 "하루 마감법"을 보일 때 쓴다. */
+    @Query("SELECT EXISTS(SELECT 1 FROM settlements WHERE closedAt IS NOT NULL)")
+    fun observeAnyClosed(): Flow<Boolean>
+
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertIfAbsent(row: DaySettlement)
 

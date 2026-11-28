@@ -97,6 +97,8 @@ fun SettingsScreen(
     onNickname: (CupSide, String) -> Unit,
     onReplayOnboarding: () -> Unit,
     onDrinkGuide: () -> Unit,
+    hasClosedDay: Boolean,
+    onCloseGuide: () -> Unit,
     onBack: () -> Unit,
 ) {
     var namingSide by remember { mutableStateOf<CupSide?>(null) }
@@ -150,6 +152,10 @@ fun SettingsScreen(
                 if (showsManual) {
                     RowDivider()
                     LinkRow("음료 기록법", "", onDrinkGuide)
+                    if (hasClosedDay) {
+                        RowDivider()
+                        LinkRow("하루 마감법", "", onCloseGuide)
+                    }
                 }
             }
             Section {

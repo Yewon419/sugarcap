@@ -40,6 +40,7 @@ import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import com.sugarcap.app.brand.BrandMenuScreen
 import com.sugarcap.app.catalog.CatalogIndex
+import com.sugarcap.app.day.Consumption
 import com.sugarcap.app.day.DayKey
 import com.sugarcap.app.day.DayMath
 import com.sugarcap.app.design.AppColors
@@ -85,8 +86,14 @@ data object SettingsRoute : NavKey
 @Serializable
 data class LimitRoute(val side: String) : NavKey
 
-/** 띄운 먹이기 한 번(요청 + 여는 방식). */
-private data class FeedingPresentation(val request: FeedingRequest, val opening: FeedingOpening)
+/** 띄운 먹이기 한 번(요청 + 여는 방식). [isRehearsal]이면 사용설명서 "하루 마감법"이라 아무것도 저장하지 않는다. */
+private data class FeedingPresentation(val request: FeedingRequest, val opening: FeedingOpening, val isRehearsal: Boolean = false)
+
+/** 저장 없이 먹이기 화면에서 한 잔 더 마신 셈 친 요청(iOS TodayView `rehearse`). */
+private fun FeedingRequest.rehearsed(entry: Entry): FeedingRequest {
+    val drunk = Consumption(sugarG = totals.sugarG, caffeineMg = totals.caffeineMg)
+    return FeedingRequest.of(kind, DayMath.totals(listOf(drunk, entry.consumption), limits), limits)
+}
 
 @Composable
 fun SugarCapApp(model: AppModel = viewModel()) {
@@ -153,6 +160,8 @@ private fun Record(
     var tutorial by remember { mutableStateOf<DrinkTutorialStep?>(null) }
     var tutorialEntry by remember { mutableStateOf<Entry?>(null) }
     val tutorialPending by model.drinkTutorialPending.collectAsStateWithLifecycle()
+    val hasClosedDay by model.hasClosedDay.collectAsStateWithLifecycle()
+    val currentHasClosedDay by rememberUpdatedState(hasClosedDay)
     val shownEntries = tutorialEntry?.let { entries + it } ?: entries
     // 안내 중에는 기록 시트·브랜드 메뉴가 연습 카탈로그를 본다.
     val menuCatalog = if (tutorial != null) DrinkTutorial.catalog else catalog
@@ -255,6 +264,13 @@ private fun Record(
         tutorial = DrinkTutorialStep.SLIDE
     }
 
+    // 첫 마감 때 본 그대로: 로슈·카인 소개 → 안내 먹이기. 저장하지 않고 "처음 만난 사이" 무대도 없다(iOS `closeGuide`).
+    fun startCloseGuide() {
+        popToToday()
+        val request = FeedingRequest.of(FeedingKind.CloseToday, totals, limits)
+        feeding = FeedingPresentation(request, FeedingOpening.COMPANION_INTRO, isRehearsal = true)
+    }
+
     fun addTutorialEntry(entry: Entry) {
         tutorialEntry = entry
         popToToday()
@@ -326,6 +342,8 @@ private fun Record(
                             onNickname = model::saveNickname,
                             onReplayOnboarding = { replaysOnboarding = true },
                             onDrinkGuide = ::startTutorial,
+                            hasClosedDay = currentHasClosedDay,
+                            onCloseGuide = ::startCloseGuide,
                             onBack = { backStack.removeAt(backStack.lastIndex) },
                         )
                     }
@@ -383,8 +401,8 @@ private fun Record(
                 opening = shownFeeding.opening,
                 catalog = catalog,
                 companions = companions,
-                onFeed = model::feed,
-                onAddDrink = model::addDrink,
+                onFeed = if (shownFeeding.isRehearsal) { _ -> emptyList() } else model::feed,
+                onAddDrink = if (shownFeeding.isRehearsal) { entry, request -> request.rehearsed(entry) } else model::addDrink,
                 onIntroSeen = model::markCompanionIntroSeen,
                 onClose = {
                     feeding = null

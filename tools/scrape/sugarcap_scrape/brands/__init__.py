@@ -113,3 +113,40 @@ def global_estimated_likes() -> Likes:
     from sugarcap_scrape.brands import global_basic
 
     return {global_basic.BRAND.id: global_basic.LIKE}
+
+
+def ie_registry() -> dict[str, tuple[Brand, Scraper]]:
+    """Ireland brands, built into `catalog-ie.json` (SPEC §9.9)."""
+    from sugarcap_scrape.brands import ie_insomnia
+
+    modules = (ie_insomnia,)
+    return {module.BRAND.id: (module.BRAND, module.scrape) for module in modules}
+
+
+def ca_registry() -> dict[str, tuple[Brand, Scraper]]:
+    """Canada brands, built into `catalog-ca.json` (SPEC §9.9)."""
+    from sugarcap_scrape.brands import ca_boosterjuice, ca_starbucks
+
+    modules = (ca_starbucks, ca_boosterjuice)
+    return {module.BRAND.id: (module.BRAND, module.scrape) for module in modules}
+
+
+def gb_registry() -> dict[str, tuple[Brand, Scraper]]:
+    """United Kingdom brands, built into `catalog-gb.json` (SPEC §9.9)."""
+    from sugarcap_scrape.brands import gb_caffenero, gb_greggs, gb_pret, gb_timhortons
+
+    modules = (gb_caffenero, gb_pret, gb_greggs, gb_timhortons)
+    return {module.BRAND.id: (module.BRAND, module.scrape) for module in modules}
+
+
+def au_registry() -> dict[str, tuple[Brand, Scraper]]:
+    """Australia brands, built into `catalog-au.json` (SPEC §9.9)."""
+    from sugarcap_scrape.brands import au_starbucks, au_zarraffas
+
+    modules = (au_starbucks, au_zarraffas)
+    return {module.BRAND.id: (module.BRAND, module.scrape) for module in modules}
+
+
+def no_estimated_likes() -> Likes:
+    """Countries whose catalog has no estimated brand (IE, CA, GB, AU)."""
+    return {}

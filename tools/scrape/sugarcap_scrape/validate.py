@@ -66,6 +66,17 @@ MIN_DRINKS_PER_BRAND = {
     # 2026-10-08: menu page 100 (drink, temperature) pairs / 43 drinks.
     "tw-cama": 50,
     "tw-kebuke": 20,
+    # 2026-11-28 first builds: Insomnia 56 drinks; Starbucks CA 172, Booster Juice 45;
+    # Caffè Nero 62, Pret 35, Greggs 15, Tim Hortons UK 45; Starbucks AU 146, Zarraffa's 59.
+    "ie-insomnia": 34,
+    "ca-starbucks": 100,
+    "ca-boosterjuice": 27,
+    "gb-caffenero": 38,
+    "gb-pret": 21,
+    "gb-greggs": 9,
+    "gb-timhortons": 27,
+    "au-starbucks": 88,
+    "au-zarraffas": 35,
 }
 
 

@@ -1,0 +1,4144 @@
+{
+ "schema_version": 3,
+ "built_at": "2026-11-28T14:09:13+00:00",
+ "brands": [
+  {
+   "id": "gb-caffenero",
+   "name": "Caffè Nero",
+   "serving_note": "Per cup size as published, first listed milk (semi-skimmed for most drinks, whole milk for cortado)",
+   "has_size_choice": true
+  },
+  {
+   "id": "gb-pret",
+   "name": "Pret",
+   "serving_note": "One cup as served, semi-skimmed milk unless the recipe says otherwise",
+   "has_size_choice": false
+  },
+  {
+   "id": "gb-greggs",
+   "name": "Greggs",
+   "serving_note": "Per cup size as published, semi-skimmed milk",
+   "has_size_choice": true
+  },
+  {
+   "id": "gb-timhortons",
+   "name": "Tim Hortons",
+   "serving_note": "Per cup size, as published",
+   "has_size_choice": true
+  }
+ ],
+ "drinks": [
+  {
+   "id": "gb-caffenero:americano:hot",
+   "brand_id": "gb-caffenero",
+   "name": "Americano",
+   "name_en": null,
+   "category": "Hot Coffee",
+   "temperature": "hot",
+   "liquid_color": "#4A2C1D",
+   "servings": [
+    {
+     "id": "gb-caffenero:americano:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 0.8,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-caffenero:americano:hot:grande",
+     "size_label": "Grande",
+     "volume_ml": null,
+     "sugar_g": 1.2,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-caffenero:banoffee-matcha:hot",
+   "brand_id": "gb-caffenero",
+   "name": "Banoffee Matcha",
+   "name_en": null,
+   "category": "New Matcha",
+   "temperature": "hot",
+   "liquid_color": "#8DB255",
+   "servings": [
+    {
+     "id": "gb-caffenero:banoffee-matcha:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 28.6,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-caffenero:cappuccino:hot",
+   "brand_id": "gb-caffenero",
+   "name": "Cappuccino",
+   "name_en": null,
+   "category": "Hot Coffee",
+   "temperature": "hot",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "gb-caffenero:cappuccino:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 7.9,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-caffenero:cappuccino:hot:grande",
+     "size_label": "Grande",
+     "volume_ml": null,
+     "sugar_g": 11.4,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-caffenero:caramel-iced-latte:iced",
+   "brand_id": "gb-caffenero",
+   "name": "Caramel Iced Latte",
+   "name_en": null,
+   "category": "Flavoured Iced Latte",
+   "temperature": "iced",
+   "liquid_color": "#B07A3B",
+   "servings": [
+    {
+     "id": "gb-caffenero:caramel-iced-latte:iced:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 19.7,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-caffenero:chai-latte:hot",
+   "brand_id": "gb-caffenero",
+   "name": "Chai Latte",
+   "name_en": null,
+   "category": "Luxury & Chai",
+   "temperature": "hot",
+   "liquid_color": "#C8A27C",
+   "servings": [
+    {
+     "id": "gb-caffenero:chai-latte:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 32.9,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-caffenero:chocolate-milkshake:iced",
+   "brand_id": "gb-caffenero",
+   "name": "Chocolate Milkshake",
+   "name_en": null,
+   "category": "Milkshakes",
+   "temperature": "iced",
+   "liquid_color": "#6B3E26",
+   "servings": [
+    {
+     "id": "gb-caffenero:chocolate-milkshake:iced:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 40.5,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-caffenero:chocolate-milkshake-with-whipped-cream:iced",
+   "brand_id": "gb-caffenero",
+   "name": "Chocolate Milkshake with Whipped Cream",
+   "name_en": null,
+   "category": "Milkshakes",
+   "temperature": "iced",
+   "liquid_color": "#6B3E26",
+   "servings": [
+    {
+     "id": "gb-caffenero:chocolate-milkshake-with-whipped-cream:iced:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 41.7,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-caffenero:cortado:hot",
+   "brand_id": "gb-caffenero",
+   "name": "Cortado",
+   "name_en": null,
+   "category": "Hot Coffee",
+   "temperature": "hot",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "gb-caffenero:cortado:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 4.8,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-caffenero:espresso:hot",
+   "brand_id": "gb-caffenero",
+   "name": "Espresso",
+   "name_en": null,
+   "category": "Hot Coffee",
+   "temperature": "hot",
+   "liquid_color": "#2E1B12",
+   "servings": [
+    {
+     "id": "gb-caffenero:espresso:hot:single",
+     "size_label": "Single",
+     "volume_ml": null,
+     "sugar_g": 0.4,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-caffenero:espresso:hot:double",
+     "size_label": "Double",
+     "volume_ml": null,
+     "sugar_g": 0.8,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-caffenero:espresso-&-caramel-frappe-crème:iced",
+   "brand_id": "gb-caffenero",
+   "name": "Espresso & Caramel Frappe Crème",
+   "name_en": null,
+   "category": "Luxury Frappe",
+   "temperature": "iced",
+   "liquid_color": "#B07A3B",
+   "servings": [
+    {
+     "id": "gb-caffenero:espresso-&-caramel-frappe-crème:iced:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 52.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-caffenero:espresso-&-caramel-luxury-frappe:iced",
+   "brand_id": "gb-caffenero",
+   "name": "Espresso & Caramel Luxury Frappe",
+   "name_en": null,
+   "category": "Luxury Frappe",
+   "temperature": "iced",
+   "liquid_color": "#B07A3B",
+   "servings": [
+    {
+     "id": "gb-caffenero:espresso-&-caramel-luxury-frappe:iced:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 53.2,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-caffenero:espresso-con-panna:hot",
+   "brand_id": "gb-caffenero",
+   "name": "Espresso Con Panna",
+   "name_en": null,
+   "category": "Hot Coffee",
+   "temperature": "hot",
+   "liquid_color": "#2E1B12",
+   "servings": [
+    {
+     "id": "gb-caffenero:espresso-con-panna:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 1.7,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-caffenero:festive-spiced-hot-chocolate:hot",
+   "brand_id": "gb-caffenero",
+   "name": "Festive Spiced Hot Chocolate",
+   "name_en": null,
+   "category": "Festive",
+   "temperature": "hot",
+   "liquid_color": "#6B3E26",
+   "servings": [
+    {
+     "id": "gb-caffenero:festive-spiced-hot-chocolate:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 36.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-caffenero:flat-white:hot",
+   "brand_id": "gb-caffenero",
+   "name": "Flat White",
+   "name_en": null,
+   "category": "Hot Coffee",
+   "temperature": "hot",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "gb-caffenero:flat-white:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 7.2,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-caffenero:frappe-latte:iced",
+   "brand_id": "gb-caffenero",
+   "name": "Frappe Latte",
+   "name_en": null,
+   "category": "Frappe",
+   "temperature": "iced",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "gb-caffenero:frappe-latte:iced:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 22.2,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-caffenero:gingerbread-latte:hot",
+   "brand_id": "gb-caffenero",
+   "name": "Gingerbread Latte",
+   "name_en": null,
+   "category": "Festive",
+   "temperature": "hot",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "gb-caffenero:gingerbread-latte:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 25.9,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-caffenero:honeycomb-iced-matcha-latte:iced",
+   "brand_id": "gb-caffenero",
+   "name": "Honeycomb Iced Matcha Latte",
+   "name_en": null,
+   "category": "New Matcha",
+   "temperature": "iced",
+   "liquid_color": "#8DB255",
+   "servings": [
+    {
+     "id": "gb-caffenero:honeycomb-iced-matcha-latte:iced:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 19.7,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-caffenero:hot-chocolate:hot",
+   "brand_id": "gb-caffenero",
+   "name": "Hot Chocolate",
+   "name_en": null,
+   "category": "Hot Chocolate",
+   "temperature": "hot",
+   "liquid_color": "#6B3E26",
+   "servings": [
+    {
+     "id": "gb-caffenero:hot-chocolate:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 30.2,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-caffenero:hot-chocolate:hot:grande",
+     "size_label": "Grande",
+     "volume_ml": null,
+     "sugar_g": 45.3,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-caffenero:hot-chocolate-with-whipped-cream:hot",
+   "brand_id": "gb-caffenero",
+   "name": "Hot Chocolate with Whipped Cream",
+   "name_en": null,
+   "category": "Hot Chocolate",
+   "temperature": "hot",
+   "liquid_color": "#6B3E26",
+   "servings": [
+    {
+     "id": "gb-caffenero:hot-chocolate-with-whipped-cream:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 31.4,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-caffenero:hot-chocolate-with-whipped-cream:hot:grande",
+     "size_label": "Grande",
+     "volume_ml": null,
+     "sugar_g": 45.9,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-caffenero:iced-americano:iced",
+   "brand_id": "gb-caffenero",
+   "name": "Iced Americano",
+   "name_en": null,
+   "category": "Iced Coffee",
+   "temperature": "iced",
+   "liquid_color": "#4A2C1D",
+   "servings": [
+    {
+     "id": "gb-caffenero:iced-americano:iced:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 0.8,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-caffenero:iced-banoffee-matcha:iced",
+   "brand_id": "gb-caffenero",
+   "name": "Iced Banoffee Matcha",
+   "name_en": null,
+   "category": "New Matcha",
+   "temperature": "iced",
+   "liquid_color": "#8DB255",
+   "servings": [
+    {
+     "id": "gb-caffenero:iced-banoffee-matcha:iced:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 24.4,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-caffenero:iced-blueberry-muffin-matcha:iced",
+   "brand_id": "gb-caffenero",
+   "name": "Iced Blueberry Muffin Matcha",
+   "name_en": null,
+   "category": "New Matcha",
+   "temperature": "iced",
+   "liquid_color": "#8DB255",
+   "servings": [
+    {
+     "id": "gb-caffenero:iced-blueberry-muffin-matcha:iced:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 24.6,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-caffenero:iced-brown-sugar-latte:iced",
+   "brand_id": "gb-caffenero",
+   "name": "Iced Brown Sugar Latte",
+   "name_en": null,
+   "category": "Flavoured Iced Latte",
+   "temperature": "iced",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "gb-caffenero:iced-brown-sugar-latte:iced:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 18.6,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-caffenero:iced-cappuccino:iced",
+   "brand_id": "gb-caffenero",
+   "name": "Iced Cappuccino",
+   "name_en": null,
+   "category": "Iced Coffee",
+   "temperature": "iced",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "gb-caffenero:iced-cappuccino:iced:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 9.5,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-caffenero:iced-flat-white:iced",
+   "brand_id": "gb-caffenero",
+   "name": "Iced Flat White",
+   "name_en": null,
+   "category": "Iced Coffee",
+   "temperature": "iced",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "gb-caffenero:iced-flat-white:iced:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 7.8,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-caffenero:iced-honey-foamed-americano:iced",
+   "brand_id": "gb-caffenero",
+   "name": "Iced Honey Foamed Americano",
+   "name_en": null,
+   "category": "Iced Coffee",
+   "temperature": "iced",
+   "liquid_color": "#4A2C1D",
+   "servings": [
+    {
+     "id": "gb-caffenero:iced-honey-foamed-americano:iced:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 13.3,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-caffenero:iced-latte:iced",
+   "brand_id": "gb-caffenero",
+   "name": "Iced Latte",
+   "name_en": null,
+   "category": "Iced Coffee",
+   "temperature": "iced",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "gb-caffenero:iced-latte:iced:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 8.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-caffenero:iced-pistachio-matcha-latte:iced",
+   "brand_id": "gb-caffenero",
+   "name": "Iced Pistachio Matcha Latte",
+   "name_en": null,
+   "category": "New Matcha",
+   "temperature": "iced",
+   "liquid_color": "#8DB255",
+   "servings": [
+    {
+     "id": "gb-caffenero:iced-pistachio-matcha-latte:iced:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 18.2,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-caffenero:iced-vanilla-protein-latte:iced",
+   "brand_id": "gb-caffenero",
+   "name": "Iced Vanilla Protein Latte",
+   "name_en": null,
+   "category": "Flavoured Iced Latte",
+   "temperature": "iced",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "gb-caffenero:iced-vanilla-protein-latte:iced:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 9.8,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-caffenero:iced-vanilla-protein-matcha-latte:iced",
+   "brand_id": "gb-caffenero",
+   "name": "Iced Vanilla Protein Matcha Latte",
+   "name_en": null,
+   "category": "New Matcha",
+   "temperature": "iced",
+   "liquid_color": "#8DB255",
+   "servings": [
+    {
+     "id": "gb-caffenero:iced-vanilla-protein-matcha-latte:iced:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 9.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-caffenero:kids-hot-chocolate:hot",
+   "brand_id": "gb-caffenero",
+   "name": "Kids Hot Chocolate",
+   "name_en": null,
+   "category": "Hot Chocolate",
+   "temperature": "hot",
+   "liquid_color": "#6B3E26",
+   "servings": [
+    {
+     "id": "gb-caffenero:kids-hot-chocolate:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 23.2,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-caffenero:latte:hot",
+   "brand_id": "gb-caffenero",
+   "name": "Latte",
+   "name_en": null,
+   "category": "Hot Coffee",
+   "temperature": "hot",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "gb-caffenero:latte:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 11.4,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-caffenero:latte:hot:grande",
+     "size_label": "Grande",
+     "volume_ml": null,
+     "sugar_g": 16.7,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-caffenero:luxury-caramelatte:hot",
+   "brand_id": "gb-caffenero",
+   "name": "Luxury Caramelatte",
+   "name_en": null,
+   "category": "Luxury & Chai",
+   "temperature": "hot",
+   "liquid_color": "#B07A3B",
+   "servings": [
+    {
+     "id": "gb-caffenero:luxury-caramelatte:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 31.4,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-caffenero:luxury-caramelatte-with-whipped-cream:hot",
+   "brand_id": "gb-caffenero",
+   "name": "Luxury Caramelatte with Whipped Cream",
+   "name_en": null,
+   "category": "Luxury & Chai",
+   "temperature": "hot",
+   "liquid_color": "#B07A3B",
+   "servings": [
+    {
+     "id": "gb-caffenero:luxury-caramelatte-with-whipped-cream:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 32.6,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-caffenero:luxury-hot-chocolate:hot",
+   "brand_id": "gb-caffenero",
+   "name": "Luxury Hot Chocolate",
+   "name_en": null,
+   "category": "Luxury & Chai",
+   "temperature": "hot",
+   "liquid_color": "#6B3E26",
+   "servings": [
+    {
+     "id": "gb-caffenero:luxury-hot-chocolate:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 30.2,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-caffenero:luxury-mocha:hot",
+   "brand_id": "gb-caffenero",
+   "name": "Luxury Mocha",
+   "name_en": null,
+   "category": "Luxury & Chai",
+   "temperature": "hot",
+   "liquid_color": "#6B3E26",
+   "servings": [
+    {
+     "id": "gb-caffenero:luxury-mocha:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 22.6,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-caffenero:macchiato:hot",
+   "brand_id": "gb-caffenero",
+   "name": "Macchiato",
+   "name_en": null,
+   "category": "Hot Coffee",
+   "temperature": "hot",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "gb-caffenero:macchiato:hot:single",
+     "size_label": "Single",
+     "volume_ml": null,
+     "sugar_g": 0.8,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-caffenero:macchiato:hot:double",
+     "size_label": "Double",
+     "volume_ml": null,
+     "sugar_g": 1.2,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-caffenero:mango-&-passionfruit:iced",
+   "brand_id": "gb-caffenero",
+   "name": "Mango & Passionfruit",
+   "name_en": null,
+   "category": "Boosters & Over Ice",
+   "temperature": "iced",
+   "liquid_color": "#F2A541",
+   "servings": [
+    {
+     "id": "gb-caffenero:mango-&-passionfruit:iced:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 32.1,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-caffenero:matcha-latte:hot",
+   "brand_id": "gb-caffenero",
+   "name": "Matcha Latte",
+   "name_en": null,
+   "category": "New Matcha",
+   "temperature": "hot",
+   "liquid_color": "#8DB255",
+   "servings": [
+    {
+     "id": "gb-caffenero:matcha-latte:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 10.2,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-caffenero:matcha-latte:hot:grande",
+     "size_label": "Grande",
+     "volume_ml": null,
+     "sugar_g": 15.9,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-caffenero:mocha:hot",
+   "brand_id": "gb-caffenero",
+   "name": "Mocha",
+   "name_en": null,
+   "category": "Hot Coffee",
+   "temperature": "hot",
+   "liquid_color": "#6B3E26",
+   "servings": [
+    {
+     "id": "gb-caffenero:mocha:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 19.6,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-caffenero:mocha:hot:grande",
+     "size_label": "Grande",
+     "volume_ml": null,
+     "sugar_g": 24.7,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-caffenero:mocha-frappe:iced",
+   "brand_id": "gb-caffenero",
+   "name": "Mocha Frappe",
+   "name_en": null,
+   "category": "Frappe",
+   "temperature": "iced",
+   "liquid_color": "#6B3E26",
+   "servings": [
+    {
+     "id": "gb-caffenero:mocha-frappe:iced:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 26.5,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-caffenero:mocha-with-whipped-cream:hot",
+   "brand_id": "gb-caffenero",
+   "name": "Mocha with Whipped Cream",
+   "name_en": null,
+   "category": "Hot Coffee",
+   "temperature": "hot",
+   "liquid_color": "#6B3E26",
+   "servings": [
+    {
+     "id": "gb-caffenero:mocha-with-whipped-cream:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 20.8,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-caffenero:mocha-with-whipped-cream:hot:grande",
+     "size_label": "Grande",
+     "volume_ml": null,
+     "sugar_g": 25.8,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-caffenero:pistachio-iced-latte:iced",
+   "brand_id": "gb-caffenero",
+   "name": "Pistachio Iced Latte",
+   "name_en": null,
+   "category": "Flavoured Iced Latte",
+   "temperature": "iced",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "gb-caffenero:pistachio-iced-latte:iced:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 21.4,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-caffenero:pistachio-latte:hot",
+   "brand_id": "gb-caffenero",
+   "name": "Pistachio Latte",
+   "name_en": null,
+   "category": "Hot Coffee",
+   "temperature": "hot",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "gb-caffenero:pistachio-latte:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 21.4,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-caffenero:pistachio-latte:hot:grande",
+     "size_label": "Grande",
+     "volume_ml": null,
+     "sugar_g": 31.6,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-caffenero:praline-flat-white:hot",
+   "brand_id": "gb-caffenero",
+   "name": "Praline Flat White",
+   "name_en": null,
+   "category": "Festive",
+   "temperature": "hot",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "gb-caffenero:praline-flat-white:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 17.8,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-caffenero:ristretto-espresso:hot",
+   "brand_id": "gb-caffenero",
+   "name": "Ristretto Espresso",
+   "name_en": null,
+   "category": "Hot Coffee",
+   "temperature": "hot",
+   "liquid_color": "#2E1B12",
+   "servings": [
+    {
+     "id": "gb-caffenero:ristretto-espresso:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 0.3,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-caffenero:salted-caramel-and-orange-hot-chocolate:hot",
+   "brand_id": "gb-caffenero",
+   "name": "Salted Caramel and Orange Hot Chocolate",
+   "name_en": null,
+   "category": "Festive",
+   "temperature": "hot",
+   "liquid_color": "#F5871F",
+   "servings": [
+    {
+     "id": "gb-caffenero:salted-caramel-and-orange-hot-chocolate:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 40.1,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-caffenero:sicilian-lemon:iced",
+   "brand_id": "gb-caffenero",
+   "name": "Sicilian Lemon",
+   "name_en": null,
+   "category": "Boosters & Over Ice",
+   "temperature": "iced",
+   "liquid_color": "#F3D34A",
+   "servings": [
+    {
+     "id": "gb-caffenero:sicilian-lemon:iced:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 22.8,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-caffenero:strawberry-&-vanilla-iced-matcha:iced",
+   "brand_id": "gb-caffenero",
+   "name": "Strawberry & Vanilla Iced Matcha",
+   "name_en": null,
+   "category": "New Matcha",
+   "temperature": "iced",
+   "liquid_color": "#E8587A",
+   "servings": [
+    {
+     "id": "gb-caffenero:strawberry-&-vanilla-iced-matcha:iced:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 21.7,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-caffenero:strawberry-&-white-chocolate-luxury-frappe:iced",
+   "brand_id": "gb-caffenero",
+   "name": "Strawberry & White Chocolate Luxury Frappe",
+   "name_en": null,
+   "category": "Luxury Frappe",
+   "temperature": "iced",
+   "liquid_color": "#E8587A",
+   "servings": [
+    {
+     "id": "gb-caffenero:strawberry-&-white-chocolate-luxury-frappe:iced:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 60.1,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-caffenero:strawberry-&-white-chocolate-luxury-frappe-with-whipped-cream:iced",
+   "brand_id": "gb-caffenero",
+   "name": "Strawberry & White Chocolate Luxury Frappe with Whipped Cream",
+   "name_en": null,
+   "category": "Luxury Frappe",
+   "temperature": "iced",
+   "liquid_color": "#E8587A",
+   "servings": [
+    {
+     "id": "gb-caffenero:strawberry-&-white-chocolate-luxury-frappe-with-whipped-cream:iced:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 53.2,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-caffenero:strawberry-lemonade-spritz:iced",
+   "brand_id": "gb-caffenero",
+   "name": "Strawberry Lemonade Spritz",
+   "name_en": null,
+   "category": "Boosters & Over Ice",
+   "temperature": "iced",
+   "liquid_color": "#E8587A",
+   "servings": [
+    {
+     "id": "gb-caffenero:strawberry-lemonade-spritz:iced:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 16.2,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-caffenero:strawberry-milkshake:iced",
+   "brand_id": "gb-caffenero",
+   "name": "Strawberry Milkshake",
+   "name_en": null,
+   "category": "Milkshakes",
+   "temperature": "iced",
+   "liquid_color": "#E8587A",
+   "servings": [
+    {
+     "id": "gb-caffenero:strawberry-milkshake:iced:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 38.2,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-caffenero:strawberry-milkshake-with-whipped-cream:iced",
+   "brand_id": "gb-caffenero",
+   "name": "Strawberry Milkshake with Whipped Cream",
+   "name_en": null,
+   "category": "Milkshakes",
+   "temperature": "iced",
+   "liquid_color": "#E8587A",
+   "servings": [
+    {
+     "id": "gb-caffenero:strawberry-milkshake-with-whipped-cream:iced:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 39.3,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-caffenero:tiramisu-iced-latte:iced",
+   "brand_id": "gb-caffenero",
+   "name": "Tiramisu Iced Latte",
+   "name_en": null,
+   "category": "Flavoured Iced Latte",
+   "temperature": "iced",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "gb-caffenero:tiramisu-iced-latte:iced:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 22.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-caffenero:tiramisu-latte:hot",
+   "brand_id": "gb-caffenero",
+   "name": "Tiramisu Latte",
+   "name_en": null,
+   "category": "Festive",
+   "temperature": "hot",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "gb-caffenero:tiramisu-latte:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 31.8,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-caffenero:vanilla-iced-latte:iced",
+   "brand_id": "gb-caffenero",
+   "name": "Vanilla Iced Latte",
+   "name_en": null,
+   "category": "Flavoured Iced Latte",
+   "temperature": "iced",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "gb-caffenero:vanilla-iced-latte:iced:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 19.9,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-caffenero:vanilla-iced-matcha:iced",
+   "brand_id": "gb-caffenero",
+   "name": "Vanilla Iced Matcha",
+   "name_en": null,
+   "category": "New Matcha",
+   "temperature": "iced",
+   "liquid_color": "#8DB255",
+   "servings": [
+    {
+     "id": "gb-caffenero:vanilla-iced-matcha:iced:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 13.1,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-caffenero:vanilla-milkshake:iced",
+   "brand_id": "gb-caffenero",
+   "name": "Vanilla Milkshake",
+   "name_en": null,
+   "category": "Milkshakes",
+   "temperature": "iced",
+   "liquid_color": "#F1E6CF",
+   "servings": [
+    {
+     "id": "gb-caffenero:vanilla-milkshake:iced:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 34.9,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-caffenero:vanilla-milkshake-with-whipped-cream:iced",
+   "brand_id": "gb-caffenero",
+   "name": "Vanilla Milkshake with Whipped Cream",
+   "name_en": null,
+   "category": "Milkshakes",
+   "temperature": "iced",
+   "liquid_color": "#F1E6CF",
+   "servings": [
+    {
+     "id": "gb-caffenero:vanilla-milkshake-with-whipped-cream:iced:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 36.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-caffenero:white-chocolate-mocha:hot",
+   "brand_id": "gb-caffenero",
+   "name": "White Chocolate Mocha",
+   "name_en": null,
+   "category": "Luxury & Chai",
+   "temperature": "hot",
+   "liquid_color": "#6B3E26",
+   "servings": [
+    {
+     "id": "gb-caffenero:white-chocolate-mocha:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 35.9,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-caffenero:white-chocolate-mocha-with-whipped-cream:hot",
+   "brand_id": "gb-caffenero",
+   "name": "White Chocolate Mocha with Whipped Cream",
+   "name_en": null,
+   "category": "Luxury & Chai",
+   "temperature": "hot",
+   "liquid_color": "#6B3E26",
+   "servings": [
+    {
+     "id": "gb-caffenero:white-chocolate-mocha-with-whipped-cream:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 37.1,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-greggs:americano:hot",
+   "brand_id": "gb-greggs",
+   "name": "Americano",
+   "name_en": null,
+   "category": "Drinks & Snacks",
+   "temperature": "hot",
+   "liquid_color": "#4A2C1D",
+   "servings": [
+    {
+     "id": "gb-greggs:americano:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": 285,
+     "sugar_g": 0.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-greggs:americano:hot:large",
+     "size_label": "Large",
+     "volume_ml": 382,
+     "sugar_g": 0.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-greggs:candy-cane-mint-hot-chocolate:hot",
+   "brand_id": "gb-greggs",
+   "name": "Candy Cane Mint Hot Chocolate",
+   "name_en": null,
+   "category": "Drinks & Snacks",
+   "temperature": "hot",
+   "liquid_color": "#9ED9C3",
+   "servings": [
+    {
+     "id": "gb-greggs:candy-cane-mint-hot-chocolate:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 32.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-greggs:candy-cane-mint-hot-chocolate:hot:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 44.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-greggs:cappuccino:hot",
+   "brand_id": "gb-greggs",
+   "name": "Cappuccino",
+   "name_en": null,
+   "category": "Drinks & Snacks",
+   "temperature": "hot",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "gb-greggs:cappuccino:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": 275,
+     "sugar_g": 8.6,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-greggs:cappuccino:hot:large",
+     "size_label": "Large",
+     "volume_ml": 327,
+     "sugar_g": 11.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-greggs:espresso:hot",
+   "brand_id": "gb-greggs",
+   "name": "Espresso",
+   "name_en": null,
+   "category": "Drinks & Snacks",
+   "temperature": "hot",
+   "liquid_color": "#2E1B12",
+   "servings": [
+    {
+     "id": "gb-greggs:espresso:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-greggs:flat-white:hot",
+   "brand_id": "gb-greggs",
+   "name": "Flat White",
+   "name_en": null,
+   "category": "Drinks & Snacks",
+   "temperature": "hot",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "gb-greggs:flat-white:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": 222,
+     "sugar_g": 6.1,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-greggs:green-tea:hot",
+   "brand_id": "gb-greggs",
+   "name": "Green Tea",
+   "name_en": null,
+   "category": "Drinks & Snacks",
+   "temperature": "hot",
+   "liquid_color": "#8DB255",
+   "servings": [
+    {
+     "id": "gb-greggs:green-tea:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": 330,
+     "sugar_g": 0.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-greggs:hazelnut-crunch-latte:hot",
+   "brand_id": "gb-greggs",
+   "name": "Hazelnut Crunch Latte",
+   "name_en": null,
+   "category": "Drinks & Snacks",
+   "temperature": "hot",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "gb-greggs:hazelnut-crunch-latte:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 15.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-greggs:hazelnut-crunch-latte:hot:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 15.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-greggs:hot-chocolate:hot",
+   "brand_id": "gb-greggs",
+   "name": "Hot Chocolate",
+   "name_en": null,
+   "category": "Drinks & Snacks",
+   "temperature": "hot",
+   "liquid_color": "#6B3E26",
+   "servings": [
+    {
+     "id": "gb-greggs:hot-chocolate:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 30.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-greggs:hot-chocolate:hot:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 42.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-greggs:latte:hot",
+   "brand_id": "gb-greggs",
+   "name": "Latte",
+   "name_en": null,
+   "category": "Drinks & Snacks",
+   "temperature": "hot",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "gb-greggs:latte:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 11.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-greggs:latte:hot:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 11.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-greggs:mocha:hot",
+   "brand_id": "gb-greggs",
+   "name": "Mocha",
+   "name_en": null,
+   "category": "Drinks & Snacks",
+   "temperature": "hot",
+   "liquid_color": "#6B3E26",
+   "servings": [
+    {
+     "id": "gb-greggs:mocha:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 30.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-greggs:mocha:hot:large",
+     "size_label": "Large",
+     "volume_ml": 390,
+     "sugar_g": 34.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-greggs:peppermint-tea:hot",
+   "brand_id": "gb-greggs",
+   "name": "Peppermint Tea",
+   "name_en": null,
+   "category": "Drinks & Snacks",
+   "temperature": "hot",
+   "liquid_color": "#9ED9C3",
+   "servings": [
+    {
+     "id": "gb-greggs:peppermint-tea:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-greggs:salted-caramel-latte:hot",
+   "brand_id": "gb-greggs",
+   "name": "Salted Caramel Latte",
+   "name_en": null,
+   "category": "Drinks & Snacks",
+   "temperature": "hot",
+   "liquid_color": "#B07A3B",
+   "servings": [
+    {
+     "id": "gb-greggs:salted-caramel-latte:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 27.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-greggs:salted-caramel-latte:hot:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 27.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-greggs:tea:hot",
+   "brand_id": "gb-greggs",
+   "name": "Tea",
+   "name_en": null,
+   "category": "Drinks & Snacks",
+   "temperature": "hot",
+   "liquid_color": "#B5651D",
+   "servings": [
+    {
+     "id": "gb-greggs:tea:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": 316,
+     "sugar_g": 0.9,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-greggs:tea:hot:large",
+     "size_label": "Large",
+     "volume_ml": 404,
+     "sugar_g": 1.2,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-greggs:vanilla-latte:hot",
+   "brand_id": "gb-greggs",
+   "name": "Vanilla Latte",
+   "name_en": null,
+   "category": "Drinks & Snacks",
+   "temperature": "hot",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "gb-greggs:vanilla-latte:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 24.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-greggs:vanilla-latte:hot:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 24.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-greggs:white-coffee:hot",
+   "brand_id": "gb-greggs",
+   "name": "White Coffee",
+   "name_en": null,
+   "category": "Drinks & Snacks",
+   "temperature": "hot",
+   "liquid_color": "#4A2C1D",
+   "servings": [
+    {
+     "id": "gb-greggs:white-coffee:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": 285,
+     "sugar_g": 2.9,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-greggs:white-coffee:hot:large",
+     "size_label": "Large",
+     "volume_ml": 377,
+     "sugar_g": 3.5,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-pret:americano:hot",
+   "brand_id": "gb-pret",
+   "name": "Americano",
+   "name_en": null,
+   "category": "Coffee",
+   "temperature": "hot",
+   "liquid_color": "#4A2C1D",
+   "servings": [
+    {
+     "id": "gb-pret:americano:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-pret:babyccino:hot",
+   "brand_id": "gb-pret",
+   "name": "Babyccino",
+   "name_en": null,
+   "category": "Tea and other hot drinks",
+   "temperature": "hot",
+   "liquid_color": "#B5651D",
+   "servings": [
+    {
+     "id": "gb-pret:babyccino:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 2.1,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-pret:berries-&-banana-smoothie:iced",
+   "brand_id": "gb-pret",
+   "name": "Berries & Banana Smoothie",
+   "name_en": null,
+   "category": "Juices and smoothies",
+   "temperature": "iced",
+   "liquid_color": "#F6E08A",
+   "servings": [
+    {
+     "id": "gb-pret:berries-&-banana-smoothie:iced:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 43.8,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-pret:breakfast-tea:hot",
+   "brand_id": "gb-pret",
+   "name": "Breakfast Tea",
+   "name_en": null,
+   "category": "Tea and other hot drinks",
+   "temperature": "hot",
+   "liquid_color": "#B5651D",
+   "servings": [
+    {
+     "id": "gb-pret:breakfast-tea:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 1.6,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-pret:cappuccino:hot",
+   "brand_id": "gb-pret",
+   "name": "Cappuccino",
+   "name_en": null,
+   "category": "Coffee",
+   "temperature": "hot",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "gb-pret:cappuccino:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 11.5,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-pret:caramel-frappé:iced",
+   "brand_id": "gb-pret",
+   "name": "Caramel Frappé",
+   "name_en": null,
+   "category": "Iced coffee",
+   "temperature": "iced",
+   "liquid_color": "#B07A3B",
+   "servings": [
+    {
+     "id": "gb-pret:caramel-frappé:iced:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 33.6,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-pret:chai-latte:hot",
+   "brand_id": "gb-pret",
+   "name": "Chai Latte",
+   "name_en": null,
+   "category": "Tea and other hot drinks",
+   "temperature": "hot",
+   "liquid_color": "#C8A27C",
+   "servings": [
+    {
+     "id": "gb-pret:chai-latte:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 27.2,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-pret:chocolate-orange-latte:hot",
+   "brand_id": "gb-pret",
+   "name": "Chocolate Orange Latte",
+   "name_en": null,
+   "category": "Coffee",
+   "temperature": "hot",
+   "liquid_color": "#F5871F",
+   "servings": [
+    {
+     "id": "gb-pret:chocolate-orange-latte:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 41.7,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-pret:classic-frappe:iced",
+   "brand_id": "gb-pret",
+   "name": "Classic Frappe",
+   "name_en": null,
+   "category": "Iced coffee",
+   "temperature": "iced",
+   "liquid_color": "#4A2C1D",
+   "servings": [
+    {
+     "id": "gb-pret:classic-frappe:iced:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 17.3,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-pret:earl-grey-tea:hot",
+   "brand_id": "gb-pret",
+   "name": "Earl Grey Tea",
+   "name_en": null,
+   "category": "Tea and other hot drinks",
+   "temperature": "hot",
+   "liquid_color": "#B5651D",
+   "servings": [
+    {
+     "id": "gb-pret:earl-grey-tea:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 1.5,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-pret:espresso:hot",
+   "brand_id": "gb-pret",
+   "name": "Espresso",
+   "name_en": null,
+   "category": "Coffee",
+   "temperature": "hot",
+   "liquid_color": "#2E1B12",
+   "servings": [
+    {
+     "id": "gb-pret:espresso:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-pret:filter-coffee:hot",
+   "brand_id": "gb-pret",
+   "name": "Filter Coffee",
+   "name_en": null,
+   "category": "Coffee",
+   "temperature": "hot",
+   "liquid_color": "#4A2C1D",
+   "servings": [
+    {
+     "id": "gb-pret:filter-coffee:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-pret:flat-white:hot",
+   "brand_id": "gb-pret",
+   "name": "Flat White",
+   "name_en": null,
+   "category": "Coffee",
+   "temperature": "hot",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "gb-pret:flat-white:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 10.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-pret:frozen-hot-chocolate:iced",
+   "brand_id": "gb-pret",
+   "name": "Frozen Hot Chocolate",
+   "name_en": null,
+   "category": "Iced coffee",
+   "temperature": "iced",
+   "liquid_color": "#6B3E26",
+   "servings": [
+    {
+     "id": "gb-pret:frozen-hot-chocolate:iced:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 44.1,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-pret:gingerbread-latte:hot",
+   "brand_id": "gb-pret",
+   "name": "Gingerbread Latte",
+   "name_en": null,
+   "category": "Coffee",
+   "temperature": "hot",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "gb-pret:gingerbread-latte:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 25.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-pret:hazelnut-frappé:iced",
+   "brand_id": "gb-pret",
+   "name": "Hazelnut Frappé",
+   "name_en": null,
+   "category": "Iced coffee",
+   "temperature": "iced",
+   "liquid_color": "#4A2C1D",
+   "servings": [
+    {
+     "id": "gb-pret:hazelnut-frappé:iced:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 33.4,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-pret:hot-chocolate:hot",
+   "brand_id": "gb-pret",
+   "name": "Hot Chocolate",
+   "name_en": null,
+   "category": "Tea and other hot drinks",
+   "temperature": "hot",
+   "liquid_color": "#6B3E26",
+   "servings": [
+    {
+     "id": "gb-pret:hot-chocolate:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 34.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-pret:iced-black-americano:iced",
+   "brand_id": "gb-pret",
+   "name": "Iced Black Americano",
+   "name_en": null,
+   "category": "Iced coffee",
+   "temperature": "iced",
+   "liquid_color": "#4A2C1D",
+   "servings": [
+    {
+     "id": "gb-pret:iced-black-americano:iced:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-pret:iced-chai-latte:iced",
+   "brand_id": "gb-pret",
+   "name": "Iced Chai Latte",
+   "name_en": null,
+   "category": "Iced favourites",
+   "temperature": "iced",
+   "liquid_color": "#C8A27C",
+   "servings": [
+    {
+     "id": "gb-pret:iced-chai-latte:iced:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 23.2,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-pret:iced-hot-chocolate:iced",
+   "brand_id": "gb-pret",
+   "name": "Iced Hot Chocolate",
+   "name_en": null,
+   "category": "Iced favourites",
+   "temperature": "iced",
+   "liquid_color": "#6B3E26",
+   "servings": [
+    {
+     "id": "gb-pret:iced-hot-chocolate:iced:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 29.1,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-pret:iced-latte:iced",
+   "brand_id": "gb-pret",
+   "name": "Iced Latte",
+   "name_en": null,
+   "category": "Iced coffee",
+   "temperature": "iced",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "gb-pret:iced-latte:iced:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 10.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-pret:iced-matcha-latte:iced",
+   "brand_id": "gb-pret",
+   "name": "Iced Matcha Latte",
+   "name_en": null,
+   "category": "Iced favourites",
+   "temperature": "iced",
+   "liquid_color": "#8DB255",
+   "servings": [
+    {
+     "id": "gb-pret:iced-matcha-latte:iced:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 8.4,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-pret:iced-mocha:iced",
+   "brand_id": "gb-pret",
+   "name": "Iced Mocha",
+   "name_en": null,
+   "category": "Iced coffee",
+   "temperature": "iced",
+   "liquid_color": "#6B3E26",
+   "servings": [
+    {
+     "id": "gb-pret:iced-mocha:iced:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 20.6,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-pret:latte:hot",
+   "brand_id": "gb-pret",
+   "name": "Latte",
+   "name_en": null,
+   "category": "Coffee",
+   "temperature": "hot",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "gb-pret:latte:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 14.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-pret:macchiato:hot",
+   "brand_id": "gb-pret",
+   "name": "Macchiato",
+   "name_en": null,
+   "category": "Coffee",
+   "temperature": "hot",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "gb-pret:macchiato:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 0.6,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-pret:mango-&-peach-smoothie:iced",
+   "brand_id": "gb-pret",
+   "name": "Mango & Peach Smoothie",
+   "name_en": null,
+   "category": "Juices and smoothies",
+   "temperature": "iced",
+   "liquid_color": "#F7A57A",
+   "servings": [
+    {
+     "id": "gb-pret:mango-&-peach-smoothie:iced:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 42.4,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-pret:mango-smoothie:iced",
+   "brand_id": "gb-pret",
+   "name": "Mango Smoothie",
+   "name_en": null,
+   "category": "Juices and smoothies",
+   "temperature": "iced",
+   "liquid_color": "#F2A541",
+   "servings": [
+    {
+     "id": "gb-pret:mango-smoothie:iced:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 29.7,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-pret:matcha-latte:hot",
+   "brand_id": "gb-pret",
+   "name": "Matcha Latte",
+   "name_en": null,
+   "category": "Tea and other hot drinks",
+   "temperature": "hot",
+   "liquid_color": "#8DB255",
+   "servings": [
+    {
+     "id": "gb-pret:matcha-latte:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 11.8,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-pret:mocha:hot",
+   "brand_id": "gb-pret",
+   "name": "Mocha",
+   "name_en": null,
+   "category": "Coffee",
+   "temperature": "hot",
+   "liquid_color": "#6B3E26",
+   "servings": [
+    {
+     "id": "gb-pret:mocha:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 24.2,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-pret:mocha-frappé:iced",
+   "brand_id": "gb-pret",
+   "name": "Mocha Frappé",
+   "name_en": null,
+   "category": "Iced coffee",
+   "temperature": "iced",
+   "liquid_color": "#6B3E26",
+   "servings": [
+    {
+     "id": "gb-pret:mocha-frappé:iced:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 32.9,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-pret:orange-hot-chocolate:hot",
+   "brand_id": "gb-pret",
+   "name": "Orange Hot Chocolate",
+   "name_en": null,
+   "category": "Tea and other hot drinks",
+   "temperature": "hot",
+   "liquid_color": "#F5871F",
+   "servings": [
+    {
+     "id": "gb-pret:orange-hot-chocolate:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 42.3,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-pret:peppermint-tea:hot",
+   "brand_id": "gb-pret",
+   "name": "Peppermint Tea",
+   "name_en": null,
+   "category": "Tea and other hot drinks",
+   "temperature": "hot",
+   "liquid_color": "#9ED9C3",
+   "servings": [
+    {
+     "id": "gb-pret:peppermint-tea:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-pret:tropical-green-tea:hot",
+   "brand_id": "gb-pret",
+   "name": "Tropical Green Tea",
+   "name_en": null,
+   "category": "Tea and other hot drinks",
+   "temperature": "hot",
+   "liquid_color": "#F7B32B",
+   "servings": [
+    {
+     "id": "gb-pret:tropical-green-tea:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-pret:vanilla-frappé:iced",
+   "brand_id": "gb-pret",
+   "name": "Vanilla Frappé",
+   "name_en": null,
+   "category": "Iced coffee",
+   "temperature": "iced",
+   "liquid_color": "#F1E6CF",
+   "servings": [
+    {
+     "id": "gb-pret:vanilla-frappé:iced:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 34.3,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-pret:vanilla-matcha-frappe:iced",
+   "brand_id": "gb-pret",
+   "name": "Vanilla Matcha Frappe",
+   "name_en": null,
+   "category": "Iced coffee",
+   "temperature": "iced",
+   "liquid_color": "#8DB255",
+   "servings": [
+    {
+     "id": "gb-pret:vanilla-matcha-frappe:iced:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 34.2,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-timhortons:americano:hot",
+   "brand_id": "gb-timhortons",
+   "name": "Americano",
+   "name_en": null,
+   "category": "Hot Beverage",
+   "temperature": "hot",
+   "liquid_color": "#4A2C1D",
+   "servings": [
+    {
+     "id": "gb-timhortons:americano:hot:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:americano:hot:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:americano:hot:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-timhortons:breakfast-tea:hot",
+   "brand_id": "gb-timhortons",
+   "name": "Breakfast Tea",
+   "name_en": null,
+   "category": "Hot Beverage",
+   "temperature": "hot",
+   "liquid_color": "#B5651D",
+   "servings": [
+    {
+     "id": "gb-timhortons:breakfast-tea:hot:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 2.4,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:breakfast-tea:hot:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 3.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:breakfast-tea:hot:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 3.7,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-timhortons:cappuccino:hot",
+   "brand_id": "gb-timhortons",
+   "name": "Cappuccino",
+   "name_en": null,
+   "category": "Hot Beverage",
+   "temperature": "hot",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "gb-timhortons:cappuccino:hot:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 9.1,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:cappuccino:hot:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 11.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:cappuccino:hot:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 14.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-timhortons:caramel-cream-frappé:iced",
+   "brand_id": "gb-timhortons",
+   "name": "Caramel Cream Frappé",
+   "name_en": null,
+   "category": "Cold Beverage",
+   "temperature": "iced",
+   "liquid_color": "#B07A3B",
+   "servings": [
+    {
+     "id": "gb-timhortons:caramel-cream-frappé:iced:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 34.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:caramel-cream-frappé:iced:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 50.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:caramel-cream-frappé:iced:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 66.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-timhortons:caramel-iced-capp®:iced",
+   "brand_id": "gb-timhortons",
+   "name": "Caramel Iced Capp®",
+   "name_en": null,
+   "category": "Cold Beverage",
+   "temperature": "iced",
+   "liquid_color": "#B07A3B",
+   "servings": [
+    {
+     "id": "gb-timhortons:caramel-iced-capp®:iced:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 34.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:caramel-iced-capp®:iced:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 52.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:caramel-iced-capp®:iced:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 70.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-timhortons:caramel-macchiato:hot",
+   "brand_id": "gb-timhortons",
+   "name": "Caramel Macchiato",
+   "name_en": null,
+   "category": "Hot Beverage",
+   "temperature": "hot",
+   "liquid_color": "#B07A3B",
+   "servings": [
+    {
+     "id": "gb-timhortons:caramel-macchiato:hot:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 16.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:caramel-macchiato:hot:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 19.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:caramel-macchiato:hot:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 23.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-timhortons:cherry-crush-cooler:iced",
+   "brand_id": "gb-timhortons",
+   "name": "Cherry Crush Cooler",
+   "name_en": null,
+   "category": "Cold Beverage",
+   "temperature": "iced",
+   "liquid_color": "#C0283E",
+   "servings": [
+    {
+     "id": "gb-timhortons:cherry-crush-cooler:iced:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 29.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:cherry-crush-cooler:iced:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 41.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:cherry-crush-cooler:iced:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 54.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-timhortons:chocolate-cream-frappé:iced",
+   "brand_id": "gb-timhortons",
+   "name": "Chocolate Cream Frappé",
+   "name_en": null,
+   "category": "Cold Beverage",
+   "temperature": "iced",
+   "liquid_color": "#6B3E26",
+   "servings": [
+    {
+     "id": "gb-timhortons:chocolate-cream-frappé:iced:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 36.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:chocolate-cream-frappé:iced:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 50.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:chocolate-cream-frappé:iced:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 64.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-timhortons:coconut-iced-capp®:iced",
+   "brand_id": "gb-timhortons",
+   "name": "Coconut Iced Capp®",
+   "name_en": null,
+   "category": "Cold Beverage",
+   "temperature": "iced",
+   "liquid_color": "#D9C2A0",
+   "servings": [
+    {
+     "id": "gb-timhortons:coconut-iced-capp®:iced:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 26.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:coconut-iced-capp®:iced:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 37.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:coconut-iced-capp®:iced:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 44.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-timhortons:cookies-&-cream-frappé:iced",
+   "brand_id": "gb-timhortons",
+   "name": "Cookies & Cream Frappé",
+   "name_en": null,
+   "category": "Cold Beverage",
+   "temperature": "iced",
+   "liquid_color": "#F1E6CF",
+   "servings": [
+    {
+     "id": "gb-timhortons:cookies-&-cream-frappé:iced:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 31.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:cookies-&-cream-frappé:iced:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 45.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:cookies-&-cream-frappé:iced:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 59.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-timhortons:cookies-&-cream-iced-capp®:iced",
+   "brand_id": "gb-timhortons",
+   "name": "Cookies & Cream Iced Capp®",
+   "name_en": null,
+   "category": "Cold Beverage",
+   "temperature": "iced",
+   "liquid_color": "#F1E6CF",
+   "servings": [
+    {
+     "id": "gb-timhortons:cookies-&-cream-iced-capp®:iced:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 27.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:cookies-&-cream-iced-capp®:iced:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 39.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:cookies-&-cream-iced-capp®:iced:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 52.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-timhortons:dark-roast-coffee:hot",
+   "brand_id": "gb-timhortons",
+   "name": "Dark Roast Coffee",
+   "name_en": null,
+   "category": "Hot Beverage",
+   "temperature": "hot",
+   "liquid_color": "#4A2C1D",
+   "servings": [
+    {
+     "id": "gb-timhortons:dark-roast-coffee:hot:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:dark-roast-coffee:hot:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:dark-roast-coffee:hot:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-timhortons:espresso:hot",
+   "brand_id": "gb-timhortons",
+   "name": "Espresso",
+   "name_en": null,
+   "category": "Hot Beverage",
+   "temperature": "hot",
+   "liquid_color": "#2E1B12",
+   "servings": [
+    {
+     "id": "gb-timhortons:espresso:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-timhortons:flat-white:hot",
+   "brand_id": "gb-timhortons",
+   "name": "Flat White",
+   "name_en": null,
+   "category": "Hot Beverage",
+   "temperature": "hot",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "gb-timhortons:flat-white:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 12.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-timhortons:french-vanilla:hot",
+   "brand_id": "gb-timhortons",
+   "name": "French Vanilla",
+   "name_en": null,
+   "category": "Hot Beverage",
+   "temperature": "hot",
+   "liquid_color": "#F1E6CF",
+   "servings": [
+    {
+     "id": "gb-timhortons:french-vanilla:hot:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 33.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:french-vanilla:hot:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 41.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:french-vanilla:hot:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 56.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-timhortons:french-vanilla-latte:hot",
+   "brand_id": "gb-timhortons",
+   "name": "French Vanilla Latte",
+   "name_en": null,
+   "category": "Hot Beverage",
+   "temperature": "hot",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "gb-timhortons:french-vanilla-latte:hot:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 33.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:french-vanilla-latte:hot:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 41.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:french-vanilla-latte:hot:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 56.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-timhortons:gingerbread-french-vanilla:hot",
+   "brand_id": "gb-timhortons",
+   "name": "Gingerbread French Vanilla",
+   "name_en": null,
+   "category": "Hot Beverage",
+   "temperature": "hot",
+   "liquid_color": "#F1E6CF",
+   "servings": [
+    {
+     "id": "gb-timhortons:gingerbread-french-vanilla:hot:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 46.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:gingerbread-french-vanilla:hot:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 58.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:gingerbread-french-vanilla:hot:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 74.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-timhortons:gingerbread-hot-chocolate:hot",
+   "brand_id": "gb-timhortons",
+   "name": "Gingerbread Hot Chocolate",
+   "name_en": null,
+   "category": "Hot Beverage",
+   "temperature": "hot",
+   "liquid_color": "#6B3E26",
+   "servings": [
+    {
+     "id": "gb-timhortons:gingerbread-hot-chocolate:hot:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 63.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:gingerbread-hot-chocolate:hot:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 81.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:gingerbread-hot-chocolate:hot:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 103.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-timhortons:gingerbread-iced-capp®:iced",
+   "brand_id": "gb-timhortons",
+   "name": "Gingerbread Iced Capp®",
+   "name_en": null,
+   "category": "Cold Beverage",
+   "temperature": "iced",
+   "liquid_color": "#D9C2A0",
+   "servings": [
+    {
+     "id": "gb-timhortons:gingerbread-iced-capp®:iced:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 40.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:gingerbread-iced-capp®:iced:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 50.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:gingerbread-iced-capp®:iced:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 60.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-timhortons:gingerbread-latte:hot",
+   "brand_id": "gb-timhortons",
+   "name": "Gingerbread Latte",
+   "name_en": null,
+   "category": "Hot Beverage",
+   "temperature": "hot",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "gb-timhortons:gingerbread-latte:hot:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 25.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:gingerbread-latte:hot:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 32.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:gingerbread-latte:hot:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 41.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-timhortons:green-tea:hot",
+   "brand_id": "gb-timhortons",
+   "name": "Green Tea",
+   "name_en": null,
+   "category": "Hot Beverage",
+   "temperature": "hot",
+   "liquid_color": "#8DB255",
+   "servings": [
+    {
+     "id": "gb-timhortons:green-tea:hot:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:green-tea:hot:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:green-tea:hot:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-timhortons:hazelnut-&-white-chocolate-iced-capp®:iced",
+   "brand_id": "gb-timhortons",
+   "name": "Hazelnut & White Chocolate Iced Capp®",
+   "name_en": null,
+   "category": "Cold Beverage",
+   "temperature": "iced",
+   "liquid_color": "#6B3E26",
+   "servings": [
+    {
+     "id": "gb-timhortons:hazelnut-&-white-chocolate-iced-capp®:iced:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 48.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:hazelnut-&-white-chocolate-iced-capp®:iced:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 66.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:hazelnut-&-white-chocolate-iced-capp®:iced:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 91.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-timhortons:hazelnut-&-white-chocolate-latte:hot",
+   "brand_id": "gb-timhortons",
+   "name": "Hazelnut & White Chocolate Latte",
+   "name_en": null,
+   "category": "Hot Beverage",
+   "temperature": "hot",
+   "liquid_color": "#6B3E26",
+   "servings": [
+    {
+     "id": "gb-timhortons:hazelnut-&-white-chocolate-latte:hot:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 47.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:hazelnut-&-white-chocolate-latte:hot:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 65.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:hazelnut-&-white-chocolate-latte:hot:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 84.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-timhortons:hazelnut-&-white-hot-chocolate:hot",
+   "brand_id": "gb-timhortons",
+   "name": "Hazelnut & White Hot Chocolate",
+   "name_en": null,
+   "category": "Hot Beverage",
+   "temperature": "hot",
+   "liquid_color": "#6B3E26",
+   "servings": [
+    {
+     "id": "gb-timhortons:hazelnut-&-white-hot-chocolate:hot:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 49.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:hazelnut-&-white-hot-chocolate:hot:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 67.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:hazelnut-&-white-hot-chocolate:hot:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 87.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-timhortons:hot-chocolate:hot",
+   "brand_id": "gb-timhortons",
+   "name": "Hot Chocolate",
+   "name_en": null,
+   "category": "Hot Beverage",
+   "temperature": "hot",
+   "liquid_color": "#6B3E26",
+   "servings": [
+    {
+     "id": "gb-timhortons:hot-chocolate:hot:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 43.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:hot-chocolate:hot:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 53.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:hot-chocolate:hot:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 66.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-timhortons:iced-caramel-latte:iced",
+   "brand_id": "gb-timhortons",
+   "name": "Iced Caramel Latte",
+   "name_en": null,
+   "category": "Cold Beverage",
+   "temperature": "iced",
+   "liquid_color": "#B07A3B",
+   "servings": [
+    {
+     "id": "gb-timhortons:iced-caramel-latte:iced:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 23.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:iced-caramel-latte:iced:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 31.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:iced-caramel-latte:iced:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 37.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-timhortons:iced-caramel-macchiato:iced",
+   "brand_id": "gb-timhortons",
+   "name": "Iced Caramel Macchiato",
+   "name_en": null,
+   "category": "Cold Beverage",
+   "temperature": "iced",
+   "liquid_color": "#B07A3B",
+   "servings": [
+    {
+     "id": "gb-timhortons:iced-caramel-macchiato:iced:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 16.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:iced-caramel-macchiato:iced:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 19.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:iced-caramel-macchiato:iced:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 22.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-timhortons:iced-french-vanilla:iced",
+   "brand_id": "gb-timhortons",
+   "name": "Iced French Vanilla",
+   "name_en": null,
+   "category": "Cold Beverage",
+   "temperature": "iced",
+   "liquid_color": "#F1E6CF",
+   "servings": [
+    {
+     "id": "gb-timhortons:iced-french-vanilla:iced:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 25.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:iced-french-vanilla:iced:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 31.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:iced-french-vanilla:iced:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 50.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-timhortons:iced-french-vanilla-latte:iced",
+   "brand_id": "gb-timhortons",
+   "name": "Iced French Vanilla Latte",
+   "name_en": null,
+   "category": "Cold Beverage",
+   "temperature": "iced",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "gb-timhortons:iced-french-vanilla-latte:iced:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 41.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:iced-french-vanilla-latte:iced:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 50.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:iced-french-vanilla-latte:iced:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 58.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-timhortons:iced-latte:iced",
+   "brand_id": "gb-timhortons",
+   "name": "Iced Latte",
+   "name_en": null,
+   "category": "Cold Beverage",
+   "temperature": "iced",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "gb-timhortons:iced-latte:iced:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 14.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:iced-latte:iced:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 16.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:iced-latte:iced:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 17.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-timhortons:iced-vanilla-latte:iced",
+   "brand_id": "gb-timhortons",
+   "name": "Iced Vanilla Latte",
+   "name_en": null,
+   "category": "Cold Beverage",
+   "temperature": "iced",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "gb-timhortons:iced-vanilla-latte:iced:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 14.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:iced-vanilla-latte:iced:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 16.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:iced-vanilla-latte:iced:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 17.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-timhortons:latte:hot",
+   "brand_id": "gb-timhortons",
+   "name": "Latte",
+   "name_en": null,
+   "category": "Hot Beverage",
+   "temperature": "hot",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "gb-timhortons:latte:hot:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 12.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:latte:hot:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 14.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:latte:hot:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 19.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-timhortons:lemonade-refresher:iced",
+   "brand_id": "gb-timhortons",
+   "name": "Lemonade Refresher",
+   "name_en": null,
+   "category": "Cold Beverage",
+   "temperature": "iced",
+   "liquid_color": "#F3D34A",
+   "servings": [
+    {
+     "id": "gb-timhortons:lemonade-refresher:iced:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 14.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:lemonade-refresher:iced:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 12.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:lemonade-refresher:iced:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 14.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-timhortons:light-iced-capp®:iced",
+   "brand_id": "gb-timhortons",
+   "name": "Light Iced Capp®",
+   "name_en": null,
+   "category": "Cold Beverage",
+   "temperature": "iced",
+   "liquid_color": "#D9C2A0",
+   "servings": [
+    {
+     "id": "gb-timhortons:light-iced-capp®:iced:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 21.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:light-iced-capp®:iced:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 32.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:light-iced-capp®:iced:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 43.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-timhortons:mocha:hot",
+   "brand_id": "gb-timhortons",
+   "name": "Mocha",
+   "name_en": null,
+   "category": "Hot Beverage",
+   "temperature": "hot",
+   "liquid_color": "#6B3E26",
+   "servings": [
+    {
+     "id": "gb-timhortons:mocha:hot:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 43.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:mocha:hot:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 53.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:mocha:hot:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 66.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-timhortons:mocha-iced-capp®:iced",
+   "brand_id": "gb-timhortons",
+   "name": "Mocha Iced Capp®",
+   "name_en": null,
+   "category": "Cold Beverage",
+   "temperature": "iced",
+   "liquid_color": "#6B3E26",
+   "servings": [
+    {
+     "id": "gb-timhortons:mocha-iced-capp®:iced:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 45.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:mocha-iced-capp®:iced:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 63.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:mocha-iced-capp®:iced:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 84.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-timhortons:original-blend-coffee:hot",
+   "brand_id": "gb-timhortons",
+   "name": "Original Blend Coffee",
+   "name_en": null,
+   "category": "Hot Beverage",
+   "temperature": "hot",
+   "liquid_color": "#4A2C1D",
+   "servings": [
+    {
+     "id": "gb-timhortons:original-blend-coffee:hot:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:original-blend-coffee:hot:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:original-blend-coffee:hot:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-timhortons:original-iced-capp®:iced",
+   "brand_id": "gb-timhortons",
+   "name": "Original Iced Capp®",
+   "name_en": null,
+   "category": "Cold Beverage",
+   "temperature": "iced",
+   "liquid_color": "#D9C2A0",
+   "servings": [
+    {
+     "id": "gb-timhortons:original-iced-capp®:iced:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 22.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:original-iced-capp®:iced:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 32.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:original-iced-capp®:iced:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 42.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-timhortons:peppermint-tea:hot",
+   "brand_id": "gb-timhortons",
+   "name": "Peppermint Tea",
+   "name_en": null,
+   "category": "Hot Beverage",
+   "temperature": "hot",
+   "liquid_color": "#9ED9C3",
+   "servings": [
+    {
+     "id": "gb-timhortons:peppermint-tea:hot:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:peppermint-tea:hot:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:peppermint-tea:hot:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-timhortons:strawberries-&-cream-frappé:iced",
+   "brand_id": "gb-timhortons",
+   "name": "Strawberries & Cream Frappé",
+   "name_en": null,
+   "category": "Cold Beverage",
+   "temperature": "iced",
+   "liquid_color": "#F1E6CF",
+   "servings": [
+    {
+     "id": "gb-timhortons:strawberries-&-cream-frappé:iced:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 30.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:strawberries-&-cream-frappé:iced:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 43.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:strawberries-&-cream-frappé:iced:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 56.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-timhortons:strawberry-lemonade-refresher:iced",
+   "brand_id": "gb-timhortons",
+   "name": "Strawberry Lemonade Refresher",
+   "name_en": null,
+   "category": "Cold Beverage",
+   "temperature": "iced",
+   "liquid_color": "#E8587A",
+   "servings": [
+    {
+     "id": "gb-timhortons:strawberry-lemonade-refresher:iced:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 12.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:strawberry-lemonade-refresher:iced:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 22.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:strawberry-lemonade-refresher:iced:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 29.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-timhortons:tims®-shake-brownie:iced",
+   "brand_id": "gb-timhortons",
+   "name": "Tims® Shake Brownie",
+   "name_en": null,
+   "category": "Cold Beverage",
+   "temperature": "iced",
+   "liquid_color": "#F1E6CF",
+   "servings": [
+    {
+     "id": "gb-timhortons:tims®-shake-brownie:iced:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 36.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:tims®-shake-brownie:iced:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 53.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:tims®-shake-brownie:iced:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 71.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-timhortons:tims®-shake-chocolate:iced",
+   "brand_id": "gb-timhortons",
+   "name": "Tims® Shake Chocolate",
+   "name_en": null,
+   "category": "Cold Beverage",
+   "temperature": "iced",
+   "liquid_color": "#6B3E26",
+   "servings": [
+    {
+     "id": "gb-timhortons:tims®-shake-chocolate:iced:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 29.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:tims®-shake-chocolate:iced:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 44.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:tims®-shake-chocolate:iced:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 64.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-timhortons:tims®-shake-strawberry:iced",
+   "brand_id": "gb-timhortons",
+   "name": "Tims® Shake Strawberry",
+   "name_en": null,
+   "category": "Cold Beverage",
+   "temperature": "iced",
+   "liquid_color": "#E8587A",
+   "servings": [
+    {
+     "id": "gb-timhortons:tims®-shake-strawberry:iced:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 29.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:tims®-shake-strawberry:iced:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 44.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:tims®-shake-strawberry:iced:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 64.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "gb-timhortons:tropical-cooler:iced",
+   "brand_id": "gb-timhortons",
+   "name": "Tropical Cooler",
+   "name_en": null,
+   "category": "Cold Beverage",
+   "temperature": "iced",
+   "liquid_color": "#F7B32B",
+   "servings": [
+    {
+     "id": "gb-timhortons:tropical-cooler:iced:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 29.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:tropical-cooler:iced:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 41.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "gb-timhortons:tropical-cooler:iced:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 54.0,
+     "caffeine_mg": null,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  }
+ ]
+}

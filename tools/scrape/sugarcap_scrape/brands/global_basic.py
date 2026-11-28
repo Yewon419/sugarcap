@@ -77,9 +77,14 @@ LIKE: dict[str, str | None] = {
 
 
 def scrape(_client: httpx.Client) -> list[RawServing]:
+    return rows(BRAND)
+
+
+def rows(brand: Brand) -> list[RawServing]:
+    """This list under `brand`. Ireland, Canada, the UK and Australia carry it as their Basic."""
     return [
         RawServing(
-            brand_id=BRAND.id,
+            brand_id=brand.id,
             drink_name=name,
             category=category,
             temperature=Temperature.BOTH,

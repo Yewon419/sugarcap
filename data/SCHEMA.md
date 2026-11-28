@@ -26,10 +26,10 @@ cd tools\scrape
 ..\..\.venv\Scripts\python -m sugarcap_scrape.build --country tw --out ..\..\data\catalog-tw.json
 ```
 
-아일랜드·캐나다·영국·호주 카탈로그 `data/catalog-{ie,ca,gb,au}.json`(2026-11-28, SPEC §9.9)도 같은 방식이다. 브랜드 게시값만 있고 추정 브랜드는 없다.
+아일랜드·캐나다·영국·호주 카탈로그 `data/catalog-{ie,ca,gb,au}.json`(2026-11-28, SPEC §9.9)도 같은 방식이다. 추정 브랜드는 맨 앞 영어 기본 메뉴(`ie-basic` `ca-basic` `gb-basic` `au-basic`, `global-basic`과 같은 목록·값)뿐이라 `--reference`가 필요하다.
 
 ```
-..\..\.venv\Scripts\python -m sugarcap_scrape.build --country gb --out ..\..\data\catalog-gb.json
+..\..\.venv\Scripts\python -m sugarcap_scrape.build --country gb --out ..\..\data\catalog-gb.json --reference ..\..\data\catalog.json
 ```
 
 그 밖의 지역 카탈로그 `data/catalog-global.json`(2026-11-28)은 `global-basic` 한 브랜드뿐이고, 값은 한국 카탈로그를 근거로 매긴다.
@@ -86,7 +86,7 @@ cd tools\scrape
 | `caffeine_mg` | float \| null | null = 브랜드 미공개. `gb-*` 넷과 `au-zarraffas`는 항상 null(카페인 미게시). 변형이 있으면 첫 변형 값과 같다. `parisbaguette`는 박스마다 다른 게시값 중 최댓값. `cvs`는 항상 null(출처에 카페인 없음) |
 | `caffeine_variants` | CaffeineVariant[] | 원두 선택에 따라 카페인이 갈리는 경우만. 없으면 `[]` |
 | `caffeine_range` | CaffeineRange \| 없음 | v2. 브랜드가 카페인을 정확한 값이 아니라 구간으로만 게시한 경우(대만 표시 규정의 `≤100` `101~200` `≥201`, 폴바셋 `10mg이하`, 배스킨라빈스 `5~6`, Starbucks AU `260-360`). 정확한 값이면 키가 없거나 null |
-| `estimated` | bool \| 없음 | v3. 참이면 `sugar_g`·`caffeine_mg`는 브랜드 게시값이 아니라 다른 카페 같은 메뉴의 중앙값(SPEC §2 예외, `bluebottle`·`amasvin`·`oozy`·`basic`·`us-basic`·`tw-basic`·`global-basic`(기본 메뉴)만). 앱은 숫자 앞에 "추정"을 붙인다. 거짓이면 키가 없다
+| `estimated` | bool \| 없음 | v3. 참이면 `sugar_g`·`caffeine_mg`는 브랜드 게시값이 아니라 다른 카페 같은 메뉴의 중앙값(SPEC §2 예외, `bluebottle`·`amasvin`·`oozy`·`basic`·`us-basic`·`tw-basic`·`global-basic`·`ie-basic`·`ca-basic`·`gb-basic`·`au-basic`(기본 메뉴)만). 앱은 숫자 앞에 "추정"을 붙인다. 거짓이면 키가 없다
 
 ### CaffeineRange
 

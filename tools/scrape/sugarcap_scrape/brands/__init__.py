@@ -117,36 +117,65 @@ def global_estimated_likes() -> Likes:
 
 def ie_registry() -> dict[str, tuple[Brand, Scraper]]:
     """Ireland brands, built into `catalog-ie.json` (SPEC §9.9)."""
-    from sugarcap_scrape.brands import ie_insomnia
+    from sugarcap_scrape.brands import ie_basic, ie_insomnia
 
-    modules = (ie_insomnia,)
+    modules = (ie_basic, ie_insomnia)
     return {module.BRAND.id: (module.BRAND, module.scrape) for module in modules}
 
 
 def ca_registry() -> dict[str, tuple[Brand, Scraper]]:
     """Canada brands, built into `catalog-ca.json` (SPEC §9.9)."""
-    from sugarcap_scrape.brands import ca_boosterjuice, ca_starbucks
+    from sugarcap_scrape.brands import ca_basic, ca_boosterjuice, ca_starbucks
 
-    modules = (ca_starbucks, ca_boosterjuice)
+    modules = (ca_basic, ca_starbucks, ca_boosterjuice)
     return {module.BRAND.id: (module.BRAND, module.scrape) for module in modules}
 
 
 def gb_registry() -> dict[str, tuple[Brand, Scraper]]:
     """United Kingdom brands, built into `catalog-gb.json` (SPEC §9.9)."""
-    from sugarcap_scrape.brands import gb_caffenero, gb_greggs, gb_pret, gb_timhortons
+    from sugarcap_scrape.brands import (
+        gb_basic,
+        gb_caffenero,
+        gb_greggs,
+        gb_pret,
+        gb_timhortons,
+    )
 
-    modules = (gb_caffenero, gb_pret, gb_greggs, gb_timhortons)
+    modules = (gb_basic, gb_caffenero, gb_pret, gb_greggs, gb_timhortons)
     return {module.BRAND.id: (module.BRAND, module.scrape) for module in modules}
 
 
 def au_registry() -> dict[str, tuple[Brand, Scraper]]:
     """Australia brands, built into `catalog-au.json` (SPEC §9.9)."""
-    from sugarcap_scrape.brands import au_starbucks, au_zarraffas
+    from sugarcap_scrape.brands import au_basic, au_starbucks, au_zarraffas
 
-    modules = (au_starbucks, au_zarraffas)
+    modules = (au_basic, au_starbucks, au_zarraffas)
     return {module.BRAND.id: (module.BRAND, module.scrape) for module in modules}
 
 
-def no_estimated_likes() -> Likes:
-    """Countries whose catalog has no estimated brand (IE, CA, GB, AU)."""
-    return {}
+def ie_estimated_likes() -> Likes:
+    """Ireland estimated brands: only Basic (`ie_basic.py`), compared against the Korean catalog."""
+    from sugarcap_scrape.brands import ie_basic
+
+    return {ie_basic.BRAND.id: ie_basic.LIKE}
+
+
+def ca_estimated_likes() -> Likes:
+    """Canada estimated brands: only Basic (`ca_basic.py`), compared against the Korean catalog."""
+    from sugarcap_scrape.brands import ca_basic
+
+    return {ca_basic.BRAND.id: ca_basic.LIKE}
+
+
+def gb_estimated_likes() -> Likes:
+    """UK estimated brands: only Basic (`gb_basic.py`), compared against the Korean catalog."""
+    from sugarcap_scrape.brands import gb_basic
+
+    return {gb_basic.BRAND.id: gb_basic.LIKE}
+
+
+def au_estimated_likes() -> Likes:
+    """Australia estimated brands: only Basic (`au_basic.py`), valued from the Korean catalog."""
+    from sugarcap_scrape.brands import au_basic
+
+    return {au_basic.BRAND.id: au_basic.LIKE}

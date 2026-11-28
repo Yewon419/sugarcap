@@ -17,6 +17,7 @@ SSOT = `SPEC.md`. 세션 시작 시 SPEC §0·§8·§9부터 읽는다.
 ..\..\.venv\Scripts\python -m sugarcap_scrape.build --country us --out ..\..\data\catalog-us.json
 ..\..\.venv\Scripts\python -m sugarcap_scrape.build --country tw --out ..\..\data\catalog-tw.json
 ..\..\.venv\Scripts\python -m sugarcap_scrape.build --country global --out ..\..\data\catalog-global.json --reference ..\..\data\catalog.json   # 한국 카탈로그를 바꾸면 같이 다시 돌린다
+..\..\.venv\Scripts\python -m sugarcap_scrape.build --country gb --out ..\..\data\catalog-gb.json --merge ..\..\data\catalog-gb.json --only gb-basic --reference ..\..\data\catalog.json   # ie·ca·au도 같다. 한국 카탈로그를 바꾸면 Basic만 다시 매긴다
 ```
 게이트: ruff·mypy 0 에러 + pytest 통과 전에 "완료" 금지.
 

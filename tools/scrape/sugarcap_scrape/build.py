@@ -8,6 +8,7 @@ Usage:
     python -m sugarcap_scrape.build --country us --out ../../data/catalog-us.json
     python -m sugarcap_scrape.build --country tw --out ../../data/catalog-tw.json
     python -m sugarcap_scrape.build --country gb --out ../../data/catalog-gb.json  (also ie, ca, au)
+        --reference ../../data/catalog.json
     python -m sugarcap_scrape.build --country global --out ../../data/catalog-global.json
         --reference ../../data/catalog.json
 
@@ -35,15 +36,18 @@ from pathlib import Path
 
 from sugarcap_scrape.brands import (
     Scraper,
+    au_estimated_likes,
     au_registry,
+    ca_estimated_likes,
     ca_registry,
     cvs,
     estimated_likes,
+    gb_estimated_likes,
     gb_registry,
     global_estimated_likes,
     global_registry,
+    ie_estimated_likes,
     ie_registry,
-    no_estimated_likes,
     registry,
     tw_estimated_likes,
     tw_registry,
@@ -60,6 +64,8 @@ from sugarcap_scrape.validate import validate
 # 2: `caffeine_range` on servings (Taiwan caffeine bands, SPEC §9.9).
 # 3: `estimated` on servings (brands that publish nothing, SPEC §2).
 SCHEMA_VERSION = 3
+# Countries whose Basic is the English list valued from the Korean catalog (`--reference`).
+ENGLISH_BASIC = ("ie", "ca", "gb", "au", "global")
 log = logging.getLogger(__name__)
 
 
@@ -217,8 +223,8 @@ def main(argv: list[str]) -> int:
         parser.error(f"a full build needs --kfind for the {cvs.BRAND.id} brand")
     if args.country != "kr" and args.kfind is not None:
         parser.error("--kfind is the Korean convenience-store source")
-    if (args.country == "global") != (args.reference is not None):
-        parser.error("--reference goes with --country global, and only there")
+    if (args.country in ENGLISH_BASIC) != (args.reference is not None):
+        parser.error(f"--reference goes with --country {'|'.join(ENGLISH_BASIC)}, and only there")
     scrapers = {
         "kr": registry,
         "us": us_registry,
@@ -237,10 +243,10 @@ def main(argv: list[str]) -> int:
         "kr": estimated_likes,
         "us": us_estimated_likes,
         "tw": tw_estimated_likes,
-        "ie": no_estimated_likes,
-        "ca": no_estimated_likes,
-        "gb": no_estimated_likes,
-        "au": no_estimated_likes,
+        "ie": ie_estimated_likes,
+        "ca": ca_estimated_likes,
+        "gb": gb_estimated_likes,
+        "au": au_estimated_likes,
         "global": global_estimated_likes,
     }[args.country]()
     if args.reference is None:

@@ -1,7 +1,13 @@
 {
  "schema_version": 3,
- "built_at": "2026-11-28T13:41:19+00:00",
+ "built_at": "2026-11-28T22:07:22+00:00",
  "brands": [
+  {
+   "id": "au-basic",
+   "name": "Basic",
+   "serving_note": "Typical café drink, estimated values",
+   "has_size_choice": false
+  },
   {
    "id": "au-starbucks",
    "name": "Starbucks",
@@ -8607,6 +8613,510 @@
      "caffeine_mg": null,
      "caffeine_variants": [],
      "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "au-basic:americano:both",
+   "brand_id": "au-basic",
+   "name": "Americano",
+   "name_en": null,
+   "category": "Coffee",
+   "temperature": "both",
+   "liquid_color": "#4A2C1D",
+   "servings": [
+    {
+     "id": "au-basic:americano:both:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": 175.0,
+     "caffeine_variants": [],
+     "caffeine_range": null,
+     "estimated": true
+    }
+   ]
+  },
+  {
+   "id": "au-basic:cappuccino:both",
+   "brand_id": "au-basic",
+   "name": "Cappuccino",
+   "name_en": null,
+   "category": "Coffee",
+   "temperature": "both",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "au-basic:cappuccino:both:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 10.0,
+     "caffeine_mg": 186.0,
+     "caffeine_variants": [],
+     "caffeine_range": null,
+     "estimated": true
+    }
+   ]
+  },
+  {
+   "id": "au-basic:caramel-macchiato:both",
+   "brand_id": "au-basic",
+   "name": "Caramel Macchiato",
+   "name_en": null,
+   "category": "Coffee",
+   "temperature": "both",
+   "liquid_color": "#B07A3B",
+   "servings": [
+    {
+     "id": "au-basic:caramel-macchiato:both:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 24.0,
+     "caffeine_mg": 146.0,
+     "caffeine_variants": [],
+     "caffeine_range": null,
+     "estimated": true
+    }
+   ]
+  },
+  {
+   "id": "au-basic:chamomile:both",
+   "brand_id": "au-basic",
+   "name": "Chamomile",
+   "name_en": null,
+   "category": "Tea",
+   "temperature": "both",
+   "liquid_color": "#B5651D",
+   "servings": [
+    {
+     "id": "au-basic:chamomile:both:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": 0.0,
+     "caffeine_variants": [],
+     "caffeine_range": null,
+     "estimated": true
+    }
+   ]
+  },
+  {
+   "id": "au-basic:cold-brew:both",
+   "brand_id": "au-basic",
+   "name": "Cold Brew",
+   "name_en": null,
+   "category": "Coffee",
+   "temperature": "both",
+   "liquid_color": "#4A2C1D",
+   "servings": [
+    {
+     "id": "au-basic:cold-brew:both:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": 185.5,
+     "caffeine_variants": [],
+     "caffeine_range": null,
+     "estimated": true
+    }
+   ]
+  },
+  {
+   "id": "au-basic:cold-brew-latte:both",
+   "brand_id": "au-basic",
+   "name": "Cold Brew Latte",
+   "name_en": null,
+   "category": "Coffee",
+   "temperature": "both",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "au-basic:cold-brew-latte:both:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 11.0,
+     "caffeine_mg": 181.0,
+     "caffeine_variants": [],
+     "caffeine_range": null,
+     "estimated": true
+    }
+   ]
+  },
+  {
+   "id": "au-basic:decaf-americano:both",
+   "brand_id": "au-basic",
+   "name": "Decaf Americano",
+   "name_en": null,
+   "category": "Coffee",
+   "temperature": "both",
+   "liquid_color": "#4A2C1D",
+   "servings": [
+    {
+     "id": "au-basic:decaf-americano:both:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": 8.4,
+     "caffeine_variants": [],
+     "caffeine_range": null,
+     "estimated": true
+    }
+   ]
+  },
+  {
+   "id": "au-basic:decaf-latte:both",
+   "brand_id": "au-basic",
+   "name": "Decaf Latte",
+   "name_en": null,
+   "category": "Coffee",
+   "temperature": "both",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "au-basic:decaf-latte:both:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 11.0,
+     "caffeine_mg": 9.0,
+     "caffeine_variants": [],
+     "caffeine_range": null,
+     "estimated": true
+    }
+   ]
+  },
+  {
+   "id": "au-basic:earl-grey:both",
+   "brand_id": "au-basic",
+   "name": "Earl Grey",
+   "name_en": null,
+   "category": "Tea",
+   "temperature": "both",
+   "liquid_color": "#B5651D",
+   "servings": [
+    {
+     "id": "au-basic:earl-grey:both:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": 65.0,
+     "caffeine_variants": [],
+     "caffeine_range": null,
+     "estimated": true
+    }
+   ]
+  },
+  {
+   "id": "au-basic:espresso:both",
+   "brand_id": "au-basic",
+   "name": "Espresso",
+   "name_en": null,
+   "category": "Coffee",
+   "temperature": "both",
+   "liquid_color": "#2E1B12",
+   "servings": [
+    {
+     "id": "au-basic:espresso:both:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": 109.5,
+     "caffeine_variants": [],
+     "caffeine_range": null,
+     "estimated": true
+    }
+   ]
+  },
+  {
+   "id": "au-basic:flat-white:both",
+   "brand_id": "au-basic",
+   "name": "Flat White",
+   "name_en": null,
+   "category": "Coffee",
+   "temperature": "both",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "au-basic:flat-white:both:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 9.0,
+     "caffeine_mg": 185.0,
+     "caffeine_variants": [],
+     "caffeine_range": null,
+     "estimated": true
+    }
+   ]
+  },
+  {
+   "id": "au-basic:hazelnut-latte:both",
+   "brand_id": "au-basic",
+   "name": "Hazelnut Latte",
+   "name_en": null,
+   "category": "Coffee",
+   "temperature": "both",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "au-basic:hazelnut-latte:both:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 22.0,
+     "caffeine_mg": 210.0,
+     "caffeine_variants": [],
+     "caffeine_range": null,
+     "estimated": true
+    }
+   ]
+  },
+  {
+   "id": "au-basic:hot-chocolate:both",
+   "brand_id": "au-basic",
+   "name": "Hot Chocolate",
+   "name_en": null,
+   "category": "Latte",
+   "temperature": "both",
+   "liquid_color": "#6B3E26",
+   "servings": [
+    {
+     "id": "au-basic:hot-chocolate:both:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 45.5,
+     "caffeine_mg": 15.8,
+     "caffeine_variants": [],
+     "caffeine_range": null,
+     "estimated": true
+    }
+   ]
+  },
+  {
+   "id": "au-basic:latte:both",
+   "brand_id": "au-basic",
+   "name": "Latte",
+   "name_en": null,
+   "category": "Coffee",
+   "temperature": "both",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "au-basic:latte:both:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 11.0,
+     "caffeine_mg": 168.0,
+     "caffeine_variants": [],
+     "caffeine_range": null,
+     "estimated": true
+    }
+   ]
+  },
+  {
+   "id": "au-basic:lemonade:both",
+   "brand_id": "au-basic",
+   "name": "Lemonade",
+   "name_en": null,
+   "category": "Other",
+   "temperature": "both",
+   "liquid_color": "#F3D34A",
+   "servings": [
+    {
+     "id": "au-basic:lemonade:both:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 47.5,
+     "caffeine_mg": 0.0,
+     "caffeine_variants": [],
+     "caffeine_range": null,
+     "estimated": true
+    }
+   ]
+  },
+  {
+   "id": "au-basic:mango-smoothie:both",
+   "brand_id": "au-basic",
+   "name": "Mango Smoothie",
+   "name_en": null,
+   "category": "Other",
+   "temperature": "both",
+   "liquid_color": "#EADBC8",
+   "servings": [
+    {
+     "id": "au-basic:mango-smoothie:both:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 67.0,
+     "caffeine_mg": 0.0,
+     "caffeine_variants": [],
+     "caffeine_range": null,
+     "estimated": true
+    }
+   ]
+  },
+  {
+   "id": "au-basic:matcha-latte:both",
+   "brand_id": "au-basic",
+   "name": "Matcha Latte",
+   "name_en": null,
+   "category": "Latte",
+   "temperature": "both",
+   "liquid_color": "#8DB255",
+   "servings": [
+    {
+     "id": "au-basic:matcha-latte:both:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 39.8,
+     "caffeine_mg": 88.3,
+     "caffeine_variants": [],
+     "caffeine_range": null,
+     "estimated": true
+    }
+   ]
+  },
+  {
+   "id": "au-basic:milk-tea:both",
+   "brand_id": "au-basic",
+   "name": "Milk Tea",
+   "name_en": null,
+   "category": "Tea",
+   "temperature": "both",
+   "liquid_color": "#C8A27C",
+   "servings": [
+    {
+     "id": "au-basic:milk-tea:both:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 33.5,
+     "caffeine_mg": 138.1,
+     "caffeine_variants": [],
+     "caffeine_range": null,
+     "estimated": true
+    }
+   ]
+  },
+  {
+   "id": "au-basic:mocha:both",
+   "brand_id": "au-basic",
+   "name": "Mocha",
+   "name_en": null,
+   "category": "Coffee",
+   "temperature": "both",
+   "liquid_color": "#6B3E26",
+   "servings": [
+    {
+     "id": "au-basic:mocha:both:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 30.0,
+     "caffeine_mg": 192.0,
+     "caffeine_variants": [],
+     "caffeine_range": null,
+     "estimated": true
+    }
+   ]
+  },
+  {
+   "id": "au-basic:peach-iced-tea:both",
+   "brand_id": "au-basic",
+   "name": "Peach Iced Tea",
+   "name_en": null,
+   "category": "Tea",
+   "temperature": "both",
+   "liquid_color": "#F7A57A",
+   "servings": [
+    {
+     "id": "au-basic:peach-iced-tea:both:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 55.0,
+     "caffeine_mg": 20.2,
+     "caffeine_variants": [],
+     "caffeine_range": null,
+     "estimated": true
+    }
+   ]
+  },
+  {
+   "id": "au-basic:peppermint-tea:both",
+   "brand_id": "au-basic",
+   "name": "Peppermint Tea",
+   "name_en": null,
+   "category": "Tea",
+   "temperature": "both",
+   "liquid_color": "#9ED9C3",
+   "servings": [
+    {
+     "id": "au-basic:peppermint-tea:both:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": 0.0,
+     "caffeine_variants": [],
+     "caffeine_range": null,
+     "estimated": true
+    }
+   ]
+  },
+  {
+   "id": "au-basic:strawberry-latte:both",
+   "brand_id": "au-basic",
+   "name": "Strawberry Latte",
+   "name_en": null,
+   "category": "Latte",
+   "temperature": "both",
+   "liquid_color": "#E8587A",
+   "servings": [
+    {
+     "id": "au-basic:strawberry-latte:both:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 58.0,
+     "caffeine_mg": 0.0,
+     "caffeine_variants": [],
+     "caffeine_range": null,
+     "estimated": true
+    }
+   ]
+  },
+  {
+   "id": "au-basic:vanilla-latte:both",
+   "brand_id": "au-basic",
+   "name": "Vanilla Latte",
+   "name_en": null,
+   "category": "Coffee",
+   "temperature": "both",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "au-basic:vanilla-latte:both:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 27.5,
+     "caffeine_mg": 194.0,
+     "caffeine_variants": [],
+     "caffeine_range": null,
+     "estimated": true
+    }
+   ]
+  },
+  {
+   "id": "au-basic:yogurt-smoothie:both",
+   "brand_id": "au-basic",
+   "name": "Yogurt Smoothie",
+   "name_en": null,
+   "category": "Other",
+   "temperature": "both",
+   "liquid_color": "#F7F3EA",
+   "servings": [
+    {
+     "id": "au-basic:yogurt-smoothie:both:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 65.8,
+     "caffeine_mg": 0.0,
+     "caffeine_variants": [],
+     "caffeine_range": null,
+     "estimated": true
     }
    ]
   }

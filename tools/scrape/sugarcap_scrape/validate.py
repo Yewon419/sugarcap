@@ -60,6 +60,11 @@ MIN_DRINKS_PER_BRAND = {
     "tw-basic": 11,
     # 2026-11-28: fixed list for countries without a catalog, `brands/global_basic.py`.
     "global-basic": 24,
+    # 2026-11-28: the same list carried by Ireland, Canada, the UK and Australia.
+    "ie-basic": 24,
+    "ca-basic": 24,
+    "gb-basic": 24,
+    "au-basic": 24,
     # 2026-10-07: ordering menu 169 (product, form) pairs; nutritional guide PDF 300 drinks.
     "us-starbucks": 85,
     "us-dutchbros": 150,

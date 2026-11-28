@@ -6,6 +6,7 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
@@ -16,6 +17,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
@@ -36,6 +38,7 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Brush
@@ -94,6 +97,8 @@ fun TodayScreen(
     onRecord: () -> Unit,
     onDayLog: () -> Unit,
     onSettings: () -> Unit,
+    close: CloseControl,
+    onCloseToday: () -> Unit,
 ) {
     val context = LocalContext.current
     val haptic = LocalHapticFeedback.current
@@ -300,6 +305,14 @@ fun TodayScreen(
             }
         }
 
+        // 마감은 조용한 알약으로 왼쪽 아래에 둔다. 높이는 예전 + 버튼(59) 그대로라 페이지 점 자리가 안 움직인다.
+        Box(
+            Modifier.align(Alignment.BottomStart).navigationBarsPadding().padding(start = 20.dp, bottom = 12.dp).heightIn(min = 59.dp),
+            contentAlignment = Alignment.CenterStart,
+        ) {
+            CloseButton(close, onCloseToday)
+        }
+
         // 컵이 하나면(한 면만 기록) 점도 없다.
         if (tracked.size > 1) {
             Row(
@@ -314,6 +327,47 @@ fun TodayScreen(
                     )
                 }
             }
+        }
+    }
+}
+
+/** 오늘 화면 왼쪽 아래 마감 자리(iOS TodayView `closeControl`). */
+enum class CloseControl {
+    /** 마감 가능 시각 전. */
+    HIDDEN,
+    OPEN,
+    /** 오늘 이미 마감했다. 마감한 뒤에도 기록은 계속 된다. */
+    CLOSED,
+}
+
+@Composable
+private fun CloseButton(close: CloseControl, onCloseToday: () -> Unit) {
+    when (close) {
+        CloseControl.HIDDEN -> Unit
+        CloseControl.CLOSED -> Row(
+            Modifier
+                .background(Color.White.copy(alpha = 0.45f), CircleShape)
+                .padding(horizontal = 14.dp, vertical = 9.dp)
+                .semantics(mergeDescendants = true) {},
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            Icon(painterResource(R.drawable.ic_bedtime), contentDescription = null, Modifier.size(14.dp), tint = AppColors.secondaryLabel)
+            Text("마감함", style = AppFont.style(13.sp, FontWeight.Medium, color = AppColors.secondaryLabel))
+        }
+        CloseControl.OPEN -> Row(
+            Modifier
+                .pressScale(onCloseToday)
+                .shadow(8.dp, CircleShape, ambientColor = Color.Black.copy(alpha = 0.10f), spotColor = Color.Black.copy(alpha = 0.10f))
+                .background(Color.White.copy(alpha = 0.72f), CircleShape)
+                .border(1.dp, Color.White.copy(alpha = 0.45f), CircleShape)
+                .padding(horizontal = 16.dp, vertical = 11.dp)
+                .semantics(mergeDescendants = true) { role = Role.Button },
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            Icon(painterResource(R.drawable.ic_bedtime), contentDescription = null, Modifier.size(16.dp), tint = AppColors.label)
+            Text("오늘 마감", style = AppFont.style(15.sp, FontWeight.SemiBold, color = AppColors.label))
         }
     }
 }

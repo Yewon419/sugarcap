@@ -204,6 +204,53 @@ fun CupPage(
 }
 
 /**
+ * 숫자·캐릭터 없이 컵 사진만(iOS CupView, 먹이기·어제 마감 화면 바탕). 틀은 [CupPage]와 같다:
+ * 화면 높이 84%로 바닥에 붙여 4% 올리고 위아래를 벽 색으로 녹인다. 단계가 바뀌면 0.35초 크로스페이드.
+ */
+@Composable
+fun CupPhoto(setId: String, step: Int, modifier: Modifier = Modifier) {
+    BoxWithConstraints(modifier.fillMaxSize()) {
+        val width = constraints.maxWidth.toFloat()
+        val fullHeight = constraints.maxHeight.toFloat()
+        val slotHeight = fullHeight * HEIGHT_RATIO
+        val lift = fullHeight * LIFT_RATIO
+        val photo = PhotoRect.inSlot(width, slotHeight)
+        val images = rememberCupImages(setId, step)
+        with(LocalDensity.current) {
+            Box(
+                Modifier
+                    .align(Alignment.BottomCenter)
+                    .offset { IntOffset(0, -lift.roundToInt()) }
+                    .requiredSize(width.toDp(), slotHeight.toDp())
+                    .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+                    .drawWithContent {
+                        drawContent()
+                        drawRect(
+                            Brush.verticalGradient(
+                                0f to Color.Transparent, 0.14f to Color.Black, 0.96f to Color.Black, 1f to Color.Transparent,
+                            ),
+                            blendMode = BlendMode.DstIn,
+                        )
+                    },
+            ) {
+                Crossfade(images, animationSpec = tween(350, easing = FastOutSlowInEasing), label = "cup-photo") { shown ->
+                    if (shown != null) {
+                        Canvas(Modifier.fillMaxSize()) {
+                            drawImage(
+                                shown.main,
+                                dstOffset = IntOffset(photo.left.roundToInt(), photo.top.roundToInt()),
+                                dstSize = IntSize(photo.width.roundToInt(), photo.height.roundToInt()),
+                                filterQuality = FilterQuality.High,
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/**
  * 컵 장면 한 장의 대기 캐릭터 설정. [active]가 아니면 멈춘다(옆 장이거나 넘기는 중).
  * @param guest 한 면만 켰을 때 구경하는 꺼진 쪽.
  * @param onSprites 지금 그리는 켜진 쪽·구경꾼 그림(누르기 판정용).

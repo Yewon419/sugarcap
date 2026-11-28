@@ -85,7 +85,8 @@ object SettlementStore {
         return sides.map { side -> credit(database, side, side.remaining(totals), side.limit(limits), isPro) }
     }
 
-    private suspend fun dayTotals(database: SugarCapDatabase, day: DayKey, limits: DailyLimits, boundaryHour: Int, zone: ZoneId): DayTotals {
+    /** 그날(하루 경계 기준) 기록 합계. */
+    suspend fun dayTotals(database: SugarCapDatabase, day: DayKey, limits: DailyLimits, boundaryHour: Int, zone: ZoneId): DayTotals {
         val (start, end) = day.window(boundaryHour, zone)
         return DayMath.totals(database.entries().between(start, end).map { it.consumption }, limits)
     }

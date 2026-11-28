@@ -1,5 +1,6 @@
 package com.sugarcap.app.app
 
+import android.provider.Settings
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -10,12 +11,15 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -37,6 +41,12 @@ import com.sugarcap.app.model.AppSettings
 import com.sugarcap.app.model.Entry
 import com.sugarcap.app.model.MenuCountry
 import com.sugarcap.app.settings.SettingsScreen
+import com.sugarcap.app.settlement.FeedingKind
+import com.sugarcap.app.settlement.FeedingOpening
+import com.sugarcap.app.settlement.FeedingRequest
+import com.sugarcap.app.settlement.FeedingScreen
+import com.sugarcap.app.settlement.YesterdayGateScreen
+import com.sugarcap.app.today.CloseControl
 import com.sugarcap.app.today.CupSide
 import com.sugarcap.app.today.DayLogSheet
 import com.sugarcap.app.today.LocalTrackedSides
@@ -58,6 +68,9 @@ data object SettingsRoute : NavKey
 /** 하루 기준 화면. `side`는 `CupSide.code`. */
 @Serializable
 data class LimitRoute(val side: String) : NavKey
+
+/** 띄운 먹이기 한 번(요청 + 여는 방식). */
+private data class FeedingPresentation(val request: FeedingRequest, val opening: FeedingOpening)
 
 @Composable
 fun SugarCapApp(model: AppModel = viewModel()) {
@@ -120,6 +133,26 @@ private fun Record(
     // 대기 캐릭터 자세는 설정·브랜드 화면을 다녀와도 그대로여야 해서 화면 묶음 바깥에서 들고 있다.
     val companions = rememberIdleCompanions()
     val currentCompanions by rememberUpdatedState(companions)
+    val context = LocalContext.current
+    val reduceMotion = remember(context) {
+        Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
+    }
+    val opening = if (reduceMotion) FeedingOpening.IMMEDIATE else FeedingOpening.DUSK
+    // 먹이기는 화면 묶음 위에 덮는다(기록하면 오늘로 돌아가는 `record`가 닫지 않게). 프로세스가 죽으면 저장 없이 사라진다.
+    var feeding by remember { mutableStateOf<FeedingPresentation?>(null) }
+    val gate by model.gate.collectAsStateWithLifecycle()
+    val isTodayClosed by model.isTodayClosed.collectAsStateWithLifecycle()
+    val isCloseWindowOpen by model.isCloseWindowOpen.collectAsStateWithLifecycle()
+    // 어제 화면·먹이기에 가려져 있으면 안내 한 줄을 띄우지 않는다. 뒤에서 시간이 흘러 못 보고 지나가지 않게.
+    val isCovered = feeding != null || gate != null
+    val currentCovered by rememberUpdatedState(isCovered)
+    val close = when {
+        isTodayClosed -> CloseControl.CLOSED
+        isCloseWindowOpen -> CloseControl.OPEN
+        else -> CloseControl.HIDDEN
+    }
+    val currentClose by rememberUpdatedState(close)
+    val currentOpening by rememberUpdatedState(opening)
 
     /** 기록하면 오늘로 돌아간다(§4.2). */
     fun record(entry: Entry) {
@@ -179,16 +212,45 @@ private fun Record(
                         hasAnyEntry = currentHasAnyEntry,
                         todayCount = currentCount,
                         companions = currentCompanions,
-                        notice = notice,
+                        notice = if (currentCovered) null else notice,
                         onNoticeDone = model::dismissNotice,
                         onRecord = { isRecordOpen = true },
                         onDayLog = { isDayLogOpen = true },
                         onSettings = { backStack.add(SettingsRoute) },
+                        close = currentClose,
+                        onCloseToday = {
+                            val request = FeedingRequest.of(FeedingKind.CloseToday, currentTotals, currentSettings.limits)
+                            feeding = FeedingPresentation(request, currentOpening)
+                        },
                     )
                 }
             }
         },
     )
+
+    // 먹이기를 도중에 닫으면(지난 날) 어제 화면이 남아 있어 다시 보인다.
+    val shownFeeding = feeding
+    val shownGate = gate
+    if (shownFeeding != null) {
+        key(shownFeeding) {
+            FeedingScreen(
+                initial = shownFeeding.request,
+                opening = shownFeeding.opening,
+                catalog = catalog,
+                companions = companions,
+                onFeed = model::feed,
+                onAddDrink = model::addDrink,
+                onClose = { feeding = null },
+            )
+        }
+    } else if (shownGate != null) {
+        YesterdayGateScreen(
+            gate = shownGate,
+            opening = opening,
+            onStart = { request, how -> feeding = FeedingPresentation(request, how) },
+            onDrank = { model.dismissPastDay(shownGate.day) },
+        )
+    }
 
     if (isRecordOpen) {
         RecordSheet(

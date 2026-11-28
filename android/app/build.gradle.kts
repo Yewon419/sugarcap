@@ -79,6 +79,8 @@ val bundleIosResources = tasks.register<BundleIosResources>("bundleIosResources"
             cupKinds.flatMap { kind -> cupSteps.map { iosResources.resolve("Assets.xcassets/$kind-$set-$it.imageset") } }
         },
     )
+    // 먹이기 방울(남은 양). 기본 잔 두 개 것만.
+    imageSets.from(listOf("sugar", "caffeine").map { iosResources.resolve("Assets.xcassets/drop-$it.imageset") })
     // 대기 자세 조각(`idle-<캐릭터>-<그림>-<조각>`). 0.2배로 줄여 둔 PNG를 그림 정보(idle-rig.json)의 틀 크기로 늘려 그린다.
     imageSets.from(
         iosResources.resolve("Idle.xcassets").listFiles { file -> file.name.endsWith(".imageset") }.orEmpty().sortedBy { it.name },

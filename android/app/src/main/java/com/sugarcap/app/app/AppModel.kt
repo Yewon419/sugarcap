@@ -16,10 +16,14 @@ import com.sugarcap.app.day.DayKey
 import com.sugarcap.app.model.AppSettings
 import com.sugarcap.app.model.Entry
 import com.sugarcap.app.model.MenuCountry
+import com.sugarcap.app.settlement.CloseWindow
 import com.sugarcap.app.settlement.FeedResult
+import com.sugarcap.app.settlement.FeedingKind
+import com.sugarcap.app.settlement.FeedingRequest
 import com.sugarcap.app.settlement.SettlementPlan
 import com.sugarcap.app.settlement.SettlementPlanner
 import com.sugarcap.app.settlement.SettlementStore
+import com.sugarcap.app.settlement.YesterdayGate
 import com.sugarcap.app.today.CupSide
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -116,6 +120,22 @@ class AppModel(application: Application) : AndroidViewModel(application) {
     /** 앱을 열면 먼저 물을 어제 일(어제 먹이기 · "안 마셨나요?"). */
     val prompt: StateFlow<SettlementPlan.Prompt?> = _prompt.asStateFlow()
 
+    private val _gate = MutableStateFlow<YesterdayGate?>(null)
+
+    /** 앱을 열면 먼저 띄우는 어제 화면. [prompt]에 그날 남은 양을 붙였다. */
+    val gate: StateFlow<YesterdayGate?> = _gate.asStateFlow()
+
+    /** 오늘을 마감했는지("마감함"). */
+    val isTodayClosed: StateFlow<Boolean> = day.filterNotNull()
+        .flatMapLatest { database.settlements().observe(it.rawValue) }
+        .map { it?.isClosed == true }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, false)
+
+    /** "오늘 마감"을 열어 둘 시각인지(이른 마감 방지). 1분마다 다시 잰다. */
+    val isCloseWindowOpen: StateFlow<Boolean> = combine(settings.filterNotNull(), minutes) { settings, now ->
+        CloseWindow.isOpen(now, settings.closeFromHour, settings.dayBoundaryHour, zone)
+    }.distinctUntilChanged().stateIn(viewModelScope, SharingStarted.Eagerly, false)
+
     /** 이번에 확정·적립한 결과. 안내 한 줄을 띄운 뒤 지운다. */
     private val creditNotice = MutableStateFlow<List<FeedResult>?>(null)
 
@@ -160,10 +180,67 @@ class AppModel(application: Application) : AndroidViewModel(application) {
                 )
             }
             _prompt.value = plan.prompt
+            _gate.value = plan.prompt?.let { prompt ->
+                val totals = SettlementStore.dayTotals(database, prompt.day, settings.limits, settings.dayBoundaryHour, zone)
+                YesterdayGate.of(prompt, totals, settings.limits)
+            }
             if (credited.isNotEmpty()) creditNotice.value = credited
         } catch (error: SQLException) {
             Log.e(TAG, "정산 실패(${today.rawValue}): $error", error)
             _failure.value = "지난 기록을 정리하지 못했어요. 앱을 다시 열어 주세요."
+        }
+    }
+
+    /**
+     * 먹이기를 저장한다(iOS TodayView `feed`). 오늘 마감은 연출용 값만 남기고, 지난 날은 마감·확정·적립을 한 번에 한다.
+     * 실패하면 [SQLException]을 그대로 던진다. 먹이기 화면이 안내를 띄우고 다시 누를 수 있게 둔다.
+     */
+    suspend fun feed(request: FeedingRequest): List<FeedResult> = settlementLock.withLock {
+        val settings = database.settings().current(regionCode)
+        val now = Instant.now()
+        when (val kind = request.kind) {
+            FeedingKind.CloseToday -> {
+                val today = DayKey.at(now, settings.dayBoundaryHour, zone)
+                val totals = SettlementStore.dayTotals(database, today, settings.limits, settings.dayBoundaryHour, zone)
+                SettlementStore.close(database, today, totals, now)
+                emptyList()
+            }
+            is FeedingKind.PastDay -> {
+                val results = SettlementStore.feedPastDay(
+                    database, kind.day, settings.limits, settings.dayBoundaryHour, zone, settings.trackedSides, IS_PRO, now,
+                )
+                _prompt.value = null
+                _gate.value = null
+                results
+            }
+        }
+    }
+
+    /** 정산 화면에서 음료를 더 기록하고 그날 남은 양으로 요청을 다시 만든다. 실패하면 [SQLException]. */
+    suspend fun addDrink(entry: Entry, request: FeedingRequest): FeedingRequest {
+        database.entries().insert(entry)
+        val settings = database.settings().current(regionCode)
+        val day = when (val kind = request.kind) {
+            FeedingKind.CloseToday -> DayKey.at(Instant.now(), settings.dayBoundaryHour, zone)
+            is FeedingKind.PastDay -> kind.day
+        }
+        val totals = SettlementStore.dayTotals(database, day, settings.limits, settings.dayBoundaryHour, zone)
+        return FeedingRequest.of(request.kind, totals, settings.limits)
+    }
+
+    /** "마셨어요": 적립 없이 그날을 닫고 다시 묻지 않는다. */
+    fun dismissPastDay(day: DayKey) {
+        viewModelScope.launch {
+            settlementLock.withLock {
+                try {
+                    SettlementStore.dismissPastDay(database, day, Instant.now())
+                    _prompt.value = null
+                    _gate.value = null
+                } catch (error: SQLException) {
+                    Log.e(TAG, "어제 닫기 실패(${day.rawValue}): $error", error)
+                    _failure.value = "저장하지 못했어요. 다시 시도해 주세요."
+                }
+            }
         }
     }
 

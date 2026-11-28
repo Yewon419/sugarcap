@@ -32,6 +32,20 @@ enum class CupSide(val code: String) {
             CAFFEINE -> "kain"
         }
 
+    /** 캐릭터 이름(iOS `characterName`). 애칭(Lv7)은 A2c-4에서 붙는다. */
+    val characterName: String
+        get() = when (this) {
+            SUGAR -> "로슈"
+            CAFFEINE -> "카인"
+        }
+
+    /** 주격 조사를 붙인 이름("로슈가" · "카인이"). */
+    val characterNameWithIga: String
+        get() = when (this) {
+            SUGAR -> "로슈가"
+            CAFFEINE -> "카인이"
+        }
+
     /** 기본 잔. 당 컵은 단 음료, 카페인 컵은 커피. */
     val defaultCupSetId: String
         get() = when (this) {

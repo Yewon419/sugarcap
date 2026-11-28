@@ -71,6 +71,20 @@ class IdlePainter(private val piece: (String) -> Bitmap?, private val cutout: Bi
         }
     }
 
+    /**
+     * 호출한 쪽이 정한 자리·자세로 그린다(iOS RigPainter.swift `draw`, 먹이기 캐릭터). 그림 정보·조각·배율은 [sprite] 것을 쓰고
+     * 자세의 움직임·자리·반사·그림자는 쓰지 않는다. 발밑 가운데를 [base]에 놓고, [squash] 1이면 세로 8% 줄고 가로 6% 는다.
+     */
+    fun drawRig(canvas: Canvas, sprite: IdleSprite, base: Point, m: IdleFrame, squash: Double, blink: Double) {
+        canvas.save()
+        canvas.translate((base.x + m.dx).toFloat(), (base.y + m.dy).toFloat())
+        canvas.rotate(m.rot.toFloat())
+        canvas.scale((m.flip * (1 + RIG_WIDEN * squash)).toFloat(), (1 - RIG_SQUASH * squash).toFloat())
+        canvas.translate(-sprite.pivot.x.toFloat(), -sprite.footY.toFloat())
+        drawParts(canvas, sprite, m, blink)
+        canvas.restore()
+    }
+
     /** 몸 둘레 벽 색 테두리: 몸을 벽 색 한 가지로 칠해 12방향으로 조금씩 밀어 찍는다. 또렷한 단색 선이다. */
     private fun drawHalo(canvas: Canvas, sprite: IdleSprite, m: IdleFrame, blink: Double, flinch: Double, halo: RectF) {
         canvas.save()
@@ -345,6 +359,10 @@ class IdlePainter(private val piece: (String) -> Bitmap?, private val cutout: Bi
         /** 움찔할 때 세로로 눌리고 가로로 퍼지는 비율. */
         private const val FLINCH_SQUASH = 0.07
         private const val FLINCH_WIDEN = 0.035
+
+        /** 먹이기 캐릭터가 뛰기 전·착지 때 눌리는 비율. */
+        private const val RIG_SQUASH = 0.08
+        private const val RIG_WIDEN = 0.06
 
         /** 벽 색(#F3F5F8, `AppColors.cupWall`). */
         private val WALL = floatArrayOf(0xF3.toFloat(), 0xF5.toFloat(), 0xF8.toFloat())

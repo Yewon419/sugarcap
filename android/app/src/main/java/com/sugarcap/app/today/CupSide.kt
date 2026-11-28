@@ -46,6 +46,13 @@ enum class CupSide(val code: String) {
             CAFFEINE -> "카인이"
         }
 
+    /** 공동격 조사를 붙인 이름("로슈와" · "카인과"). */
+    val characterNameWithGwa: String
+        get() = when (this) {
+            SUGAR -> "로슈와"
+            CAFFEINE -> "카인과"
+        }
+
     /** 기본 잔. 당 컵은 단 음료, 카페인 컵은 커피. */
     val defaultCupSetId: String
         get() = when (this) {

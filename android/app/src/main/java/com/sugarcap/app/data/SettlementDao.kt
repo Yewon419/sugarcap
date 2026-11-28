@@ -32,6 +32,9 @@ interface AffinityDao {
     @Query("SELECT * FROM affinity WHERE character = :character")
     suspend fun find(character: String): Affinity?
 
+    @Query("SELECT * FROM affinity")
+    fun observeAll(): Flow<List<Affinity>>
+
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertIfAbsent(row: Affinity)
 

@@ -40,6 +40,7 @@ val appFonts = listOf(
 val cupSets = listOf("strawberry-latte", "iced-americano")
 val cupKinds = listOf("cup", "cupwide", "rimline", "cutout")
 val cupSteps = listOf(0, 30, 50, 80, 100)
+val idleSteps = cupSteps.filter { it > 0 }
 
 abstract class BundleIosResources : DefaultTask() {
     @get:InputFiles
@@ -81,6 +82,10 @@ val bundleIosResources = tasks.register<BundleIosResources>("bundleIosResources"
     )
     // 먹이기 방울(남은 양). 기본 잔 두 개 것만.
     imageSets.from(listOf("sugar", "caffeine").map { iosResources.resolve("Assets.xcassets/drop-$it.imageset") })
+    // 컵 대기 루프(얼음 영상)를 겹칠 자리를 가리는 그림. 영상과 같은 단계만(0%는 빈 잔이라 없다).
+    imageSets.from(
+        cupSets.flatMap { set -> idleSteps.map { iosResources.resolve("Assets.xcassets/cup-$set-$it-idle-mask.imageset") } },
+    )
     // 대기 자세 조각(`idle-<캐릭터>-<그림>-<조각>`). 0.2배로 줄여 둔 PNG를 그림 정보(idle-rig.json)의 틀 크기로 늘려 그린다.
     imageSets.from(
         iosResources.resolve("Idle.xcassets").listFiles { file -> file.name.endsWith(".imageset") }.orEmpty().sortedBy { it.name },
@@ -92,6 +97,18 @@ val idleDataFiles = files(iosResources.resolve("idle-rig.json"), iosResources.re
 
 val bundleIdleData = tasks.register<BundleCatalogs>("bundleIdleData") {
     catalogs.from(idleDataFiles)
+}
+
+// 컵 대기 루프 영상·자리(`cup-<세트>-<단계>-idle.mp4`·`.json`)와 첫 마감 로슈·카인 소개 영상(한국어·영어·번체).
+val videoFiles = files(
+    cupSets.flatMap { set ->
+        idleSteps.flatMap { step -> listOf("mp4", "json").map { iosResources.resolve("CupIdle/cup-$set-$step-idle.$it") } }
+    },
+    listOf("ko", "en", "zh").map { iosResources.resolve("companion-intro-$it.mp4") },
+)
+
+val bundleVideos = tasks.register<BundleCatalogs>("bundleVideos") {
+    catalogs.from(videoFiles)
 }
 
 android {
@@ -129,6 +146,7 @@ androidComponents {
     onVariants { variant ->
         variant.sources.assets?.addGeneratedSourceDirectory(bundleCatalogs, BundleCatalogs::outputDir)
         variant.sources.assets?.addGeneratedSourceDirectory(bundleIdleData, BundleCatalogs::outputDir)
+        variant.sources.assets?.addGeneratedSourceDirectory(bundleVideos, BundleCatalogs::outputDir)
         variant.sources.res?.addGeneratedSourceDirectory(bundleIosResources, BundleIosResources::outputDir)
     }
 }
@@ -153,6 +171,8 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
     implementation("androidx.room3:room3-runtime:3.0.3")
+    implementation("androidx.media3:media3-exoplayer:1.11.1")
+    implementation("androidx.media3:media3-ui-compose:1.11.1")
     ksp("androidx.room3:room3-compiler:3.0.3")
 
     testImplementation("junit:junit:4.13.2")

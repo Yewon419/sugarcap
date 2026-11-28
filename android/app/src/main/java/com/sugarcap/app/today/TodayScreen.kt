@@ -2,6 +2,7 @@ package com.sugarcap.app.today
 
 import android.content.Context
 import android.provider.Settings
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
@@ -74,6 +75,8 @@ import com.sugarcap.app.design.pressScale
 import com.sugarcap.app.design.tapTarget
 import com.sugarcap.app.idle.IdleCompanions
 import com.sugarcap.app.idle.IdleSprite
+import com.sugarcap.app.settlement.AffinityMath
+import com.sugarcap.app.settlement.LevelUpCue
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
@@ -81,7 +84,12 @@ import kotlin.math.roundToInt
 /**
  * 오늘 화면(iOS TodayView.swift `stage`·`cupStrip`). 당·카페인 컵 장면을 옆으로 붙여 두고 손가락을 따라 통째로 민다.
  * 놓으면 끈 거리·속도로 가까운 쪽에 붙고, 끝에서는 고무줄처럼 덜 끌린다. 컵을 누르면 기록 시트, 큰 숫자를 누르면 하루 기록.
- * 오른쪽 위 원 버튼은 설정. 캐릭터·얼음 루프·마감은 A2 뒤 단계에서 붙는다.
+ * 오른쪽 위 원 버튼은 설정. 왼쪽 아래는 마감.
+ * 대기 캐릭터는 첫 마감에서 로슈·카인을 소개한 뒤에만 보인다. 사이 단계가 오르면 그 면으로 넘겨 단계 상승 무대를 연다
+ * (둘 다 올랐으면 로슈 먼저, 끝나면 카인 면으로 넘겨 이어 본다). 마지막 무대만 멈춰 서서 누르기를 기다린다.
+ *
+ * @param isCovered 먹이기·어제 화면·시트가 덮고 있다. 그동안은 무대를 열지 않는다.
+ * @param onLevelUpDone 무대 하나를 다 봤다(줄에서 뺀다).
  */
 @Composable
 fun TodayScreen(
@@ -99,6 +107,11 @@ fun TodayScreen(
     onSettings: () -> Unit,
     close: CloseControl,
     onCloseToday: () -> Unit,
+    introSeen: Boolean,
+    affinityLevels: Map<CupSide, Int>,
+    levelUps: List<LevelUpCue>,
+    isCovered: Boolean,
+    onLevelUpDone: (String) -> Unit,
 ) {
     val context = LocalContext.current
     val haptic = LocalHapticFeedback.current
@@ -116,6 +129,9 @@ fun TodayScreen(
     val sprites = remember { HashMap<CupSide, Pair<IdleSprite?, IdleSprite?>>() }
     val currentSide by rememberUpdatedState(side)
     val currentTracked by rememberUpdatedState(tracked)
+    var levelUp by remember { mutableStateOf<LevelUpShow?>(null) }
+    val currentLevelUps by rememberUpdatedState(levelUps)
+    fun level(of: CupSide): Int = affinityLevels[of] ?: AffinityMath.level(0)
 
     LaunchedEffect(index, tracked) {
         if (!position.isRunning) position.snapTo(index.toFloat())
@@ -161,6 +177,43 @@ fun TodayScreen(
 
         fun settle(step: Int) = show(neighbor(currentSide, step, currentTracked))
 
+        /** 안 본 무대가 있는 첫 면(당 먼저)의 가장 오래된 무대. */
+        fun nextLevelUp(exclude: String? = null): LevelUpCue? {
+            val waiting = currentLevelUps.filter { it.id != exclude && it.side in currentTracked }
+            val first = CupSide.entries.firstOrNull { side -> waiting.any { it.side == side } } ?: return null
+            return waiting.first { it.side == first }
+        }
+
+        fun finishLevelUp(id: String) {
+            if (levelUp?.cue?.id != id) return
+            onLevelUpDone(id)
+            levelUp = null
+            // 둘이 같이 올랐으면 다른 컵으로 저절로 넘겨 이어 보여 준다.
+            nextLevelUp(exclude = id)?.let { if (it.side != currentSide) show(it.side) }
+        }
+
+        // 무대를 열어도 되는 때의 다음 무대. 화면이 자리 잡고 잠깐 뒤에 연다. 다른 면 차례면 그 면으로 넘긴 뒤에 연다.
+        val cueId = if (levelUp == null && !isCovered) nextLevelUp()?.id else null
+        LaunchedEffect(cueId) {
+            if (cueId == null) return@LaunchedEffect
+            delay(LEVEL_UP_DELAY_MS)
+            val cue = nextLevelUp()?.takeIf { it.id == cueId } ?: return@LaunchedEffect
+            if (cue.side != currentSide) {
+                show(cue.side)
+                delay(LEVEL_UP_SWITCH_MS)
+                if (nextLevelUp()?.id != cueId) return@LaunchedEffect
+            }
+            val holds = currentLevelUps.none { it.id != cue.id && it.side in currentTracked }
+            levelUp = LevelUpShow(cue, System.nanoTime(), holds)
+        }
+        // 이어 볼 무대가 있으면 끝까지 돌고 닫는다. 마지막 무대는 멈춰 서서 누르기를 기다린다.
+        LaunchedEffect(levelUp) {
+            val shown = levelUp ?: return@LaunchedEffect
+            if (shown.holds) return@LaunchedEffect
+            delay((LevelUpTimeline.duration(reduceMotion) * 1000).toLong())
+            finishLevelUp(shown.cue.id)
+        }
+
         fun tap(x: Float, y: Float) {
             // 캐릭터가 숫자 앞에 있으니 캐릭터를 먼저 본다. 빗나가면 컵 누르기로 넘긴다.
             val idle = companions
@@ -169,6 +222,8 @@ fun TodayScreen(
                 val slop = with(density) { POKE_SLOP.toPx() }.toDouble()
                 val poked = idle.stage(currentSide).poke(
                     idle.library, drawn.first, drawn.second, x.toDouble(), (y - cupSlotTop(height)).toDouble(), slop,
+                    hostLevel = level(currentSide),
+                    guestLevel = level(currentSide.other),
                 )
                 if (poked) {
                     haptic.performHapticFeedback(HapticFeedbackType.SegmentTick)
@@ -242,16 +297,21 @@ fun TodayScreen(
                     ),
                     topInset = topInset,
                     onNumberFrame = { numberFrames[cupSide] = it },
-                    idle = companions?.let {
+                    // 첫 마감에서 로슈·카인을 소개하기 전에는 대기 캐릭터·구경꾼도 안 보인다. 무대 중이면 무대에 선 캐릭터가 그 캐릭터다.
+                    idle = companions?.takeIf { introSeen }?.let {
                         CupIdle(
                             companions = it,
                             active = cupSide == side && !position.isRunning && position.value == page.toFloat(),
                             reduceMotion = reduceMotion,
                             guest = if (tracked.size == 1 && it.hasOnlooker) cupSide.other else null,
+                            unlockedLevel = level(cupSide),
                             onSprites = { host, guest -> sprites[cupSide] = host to guest },
                         )
                     },
                     modifier = Modifier.offset { IntOffset(((page - position.value) * width).roundToInt(), 0) },
+                    stage = levelUp?.takeIf { it.cue.side == cupSide }?.let { shown ->
+                        companions?.let { { LevelUpStageLayer(shown, it, reduceMotion) } }
+                    },
                 )
             }
         }
@@ -327,6 +387,17 @@ fun TodayScreen(
                     )
                 }
             }
+        }
+
+        levelUp?.let { shown ->
+            val figure = companions?.let { remember(it, shown.cue.side, width, height) { LevelUpFigure.of(it, shown.cue.side, width.toDouble(), height * SLOT_RATIO.toDouble(), density.density) } }
+            val slotTop = cupSlotTop(height)
+            val foot = figure?.let { Offset(it.base.x.toFloat(), slotTop + it.base.y.toFloat()) } ?: Offset(width / 2, height * 0.8f)
+            // 건너뛸 수 없다. 뒤로도 닫힐 수 있는 때(누르기와 같은 때)에만 닫는다.
+            BackHandler {
+                if (shown.holds && (System.nanoTime() - shown.startedAt) / 1e9 >= LevelUpTimeline.holdAt(reduceMotion)) finishLevelUp(shown.cue.id)
+            }
+            LevelUpStageOverlay(shown, foot, figure?.height?.toFloat() ?: with(density) { 90.dp.toPx() }, reduceMotion) { finishLevelUp(shown.cue.id) }
         }
     }
 }
@@ -427,6 +498,11 @@ private fun saveLastSide(context: Context, side: CupSide) {
 }
 
 private const val NOTICE_MILLIS = 3_500L
+private const val LEVEL_UP_DELAY_MS = 800L
+private const val LEVEL_UP_SWITCH_MS = 600L
+
+/** 컵 사진 칸 높이 비율(iOS CupView `heightRatio`). */
+private const val SLOT_RATIO = 0.84f
 
 /** spring(response 0.45) = (2π / 0.45)². */
 private const val STRIP_STIFFNESS = 195f

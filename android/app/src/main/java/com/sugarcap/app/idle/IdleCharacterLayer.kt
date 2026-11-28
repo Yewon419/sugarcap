@@ -102,7 +102,7 @@ class IdleStage(val side: CupSide, private val random: Random = Random) {
 
     /**
      * 그 면 단계·구경꾼·해금이 바뀌면 지금 자세가 안 되는 경우만 다시 뽑는다. 처음이면 잔 뒤 물러난 자세까지 넣고 뽑는다.
-     * 해금 단계와 물건은 호감도·선물(A2c·2차)이 붙기 전까지 기본값이다.
+     * 물건은 선물(2차)이 붙기 전까지 비어 있다.
      */
     fun sync(library: IdleLibrary, step: Int, guest: CupSide?, unlockedLevel: Int = BASE_LEVEL, items: Set<String> = emptySet()) {
         val changed = step != this.step || guest != this.guest || unlockedLevel != this.unlockedLevel || items != this.items
@@ -176,8 +176,9 @@ class IdleStage(val side: CupSide, private val random: Random = Random) {
     /**
      * 사진 칸 위 (x, y) px를 눌렀다. 캐릭터(또는 구경꾼) 위면 움찔하고 연타를 세고 true, 아니면 false(컵 누르기로 넘긴다).
      * @param slop 손가락 여유(px).
+     * @param hostLevel 이 면 캐릭터의 사이 단계. @param guestLevel 구경꾼의 사이 단계. 높을수록 하트가 잘 뜬다.
      */
-    fun poke(library: IdleLibrary, host: IdleSprite?, visitor: IdleSprite?, x: Double, y: Double, slop: Double, affinityLevel: Int = BASE_LEVEL): Boolean {
+    fun poke(library: IdleLibrary, host: IdleSprite?, visitor: IdleSprite?, x: Double, y: Double, slop: Double, hostLevel: Int, guestLevel: Int): Boolean {
         val pose = pose ?: return false
         val now = System.nanoTime()
         val t = seconds(now)
@@ -189,7 +190,7 @@ class IdleStage(val side: CupSide, private val random: Random = Random) {
             val candidate = IdleFussMath.pick(
                 canDodge = !isHidden && dodgeTarget(library) != null,
                 canStare = !isHidden && IdleFussMath.canStare(character, pose),
-                level = affinityLevel,
+                level = hostLevel,
                 heartRoll = random.nextDouble(),
                 otherRoll = random.nextDouble(),
             )
@@ -204,7 +205,7 @@ class IdleStage(val side: CupSide, private val random: Random = Random) {
             val candidate = IdleFussMath.pick(
                 canDodge = false,
                 canStare = IdleFussMath.canStare(guest.idleCast().character, IdleOnlooker.look(guest).pose),
-                level = affinityLevel,
+                level = guestLevel,
                 heartRoll = random.nextDouble(),
                 otherRoll = random.nextDouble(),
             )
@@ -293,6 +294,7 @@ fun rememberIdleCompanions(): IdleCompanions? {
  * @param halo 큰 숫자 자리(사진 칸 px). 이 안에서만 캐릭터 둘레에 벽 색 테두리를 둘러 같은 색 숫자와 갈라 보이게 한다.
  * @param cutout 지금 단계의 컵 누끼(반사·잔 뒤 자세).
  * @param onSprites 지금 그리는 켜진 쪽·구경꾼 그림. 누르기 판정에 쓴다.
+ * @param unlockedLevel 이 면 캐릭터의 사이 단계. 그 단계까지 풀린 자세만 뽑는다.
  */
 @Composable
 fun IdleCharacterLayer(
@@ -306,12 +308,13 @@ fun IdleCharacterLayer(
     cutout: ImageBitmap?,
     width: Float,
     height: Float,
+    unlockedLevel: Int,
     onSprites: (IdleSprite?, IdleSprite?) -> Unit,
 ) {
     val library = companions.library
     val stage = companions.stage(side)
     val density = LocalDensity.current.density
-    stage.sync(library, step, guest)
+    stage.sync(library, step, guest, unlockedLevel)
     val pose = stage.pose ?: return
     val sprite = remember(library, side, pose, step, width, height) {
         IdleSprite.of(library, side, pose, step, width.toDouble(), height.toDouble())
@@ -370,6 +373,8 @@ fun IdleCharacterLayer(
             }
             val shown = if (host.stare.isStaring(t)) sprite.facingFront(hostT) else sprite
             painter.draw(native, shown, hostT, blink, flinch, host.jitter(t), ring)
+            if (guestSprite != null && guest != null) visitor.heart(t)?.let { painter.drawHeart(native, guestSprite, it, guest, guestT) }
+            host.heart(t)?.let { painter.drawHeart(native, sprite, it, side, hostT) }
         }
     }
 }

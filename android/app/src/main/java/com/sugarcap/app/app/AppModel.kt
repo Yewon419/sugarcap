@@ -16,10 +16,13 @@ import com.sugarcap.app.day.DayKey
 import com.sugarcap.app.model.AppSettings
 import com.sugarcap.app.model.Entry
 import com.sugarcap.app.model.MenuCountry
+import com.sugarcap.app.settlement.AffinityMath
 import com.sugarcap.app.settlement.CloseWindow
 import com.sugarcap.app.settlement.FeedResult
 import com.sugarcap.app.settlement.FeedingKind
 import com.sugarcap.app.settlement.FeedingRequest
+import com.sugarcap.app.settlement.LevelUpCue
+import com.sugarcap.app.settlement.LevelUpQueue
 import com.sugarcap.app.settlement.SettlementPlan
 import com.sugarcap.app.settlement.SettlementPlanner
 import com.sugarcap.app.settlement.SettlementStore
@@ -48,6 +51,7 @@ import java.io.FileNotFoundException
 import java.time.Instant
 import java.time.ZoneId
 import java.util.Locale
+import java.util.UUID
 
 sealed interface CatalogState {
     data object Loading : CatalogState
@@ -158,6 +162,25 @@ class AppModel(application: Application) : AndroidViewModel(application) {
         }
     }.stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
+    /** 면마다 지금 사이 단계(호감도). 행이 없으면 처음 단계. 대기 자세 해금·연타 하트에 쓴다. */
+    val affinityLevels: StateFlow<Map<CupSide, Int>> = database.affinity().observeAll()
+        .map { rows ->
+            CupSide.entries.associateWith { side ->
+                rows.firstOrNull { it.character == side.characterId }?.level ?: AffinityMath.level(0)
+            }
+        }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, CupSide.entries.associateWith { AffinityMath.level(0) })
+
+    private val _companionIntroSeen = MutableStateFlow(preferences.getBoolean(KEY_COMPANION_INTRO_SEEN, false))
+
+    /** 로슈·카인 소개(첫 마감 때 한 번)를 봤는지. 보기 전에는 오늘 화면에 대기 캐릭터가 안 나온다. 기기 단위라 기기 설정에 둔다. */
+    val companionIntroSeen: StateFlow<Boolean> = _companionIntroSeen.asStateFlow()
+
+    private val _levelUps = MutableStateFlow(readLevelUps())
+
+    /** 아직 안 본 단계 상승 무대(넣은 순서). 오늘 화면이 하나씩 띄우고 [finishLevelUp]으로 뺀다. */
+    val levelUps: StateFlow<List<LevelUpCue>> = _levelUps.asStateFlow()
+
     init {
         // 설정 화면을 열기 전에도 기본값 행이 있어야 한다.
         viewModelScope.launch { database.settings().current(regionCode) }
@@ -185,6 +208,7 @@ class AppModel(application: Application) : AndroidViewModel(application) {
                 YesterdayGate.of(prompt, totals, settings.limits)
             }
             if (credited.isNotEmpty()) creditNotice.value = credited
+            enqueueLevelUps(LevelUpQueue.raised(credited, ::newCueId))
         } catch (error: SQLException) {
             Log.e(TAG, "정산 실패(${today.rawValue}): $error", error)
             _failure.value = "지난 기록을 정리하지 못했어요. 앱을 다시 열어 주세요."
@@ -203,6 +227,7 @@ class AppModel(application: Application) : AndroidViewModel(application) {
                 val today = DayKey.at(now, settings.dayBoundaryHour, zone)
                 val totals = SettlementStore.dayTotals(database, today, settings.limits, settings.dayBoundaryHour, zone)
                 SettlementStore.close(database, today, totals, now)
+                enqueueLevelUps(LevelUpQueue.firstMeetings(settings.trackedSides, stagedSides(), ::newCueId))
                 emptyList()
             }
             is FeedingKind.PastDay -> {
@@ -211,10 +236,51 @@ class AppModel(application: Application) : AndroidViewModel(application) {
                 )
                 _prompt.value = null
                 _gate.value = null
+                enqueueLevelUps(LevelUpQueue.raised(results, ::newCueId))
+                enqueueLevelUps(LevelUpQueue.firstMeetings(settings.trackedSides, stagedSides(), ::newCueId))
                 results
             }
         }
     }
+
+    fun markCompanionIntroSeen() {
+        preferences.edit().putBoolean(KEY_COMPANION_INTRO_SEEN, true).apply()
+        _companionIntroSeen.value = true
+    }
+
+    /** 본 무대를 줄에서 뺀다. */
+    fun finishLevelUp(id: String) {
+        val next = _levelUps.value.filter { it.id != id }
+        preferences.edit().putString(KEY_LEVEL_UPS, LevelUpQueue.encode(next)).apply()
+        _levelUps.value = next
+    }
+
+    /** 무대를 줄에 넣고, 그 면은 무대를 받은 적 있는 면으로 적는다(첫 만남은 한 번만). */
+    private fun enqueueLevelUps(cues: List<LevelUpCue>) {
+        if (cues.isEmpty()) return
+        val next = _levelUps.value + cues
+        val staged = stagedSides() + cues.map { it.side }
+        preferences.edit()
+            .putString(KEY_LEVEL_UPS, LevelUpQueue.encode(next))
+            .putStringSet(KEY_LEVEL_UP_STAGED, staged.map { it.code }.toSet())
+            .apply()
+        _levelUps.value = next
+    }
+
+    private fun stagedSides(): Set<CupSide> {
+        val codes = preferences.getStringSet(KEY_LEVEL_UP_STAGED, emptySet()).orEmpty()
+        return CupSide.entries.filter { it.code in codes }.toSet()
+    }
+
+    private fun readLevelUps(): List<LevelUpCue> {
+        val text = preferences.getString(KEY_LEVEL_UPS, "").orEmpty()
+        if (text.isEmpty()) return emptyList()
+        val cues = LevelUpQueue.decode(text)
+        if (cues.size != text.split(",").size) Log.e(TAG, "단계 상승 줄 일부를 읽지 못함: $text")
+        return cues
+    }
+
+    private fun newCueId(): String = UUID.randomUUID().toString()
 
     /** 정산 화면에서 음료를 더 기록하고 그날 남은 양으로 요청을 다시 만든다. 실패하면 [SQLException]. */
     suspend fun addDrink(entry: Entry, request: FeedingRequest): FeedingRequest {
@@ -332,6 +398,11 @@ class AppModel(application: Application) : AndroidViewModel(application) {
         const val TAG = "SugarCap"
         const val PREFERENCES = "sugarcap"
         const val KEY_DISMISSED_SHRANK_DAY = "dismissedShrankNoticeDay"
+
+        /** iOS `CompanionIntro.seenKey`와 같은 이름. */
+        const val KEY_COMPANION_INTRO_SEEN = "companionIntroSeen"
+        const val KEY_LEVEL_UPS = "levelUpQueue"
+        const val KEY_LEVEL_UP_STAGED = "levelUpStagedSides"
 
         /** 2026년은 전부 무료다(SPEC §9.11, iOS `LaunchPricing.everythingFree`). 호감도가 무료 단계 제한 없이 쌓인다. */
         const val IS_PRO = true

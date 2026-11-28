@@ -59,8 +59,11 @@ data class FeedingRequest(
     }
 }
 
-/** 먹이기 화면이 어떻게 열리는지(iOS `FeedingOpening`). 첫 마감 로슈·카인 소개(companionIntro)는 A2c-3에서 붙는다. */
+/** 먹이기 화면이 어떻게 열리는지(iOS `FeedingOpening`). 첫 마감이면 로슈·카인 소개, 그 뒤로는 마감 진입 모션. */
 enum class FeedingOpening {
+    /** 로슈·카인 소개 영상 → 첫 먹이기 튜토리얼(덮개 + 큰 안내, 건너뛰기 없음). */
+    COMPANION_INTRO,
+
     /** 밤하늘이 차오르는 마감 진입 모션. */
     DUSK,
 

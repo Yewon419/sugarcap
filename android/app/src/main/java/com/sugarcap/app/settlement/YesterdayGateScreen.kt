@@ -116,8 +116,8 @@ fun YesterdayGateScreen(
             }
         }
 
-        // 먹이기 화면과 같은 자리의 건너뛰기. 먹이는 모션 없이 저장하고 요약으로 간다.
-        if (isFeed) {
+        // 먹이기 화면과 같은 자리의 건너뛰기. 먹이는 모션 없이 저장하고 요약으로 간다. 첫 먹이기(소개 영상 뒤 튜토리얼)에는 없다.
+        if (isFeed && opening != FeedingOpening.COMPANION_INTRO) {
             Text(
                 "건너뛰기",
                 Modifier

@@ -6,11 +6,13 @@ import android.graphics.ColorMatrix
 import android.graphics.ColorMatrixColorFilter
 import android.graphics.Matrix
 import android.graphics.Paint
+import android.graphics.Path
 import android.graphics.PorterDuff
 import android.graphics.PorterDuffXfermode
 import android.graphics.RadialGradient
 import android.graphics.RectF
 import android.graphics.Shader
+import com.sugarcap.app.today.CupSide
 import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.sin
@@ -33,6 +35,8 @@ class IdlePainter(private val piece: (String) -> Bitmap?, private val cutout: Bi
     private val shadePaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val facePaint = Paint(Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG)
     private val rect = RectF()
+    private val heartPath = Path()
+    private val heartPaint = Paint(Paint.ANTI_ALIAS_FLAG)
 
     /**
      * @param flinch 눌렸을 때 움찔(0 ~ 1). 기준점을 축으로 아래로 눌렸다 돌아온다.
@@ -83,6 +87,63 @@ class IdlePainter(private val piece: (String) -> Bitmap?, private val cutout: Bi
         canvas.translate(-sprite.pivot.x.toFloat(), -sprite.footY.toFloat())
         drawParts(canvas, sprite, m, blink)
         canvas.restore()
+    }
+
+    /**
+     * 누르기 반응 하트(iOS `IdleSprite.drawHeart`). 머리 위에 뜬다. 흰 윤곽을 16방향으로 밀어 찍고 그 면 색으로 채운다.
+     * 로슈 흰 하트는 흰 윤곽 바깥에 옅은 먹색 한 겹을 더 둘러 벽에서 갈라 보이게 한다. 크기는 몸 폭 비례, 18 ~ 30pt.
+     */
+    fun drawHeart(canvas: Canvas, sprite: IdleSprite, heart: FussHeart, side: CupSide, t: Double) {
+        val m = sprite.frame(t)
+        val top = sprite.transformed(m).minY
+        val size = (sprite.art.bbox.width * sprite.scale * 0.32).coerceIn(18.0 * density, 30.0 * density)
+        val width = size * heart.scale
+        val height = width * 0.9
+        val left = sprite.base.x + m.dx - width / 2
+        val y = top - size * 0.75 - heart.rise * size - height / 2
+        heartPath(left.toFloat(), y.toFloat(), width.toFloat(), height.toFloat())
+        val outline = (width * 0.1).toFloat()
+        layerPaint.reset()
+        layerPaint.alpha = (heart.alpha * 255).toInt().coerceIn(0, 255)
+        canvas.saveLayer(null, layerPaint)
+        if (side == CupSide.SUGAR) {
+            // 겹친 조각이 진해지지 않게 한 층에 그려 옅게.
+            layerPaint.reset()
+            layerPaint.alpha = (0.3 * 255).toInt()
+            canvas.saveLayer(null, layerPaint)
+            stampHeart(canvas, outline * 1.6f, HEART_INK)
+            canvas.restore()
+        }
+        stampHeart(canvas, outline, android.graphics.Color.WHITE)
+        heartPaint.color = if (side == CupSide.SUGAR) android.graphics.Color.WHITE else HEART_AMBER
+        canvas.drawPath(heartPath, heartPaint)
+        canvas.restore()
+    }
+
+    private fun stampHeart(canvas: Canvas, distance: Float, color: Int) {
+        heartPaint.color = color
+        for (k in 0 until HEART_STEPS) {
+            val angle = k.toDouble() / HEART_STEPS * 2 * Math.PI
+            canvas.save()
+            canvas.translate((distance * cos(angle)).toFloat(), (distance * sin(angle)).toFloat())
+            canvas.drawPath(heartPath, heartPaint)
+            canvas.restore()
+        }
+    }
+
+    /** 꽉 찬 하트 모양(SF Symbols `heart.fill` 비슷하게)을 이 사각형에 맞춰 만든다. */
+    private fun heartPath(x: Float, y: Float, w: Float, h: Float) {
+        fun px(v: Float) = x + v * w
+        fun py(v: Float) = y + v * h
+        heartPath.reset()
+        heartPath.moveTo(px(0.5f), py(0.97f))
+        heartPath.cubicTo(px(0.5f), py(0.97f), px(0f), py(0.62f), px(0f), py(0.3f))
+        heartPath.cubicTo(px(0f), py(0.12f), px(0.13f), py(0f), px(0.28f), py(0f))
+        heartPath.cubicTo(px(0.39f), py(0f), px(0.47f), py(0.07f), px(0.5f), py(0.15f))
+        heartPath.cubicTo(px(0.53f), py(0.07f), px(0.61f), py(0f), px(0.72f), py(0f))
+        heartPath.cubicTo(px(0.87f), py(0f), px(1f), py(0.12f), px(1f), py(0.3f))
+        heartPath.cubicTo(px(1f), py(0.62f), px(0.5f), py(0.97f), px(0.5f), py(0.97f))
+        heartPath.close()
     }
 
     /** 몸 둘레 벽 색 테두리: 몸을 벽 색 한 가지로 칠해 12방향으로 조금씩 밀어 찍는다. 또렷한 단색 선이다. */
@@ -355,6 +416,11 @@ class IdlePainter(private val piece: (String) -> Bitmap?, private val cutout: Bi
         /** 테두리 두께(dp)와 둘레를 찍는 방향 수. */
         const val HALO_WIDTH = 2.5f
         const val HALO_STEPS = 12
+
+        /** 하트 윤곽을 찍는 방향 수와 색(먹 #18181B, 카페인 호박 #E3C29F). */
+        private const val HEART_STEPS = 16
+        private const val HEART_INK = 0xFF18181B.toInt()
+        private const val HEART_AMBER = 0xFFE3C29F.toInt()
 
         /** 움찔할 때 세로로 눌리고 가로로 퍼지는 비율. */
         private const val FLINCH_SQUASH = 0.07

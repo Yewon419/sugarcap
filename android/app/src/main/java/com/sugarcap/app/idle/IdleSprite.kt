@@ -177,6 +177,44 @@ class IdleSprite private constructor(
             )
         }
 
+        /**
+         * 단계 상승 무대에 선 정면 그림(iOS LevelUpStage.swift `LevelUpFigure`). 잔 앞 바닥 가운데, 선물 들고 오기와 같은 발 높이.
+         * 로슈 `stand`는 캔버스가 작은 그림이라 걷기 그림 키로 맞추고, 카인 `rim-stand`는 대기 배율 그대로. 움직임은 무대가 준다.
+         */
+        fun standing(library: IdleLibrary, side: CupSide, width: Double, height: Double): IdleSprite? {
+            if (width <= 0 || height <= 0) return null
+            val cast = side.idleCast()
+            val name = if (side == CupSide.SUGAR) "stand" else "rim-stand"
+            val art = library.art(cast.character, name) ?: return null
+            val photo = IdlePhoto.slot(width, height)
+            var scale = photo.height * cast.scalePerPhotoHeight
+            if (side == CupSide.SUGAR) scale *= standingRatio(library, cast.character, art)
+            val dy = if (side == CupSide.SUGAR) 0.024 else 0.028
+            val spec = IdlePoseSpec(
+                rule = IdlePoseRule(art = name),
+                unlock = 0,
+                item = null,
+                place = IdlePlace(IdlePlace.Horizontal.Photo(0.5), IdlePlace.Vertical.BOTTOM, dy),
+                pivot = IdlePivot.FEET,
+                motion = IdleMotionSpec.Channels(emptyList()),
+            )
+            return IdleSprite(
+                cast = cast,
+                rule = spec.rule,
+                spec = spec,
+                art = art,
+                photo = photo,
+                cutout = CupLevel.cutoutName(side.defaultCupSetId, 100),
+                step = 100,
+                scale = scale,
+                base = photo.point(0.5, cast.bottom + dy),
+                pivot = pivotPoint(IdlePivot.FEET, art, scale),
+                footY = art.bbox.maxY * scale,
+                acrossCup = false,
+                library = library,
+            )
+        }
+
         private fun pivotPoint(kind: IdlePivot, art: IdleArt, scale: Double): Point {
             val y = when (kind) {
                 IdlePivot.FEET -> art.bbox.maxY

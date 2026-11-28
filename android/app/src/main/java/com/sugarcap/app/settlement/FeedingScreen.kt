@@ -113,6 +113,9 @@ import com.sugarcap.app.catalog.CatalogIndex
 import com.sugarcap.app.design.AppColors
 import com.sugarcap.app.design.AppFont
 import com.sugarcap.app.design.AppText
+import com.sugarcap.app.design.CoachDim
+import com.sugarcap.app.design.CoachHole
+import com.sugarcap.app.design.coachCupRect
 import com.sugarcap.app.design.pressScale
 import com.sugarcap.app.design.tapTarget
 import com.sugarcap.app.idle.IdleCompanions
@@ -156,7 +159,9 @@ private data class FeedingBrand(val brandId: String, val menuQuery: String)
  *  3) 방울을 캐릭터에게 끌어다 놓으면(또는 방울을 누르면) 먹는다
  *  4) 마지막 면을 먹이고 마무리로 넘어가는 순간에만 저장한다. 중간에 닫으면 남기지 않는다.
  * 동작 줄이기면 흔들기·전환·튀기를 빼고 결과만 바꾼다. 하드웨어 뒤로는 저장 없이 닫는다.
+ * 첫 마감([FeedingOpening.COMPANION_INTRO])은 소개 영상 뒤 튜토리얼로 연다. 컵·캐릭터만 밝게 두고 할 일을 크게 쓴다. 건너뛰기는 없다.
  *
+ * @param onIntroSeen 소개 영상이 끝난 순간 한 번. 다시 안 보이게 남긴다.
  * @param onFeed 마감·적립을 저장하고 이번에 적립한 결과를 돌려준다. 실패하면 [SQLException].
  * @param onAddDrink 그날 몫으로 음료를 더 기록하고 남은 양을 다시 계산한 요청을 돌려준다. 실패하면 [SQLException].
  */
@@ -168,6 +173,7 @@ fun FeedingScreen(
     companions: IdleCompanions?,
     onFeed: suspend (FeedingRequest) -> List<FeedResult>,
     onAddDrink: suspend (Entry, FeedingRequest) -> FeedingRequest,
+    onIntroSeen: () -> Unit,
     onClose: () -> Unit,
 ) {
     val sides = LocalTrackedSides.current
@@ -200,12 +206,16 @@ fun FeedingScreen(
     var isRecordOpen by remember { mutableStateOf(false) }
     var brand by remember { mutableStateOf<FeedingBrand?>(null) }
     var isManualOpen by remember { mutableStateOf(false) }
+    var isIntroPlaying by remember { mutableStateOf(opening == FeedingOpening.COMPANION_INTRO) }
+    val isTutorial = opening == FeedingOpening.COMPANION_INTRO
     // 컵과 캐릭터가 같이 떠는 가로 이동(dp). 누를 때 흔들림과 톡톡 떨림이 같은 값을 쓴다.
     val cupX = remember { Animatable(0f) }
 
     val stepAt = stepIndex.coerceIn(0, max(0, sides.lastIndex))
     val side = sides.getOrElse(stepAt) { CupSide.SUGAR }
     val isLastSide = stepAt >= sides.lastIndex
+    // 튜토리얼 덮개를 깔 단계. 컵 누르기 → (빈 컵 털기) → 방울 주기. 먹고 나면 걷는다.
+    val isCoaching = isTutorial && !isDone && stage != Stage.EATEN
     val date = remember { dateText(Instant.now()) }
     val drops = mapOf(
         CupSide.SUGAR to ImageBitmap.imageResource(R.drawable.drop_sugar),
@@ -214,7 +224,7 @@ fun FeedingScreen(
 
     // 밤 장면은 어두워서 상태 표시줄·내비게이션 바 아이콘을 밝게. 요약·전환 덮개·브랜드 메뉴는 밝은 벽이라 어둡게.
     val activity = LocalActivity.current
-    val lightBars = isDone || fx != null || !isSceneVisible || brand != null
+    val lightBars = (isDone || fx != null || !isSceneVisible || brand != null) && !isIntroPlaying
     LaunchedEffect(lightBars) {
         activity?.window?.let { window ->
             val controller = WindowCompat.getInsetsController(window, window.decorView)
@@ -244,6 +254,12 @@ fun FeedingScreen(
         } finally {
             isSaving = false
         }
+    }
+
+    fun finishIntro() {
+        onIntroSeen()
+        isIntroPlaying = false
+        isSceneVisible = true
     }
 
     fun resetDrop() {
@@ -463,6 +479,20 @@ fun FeedingScreen(
                             )
                         }
 
+                        // 튜토리얼 덮개: 컵(누를 차례에만)과 캐릭터 자리만 밝게 두고 나머지를 어둡게. 제목·방울은 덮개 위라 밝게 남는다.
+                        val coachAlpha by animateFloatAsState(if (isCoaching) 1f else 0f, tween(300), label = "coach")
+                        if (isTutorial && coachAlpha > 0f) {
+                            val holes = buildList {
+                                if (stage == Stage.ASK || stage == Stage.SEARCHING) add(CoachHole(coachCupRect(width, height, side, cupStart), 28 * density))
+                                if (characterFrame != Rect.Zero) add(CoachHole(characterFrame.inflate(14 * density), 24 * density))
+                            }
+                            CoachDim(
+                                holes,
+                                "${side.code}-${if (stage == Stage.DROPPED) "drop" else "cup"}",
+                                Modifier.fillMaxSize().graphicsLayer { alpha = coachAlpha },
+                            )
+                        }
+
                         Column(Modifier.statusBarsPadding(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                             Headline(
                                 kind = request.kind,
@@ -477,9 +507,10 @@ fun FeedingScreen(
                                 over = over,
                                 isLastSide = isLastSide,
                                 isCupHintShown = isCupHintShown,
+                                isCoaching = isCoaching,
                                 errorText = errorText,
                             )
-                            AnimatedVisibility(stepAt == 0 && stage == Stage.ASK, enter = fadeIn(tween(250)), exit = fadeOut(tween(250))) {
+                            AnimatedVisibility(stepAt == 0 && stage == Stage.ASK && !isCoaching, enter = fadeIn(tween(250)), exit = fadeOut(tween(250))) {
                                 AddDrinkButton(Modifier.padding(horizontal = 24.dp)) { isRecordOpen = true }
                             }
                         }
@@ -533,18 +564,21 @@ fun FeedingScreen(
 
                         Foot(stage, arrowLabel(stage, isLastSide, sides, stepAt), Modifier.align(Alignment.BottomCenter), ::advance)
 
-                        Text(
-                            "건너뛰기",
-                            Modifier
-                                .align(Alignment.TopEnd)
-                                .statusBarsPadding()
-                                .onSizeChanged { skipWidth = it.width }
-                                .padding(end = 16.dp)
-                                .tapTarget()
-                                .pressScale(::skip)
-                                .padding(horizontal = 4.dp, vertical = 12.dp),
-                            style = AppFont.style(15.sp, FontWeight.Normal, color = Color.White),
-                        )
+                        // 첫 먹이기(튜토리얼)에는 건너뛰기가 없다. 둘째 날부터는 그대로.
+                        if (!isTutorial) {
+                            Text(
+                                "건너뛰기",
+                                Modifier
+                                    .align(Alignment.TopEnd)
+                                    .statusBarsPadding()
+                                    .onSizeChanged { skipWidth = it.width }
+                                    .padding(end = 16.dp)
+                                    .tapTarget()
+                                    .pressScale(::skip)
+                                    .padding(horizontal = 4.dp, vertical = 12.dp),
+                                style = AppFont.style(15.sp, FontWeight.Normal, color = Color.White),
+                            )
+                        }
                     }
                 }
             }
@@ -556,6 +590,7 @@ fun FeedingScreen(
         fx?.let { current ->
             FeedFxOverlay(current, fxTime, date, sides.map { it to drops[it] })
         }
+        if (isIntroPlaying) CompanionIntroScreen(::finishIntro)
     }
 
     CompositionLocalProvider(LocalRecordCup provides side) {
@@ -706,6 +741,7 @@ private fun Headline(
     over: Double,
     isLastSide: Boolean,
     isCupHintShown: Boolean,
+    isCoaching: Boolean,
     errorText: String?,
 ) {
     val density = LocalDensity.current.density
@@ -717,6 +753,17 @@ private fun Headline(
         // 다음 차례는 글로 알리지 않는다. 전환이 대신 넘긴다.
         Stage.EATEN -> if (isLastSide && sides.size > 1) "둘 다 먹었어요." else "${side.characterNameWithIga} 다 먹었어요."
     }
+    // 첫 먹이기 튜토리얼: 할 일과 캐릭터 이름을 크게, 큰 숫자 자리에. 방울 단계는 원래 안내를 키워 쓴다.
+    val coach: String? = if (!isCoaching) {
+        null
+    } else {
+        when (stage) {
+            Stage.ASK -> "컵을 눌러 남은 ${side.label}을 ${side.characterName}에게 주세요."
+            Stage.DROPPED -> caption
+            Stage.SEARCHING, Stage.EATEN -> null
+        }
+    }
+    val smallCaption = if (stage == Stage.DROPPED && coach != null) null else caption
     val kindText = if (kind == FeedingKind.CloseToday) "오늘 마감" else "어제 남은 음료"
     val number = Amount.number(if (stage == Stage.EATEN) 0.0 else left)
 
@@ -732,7 +779,7 @@ private fun Headline(
             Modifier.padding(top = 28.dp),
             style = AppFont.style(11.sp, FontWeight.SemiBold, 1.3.sp, NIGHT_MARK).copy(shadow = shadow),
         )
-        Row(Modifier.semantics(mergeDescendants = true) {}) {
+        if (coach == null) Row(Modifier.semantics(mergeDescendants = true) {}) {
             Text(
                 heroDigits(number, (-5.8).dp.fixed()),
                 Modifier.alignByBaseline(),
@@ -746,12 +793,20 @@ private fun Headline(
                 style = AppFont.style(30.dp.fixed(), FontWeight.Medium, color = Color.White.copy(alpha = 0.85f)).copy(shadow = shadow),
             )
         }
-        Text(
-            if (caption != null) "남은 ${side.label} · $caption" else "남은 ${side.label}",
-            Modifier.padding(top = 8.dp),
-            style = AppFont.style(13.sp, FontWeight.Normal, 0.3.sp, Color.White.copy(alpha = 0.78f)).copy(lineHeight = 20.sp, shadow = shadow),
-        )
-        if (stage == Stage.ASK) {
+        if (coach == null) {
+            Text(
+                if (smallCaption != null) "남은 ${side.label} · $smallCaption" else "남은 ${side.label}",
+                Modifier.padding(top = 8.dp),
+                style = AppFont.style(13.sp, FontWeight.Normal, 0.3.sp, Color.White.copy(alpha = 0.78f)).copy(lineHeight = 20.sp, shadow = shadow),
+            )
+        }
+        if (coach != null) {
+            Text(
+                coach,
+                Modifier.padding(top = 14.dp),
+                style = AppFont.style(24.sp, FontWeight.Bold, color = Color.White).copy(lineHeight = 34.sp, shadow = shadow),
+            )
+        } else if (stage == Stage.ASK) {
             // 자리는 늘 잡아 둬서 안내가 떠도 아래가 밀리지 않는다. TalkBack은 컵 버튼 이름이 같은 안내를 한다.
             val alpha by animateFloatAsState(if (isCupHintShown) 1f else 0f, tween(300), label = "hint")
             Text(

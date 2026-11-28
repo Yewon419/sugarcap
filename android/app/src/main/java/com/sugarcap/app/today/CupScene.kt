@@ -109,6 +109,7 @@ data class CupHeroModel(
  * @param topInset 상태 표시줄 높이(px). 머리기사가 그 아래 버튼 줄과 겹치면 숨긴다.
  * @param onNumberFrame 숫자 칸(라벨 위 조금 ~ 숫자 바닥)의 화면 자리(px). 누르면 하루 기록이 열린다.
  * @param idle 사진 칸 안 대기 캐릭터. 그림 정보를 다 읽기 전이면 null.
+ * @param stage 단계 상승 무대에 선 캐릭터(사진 칸 안). 있으면 대기 캐릭터 대신 이게 캐릭터다.
  */
 @Composable
 fun CupPage(
@@ -120,6 +121,7 @@ fun CupPage(
     onNumberFrame: (Rect) -> Unit,
     idle: CupIdle?,
     modifier: Modifier = Modifier,
+    stage: (@Composable () -> Unit)? = null,
 ) {
     BoxWithConstraints(modifier.fillMaxSize()) {
         val density = LocalDensity.current
@@ -158,7 +160,13 @@ fun CupPage(
                     },
             ) {
                 Crossfade(images, animationSpec = tween(350, easing = FastOutSlowInEasing), label = "cup-step") { shown ->
-                    if (shown != null) PhotoLayer(shown, photo, wing)
+                    if (shown != null) {
+                        Box(Modifier.fillMaxSize()) {
+                            PhotoLayer(shown, photo, wing)
+                            // 대기 루프(얼음 영상). 원래 사진 자리에 겹친다(넓힌 사진 날개만큼 오른쪽).
+                            CupIdleOverlay(shown.setId, shown.step, wing + photo.left, photo.top, photo.width)
+                        }
+                    }
                 }
             }
             Box(
@@ -182,7 +190,8 @@ fun CupPage(
                         },
                     )
                     // 숫자 위에 둔다. 캐릭터가 숫자 앞을 지나간다(iOS도 같은 순서).
-                    idle?.let { idle ->
+                    stage?.invoke()
+                    if (stage == null) idle?.let { idle ->
                         IdleCharacterLayer(
                             companions = idle.companions,
                             side = hero.side,
@@ -194,6 +203,7 @@ fun CupPage(
                             cutout = it.cutout,
                             width = width,
                             height = slotHeight,
+                            unlockedLevel = idle.unlockedLevel,
                             onSprites = idle.onSprites,
                         )
                     }
@@ -235,13 +245,16 @@ fun CupPhoto(setId: String, step: Int, modifier: Modifier = Modifier) {
             ) {
                 Crossfade(images, animationSpec = tween(350, easing = FastOutSlowInEasing), label = "cup-photo") { shown ->
                     if (shown != null) {
-                        Canvas(Modifier.fillMaxSize()) {
-                            drawImage(
-                                shown.main,
-                                dstOffset = IntOffset(photo.left.roundToInt(), photo.top.roundToInt()),
-                                dstSize = IntSize(photo.width.roundToInt(), photo.height.roundToInt()),
-                                filterQuality = FilterQuality.High,
-                            )
+                        Box(Modifier.fillMaxSize()) {
+                            Canvas(Modifier.fillMaxSize()) {
+                                drawImage(
+                                    shown.main,
+                                    dstOffset = IntOffset(photo.left.roundToInt(), photo.top.roundToInt()),
+                                    dstSize = IntSize(photo.width.roundToInt(), photo.height.roundToInt()),
+                                    filterQuality = FilterQuality.High,
+                                )
+                            }
+                            CupIdleOverlay(shown.setId, shown.step, photo.left, photo.top, photo.width)
                         }
                     }
                 }
@@ -253,6 +266,7 @@ fun CupPhoto(setId: String, step: Int, modifier: Modifier = Modifier) {
 /**
  * 컵 장면 한 장의 대기 캐릭터 설정. [active]가 아니면 멈춘다(옆 장이거나 넘기는 중).
  * @param guest 한 면만 켰을 때 구경하는 꺼진 쪽.
+ * @param unlockedLevel 이 면 캐릭터의 사이 단계(풀린 자세).
  * @param onSprites 지금 그리는 켜진 쪽·구경꾼 그림(누르기 판정용).
  */
 class CupIdle(
@@ -260,14 +274,22 @@ class CupIdle(
     val active: Boolean,
     val reduceMotion: Boolean,
     val guest: CupSide?,
+    val unlockedLevel: Int,
     val onSprites: (IdleSprite?, IdleSprite?) -> Unit,
 )
 
 /** 사진 칸 위끝(장면 맨 위에서, px). 오늘 화면이 누른 자리를 사진 칸 좌표로 바꿀 때 쓴다. */
 fun cupSlotTop(height: Float): Float = height * (1 - HEIGHT_RATIO - LIFT_RATIO)
 
-/** 한 단계의 사진 네 장(넓힌 사진·원래 사진·유리 선·누끼). */
-private class CupStepImages(val wide: ImageBitmap, val main: ImageBitmap, val rim: ImageBitmap, val cutout: ImageBitmap)
+/** 한 단계의 사진 네 장(넓힌 사진·원래 사진·유리 선·누끼). 크로스페이드 중에도 제 단계의 대기 루프를 겹치게 세트·단계를 같이 든다. */
+private class CupStepImages(
+    val setId: String,
+    val step: Int,
+    val wide: ImageBitmap,
+    val main: ImageBitmap,
+    val rim: ImageBitmap,
+    val cutout: ImageBitmap,
+)
 
 /**
  * 단계 사진을 IO 스레드에서 읽는다. 사진 한 장이 937×1666(넓힌 사진은 1537×1666)이라 메인 스레드에서 읽으면
@@ -284,6 +306,8 @@ private fun rememberCupImages(setId: String, step: Int): CupStepImages? {
                 return bitmap.asImageBitmap()
             }
             CupStepImages(
+                setId = setId,
+                step = step,
                 wide = load(CupImages.wide(setId, step)),
                 main = load(CupImages.photo(setId, step)),
                 rim = load(CupImages.rimLine(setId, step)),

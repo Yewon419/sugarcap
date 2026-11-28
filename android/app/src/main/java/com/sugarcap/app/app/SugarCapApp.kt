@@ -137,7 +137,18 @@ private fun Record(
     val reduceMotion = remember(context) {
         Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
     }
-    val opening = if (reduceMotion) FeedingOpening.IMMEDIATE else FeedingOpening.DUSK
+    val introSeen by model.companionIntroSeen.collectAsStateWithLifecycle()
+    // 첫 먹이기면 로슈·카인 소개부터(§4.5), 그 뒤로는 마감 진입 모션.
+    val opening = when {
+        !introSeen -> FeedingOpening.COMPANION_INTRO
+        reduceMotion -> FeedingOpening.IMMEDIATE
+        else -> FeedingOpening.DUSK
+    }
+    val affinityLevels by model.affinityLevels.collectAsStateWithLifecycle()
+    val levelUps by model.levelUps.collectAsStateWithLifecycle()
+    val currentIntroSeen by rememberUpdatedState(introSeen)
+    val currentAffinity by rememberUpdatedState(affinityLevels)
+    val currentLevelUps by rememberUpdatedState(levelUps)
     // 먹이기는 화면 묶음 위에 덮는다(기록하면 오늘로 돌아가는 `record`가 닫지 않게). 프로세스가 죽으면 저장 없이 사라진다.
     var feeding by remember { mutableStateOf<FeedingPresentation?>(null) }
     val gate by model.gate.collectAsStateWithLifecycle()
@@ -146,6 +157,8 @@ private fun Record(
     // 어제 화면·먹이기에 가려져 있으면 안내 한 줄을 띄우지 않는다. 뒤에서 시간이 흘러 못 보고 지나가지 않게.
     val isCovered = feeding != null || gate != null
     val currentCovered by rememberUpdatedState(isCovered)
+    // 단계 상승 무대는 시트·다른 화면이 떠 있어도 기다린다.
+    val currentStageBlocked by rememberUpdatedState(isCovered || isRecordOpen || isManualOpen || isDayLogOpen || backStack.size > 1)
     val close = when {
         isTodayClosed -> CloseControl.CLOSED
         isCloseWindowOpen -> CloseControl.OPEN
@@ -222,6 +235,11 @@ private fun Record(
                             val request = FeedingRequest.of(FeedingKind.CloseToday, currentTotals, currentSettings.limits)
                             feeding = FeedingPresentation(request, currentOpening)
                         },
+                        introSeen = currentIntroSeen,
+                        affinityLevels = currentAffinity,
+                        levelUps = currentLevelUps,
+                        isCovered = currentStageBlocked,
+                        onLevelUpDone = model::finishLevelUp,
                     )
                 }
             }
@@ -240,6 +258,7 @@ private fun Record(
                 companions = companions,
                 onFeed = model::feed,
                 onAddDrink = model::addDrink,
+                onIntroSeen = model::markCompanionIntroSeen,
                 onClose = { feeding = null },
             )
         }

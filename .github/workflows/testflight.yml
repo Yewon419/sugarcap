@@ -592,6 +592,22 @@ jobs:
           shoot_global record large -seedDemo YES -screenshotRecord YES
           shoot_global brand-panel large -seedDemo YES -screenshotBrand global-basic -screenshotBrandQuery "Latte" -screenshotBrandPanel YES
           shoot_global settings large -initialTab settings
+          # 영국·호주(2026-11-28): 영어 기본 메뉴 + 그 나라 브랜드. 아일랜드·캐나다는 같은 화면이라 찍지 않는다.
+          shoot_country() {
+            local country="$1" locale="$2" name="$3" size="$4"
+            shift 4
+            xcrun simctl ui "$SIM_UDID" content_size "$size"
+            xcrun simctl launch "$SIM_UDID" com.sugarcap.app -companionIntroSeen YES -AppleLanguages "(en)" -AppleLocale "$locale" -screenshotMenuCountry "$country" "$@"
+            sleep "$SHOT_WAIT"
+            xcrun simctl io "$SIM_UDID" screenshot "$OUT/$country-$name.png"
+            xcrun simctl terminate "$SIM_UDID" com.sugarcap.app
+          }
+          shoot_country gb en_GB onboarding-locale large -onboardingCompleted NO
+          shoot_country gb en_GB record large -seedDemo YES -screenshotRecord YES
+          shoot_country gb en_GB brand-panel large -seedDemo YES -screenshotBrand gb-pret -screenshotBrandQuery "Latte" -screenshotBrandPanel YES
+          shoot_country au en_AU onboarding-locale large -onboardingCompleted NO
+          shoot_country au en_AU brand-panel large -seedDemo YES -screenshotBrand au-zarraffas -screenshotBrandQuery "Latte" -screenshotBrandPanel YES
+          shoot_country au en_AU settings large -initialTab settings
           # 대만판(SPEC §9.9 ④). 번체 문장 넘침과 대만 메뉴(카페인 구간 표기)를 본다.
           shoot_zh() {
             local name="$1" size="$2"

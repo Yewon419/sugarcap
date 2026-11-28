@@ -150,6 +150,10 @@ struct LocaleCheck: View {
         case .kr: String(localized: "\("스타벅스 · 메가MGC커피 · 컴포즈커피") 외")
         case .us: "Starbucks · Dutch Bros"
         case .tw: "cama café · 可不可熟成紅茶"
+        case .gb: "Caffè Nero · Pret · Greggs · Tim Hortons"
+        case .ie: "Insomnia"
+        case .ca: "Starbucks · Booster Juice"
+        case .au: "Starbucks · Zarraffa's Coffee"
         case .global: String(localized: "흔한 카페 메뉴 (값은 추정)")
         }
     }
@@ -183,7 +187,9 @@ private struct DropColumn: View {
     }
 
     private static let items: [Item] = [
-        .flag(.kr), .drink("drop-matcha"), .flag(.us), .drink("drop-mango"), .flag(.tw), .drink("drop-grape"), .flag(.global), .drink("drop-cafe-latte"),
+        .flag(.kr), .drink("drop-matcha"), .flag(.us), .drink("drop-mango"), .flag(.tw), .drink("drop-grape"), .flag(.gb), .drink("drop-einspanner"),
+        .flag(.ie), .drink("drop-choco-frappe"), .flag(.ca), .drink("drop-glass-soda"), .flag(.au), .drink("drop-glass-beans"),
+        .flag(.global), .drink("drop-cafe-latte"),
     ]
 
     @State private var anchorOffset: CGFloat = 30

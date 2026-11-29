@@ -329,7 +329,7 @@ struct TodayView: View {
             PaywallView(feature: nil, origin: proPaywallOrigin)
         }
         .sheet(isPresented: $isWidgetGuidePresented) {
-            WidgetGuideSheet(cups: widgetGuideCups)
+            WidgetGuideSheet(cups: widgetGuideCups, shelf: widgetGuideShelf)
         }
         .alert(
             failureMessage ?? "",
@@ -1028,6 +1028,11 @@ struct TodayView: View {
                 side: cupSide, setID: cupSide.cupSetID, remaining: cupSide.remaining(totals), limit: cupSide.limit(limits)
             )
         }
+    }
+
+    /// 위젯 미리보기 선반(Large): 위젯 선반과 같은 음료.
+    private var widgetGuideShelf: [ShelfDrink] {
+        WidgetShelf.pick(shelfCandidates) { QuickDrink(key: $0, catalog: catalog).map(ShelfDrink.init) }
     }
 
     /// CI 스크린샷·UI 테스트 전용(Debug `-widgetGuide reset`): 이번 실행에 한 번, 본 기록을 지운다.

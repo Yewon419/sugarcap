@@ -229,6 +229,12 @@ jobs:
           shoot coach-cupskin-settings light large -initialTab settings -cupSkinGuideStage 2 -cupSkinGuideCount 4
           shoot coach-cupskin-inventory light large -initialTab settings -screenshotInventory YES -screenshotCaps 3 -cupSkinGuideStage 3 -cupSkinGuideCount 4
           shoot widget-guide light large -seedDemo YES -initialTab today -idleAt 0 -widgetGuide reset
+          shoot widget-guide-2 light large -seedDemo YES -initialTab today -idleAt 0 -widgetGuide reset -widgetGuidePage 2
+          shoot widget-guide-3 light large -seedDemo YES -initialTab today -idleAt 0 -widgetGuide reset -widgetGuidePage 3
+          shoot widget-guide-4 light large -seedDemo YES -initialTab today -idleAt 0 -widgetGuide reset -widgetGuidePage 4
+          shoot widget-guide-5 light large -seedDemo YES -initialTab today -idleAt 0 -widgetGuide reset -widgetGuidePage 5
+          shoot widget-guide-6 light large -seedDemo YES -initialTab today -idleAt 0 -widgetGuide reset -widgetGuidePage 6
+          shoot widget-guide-2-type-ax-xl light accessibility-extra-large -seedDemo YES -initialTab today -idleAt 0 -widgetGuide reset -widgetGuidePage 2
           # 첫 실행 언어·메뉴 국가 확인 → 온보딩 영상(한 시각에 멈춰, 21.9 = 빼꼼) + 하루 기준 두 단계(2 = 당, 3 = 카페인).
           shoot onboarding-locale light large -onboardingCompleted NO
           shoot onboarding-locale-type-ax-xl light accessibility-extra-large -onboardingCompleted NO
@@ -560,6 +566,8 @@ jobs:
           shoot_en coach-cupskin-trade large -initialTab today -idleAt 0 -screenshotCupSkinGuide trade
           shoot_en coach-cupskin-inventory large -initialTab settings -screenshotInventory YES -screenshotCaps 3 -cupSkinGuideStage 3 -cupSkinGuideCount 4
           shoot_en widget-guide large -seedDemo YES -initialTab today -idleAt 0 -widgetGuide reset
+          shoot_en widget-guide-2 large -seedDemo YES -initialTab today -idleAt 0 -widgetGuide reset -widgetGuidePage 2
+          shoot_en widget-guide-6 large -seedDemo YES -initialTab today -idleAt 0 -widgetGuide reset -widgetGuidePage 6
           shoot_en stamp-mid large -screenshotStamps 6
           shoot_en stamp-roulette large -screenshotStamps 14 -screenshotStampSeen 13 -screenshotStampInstant YES
           shoot_en stamp-early-stage large -screenshotStamps 7 -screenshotStampSeen 6 -earlyBird YES -screenshotStampInstant YES

@@ -1357,11 +1357,18 @@ extension RecordFlowUITests {
         XCTAssertTrue(widgetGuide.waitForExistence(timeout: 5), "사용설명서를 펼쳐도 위젯 다는 법이 없음")
         ui.tap(widgetGuide)
 
-        let done = app.buttons["widget-guide-done"]
-        XCTAssertTrue(done.waitForExistence(timeout: 10), "위젯 다는 법 시트가 안 뜸")
-        XCTAssertEqual(app.descendants(matching: .any).matching(identifier: "widget-guide-step").count, 5, "다는 순서가 다섯 줄이 아님")
-        done.tap()
-        XCTAssertTrue(done.waitForNonExistence(timeout: 5), "확인을 눌렀는데 시트가 남음")
+        let next = app.buttons["widget-guide-next"]
+        XCTAssertTrue(next.waitForExistence(timeout: 10), "위젯 다는 법 시트가 안 뜸")
+        let counter = app.staticTexts["widget-guide-page"]
+        XCTAssertEqual(counter.label, "1 / 6", "첫 장이 위젯 종류가 아님")
+        for page in 2...6 {
+            next.tap()
+            let label = "\(page) / 6"
+            let moved = NSPredicate { _, _ in counter.label == label }
+            wait(for: [XCTNSPredicateExpectation(predicate: moved, object: nil)], timeout: 5)
+        }
+        next.tap()
+        XCTAssertTrue(next.waitForNonExistence(timeout: 5), "마지막 장 확인을 눌렀는데 시트가 남음")
         XCTAssertTrue(app.buttons["open-settings"].waitForExistence(timeout: 5), "오늘 화면으로 안 돌아옴")
     }
 }

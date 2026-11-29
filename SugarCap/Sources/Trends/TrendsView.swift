@@ -57,6 +57,9 @@ struct TrendsView: View {
     /// 안내 몇 번째 단계인지. 없으면 안내 없음.
     @State private var coachStep: Int?
     @State private var coachFrames: [TrendCoachSpot: CGRect] = [:]
+    /// 하루 기준 단계만 따로 띄우는 중인지(`TrendLimitCoach`).
+    @State private var coachOnlyLimit = false
+    @AppStorage(TrendLimitCoach.seenKey) private var limitCoachSeen = false
     @Query private var affinities: [Affinity]
     @Query private var gifts: [GiftEvent]
     @Query private var trades: [TradeOffer]
@@ -117,6 +120,7 @@ struct TrendsView: View {
                 applyScreenshotArguments(today: today)
                 startReveal()
                 pickEntrance()
+                startLimitCoach()
             }
         }
         .toolbar {
@@ -137,6 +141,7 @@ struct TrendsView: View {
             }
         }
         .task(id: revealStart) { await runReveal() }
+        .task(id: coachOnlyLimit) { await runLimitCoach() }
         .task(id: roshuWalkAt) {
             // 다 걸어 들어오면 서 있는 그림으로 바꿔 끼운다(같은 자리·크기).
             guard let start = roshuWalkAt, walkFrozenAt == nil else { return }
@@ -741,12 +746,14 @@ struct TrendsView: View {
     /// 1 잔 → 2 넘기기(두 면을 켰을 때만) → 3 하루 기준 → 4 기간(월 통계).
     /// 하루 기준·월 통계 안내는 대표님 2026-11-21 "튜토리얼에서 하루기준 변경 가능하다고", "월 탭으로 넘어가서 이 달 통계 볼 수 있다는 안내도".
     private var coachSteps: [TrendCoachStep] {
+        let limitStep = TrendCoachStep(spot: .limit, message: String(localized: "하루 기준은 여기서 바꿀 수 있어요. 설정에서도 돼요"))
+        if coachOnlyLimit { return [limitStep] }
         var steps = [TrendCoachStep(spot: .todayCup, message: String(localized: "잔을 누르면 그날 마신 기록이 열려요"))]
         if trackedSides.count > 1 {
             let message = side == .sugar ? String(localized: "옆으로 넘기면 카페인 잔이에요") : String(localized: "옆으로 넘기면 당 잔이에요")
             steps.append(TrendCoachStep(spot: .cups, message: message))
         }
-        steps.append(TrendCoachStep(spot: .limit, message: String(localized: "하루 기준은 여기서 바꿀 수 있어요. 설정에서도 돼요")))
+        steps.append(limitStep)
         let range = pro.isPro
             ? String(localized: "월 보기로 바꾸면 이 달 통계를 볼 수 있어요")
             : String(localized: "월 보기로 바꾸면 이 달 통계를 볼 수 있어요 (Pro)")
@@ -756,9 +763,30 @@ struct TrendsView: View {
 
     private func advanceCoach() {
         guard let coachStep else { return }
+        if coachSteps[min(coachStep, coachSteps.count - 1)].spot == .limit { limitCoachSeen = true }
         withAnimation(.easeOut(duration: 0.25)) {
             self.coachStep = coachStep + 1 < coachSteps.count ? coachStep + 1 : nil
         }
+    }
+
+    /// 첫 등장이 아닌 진입에서, 하루 기준 단계를 못 본 사람에게 그 단계만 한 번(`TrendLimitCoach`).
+    /// Debug는 스크린샷·UI 테스트가 추이를 바로 여는 일이 많아 `-trendLimitCoach on`일 때만 띄운다.
+    /// `-trendLimitCoach reset`은 본 기록을 지우고 띄운다(앞 테스트가 남긴 기록과 상관없이 스크린샷을 찍는다).
+    private func startLimitCoach() {
+        #if DEBUG
+        let mode = UserDefaults.standard.string(forKey: "trendLimitCoach")
+        guard mode == "on" || mode == "reset" else { return }
+        if mode == "reset" { limitCoachSeen = false }
+        #endif
+        guard revealSide == nil, !limitCoachSeen, !isMonth, coachStep == nil else { return }
+        coachOnlyLimit = true
+    }
+
+    private func runLimitCoach() async {
+        guard coachOnlyLimit else { return }
+        if !reduceMotion { try? await Task.sleep(for: .seconds(TrendLimitCoach.delay)) }
+        guard !Task.isCancelled, coachStep == nil, !isMonth else { return }
+        withAnimation(.easeOut(duration: 0.3)) { coachStep = 0 }
     }
 
     /// 지면 글자 한 줄. 첫 등장이면 위에서 차례로 내려온다.

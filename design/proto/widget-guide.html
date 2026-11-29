@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>SugarCap 위젯 다는 법 시안</title>
+<style>
+  @font-face { font-family: Pretendard; font-weight: 600; src: url(widget-img/Pretendard-SemiBold.otf); }
+  @font-face { font-family: Pretendard; font-weight: 700; src: url(widget-img/Pretendard-Bold.otf); }
+  :root { --ink: #18181b; --sub: rgba(60,60,67,0.6); --line: rgba(60,60,67,0.14); --sheet: #ffffff; --home: #d9dee5; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Pretendard, -apple-system, sans-serif; font-weight: 600; background: #e4e4e8; color: var(--ink); }
+  .board { display: flex; gap: 40px; padding: 32px; width: max-content; align-items: flex-start; }
+  .col h2 { font-size: 15px; font-weight: 700; margin: 0 0 4px; }
+  .col p.note { font-size: 12px; color: var(--sub); margin: 0 0 12px; width: 393px; line-height: 1.45; min-height: 52px; }
+  .phone { position: relative; width: 393px; height: 852px; border-radius: 52px; overflow: hidden; background: #fff; box-shadow: 0 0 0 10px #111, 0 18px 40px rgba(0,0,0,0.25); }
+  .phone > .bg { position: absolute; inset: 0; background: url(widget-guide-img/today.jpg) top/cover; }
+  .phone > .dim { position: absolute; inset: 0; background: rgba(0,0,0,0.35); }
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; background: var(--sheet); border-radius: 38px 38px 0 0; overflow: hidden; }
+  .grab { width: 36px; height: 5px; border-radius: 3px; background: rgba(60,60,67,0.3); margin: 6px auto 0; }
+  .nav { position: relative; height: 56px; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 700; }
+  .nav .done { position: absolute; right: 16px; top: 8px; height: 40px; padding: 0 16px; border-radius: 20px; background: #f0f0f2; font-size: 16px; display: flex; align-items: center; }
+  .widget { border-radius: 22px; overflow: hidden; display: block; }
+  .widget img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .steps { display: flex; flex-direction: column; gap: 18px; }
+  .step { display: flex; gap: 14px; align-items: flex-start; font-size: 17px; line-height: 1.35; }
+  .step .n { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 14px; display: flex; align-items: center; justify-content: center; margin-top: -1px; }
+  .step b { font-weight: 700; }
+  .primary { height: 52px; border-radius: 26px; background: var(--ink); color: #fff; font-size: 17px; display: flex; align-items: center; justify-content: center; }
+
+  /* 홈 화면 그림(B·C 공용) */
+  .home { position: relative; background: var(--home); border-radius: 24px; overflow: hidden; }
+  .grid { position: absolute; display: grid; grid-template-columns: repeat(4, 1fr); }
+  .app { aspect-ratio: 1; border-radius: 22%; background: #f4f5f7; position: relative; }
+  .app.c1 { background: #f7f7f8; } .app.c2 { background: #c9d1db; } .app.c3 { background: #eef0f3; } .app.c4 { background: #b9c3cf; }
+  .app.mine { background: url(widget-guide-img/icon.png) center/cover; }
+  .home .placed { position: absolute; }
+  .wiggle .app { transform: rotate(-2deg); }
+  .wiggle .app:nth-child(even) { transform: rotate(2deg); }
+  .wiggle .app::before { content: "−"; position: absolute; left: -5px; top: -5px; width: 15px; height: 15px; border-radius: 50%; background: #8e8e93; color: #fff; font-size: 12px; line-height: 14px; text-align: center; }
+  .ring { position: absolute; border: 3px solid #ff9f0a; border-radius: 14px; }
+  .touch { position: absolute; width: 44px; height: 44px; border-radius: 50%; background: rgba(24,24,27,0.32); box-shadow: 0 0 0 8px rgba(24,24,27,0.14), 0 0 0 16px rgba(24,24,27,0.07); }
+  .chip { position: absolute; height: 28px; padding: 0 12px; border-radius: 14px; background: rgba(255,255,255,0.85); font-size: 12px; display: flex; align-items: center; }
+  .menu { position: absolute; background: rgba(255,255,255,0.95); border-radius: 14px; font-size: 12px; width: 150px; overflow: hidden; }
+  .menu div { padding: 9px 12px; border-bottom: 1px solid var(--line); }
+  .menu div:last-child { border-bottom: 0; }
+  .gallery { position: absolute; inset: 14% 0 0 0; background: #f2f2f7; border-radius: 18px 18px 0 0; padding: 12px; font-size: 12px; }
+  .gallery .search { height: 28px; border-radius: 9px; background: rgba(118,118,128,0.12); color: var(--sub); display: flex; align-items: center; padding: 0 10px; margin-bottom: 10px; }
+  .gallery .row { display: flex; align-items: center; gap: 10px; padding: 8px 4px; border-bottom: 1px solid var(--line); position: relative; }
+  .gallery .row i { width: 26px; height: 26px; border-radius: 7px; background: #c9d1db; flex: none; }
+  .gallery .row i.mine { background: url(widget-guide-img/icon.png) center/cover; }
+  .dots { display: flex; gap: 6px; justify-content: center; }
+  .dots span { width: 6px; height: 6px; border-radius: 50%; background: rgba(60,60,67,0.25); }
+  .dots span.on { background: var(--ink); }
+
+  .kind-tag { font-size: 11px; color: var(--sub); margin-top: 5px; white-space: nowrap; }
+  .kind-tag b { color: var(--ink); font-weight: 700; }
+  .strip { display: grid; grid-template-columns: repeat(5, 200px); gap: 16px; padding: 0 32px 40px; }
+  .strip .cap { font-size: 12px; margin: 8px 0 0; line-height: 1.4; }
+</style>
+</head>
+<body>
+<div class="board">
+
+  <!-- A: 지금 구현 -->
+  <div class="col">
+    <h2>A. 지금 구현(목록형)</h2>
+    <p class="note">큰 시트. 맨 위 Medium 위젯(내 잔·오늘 남은 양), 번호 다섯 줄, 오른쪽 위 확인.</p>
+    <div class="phone">
+      <div class="bg"></div><div class="dim"></div>
+      <div class="sheet" style="top: 62px;">
+        <div class="grab"></div>
+        <div class="nav">위젯 다는 법<span class="done">확인</span></div>
+        <div style="padding: 8px 24px 0;">
+          <div class="widget" style="width: 338px; height: 158px; margin: 0 auto 28px;"><img src="widget-guide-img/medium.jpg" alt=""></div>
+          <div class="steps">
+            <div class="step"><span class="n">1</span><span>홈 화면 빈 곳을 길게 눌러요</span></div>
+            <div class="step"><span class="n">2</span><span>왼쪽 위 편집을 눌러요</span></div>
+            <div class="step"><span class="n">3</span><span>위젯 추가를 눌러요</span></div>
+            <div class="step"><span class="n">4</span><span>슈가캡을 찾아 눌러요</span></div>
+            <div class="step"><span class="n">5</span><span>크기를 고르고 위젯 추가를 눌러요</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- B: 홈 화면에 놓인 모습 + 순서 -->
+  <div class="col">
+    <h2>B. 홈 화면에 놓인 모습 + 순서</h2>
+    <p class="note">위젯 그림을 홈 화면 아이콘 사이에 놓아 "이렇게 생긴다"를 먼저 보여 줌. 순서는 굵은 말(버튼 이름)만 강조, 아래 확인 버튼.</p>
+    <div class="phone">
+      <div class="bg"></div><div class="dim"></div>
+      <div class="sheet" style="top: 62px;">
+        <div class="grab"></div>
+        <div class="nav">위젯 다는 법</div>
+        <div style="padding: 4px 24px 0;">
+          <div class="home" style="height: 236px; margin-bottom: 24px;">
+            <div class="placed widget" style="left: 16px; top: 16px; width: 313px; height: 146px;"><img src="widget-guide-img/medium.jpg" alt=""></div>
+            <div class="grid" style="left: 16px; right: 16px; top: 176px; gap: 0 26px;">
+              <div class="app c1"></div><div class="app c2"></div><div class="app c3"></div><div class="app c4"></div>
+            </div>
+          </div>
+          <div class="steps" style="gap: 14px;">
+            <div class="step"><span class="n">1</span><span>홈 화면 빈 곳을 길게 눌러요</span></div>
+            <div class="step"><span class="n">2</span><span>왼쪽 위 <b>편집</b>을 눌러요</span></div>
+            <div class="step"><span class="n">3</span><span><b>위젯 추가</b>를 눌러요</span></div>
+            <div class="step"><span class="n">4</span><span><b>슈가캡</b>을 찾아 눌러요</span></div>
+            <div class="step"><span class="n">5</span><span>크기를 고르고 <b>위젯 추가</b>를 눌러요</span></div>
+          </div>
+        </div>
+        <div class="primary" style="position: absolute; left: 24px; right: 24px; bottom: 34px;">확인</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- C: 단계별 그림 카드 -->
+  <div class="col">
+    <h2>C. 단계별 그림 카드(넘기기)</h2>
+    <p class="note">첫 장 = 위젯 종류 셋(작게·중간·크게). 다음부터 한 장에 한 단계. 홈 화면 그림에서 누를 곳을 주황 테두리로 짚고, 다음으로 넘김. 마지막 장에서 확인. 다섯 장 전부는 아래 줄.</p>
+    <div class="phone">
+      <div class="bg"></div><div class="dim"></div>
+      <div class="sheet" style="top: 62px;">
+        <div class="grab"></div>
+        <div class="nav">위젯 다는 법<span class="done" style="background: none; color: var(--sub); font-size: 15px;">1 / 6</span></div>
+        <div style="padding: 4px 24px 0;">
+          <div id="c-main"></div>
+          <div style="font-size: 22px; font-weight: 700; margin: 20px 0 16px; line-height: 1.35;">홈 화면에 잔을 두세요</div>
+          <div class="dots"><span class="on"></span><span></span><span></span><span></span><span></span><span></span></div>
+        </div>
+        <div class="primary" style="position: absolute; left: 24px; right: 24px; bottom: 34px;">다음</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="strip" id="strip"></div>
+
+<script>
+// C안 그림: 홈 화면 한 장(w×h)에 단계별 표시를 얹는다.
+function apps(n, extra) {
+  const cls = ['c1', 'c2', 'c3', 'c4'];
+  return Array.from({ length: n }, (_, i) => `<div class="app ${extra && extra(i) || cls[i % 4]}"></div>`).join('');
+}
+function scene(step, w, h) {
+  const pad = w * 0.08, gap = w * 0.07;
+  const grid = (wiggle) => `<div class="grid ${wiggle ? 'wiggle' : ''}" style="left:${pad}px;right:${pad}px;top:${h * 0.16}px;gap:${gap}px ${gap}px;">${apps(12, (i) => i === 5 ? 'mine' : null)}</div>`;
+  const s = w / 345;
+  switch (step) {
+    case 1:
+      return `${grid(false)}<div class="touch" style="left:${w * 0.55}px;top:${h * 0.8}px;"></div>`;
+    case 2:
+      return `${grid(true)}<div class="chip" style="left:${pad}px;top:${h * 0.04}px;">편집</div><div class="ring" style="left:${pad - 5}px;top:${h * 0.04 - 5}px;width:${54 * s + 10}px;height:38px;"></div><div class="chip" style="right:${pad}px;top:${h * 0.04}px;">완료</div>`;
+    case 3:
+      return `${grid(true)}<div class="chip" style="left:${pad}px;top:${h * 0.04}px;">편집</div><div class="menu" style="left:${pad}px;top:${h * 0.04 + 34}px;"><div style="background:#fff3e0;">위젯 추가</div><div>홈 화면 사용자화</div></div><div class="ring" style="left:${pad - 4}px;top:${h * 0.04 + 30}px;width:158px;height:42px;"></div>`;
+    case 4:
+      return `${grid(true)}<div class="gallery"><div class="search">위젯 검색</div><div class="row"><i></i>Apple 앱</div><div class="row"><i></i>날씨</div><div class="row" style="background:#fff3e0;border-radius:10px;"><i class="mine"></i>슈가캡</div><div class="row"><i></i>캘린더</div></div>`;
+    case 5:
+      return `<div class="gallery" style="inset: 8% 0 0 0; display:flex; flex-direction:column; align-items:center; gap:12px;"><div style="align-self:flex-start;display:flex;gap:8px;align-items:center;"><i style="width:26px;height:26px;border-radius:7px;background:url(widget-guide-img/icon.png) center/cover;display:block;"></i>슈가캡</div><div class="widget" style="width:${w * 0.86}px;height:${w * 0.4}px;"><img src="widget-guide-img/medium.jpg" alt=""></div><div class="dots"><span></span><span class="on"></span><span></span></div><div style="position:relative;"><div class="primary" style="height:34px;padding:0 18px;font-size:13px;background:#007aff;">+ 위젯 추가</div><div class="ring" style="inset:-5px;border-radius:22px;"></div></div></div>`;
+  }
+}
+function kinds(w) {
+  const pad = 10, gap = 12;
+  const small = 100, medium = w - pad * 2 - gap - small;
+  const lw = medium, lh = Math.round(lw * 354 / 338);
+  const tag = (t, d) => `<div class="kind-tag"><b>${t}</b> ${d}</div>`;
+  return `<div class="home kinds" style="width:${w}px;padding:${pad}px;">
+    <div style="display:flex;gap:${gap}px;">
+      <div><div class="widget" style="width:${small}px;height:${small}px;"><img src="widget-guide-img/small-sugar.jpg" alt=""></div>${tag('작게', '잔 하나')}</div>
+      <div><div class="widget" style="width:${medium}px;height:${small}px;"><img src="widget-guide-img/medium.jpg" alt=""></div>${tag('중간', '두 잔')}</div>
+    </div>
+    <div style="display:flex;gap:${gap}px;margin-top:10px;align-items:flex-start;">
+      <div style="width:${small}px;"><div class="widget" style="width:${small}px;height:${small}px;"><img src="widget-guide-img/small-caffeine.jpg" alt=""></div>${tag('작게', '카페인 잔')}</div>
+      <div><div class="widget" style="width:${lw}px;height:${lh}px;"><img src="widget-guide-img/large.jpg" alt=""></div>${tag('크게', '두 잔 + 음료 눌러 바로 기록')}</div>
+    </div>
+  </div>`;
+}
+function homeCard(step, w, h) {
+  return `<div class="home" style="width:${w}px;height:${h}px;">${scene(step, w, h)}</div>`;
+}
+document.getElementById('c-main').innerHTML = kinds(345);
+const caps = ['1 홈 화면 빈 곳을 길게 눌러요', '2 왼쪽 위 편집을 눌러요', '3 위젯 추가를 눌러요', '4 슈가캡을 찾아 눌러요', '5 크기를 고르고 위젯 추가를 눌러요'];
+document.getElementById('strip').innerHTML = caps.map((c, i) => `<div>${homeCard(i + 1, 200, 220)}<p class="cap">${i + 2} / 6 · ${c.slice(2)}</p></div>`).join('');
+</script>
+</body>
+</html>

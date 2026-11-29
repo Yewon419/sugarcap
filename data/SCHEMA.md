@@ -20,10 +20,22 @@ cd tools\scrape
 ..\..\.venv\Scripts\python -m sugarcap_scrape.build --country us --out ..\..\data\catalog-us.json
 ```
 
-대만 카탈로그 `data/catalog-tw.json`(SPEC §9.9 ④)도 같은 방식이다. `caffeine_range`는 대만과 한국 `paulbassett`(디카페인 `10mg이하`)·`baskin`(`5~6` 같은 범위)이 쓴다.
+대만 카탈로그 `data/catalog-tw.json`(SPEC §9.9 ④)도 같은 방식이다. `caffeine_range`는 대만과 한국 `paulbassett`(디카페인 `10mg이하`)·`baskin`(`5~6` 같은 범위), 호주 `au-starbucks`(`260-360` 같은 구간)가 쓴다.
 
 ```
 ..\..\.venv\Scripts\python -m sugarcap_scrape.build --country tw --out ..\..\data\catalog-tw.json
+```
+
+아일랜드·캐나다·영국·호주 카탈로그 `data/catalog-{ie,ca,gb,au}.json`(2026-11-28, SPEC §9.9)도 같은 방식이다. 추정 브랜드는 맨 앞 영어 기본 메뉴(`ie-basic` `ca-basic` `gb-basic` `au-basic`, `global-basic`과 같은 목록·값)뿐이라 `--reference`가 필요하다.
+
+```
+..\..\.venv\Scripts\python -m sugarcap_scrape.build --country gb --out ..\..\data\catalog-gb.json --reference ..\..\data\catalog.json
+```
+
+그 밖의 지역 카탈로그 `data/catalog-global.json`(2026-11-28)은 `global-basic` 한 브랜드뿐이고, 값은 한국 카탈로그를 근거로 매긴다.
+
+```
+..\..\.venv\Scripts\python -m sugarcap_scrape.build --country global --out ..\..\data\catalog-global.json --reference ..\..\data\catalog.json
 ```
 
 빌더는 쓰기 전에 `sugarcap_scrape.validate.validate()`를 돌린다. 문제가 하나라도 있으면
@@ -34,7 +46,7 @@ cd tools\scrape
 
 | 필드 | 타입 | 설명 |
 |---|---|---|
-| `schema_version` | int | 현재 3(`estimated` 추가, 2는 `caffeine_range`). 앱이 읽을 수 있는 버전인지 먼저 확인한다(앱은 1...3). 깨는 변경 시 +1. 한국 카탈로그는 2026-10-31 추정 브랜드 추가로 3, 미국·대만은 2026-11-18 기본 메뉴(`us-basic`·`tw-basic`) 병합으로 3 |
+| `schema_version` | int | 현재 3(`estimated` 추가, 2는 `caffeine_range`). 앱이 읽을 수 있는 버전인지 먼저 확인한다(앱은 1...3). 깨는 변경 시 +1. 한국 카탈로그는 2026-10-31 추정 브랜드 추가로 3, 미국·대만은 2026-11-18 기본 메뉴(`us-basic`·`tw-basic`) 병합으로 3, 그 밖의 지역은 처음부터 3 |
 | `built_at` | string | 수집 시각, UTC ISO 8601(초 단위). 설정 화면의 "데이터 갱신 날짜" |
 | `brands` | Brand[] | 등록 순서 |
 | `drinks` | Drink[] | `(brand_id, 이름 slug, temperature)` 사전순 |
@@ -43,10 +55,10 @@ cd tools\scrape
 
 | 필드 | 타입 | 설명 |
 |---|---|---|
-| `id` | string | `starbucks` `mega` `compose` `ediya` `paik` `twosome` `hollys` `theventi` `gongcha` `paulbassett` `baskin` `coffeebean` `parisbaguette` `bluebottle` `amasvin` `oozy` `cvs`. 미국·대만은 국가 접두어: `us-starbucks` `us-dutchbros`, `tw-cama` `tw-kebuke` |
-| `name` | string | 그 나라 표시명(한국 = 한국어, 미국 = 영어, 대만 = 브랜드 표기) |
+| `id` | string | `starbucks` `mega` `compose` `ediya` `paik` `twosome` `hollys` `theventi` `gongcha` `paulbassett` `baskin` `coffeebean` `parisbaguette` `bluebottle` `amasvin` `oozy` `cvs`. 미국·대만·아일랜드·캐나다·영국·호주는 국가 접두어: `us-starbucks` `us-dutchbros`, `tw-cama` `tw-kebuke`, `ie-insomnia`, `ca-starbucks` `ca-boosterjuice`, `gb-caffenero` `gb-pret` `gb-greggs` `gb-timhortons`, `au-starbucks` `au-zarraffas` |
+| `name` | string | 그 나라 표시명(한국 = 한국어, 미국·아일랜드·캐나다·영국·호주 = 영어, 대만 = 브랜드 표기) |
 | `serving_note` | string | 이 브랜드 수치가 어느 잔 기준인지 한 줄. 상세 화면에 그대로 노출 |
-| `has_size_choice` | bool | true면 사이즈 선택 UI를 켠다. 현재 `compose`, `ediya`, `twosome`, `gongcha`, `paulbassett`, `baskin`, `cvs`와 미국·대만 브랜드가 true |
+| `has_size_choice` | bool | true면 사이즈 선택 UI를 켠다. 현재 `compose`, `ediya`, `twosome`, `gongcha`, `paulbassett`, `baskin`, `cvs`와 미국·대만 브랜드, 2026-11-28 네 나라 브랜드 중 `gb-pret`을 뺀 전부가 true |
 
 `has_size_choice`가 false인 브랜드의 drink는 serving이 정확히 1개다(검증이 강제).
 
@@ -69,12 +81,12 @@ cd tools\scrape
 |---|---|---|
 | `id` | string | `{drink.id}:{사이즈 slug}` |
 | `size_label` | string | 브랜드 표기 그대로(`Tall` `레귤러` `라지` `L` `EX` `기본`...). `cvs`는 총내용량(`250ml` `150g`) |
-| `volume_ml` | int \| null | 브랜드가 게시한 컵용량. **추정 금지**, 미게시는 null. `cvs`에서 g 표기 제품은 null. 단위 환산만 허용: fl oz 게시(`us-starbucks`)는 × 29.5735 반올림 정수(SPEC §9.9). `us-dutchbros`는 용량 미게시라 전부 null |
+| `volume_ml` | int \| null | 브랜드가 게시한 컵용량. **추정 금지**, 미게시는 null. `cvs`에서 g 표기 제품은 null. 단위 환산만 허용: fl oz 게시(`us-starbucks`)는 × 29.5735 반올림 정수(SPEC §9.9). `us-dutchbros`는 용량 미게시라 전부 null. **미국 밖 oz·fl oz 게시는 환산하지 않고 null**(imperial인지 US인지 불명, 2026-11-28): `ie-insomnia` `gb-pret` `gb-timhortons` `au-zarraffas`(mL 게시 잔은 값 있음)·`au-starbucks` Magic·`ca-boosterjuice` 샷. `au-starbucks` Short는 선택 칸과 영양표의 mL가 다르면 null. `gb-greggs`는 ml로 게시한 1회분 내용량만(g 게시는 null) |
 | `sugar_g` | float \| null | null = 브랜드 미공개. `baskin`이 범위(`38~63`)로 게시한 값은 상한, `-`(사이트 정의 "해당없음")는 0. `parisbaguette`의 `100g당` 게시값은 1잔이 아니라 null. `cvs`는 100ml(g)당 값 × 총내용량, 소수 1자리 |
-| `caffeine_mg` | float \| null | null = 브랜드 미공개. 변형이 있으면 첫 변형 값과 같다. `parisbaguette`는 박스마다 다른 게시값 중 최댓값. `cvs`는 항상 null(출처에 카페인 없음) |
+| `caffeine_mg` | float \| null | null = 브랜드 미공개. `gb-*` 넷과 `au-zarraffas`는 항상 null(카페인 미게시). 변형이 있으면 첫 변형 값과 같다. `parisbaguette`는 박스마다 다른 게시값 중 최댓값. `cvs`는 항상 null(출처에 카페인 없음) |
 | `caffeine_variants` | CaffeineVariant[] | 원두 선택에 따라 카페인이 갈리는 경우만. 없으면 `[]` |
-| `caffeine_range` | CaffeineRange \| 없음 | v2. 브랜드가 카페인을 정확한 값이 아니라 구간으로만 게시한 경우(대만 표시 규정의 `≤100` `101~200` `≥201`, 폴바셋 `10mg이하`, 배스킨라빈스 `5~6`). 정확한 값이면 키가 없거나 null |
-| `estimated` | bool \| 없음 | v3. 참이면 `sugar_g`·`caffeine_mg`는 브랜드 게시값이 아니라 다른 카페 같은 메뉴의 중앙값(SPEC §2 예외, `bluebottle`·`amasvin`·`oozy`·`basic`·`us-basic`·`tw-basic`(기본 메뉴)만). 앱은 숫자 앞에 "추정"을 붙인다. 거짓이면 키가 없다
+| `caffeine_range` | CaffeineRange \| 없음 | v2. 브랜드가 카페인을 정확한 값이 아니라 구간으로만 게시한 경우(대만 표시 규정의 `≤100` `101~200` `≥201`, 폴바셋 `10mg이하`, 배스킨라빈스 `5~6`, Starbucks AU `260-360`). 정확한 값이면 키가 없거나 null |
+| `estimated` | bool \| 없음 | v3. 참이면 `sugar_g`·`caffeine_mg`는 브랜드 게시값이 아니라 다른 카페 같은 메뉴의 중앙값(SPEC §2 예외, `bluebottle`·`amasvin`·`oozy`·`basic`·`us-basic`·`tw-basic`·`global-basic`·`ie-basic`·`ca-basic`·`gb-basic`·`au-basic`(기본 메뉴)만). 앱은 숫자 앞에 "추정"을 붙인다. 거짓이면 키가 없다
 
 ### CaffeineRange
 

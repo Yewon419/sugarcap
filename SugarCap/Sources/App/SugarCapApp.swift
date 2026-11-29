@@ -30,6 +30,7 @@ struct SugarCapApp: App {
                 .error("설정을 읽지 못해 기기 지역으로 메뉴 국가를 정함: \(String(describing: error), privacy: .public)")
             stored = nil
         }
+        Self.moveFromGlobalOnce(stored, in: container.mainContext)
         let country = stored?.menuCountry ?? MenuCountry.resolve(storedCode: nil, region: Locale.current.region)
         _catalog = State(initialValue: LoadedCatalog(country: country))
 
@@ -59,6 +60,25 @@ struct SugarCapApp: App {
             Logger(subsystem: "com.sugarcap.app", category: "store")
                 .error("App Group이 없어 앱 전용 저장소를 쓴다(위젯은 빈 값으로 보인다).")
         }
+    }
+
+    /// 영국·아일랜드·캐나다·호주 사용자가 나라가 생기기 전 빌드에서 저장한 `global`을 그 나라로 한 번만 옮긴다(SPEC §9.9, 대표님 2026-11-29).
+    /// 새로 설치한 앱(설정 행 없음)은 옮길 것 없이 끝낸다. 그래야 온보딩에서 `global`을 직접 고른 사용자가 다음 실행에 바뀌지 않는다.
+    /// 옮긴 뒤 사용자가 `global`을 다시 고르면 그대로 둔다. 저장에 실패하면 다음 실행에 다시 시도한다.
+    private static func moveFromGlobalOnce(_ settings: AppSettings?, in context: ModelContext) {
+        let doneKey = "menuCountryMovedFromGlobal"
+        guard !UserDefaults.standard.bool(forKey: doneKey) else { return }
+        if let settings, let moved = MenuCountry.movedFromGlobal(storedCode: settings.menuCountryCode, region: Locale.current.region) {
+            settings.menuCountryCode = moved.rawValue
+            do {
+                try context.save()
+            } catch {
+                Logger(subsystem: "com.sugarcap.app", category: "store")
+                    .error("메뉴 국가를 global에서 옮기지 못함: \(String(describing: error), privacy: .public)")
+                return
+            }
+        }
+        UserDefaults.standard.set(true, forKey: doneKey)
     }
 
     /// 세그먼트 컨트롤(`.pickerStyle(.segmented)`) 글자는 기본이 13pt 고정이라 큰 글자에서 혼자 작게 남는다.

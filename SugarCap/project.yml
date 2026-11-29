@@ -13,7 +13,7 @@ settings:
     SWIFT_EMIT_LOC_STRINGS: YES
     LOCALIZATION_PREFERS_STRING_CATALOGS: YES
     CODE_SIGN_STYLE: Automatic
-    MARKETING_VERSION: "1.1.4"
+    MARKETING_VERSION: "1.1.5"
     # CI가 xcodebuild 인자로 덮어쓴다 (docs/RELEASE.md)
     CURRENT_PROJECT_VERSION: "1"
 
@@ -41,6 +41,16 @@ targets:
       - path: ../data/catalog-us.json
         buildPhase: resources
       - path: ../data/catalog-tw.json
+        buildPhase: resources
+      - path: ../data/catalog-gb.json
+        buildPhase: resources
+      - path: ../data/catalog-ie.json
+        buildPhase: resources
+      - path: ../data/catalog-ca.json
+        buildPhase: resources
+      - path: ../data/catalog-au.json
+        buildPhase: resources
+      - path: ../data/catalog-global.json
         buildPhase: resources
     settings:
       base:
@@ -97,6 +107,16 @@ targets:
       - path: ../data/catalog-us.json
         buildPhase: resources
       - path: ../data/catalog-tw.json
+        buildPhase: resources
+      - path: ../data/catalog-gb.json
+        buildPhase: resources
+      - path: ../data/catalog-ie.json
+        buildPhase: resources
+      - path: ../data/catalog-ca.json
+        buildPhase: resources
+      - path: ../data/catalog-au.json
+        buildPhase: resources
+      - path: ../data/catalog-global.json
         buildPhase: resources
     dependencies:
       - target: SugarCap

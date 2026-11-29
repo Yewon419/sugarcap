@@ -89,6 +89,7 @@ struct WidgetGuideSheet: View {
                 .frame(maxWidth: .infinity, alignment: .trailing)
                 .accessibilityIdentifier("widget-guide-page")
         }
+        .dynamicTypeSize(...DynamicTypeSize.xxLarge)
         .frame(height: 56)
         .padding(.horizontal, 24)
         .padding(.top, 8)
@@ -357,6 +358,8 @@ private struct WidgetGuideScene: View {
         .background(.white.opacity(0.95))
         .clipShape(RoundedRectangle(cornerRadius: 14 * k, style: .continuous))
         .overlay { ring(radius: 17 * k).padding(-4 * k) }
+        // 메뉴 밑 아이콘의 빼기 표시가 양옆으로 삐져나오지 않게 둘레를 바탕색으로 덮는다.
+        .background(GuideArt.home.padding(-10 * k))
     }
 
     private var gallery: some View {

@@ -265,8 +265,8 @@ private struct WidgetGuideScene: View {
                     .offset(y: chipTop)
             case 3:
                 grid(wiggle: true)
-                chip(LocalizedStringKey("편집")).offset(x: pad, y: chipTop)
                 menu.offset(x: pad, y: chipTop + 34 * k)
+                chip(LocalizedStringKey("편집")).offset(x: pad, y: chipTop)
             case 4:
                 grid(wiggle: true)
                 gallery
@@ -359,7 +359,7 @@ private struct WidgetGuideScene: View {
         .clipShape(RoundedRectangle(cornerRadius: 14 * k, style: .continuous))
         .overlay { ring(radius: 17 * k).padding(-4 * k) }
         // 메뉴 밑 아이콘의 빼기 표시가 양옆으로 삐져나오지 않게 둘레를 바탕색으로 덮는다.
-        .background(GuideArt.home.padding(-10 * k))
+        .background(GuideArt.home.padding(.horizontal, -10 * k))
     }
 
     private var gallery: some View {

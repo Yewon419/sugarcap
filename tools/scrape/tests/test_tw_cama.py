@@ -32,7 +32,7 @@ def _li(size: str, hot: str, iced: str) -> str:
 # Rows copied from camacafe.com/Menu/1 on 2026-10-08, trimmed to the parts the parser reads.
 PAGE = (
     """<div class='menu'><div class='ti classno_1'>奶咖 Milk Coffee<span> </span></div>
-<a data-target='#ingredient47'></a><a data-target='#ingredient51'></a></div>
+<a data-target='#ingredient47'></a><a data-target='#ingredient51'></a><a data-target='#ingredient304'></a></div>
 <div class='menu'><div class='ti'>黑咖 Black Coffee</div><a data-target='#ingredient299'></a>
 <a data-target='#ingredient92'></a></div>
 <div class='menu'><div class='ti'>純茶、奶茶 Others</div><a data-target='#ingredient80'></a>
@@ -51,6 +51,14 @@ PAGE = (
         _li("M", "20.7", "15.0") + _li("XL", "30.4", "25.9"),
         "201mg以上",
         "咖啡因總含量：M：115mg、XL(熱)：318mg、XL(冰)：422mg",
+    )
+    # Iced-only drink printed with `--` hot cells (2026-11-29).
+    + _modal(
+        "ingredient304",
+        "高蛋白摩卡拿鐵<span></span>",
+        _li("M", "--", "13.51") + _li("L", "--", "21.31") + _li("XL", "--", "29.83"),
+        "201mg以上",
+        "中杯蛋白質含量 21.6g/杯",
     )
     + _modal(
         "ingredient299",
@@ -123,6 +131,13 @@ def test_unsold_cups_are_skipped_and_single_cups_take_an_unlabeled_number() -> N
     espresso = _row(rows, "濃縮咖啡", Temperature.HOT, "M")
     assert (espresso.volume_ml, espresso.caffeine_mg) == (30, 103.9)
     assert [row.size_label for row in rows if row.drink_name == "熟香紅茶"] == ["L", "L"]
+
+
+def test_double_dash_cells_are_unsold_too() -> None:
+    rows = parse_menu(PAGE)
+    sold = {(row.temperature, row.size_label) for row in rows if row.drink_name == "高蛋白摩卡拿鐵"}
+    assert sold == {(Temperature.ICED, "M"), (Temperature.ICED, "L"), (Temperature.ICED, "XL")}
+    assert _row(rows, "高蛋白摩卡拿鐵", Temperature.ICED, "L").sugar_g == 21.31
 
 
 def test_bands_per_size_or_from_the_drink() -> None:

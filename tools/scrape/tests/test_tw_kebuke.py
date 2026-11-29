@@ -13,6 +13,13 @@ PAGE = """
 <div class="page-menu__product -limited"><p class="page-menu__product-title">季節限定</p>
 <div class="menu-item"><p class="menu-item__name"> 酒吧監製系列——白柚水玉紅烏龍 <icon name="hot"></icon> </p>
 <p class="menu-item__sugar"> 【中杯】<br /> 糖量：44.6 g；熱量：187.9 Kcal<br /> 咖啡因總量 135.5 mg ；奶素可食用<br /> 【大杯】<br /> 糖量：67.0 g；熱量：277.8 Kcal<br /> 咖啡因總量 143.8 mg ；奶素可食用<br /> <br /> #本產品含有咖啡因，孩童、懷孕、哺乳婦及咖啡因敏感者請斟酌。 </p></div>
+<div class="menu-item"><p class="menu-item__name">焙茶入魂・冬季烏龍茶作｜極上焙茶烏龍奶<icon name="hot"></icon></p>
+<p class="menu-item__sugar">
+            中杯：總糖量 56.1 g - 熱量 353.4 Kcal<br>
+每杯咖啡因總量133.9 mg <br><br>
+大杯：總糖量 70.4 g -熱量 475.9 Kcal<br>
+每杯咖啡因總量204.6 mg
+        </p></div>
 </div>
 <div class="page-menu__product"><p class="page-menu__product-title">乎乾 好茶 Classic</p>
 <div class="menu-item"><p class="menu-item__name"> 熟成紅茶 <icon name="hot"></icon> </p>
@@ -49,6 +56,15 @@ def test_exact_caffeine_and_published_cup_volume() -> None:
     assert (medium.sugar_g, medium.caffeine_mg, medium.caffeine_range) == (44.6, 135.5, None)
     assert (medium.volume_ml, medium.temperature) == (500, Temperature.BOTH)
     assert _row(rows, "酒吧監製系列——白柚水玉紅烏龍", "大杯").volume_ml == 700
+
+
+def test_size_and_sugar_on_one_line() -> None:
+    # Seasonal items from 2026-11-29 print "中杯：總糖量 56.1 g - 熱量 ..." instead of a 【中杯】 line.
+    rows = parse_menu(PAGE)
+    name = "焙茶入魂・冬季烏龍茶作｜極上焙茶烏龍奶"
+    medium, large = _row(rows, name, "中杯"), _row(rows, name, "大杯")
+    assert (medium.sugar_g, medium.caffeine_mg, medium.volume_ml) == (56.1, 133.9, 500)
+    assert (large.sugar_g, large.caffeine_mg, large.volume_ml) == (70.4, 204.6, 700)
 
 
 def test_bands_carry_their_bound() -> None:

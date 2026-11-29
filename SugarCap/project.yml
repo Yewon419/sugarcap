@@ -42,6 +42,14 @@ targets:
         buildPhase: resources
       - path: ../data/catalog-tw.json
         buildPhase: resources
+      - path: ../data/catalog-gb.json
+        buildPhase: resources
+      - path: ../data/catalog-ie.json
+        buildPhase: resources
+      - path: ../data/catalog-ca.json
+        buildPhase: resources
+      - path: ../data/catalog-au.json
+        buildPhase: resources
       - path: ../data/catalog-global.json
         buildPhase: resources
     settings:
@@ -99,6 +107,14 @@ targets:
       - path: ../data/catalog-us.json
         buildPhase: resources
       - path: ../data/catalog-tw.json
+        buildPhase: resources
+      - path: ../data/catalog-gb.json
+        buildPhase: resources
+      - path: ../data/catalog-ie.json
+        buildPhase: resources
+      - path: ../data/catalog-ca.json
+        buildPhase: resources
+      - path: ../data/catalog-au.json
         buildPhase: resources
       - path: ../data/catalog-global.json
         buildPhase: resources

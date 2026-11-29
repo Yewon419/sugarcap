@@ -67,7 +67,7 @@ enum DemoData {
             // `catalog-tw.json`의 cama café M 그대로(美式 熱, 輕拿鐵 冰).
             insert(context, "微韻輕美式", "cama café", "M", sugar: 0.2, caffeine: 103.9, at: now.addingTimeInterval(-5400))
             insert(context, "CAMA金獎拿鐵", "cama café", "M", sugar: 10.2, caffeine: 207.8, at: now.addingTimeInterval(-1800))
-        case .global:
+        case .gb, .ie, .ca, .au, .global:
             insert(context, "Americano", "Basic", "Regular", sugar: 0, caffeine: 175, at: now.addingTimeInterval(-5400))
             insert(context, "Mocha", "Basic", "Regular", sugar: 30, caffeine: 192, at: now.addingTimeInterval(-1800))
         }
@@ -81,7 +81,7 @@ enum DemoData {
     ) throws {
         let pastName = switch country {
         case .kr: "그날의 음료"
-        case .us, .global: "Drink of the day"
+        case .us, .gb, .ie, .ca, .au, .global: "Drink of the day"
         case .tw: "當日飲品"
         }
         let recentSugar: [Double] = [30, 28, 33, 35, 38, 40, 44, 51, 48, 55, 58, 62]

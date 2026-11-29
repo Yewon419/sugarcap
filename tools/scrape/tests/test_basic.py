@@ -9,11 +9,23 @@ import pytest
 
 from sugarcap_scrape.brands import (
     Scraper,
+    au_basic,
+    au_estimated_likes,
+    au_registry,
     basic,
+    ca_basic,
+    ca_estimated_likes,
+    ca_registry,
     estimated_likes,
+    gb_basic,
+    gb_estimated_likes,
+    gb_registry,
     global_basic,
     global_estimated_likes,
     global_registry,
+    ie_basic,
+    ie_estimated_likes,
+    ie_registry,
     registry,
     tw_basic,
     tw_estimated_likes,
@@ -107,3 +119,45 @@ def test_bundled_global_catalog_is_the_build() -> None:
     assert validate(bundled) == []
     assert [brand.id for brand in bundled.brands] == [global_basic.BRAND.id]
     assert len(bundled.drinks) == len(global_basic.DRINKS)
+
+
+ENGLISH_BASIC: list[tuple[ModuleType, str, Registry, Likes]] = [
+    (ie_basic, "catalog-ie.json", ie_registry(), ie_estimated_likes()),
+    (ca_basic, "catalog-ca.json", ca_registry(), ca_estimated_likes()),
+    (gb_basic, "catalog-gb.json", gb_registry(), gb_estimated_likes()),
+    (au_basic, "catalog-au.json", au_registry(), au_estimated_likes()),
+]
+
+
+@pytest.mark.parametrize(("module", "file", "brands", "likes"), ENGLISH_BASIC)
+def test_country_basic_is_the_global_list_first(
+    module: ModuleType, file: str, brands: Registry, likes: Likes
+) -> None:
+    assert module.BRAND.has_size_choice is False
+    assert next(iter(brands)) == module.BRAND.id
+    assert likes == {module.BRAND.id: global_basic.LIKE}
+    with httpx.Client() as client:
+        rows = module.scrape(client)
+    assert {r.brand_id for r in rows} == {module.BRAND.id}
+    assert [(r.category, r.drink_name) for r in rows] == list(global_basic.DRINKS)
+
+
+@pytest.mark.parametrize(("module", "file", "brands", "likes"), ENGLISH_BASIC)
+def test_bundled_country_basic_has_the_global_values(
+    module: ModuleType, file: str, brands: Registry, likes: Likes
+) -> None:
+    bundled = Catalog.model_validate(json.loads((DATA / file).read_text(encoding="utf-8")))
+    world = Catalog.model_validate(
+        json.loads((DATA / "catalog-global.json").read_text(encoding="utf-8"))
+    )
+    assert validate(bundled) == []
+    assert bundled.brands[0].id == module.BRAND.id
+    expected = {
+        drink.name: [(s.sugar_g, s.caffeine_mg, s.estimated) for s in drink.servings]
+        for drink in world.drinks
+    }
+    drinks = [d for d in bundled.drinks if d.brand_id == module.BRAND.id]
+    assert len(drinks) == len(global_basic.DRINKS)
+    for drink in drinks:
+        got = [(s.sugar_g, s.caffeine_mg, s.estimated) for s in drink.servings]
+        assert got == expected[drink.name], drink.name

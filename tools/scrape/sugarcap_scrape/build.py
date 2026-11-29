@@ -7,6 +7,8 @@ Usage:
         --merge ../../data/catalog.json --only paulbassett,baskin
     python -m sugarcap_scrape.build --country us --out ../../data/catalog-us.json
     python -m sugarcap_scrape.build --country tw --out ../../data/catalog-tw.json
+    python -m sugarcap_scrape.build --country gb --out ../../data/catalog-gb.json  (also ie, ca, au)
+        --reference ../../data/catalog.json
     python -m sugarcap_scrape.build --country global --out ../../data/catalog-global.json
         --reference ../../data/catalog.json
 
@@ -34,10 +36,18 @@ from pathlib import Path
 
 from sugarcap_scrape.brands import (
     Scraper,
+    au_estimated_likes,
+    au_registry,
+    ca_estimated_likes,
+    ca_registry,
     cvs,
     estimated_likes,
+    gb_estimated_likes,
+    gb_registry,
     global_estimated_likes,
     global_registry,
+    ie_estimated_likes,
+    ie_registry,
     registry,
     tw_estimated_likes,
     tw_registry,
@@ -54,6 +64,8 @@ from sugarcap_scrape.validate import validate
 # 2: `caffeine_range` on servings (Taiwan caffeine bands, SPEC §9.9).
 # 3: `estimated` on servings (brands that publish nothing, SPEC §2).
 SCHEMA_VERSION = 3
+# Countries whose Basic is the English list valued from the Korean catalog (`--reference`).
+ENGLISH_BASIC = ("ie", "ca", "gb", "au", "global")
 log = logging.getLogger(__name__)
 
 
@@ -190,7 +202,9 @@ def write_catalog(catalog: Catalog, out: Path) -> None:
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument("--country", choices=("kr", "us", "tw", "global"), default="kr")
+    parser.add_argument(
+        "--country", choices=("kr", "us", "tw", "ie", "ca", "gb", "au", "global"), default="kr"
+    )
     parser.add_argument("--only", type=str, default=None, help="comma-separated brand ids")
     parser.add_argument("--kfind", type=Path, default=None, help="K-FIND 가공식품 DB xlsx")
     parser.add_argument(
@@ -209,11 +223,18 @@ def main(argv: list[str]) -> int:
         parser.error(f"a full build needs --kfind for the {cvs.BRAND.id} brand")
     if args.country != "kr" and args.kfind is not None:
         parser.error("--kfind is the Korean convenience-store source")
-    if (args.country == "global") != (args.reference is not None):
-        parser.error("--reference goes with --country global, and only there")
-    scrapers = {"kr": registry, "us": us_registry, "tw": tw_registry, "global": global_registry}[
-        args.country
-    ]()
+    if (args.country in ENGLISH_BASIC) != (args.reference is not None):
+        parser.error(f"--reference goes with --country {'|'.join(ENGLISH_BASIC)}, and only there")
+    scrapers = {
+        "kr": registry,
+        "us": us_registry,
+        "tw": tw_registry,
+        "ie": ie_registry,
+        "ca": ca_registry,
+        "gb": gb_registry,
+        "au": au_registry,
+        "global": global_registry,
+    }[args.country]()
     catalog = build(scrapers, only, args.kfind)
     if args.merge is not None:
         base = Catalog.model_validate(json.loads(args.merge.read_text(encoding="utf-8")))
@@ -222,6 +243,10 @@ def main(argv: list[str]) -> int:
         "kr": estimated_likes,
         "us": us_estimated_likes,
         "tw": tw_estimated_likes,
+        "ie": ie_estimated_likes,
+        "ca": ca_estimated_likes,
+        "gb": gb_estimated_likes,
+        "au": au_estimated_likes,
         "global": global_estimated_likes,
     }[args.country]()
     if args.reference is None:

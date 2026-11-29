@@ -1,0 +1,2256 @@
+{
+ "schema_version": 3,
+ "built_at": "2026-11-28T22:07:18+00:00",
+ "brands": [
+  {
+   "id": "ie-basic",
+   "name": "Basic",
+   "serving_note": "Typical café drink, estimated values",
+   "has_size_choice": false
+  },
+  {
+   "id": "ie-insomnia",
+   "name": "Insomnia",
+   "serving_note": "Per cup size, as published",
+   "has_size_choice": true
+  }
+ ],
+ "drinks": [
+  {
+   "id": "ie-insomnia:americano:hot",
+   "brand_id": "ie-insomnia",
+   "name": "Americano",
+   "name_en": null,
+   "category": "Hot Beverages",
+   "temperature": "hot",
+   "liquid_color": "#4A2C1D",
+   "servings": [
+    {
+     "id": "ie-insomnia:americano:hot:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": 112.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:americano:hot:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": 125.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:americano:hot:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": 224.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "ie-insomnia:babyccino:hot",
+   "brand_id": "ie-insomnia",
+   "name": "Babyccino",
+   "name_en": null,
+   "category": "Hot Beverages",
+   "temperature": "hot",
+   "liquid_color": "#D9C2A0",
+   "servings": [
+    {
+     "id": "ie-insomnia:babyccino:hot:8oz",
+     "size_label": "8oz",
+     "volume_ml": null,
+     "sugar_g": 7.2,
+     "caffeine_mg": 0.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "ie-insomnia:berry-fruity-tea:hot",
+   "brand_id": "ie-insomnia",
+   "name": "Berry Fruity Tea",
+   "name_en": null,
+   "category": "Hot Beverages",
+   "temperature": "hot",
+   "liquid_color": "#C0283E",
+   "servings": [
+    {
+     "id": "ie-insomnia:berry-fruity-tea:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": null,
+     "caffeine_mg": 0.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "ie-insomnia:biscoff-icecap-with-ice-cream:iced",
+   "brand_id": "ie-insomnia",
+   "name": "Biscoff Icecap with Ice-Cream",
+   "name_en": null,
+   "category": "ICECAPS - Blended Shakes with Ice-Cream",
+   "temperature": "iced",
+   "liquid_color": "#F1E6CF",
+   "servings": [
+    {
+     "id": "ie-insomnia:biscoff-icecap-with-ice-cream:iced:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 45.0,
+     "caffeine_mg": 0.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:biscoff-icecap-with-ice-cream:iced:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 58.0,
+     "caffeine_mg": 0.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "ie-insomnia:cappuccino:hot",
+   "brand_id": "ie-insomnia",
+   "name": "Cappuccino",
+   "name_en": null,
+   "category": "Hot Beverages",
+   "temperature": "hot",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "ie-insomnia:cappuccino:hot:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 10.08,
+     "caffeine_mg": 112.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:cappuccino:hot:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 14.04,
+     "caffeine_mg": 125.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:cappuccino:hot:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 19.92,
+     "caffeine_mg": 125.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "ie-insomnia:caramel-macchiato:hot",
+   "brand_id": "ie-insomnia",
+   "name": "Caramel Macchiato",
+   "name_en": null,
+   "category": "Hot Beverages",
+   "temperature": "hot",
+   "liquid_color": "#B07A3B",
+   "servings": [
+    {
+     "id": "ie-insomnia:caramel-macchiato:hot:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 29.0,
+     "caffeine_mg": 150.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:caramel-macchiato:hot:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 34.0,
+     "caffeine_mg": 150.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:caramel-macchiato:hot:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 34.0,
+     "caffeine_mg": 150.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "ie-insomnia:chai-latte:hot",
+   "brand_id": "ie-insomnia",
+   "name": "Chai Latte",
+   "name_en": null,
+   "category": "Hot Beverages",
+   "temperature": "hot",
+   "liquid_color": "#C8A27C",
+   "servings": [
+    {
+     "id": "ie-insomnia:chai-latte:hot:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 30.7,
+     "caffeine_mg": 0.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:chai-latte:hot:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 45.8,
+     "caffeine_mg": 0.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:chai-latte:hot:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 59.23,
+     "caffeine_mg": 0.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "ie-insomnia:chai-latte:iced",
+   "brand_id": "ie-insomnia",
+   "name": "Chai Latte",
+   "name_en": null,
+   "category": "Coffee Over Ice",
+   "temperature": "iced",
+   "liquid_color": "#C8A27C",
+   "servings": [
+    {
+     "id": "ie-insomnia:chai-latte:iced:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 21.6,
+     "caffeine_mg": 0.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:chai-latte:iced:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 31.03,
+     "caffeine_mg": 0.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "ie-insomnia:chamomile-tea:hot",
+   "brand_id": "ie-insomnia",
+   "name": "Chamomile Tea",
+   "name_en": null,
+   "category": "Hot Beverages",
+   "temperature": "hot",
+   "liquid_color": "#B5651D",
+   "servings": [
+    {
+     "id": "ie-insomnia:chamomile-tea:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": null,
+     "caffeine_mg": 0.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "ie-insomnia:chocolate-milkshake:iced",
+   "brand_id": "ie-insomnia",
+   "name": "Chocolate Milkshake",
+   "name_en": null,
+   "category": "Milkshakes",
+   "temperature": "iced",
+   "liquid_color": "#6B3E26",
+   "servings": [
+    {
+     "id": "ie-insomnia:chocolate-milkshake:iced:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 67.0,
+     "caffeine_mg": 0.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:chocolate-milkshake:iced:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 80.0,
+     "caffeine_mg": 0.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "ie-insomnia:chun-mee-green-tea:hot",
+   "brand_id": "ie-insomnia",
+   "name": "Chun Mee Green Tea",
+   "name_en": null,
+   "category": "Hot Beverages",
+   "temperature": "hot",
+   "liquid_color": "#8DB255",
+   "servings": [
+    {
+     "id": "ie-insomnia:chun-mee-green-tea:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": null,
+     "caffeine_mg": 65.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "ie-insomnia:cookie-hot-chocolate:hot",
+   "brand_id": "ie-insomnia",
+   "name": "Cookie Hot Chocolate",
+   "name_en": null,
+   "category": "Hot Beverages",
+   "temperature": "hot",
+   "liquid_color": "#6B3E26",
+   "servings": [
+    {
+     "id": "ie-insomnia:cookie-hot-chocolate:hot:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 31.0,
+     "caffeine_mg": 0.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:cookie-hot-chocolate:hot:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 51.0,
+     "caffeine_mg": 0.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:cookie-hot-chocolate:hot:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 66.0,
+     "caffeine_mg": 0.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "ie-insomnia:crunchy-caramel-pretzel-hot-chocolate:hot",
+   "brand_id": "ie-insomnia",
+   "name": "Crunchy Caramel Pretzel Hot Chocolate",
+   "name_en": null,
+   "category": "Christmas Menu",
+   "temperature": "hot",
+   "liquid_color": "#6B3E26",
+   "servings": [
+    {
+     "id": "ie-insomnia:crunchy-caramel-pretzel-hot-chocolate:hot:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 30.8,
+     "caffeine_mg": 0.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:crunchy-caramel-pretzel-hot-chocolate:hot:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 45.9,
+     "caffeine_mg": 0.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:crunchy-caramel-pretzel-hot-chocolate:hot:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 68.4,
+     "caffeine_mg": 0.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "ie-insomnia:dark-mocha:hot",
+   "brand_id": "ie-insomnia",
+   "name": "Dark Mocha",
+   "name_en": null,
+   "category": "Hot Beverages",
+   "temperature": "hot",
+   "liquid_color": "#6B3E26",
+   "servings": [
+    {
+     "id": "ie-insomnia:dark-mocha:hot:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 30.93,
+     "caffeine_mg": 112.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:dark-mocha:hot:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 36.69,
+     "caffeine_mg": 125.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:dark-mocha:hot:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 50.83,
+     "caffeine_mg": 125.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "ie-insomnia:earl-grey-tea:hot",
+   "brand_id": "ie-insomnia",
+   "name": "Earl Grey Tea",
+   "name_en": null,
+   "category": "Hot Beverages",
+   "temperature": "hot",
+   "liquid_color": "#B5651D",
+   "servings": [
+    {
+     "id": "ie-insomnia:earl-grey-tea:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": null,
+     "caffeine_mg": 65.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "ie-insomnia:espresso:hot",
+   "brand_id": "ie-insomnia",
+   "name": "Espresso",
+   "name_en": null,
+   "category": "Hot Beverages",
+   "temperature": "hot",
+   "liquid_color": "#2E1B12",
+   "servings": [
+    {
+     "id": "ie-insomnia:espresso:hot:single",
+     "size_label": "Single",
+     "volume_ml": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": 56.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:espresso:hot:double",
+     "size_label": "Double",
+     "volume_ml": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": 112.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "ie-insomnia:flat-white:hot",
+   "brand_id": "ie-insomnia",
+   "name": "Flat White",
+   "name_en": null,
+   "category": "Hot Beverages",
+   "temperature": "hot",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "ie-insomnia:flat-white:hot:8oz",
+     "size_label": "8oz",
+     "volume_ml": null,
+     "sugar_g": 10.08,
+     "caffeine_mg": 125.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "ie-insomnia:ginger-zest-tea:hot",
+   "brand_id": "ie-insomnia",
+   "name": "Ginger Zest Tea",
+   "name_en": null,
+   "category": "Hot Beverages",
+   "temperature": "hot",
+   "liquid_color": "#B5651D",
+   "servings": [
+    {
+     "id": "ie-insomnia:ginger-zest-tea:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": null,
+     "caffeine_mg": 0.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "ie-insomnia:gingerbread-cappuccino:hot",
+   "brand_id": "ie-insomnia",
+   "name": "Gingerbread Cappuccino",
+   "name_en": null,
+   "category": "Christmas Menu",
+   "temperature": "hot",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "ie-insomnia:gingerbread-cappuccino:hot:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 24.1,
+     "caffeine_mg": 112.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:gingerbread-cappuccino:hot:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 35.5,
+     "caffeine_mg": 125.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:gingerbread-cappuccino:hot:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 41.0,
+     "caffeine_mg": 125.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "ie-insomnia:gingerbread-latte:hot",
+   "brand_id": "ie-insomnia",
+   "name": "Gingerbread Latte",
+   "name_en": null,
+   "category": "Christmas Menu",
+   "temperature": "hot",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "ie-insomnia:gingerbread-latte:hot:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 26.5,
+     "caffeine_mg": 112.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:gingerbread-latte:hot:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 39.6,
+     "caffeine_mg": 125.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:gingerbread-latte:hot:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 43.9,
+     "caffeine_mg": 125.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "ie-insomnia:hot-chocolate:hot",
+   "brand_id": "ie-insomnia",
+   "name": "Hot Chocolate",
+   "name_en": null,
+   "category": "Hot Beverages",
+   "temperature": "hot",
+   "liquid_color": "#6B3E26",
+   "servings": [
+    {
+     "id": "ie-insomnia:hot-chocolate:hot:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 26.25,
+     "caffeine_mg": 0.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:hot-chocolate:hot:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 39.49,
+     "caffeine_mg": 0.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:hot-chocolate:hot:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 56.29,
+     "caffeine_mg": 0.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "ie-insomnia:iced-americano:iced",
+   "brand_id": "ie-insomnia",
+   "name": "Iced Americano",
+   "name_en": null,
+   "category": "Coffee Over Ice",
+   "temperature": "iced",
+   "liquid_color": "#4A2C1D",
+   "servings": [
+    {
+     "id": "ie-insomnia:iced-americano:iced:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": 112.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:iced-americano:iced:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": 125.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:iced-americano:iced:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": 125.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "ie-insomnia:iced-blueberry-matcha-latte:iced",
+   "brand_id": "ie-insomnia",
+   "name": "Iced Blueberry Matcha Latte",
+   "name_en": null,
+   "category": "Iced Beverages",
+   "temperature": "iced",
+   "liquid_color": "#8DB255",
+   "servings": [
+    {
+     "id": "ie-insomnia:iced-blueberry-matcha-latte:iced:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 32.0,
+     "caffeine_mg": 53.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:iced-blueberry-matcha-latte:iced:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 46.0,
+     "caffeine_mg": 79.5,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:iced-blueberry-matcha-latte:iced:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 49.0,
+     "caffeine_mg": 79.5,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "ie-insomnia:iced-dark-mocha:iced",
+   "brand_id": "ie-insomnia",
+   "name": "Iced Dark Mocha",
+   "name_en": null,
+   "category": "Coffee Over Ice",
+   "temperature": "iced",
+   "liquid_color": "#6B3E26",
+   "servings": [
+    {
+     "id": "ie-insomnia:iced-dark-mocha:iced:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 29.3,
+     "caffeine_mg": 112.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:iced-dark-mocha:iced:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 31.2,
+     "caffeine_mg": 125.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:iced-dark-mocha:iced:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 43.4,
+     "caffeine_mg": 125.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "ie-insomnia:iced-gingerbread-latte:iced",
+   "brand_id": "ie-insomnia",
+   "name": "Iced Gingerbread Latte",
+   "name_en": null,
+   "category": "Christmas Menu",
+   "temperature": "iced",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "ie-insomnia:iced-gingerbread-latte:iced:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 23.6,
+     "caffeine_mg": 112.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:iced-gingerbread-latte:iced:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 32.6,
+     "caffeine_mg": 125.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:iced-gingerbread-latte:iced:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 35.0,
+     "caffeine_mg": 125.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "ie-insomnia:iced-latte:iced",
+   "brand_id": "ie-insomnia",
+   "name": "Iced Latte",
+   "name_en": null,
+   "category": "Coffee Over Ice",
+   "temperature": "iced",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "ie-insomnia:iced-latte:iced:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 9.6,
+     "caffeine_mg": 112.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:iced-latte:iced:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 11.5,
+     "caffeine_mg": 125.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:iced-latte:iced:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 13.0,
+     "caffeine_mg": 125.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "ie-insomnia:iced-macchiato:iced",
+   "brand_id": "ie-insomnia",
+   "name": "Iced Macchiato",
+   "name_en": null,
+   "category": "Coffee Over Ice",
+   "temperature": "iced",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "ie-insomnia:iced-macchiato:iced:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 23.8,
+     "caffeine_mg": 112.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:iced-macchiato:iced:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 32.9,
+     "caffeine_mg": 125.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:iced-macchiato:iced:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 42.4,
+     "caffeine_mg": 125.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "ie-insomnia:iced-strawberry-matcha-latte:iced",
+   "brand_id": "ie-insomnia",
+   "name": "Iced Strawberry Matcha Latte",
+   "name_en": null,
+   "category": "Iced Beverages",
+   "temperature": "iced",
+   "liquid_color": "#E8587A",
+   "servings": [
+    {
+     "id": "ie-insomnia:iced-strawberry-matcha-latte:iced:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 33.4,
+     "caffeine_mg": 53.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:iced-strawberry-matcha-latte:iced:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 48.6,
+     "caffeine_mg": 79.5,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:iced-strawberry-matcha-latte:iced:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 51.5,
+     "caffeine_mg": 79.5,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "ie-insomnia:jasmine-green-tea:hot",
+   "brand_id": "ie-insomnia",
+   "name": "Jasmine Green Tea",
+   "name_en": null,
+   "category": "Hot Beverages",
+   "temperature": "hot",
+   "liquid_color": "#8DB255",
+   "servings": [
+    {
+     "id": "ie-insomnia:jasmine-green-tea:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": null,
+     "caffeine_mg": 65.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "ie-insomnia:kids-hot-chocolate:hot",
+   "brand_id": "ie-insomnia",
+   "name": "Kids Hot Chocolate",
+   "name_en": null,
+   "category": "Hot Beverages",
+   "temperature": "hot",
+   "liquid_color": "#6B3E26",
+   "servings": [
+    {
+     "id": "ie-insomnia:kids-hot-chocolate:hot:8oz",
+     "size_label": "8oz",
+     "volume_ml": null,
+     "sugar_g": 17.5,
+     "caffeine_mg": 0.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "ie-insomnia:latte:hot",
+   "brand_id": "ie-insomnia",
+   "name": "Latte",
+   "name_en": null,
+   "category": "Hot Beverages",
+   "temperature": "hot",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "ie-insomnia:latte:hot:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 12.48,
+     "caffeine_mg": 112.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:latte:hot:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 18.48,
+     "caffeine_mg": 125.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:latte:hot:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 22.08,
+     "caffeine_mg": 125.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "ie-insomnia:lemon-harmony-tea:hot",
+   "brand_id": "ie-insomnia",
+   "name": "Lemon Harmony Tea",
+   "name_en": null,
+   "category": "Hot Beverages",
+   "temperature": "hot",
+   "liquid_color": "#F3D34A",
+   "servings": [
+    {
+     "id": "ie-insomnia:lemon-harmony-tea:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": null,
+     "caffeine_mg": 0.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "ie-insomnia:macchiato:hot",
+   "brand_id": "ie-insomnia",
+   "name": "Macchiato",
+   "name_en": null,
+   "category": "Hot Beverages",
+   "temperature": "hot",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "ie-insomnia:macchiato:hot:single",
+     "size_label": "Single",
+     "volume_ml": null,
+     "sugar_g": 0.53,
+     "caffeine_mg": 75.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:macchiato:hot:double",
+     "size_label": "Double",
+     "volume_ml": null,
+     "sugar_g": 0.8,
+     "caffeine_mg": 150.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "ie-insomnia:non-alcoholic-baileys-syrup-flavoured-cappuccino:hot",
+   "brand_id": "ie-insomnia",
+   "name": "Non-Alcoholic Baileys Syrup Flavoured Cappuccino",
+   "name_en": null,
+   "category": "Christmas Menu",
+   "temperature": "hot",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "ie-insomnia:non-alcoholic-baileys-syrup-flavoured-cappuccino:hot:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 26.0,
+     "caffeine_mg": 112.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:non-alcoholic-baileys-syrup-flavoured-cappuccino:hot:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 38.5,
+     "caffeine_mg": 125.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:non-alcoholic-baileys-syrup-flavoured-cappuccino:hot:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 44.0,
+     "caffeine_mg": 125.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "ie-insomnia:non-alcoholic-baileys-syrup-flavoured-hot-chocolate:hot",
+   "brand_id": "ie-insomnia",
+   "name": "Non-Alcoholic Baileys Syrup Flavoured Hot Chocolate",
+   "name_en": null,
+   "category": "Christmas Menu",
+   "temperature": "hot",
+   "liquid_color": "#6B3E26",
+   "servings": [
+    {
+     "id": "ie-insomnia:non-alcoholic-baileys-syrup-flavoured-hot-chocolate:hot:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 39.8,
+     "caffeine_mg": 0.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:non-alcoholic-baileys-syrup-flavoured-hot-chocolate:hot:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 56.0,
+     "caffeine_mg": 0.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:non-alcoholic-baileys-syrup-flavoured-hot-chocolate:hot:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 71.5,
+     "caffeine_mg": 0.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "ie-insomnia:non-alcoholic-baileys-syrup-flavoured-iced-latte:iced",
+   "brand_id": "ie-insomnia",
+   "name": "Non-Alcoholic Baileys Syrup Flavoured Iced Latte",
+   "name_en": null,
+   "category": "Christmas Menu",
+   "temperature": "iced",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "ie-insomnia:non-alcoholic-baileys-syrup-flavoured-iced-latte:iced:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 25.7,
+     "caffeine_mg": 112.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:non-alcoholic-baileys-syrup-flavoured-iced-latte:iced:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 35.6,
+     "caffeine_mg": 125.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:non-alcoholic-baileys-syrup-flavoured-iced-latte:iced:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 38.0,
+     "caffeine_mg": 125.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "ie-insomnia:non-alcoholic-baileys-syrup-flavoured-latte:hot",
+   "brand_id": "ie-insomnia",
+   "name": "Non-Alcoholic Baileys Syrup Flavoured Latte",
+   "name_en": null,
+   "category": "Christmas Menu",
+   "temperature": "hot",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "ie-insomnia:non-alcoholic-baileys-syrup-flavoured-latte:hot:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 28.6,
+     "caffeine_mg": 112.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:non-alcoholic-baileys-syrup-flavoured-latte:hot:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 42.6,
+     "caffeine_mg": 125.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:non-alcoholic-baileys-syrup-flavoured-latte:hot:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 47.0,
+     "caffeine_mg": 125.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "ie-insomnia:oreo-icecap-blended-frappe:iced",
+   "brand_id": "ie-insomnia",
+   "name": "Oreo ICECAP - blended frappe",
+   "name_en": null,
+   "category": "ICECAPS - Blended Frappes",
+   "temperature": "iced",
+   "liquid_color": "#EADBC8",
+   "servings": [
+    {
+     "id": "ie-insomnia:oreo-icecap-blended-frappe:iced:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 31.57,
+     "caffeine_mg": 0.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "ie-insomnia:oreo-icecap-with-ice-cream:iced",
+   "brand_id": "ie-insomnia",
+   "name": "Oreo Icecap with Ice-Cream",
+   "name_en": null,
+   "category": "ICECAPS - Blended Shakes with Ice-Cream",
+   "temperature": "iced",
+   "liquid_color": "#F1E6CF",
+   "servings": [
+    {
+     "id": "ie-insomnia:oreo-icecap-with-ice-cream:iced:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 57.0,
+     "caffeine_mg": 0.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:oreo-icecap-with-ice-cream:iced:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 70.0,
+     "caffeine_mg": 0.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "ie-insomnia:peppermint-tea:hot",
+   "brand_id": "ie-insomnia",
+   "name": "Peppermint Tea",
+   "name_en": null,
+   "category": "Hot Beverages",
+   "temperature": "hot",
+   "liquid_color": "#9ED9C3",
+   "servings": [
+    {
+     "id": "ie-insomnia:peppermint-tea:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": null,
+     "caffeine_mg": 0.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "ie-insomnia:protein-latte:hot",
+   "brand_id": "ie-insomnia",
+   "name": "Protein Latte",
+   "name_en": null,
+   "category": "Hot Beverages",
+   "temperature": "hot",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "ie-insomnia:protein-latte:hot:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 13.2,
+     "caffeine_mg": 112.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:protein-latte:hot:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 17.9,
+     "caffeine_mg": 125.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "ie-insomnia:ristretto:hot",
+   "brand_id": "ie-insomnia",
+   "name": "Ristretto",
+   "name_en": null,
+   "category": "Hot Beverages",
+   "temperature": "hot",
+   "liquid_color": "#D9C2A0",
+   "servings": [
+    {
+     "id": "ie-insomnia:ristretto:hot:single",
+     "size_label": "Single",
+     "volume_ml": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": 75.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:ristretto:hot:double",
+     "size_label": "Double",
+     "volume_ml": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": 150.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "ie-insomnia:rooibos-tea:hot",
+   "brand_id": "ie-insomnia",
+   "name": "Rooibos Tea",
+   "name_en": null,
+   "category": "Hot Beverages",
+   "temperature": "hot",
+   "liquid_color": "#B5651D",
+   "servings": [
+    {
+     "id": "ie-insomnia:rooibos-tea:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": null,
+     "caffeine_mg": 0.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "ie-insomnia:s'mores-hot-chocolate:hot",
+   "brand_id": "ie-insomnia",
+   "name": "S'mores Hot Chocolate",
+   "name_en": null,
+   "category": "Christmas Menu",
+   "temperature": "hot",
+   "liquid_color": "#6B3E26",
+   "servings": [
+    {
+     "id": "ie-insomnia:s'mores-hot-chocolate:hot:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 37.0,
+     "caffeine_mg": 0.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:s'mores-hot-chocolate:hot:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 52.0,
+     "caffeine_mg": 0.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:s'mores-hot-chocolate:hot:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 67.3,
+     "caffeine_mg": 0.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "ie-insomnia:salted-caramel-latte-icecap-blended-frappe:iced",
+   "brand_id": "ie-insomnia",
+   "name": "Salted Caramel Latte ICECAP - blended frappe",
+   "name_en": null,
+   "category": "ICECAPS - Blended Frappes",
+   "temperature": "iced",
+   "liquid_color": "#B07A3B",
+   "servings": [
+    {
+     "id": "ie-insomnia:salted-caramel-latte-icecap-blended-frappe:iced:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 39.16,
+     "caffeine_mg": 75.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "ie-insomnia:salted-caramel-latte-icecap-with-ice-cream:iced",
+   "brand_id": "ie-insomnia",
+   "name": "Salted Caramel Latte Icecap with Ice-Cream",
+   "name_en": null,
+   "category": "ICECAPS - Blended Shakes with Ice-Cream",
+   "temperature": "iced",
+   "liquid_color": "#B07A3B",
+   "servings": [
+    {
+     "id": "ie-insomnia:salted-caramel-latte-icecap-with-ice-cream:iced:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 56.0,
+     "caffeine_mg": 150.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:salted-caramel-latte-icecap-with-ice-cream:iced:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 69.0,
+     "caffeine_mg": 150.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "ie-insomnia:short-black:hot",
+   "brand_id": "ie-insomnia",
+   "name": "Short Black",
+   "name_en": null,
+   "category": "Hot Beverages",
+   "temperature": "hot",
+   "liquid_color": "#4A2C1D",
+   "servings": [
+    {
+     "id": "ie-insomnia:short-black:hot:8oz",
+     "size_label": "8oz",
+     "volume_ml": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": 125.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "ie-insomnia:signature-milk-chocolate-mocha:hot",
+   "brand_id": "ie-insomnia",
+   "name": "Signature Milk Chocolate Mocha",
+   "name_en": null,
+   "category": "Hot Beverages",
+   "temperature": "hot",
+   "liquid_color": "#6B3E26",
+   "servings": [
+    {
+     "id": "ie-insomnia:signature-milk-chocolate-mocha:hot:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 23.0,
+     "caffeine_mg": 112.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:signature-milk-chocolate-mocha:hot:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 35.0,
+     "caffeine_mg": 125.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:signature-milk-chocolate-mocha:hot:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 50.0,
+     "caffeine_mg": 125.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "ie-insomnia:strawberry-lemonade:iced",
+   "brand_id": "ie-insomnia",
+   "name": "Strawberry Lemonade",
+   "name_en": null,
+   "category": "Iced Beverages",
+   "temperature": "iced",
+   "liquid_color": "#E8587A",
+   "servings": [
+    {
+     "id": "ie-insomnia:strawberry-lemonade:iced:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 32.3,
+     "caffeine_mg": 0.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:strawberry-lemonade:iced:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 36.0,
+     "caffeine_mg": 0.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:strawberry-lemonade:iced:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 39.8,
+     "caffeine_mg": 0.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "ie-insomnia:strawberry-milkshake:iced",
+   "brand_id": "ie-insomnia",
+   "name": "Strawberry Milkshake",
+   "name_en": null,
+   "category": "Milkshakes",
+   "temperature": "iced",
+   "liquid_color": "#E8587A",
+   "servings": [
+    {
+     "id": "ie-insomnia:strawberry-milkshake:iced:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 70.0,
+     "caffeine_mg": 0.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:strawberry-milkshake:iced:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 80.0,
+     "caffeine_mg": 0.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "ie-insomnia:traditional-lemonade:iced",
+   "brand_id": "ie-insomnia",
+   "name": "Traditional Lemonade",
+   "name_en": null,
+   "category": "Iced Beverages",
+   "temperature": "iced",
+   "liquid_color": "#F3D34A",
+   "servings": [
+    {
+     "id": "ie-insomnia:traditional-lemonade:iced:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 11.0,
+     "caffeine_mg": 0.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:traditional-lemonade:iced:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 15.0,
+     "caffeine_mg": 0.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:traditional-lemonade:iced:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 19.0,
+     "caffeine_mg": 0.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "ie-insomnia:vanilla-matcha-latte:hot",
+   "brand_id": "ie-insomnia",
+   "name": "Vanilla Matcha Latte",
+   "name_en": null,
+   "category": "Hot Beverages",
+   "temperature": "hot",
+   "liquid_color": "#8DB255",
+   "servings": [
+    {
+     "id": "ie-insomnia:vanilla-matcha-latte:hot:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 13.7,
+     "caffeine_mg": 53.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:vanilla-matcha-latte:hot:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 20.8,
+     "caffeine_mg": 79.5,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:vanilla-matcha-latte:hot:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 25.2,
+     "caffeine_mg": 79.5,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "ie-insomnia:vanilla-protein-latte-shake:iced",
+   "brand_id": "ie-insomnia",
+   "name": "Vanilla Protein Latte Shake",
+   "name_en": null,
+   "category": "Coffee Over Ice",
+   "temperature": "iced",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "ie-insomnia:vanilla-protein-latte-shake:iced:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 12.0,
+     "caffeine_mg": 112.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "ie-insomnia:vegan-salted-caramel-hot-chocolate:hot",
+   "brand_id": "ie-insomnia",
+   "name": "Vegan Salted Caramel Hot Chocolate",
+   "name_en": null,
+   "category": "Hot Beverages",
+   "temperature": "hot",
+   "liquid_color": "#6B3E26",
+   "servings": [
+    {
+     "id": "ie-insomnia:vegan-salted-caramel-hot-chocolate:hot:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 17.0,
+     "caffeine_mg": 0.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:vegan-salted-caramel-hot-chocolate:hot:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 29.0,
+     "caffeine_mg": 0.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:vegan-salted-caramel-hot-chocolate:hot:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 32.0,
+     "caffeine_mg": 0.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "ie-insomnia:white-mocha:hot",
+   "brand_id": "ie-insomnia",
+   "name": "White Mocha",
+   "name_en": null,
+   "category": "Hot Beverages",
+   "temperature": "hot",
+   "liquid_color": "#6B3E26",
+   "servings": [
+    {
+     "id": "ie-insomnia:white-mocha:hot:small",
+     "size_label": "Small",
+     "volume_ml": null,
+     "sugar_g": 28.68,
+     "caffeine_mg": 112.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:white-mocha:hot:medium",
+     "size_label": "Medium",
+     "volume_ml": null,
+     "sugar_g": 34.44,
+     "caffeine_mg": 125.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "ie-insomnia:white-mocha:hot:large",
+     "size_label": "Large",
+     "volume_ml": null,
+     "sugar_g": 51.96,
+     "caffeine_mg": 125.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "ie-insomnia:white-tea:hot",
+   "brand_id": "ie-insomnia",
+   "name": "White Tea",
+   "name_en": null,
+   "category": "Hot Beverages",
+   "temperature": "hot",
+   "liquid_color": "#B5651D",
+   "servings": [
+    {
+     "id": "ie-insomnia:white-tea:hot:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": null,
+     "caffeine_mg": 0.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "ie-basic:americano:both",
+   "brand_id": "ie-basic",
+   "name": "Americano",
+   "name_en": null,
+   "category": "Coffee",
+   "temperature": "both",
+   "liquid_color": "#4A2C1D",
+   "servings": [
+    {
+     "id": "ie-basic:americano:both:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": 175.0,
+     "caffeine_variants": [],
+     "caffeine_range": null,
+     "estimated": true
+    }
+   ]
+  },
+  {
+   "id": "ie-basic:cappuccino:both",
+   "brand_id": "ie-basic",
+   "name": "Cappuccino",
+   "name_en": null,
+   "category": "Coffee",
+   "temperature": "both",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "ie-basic:cappuccino:both:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 10.0,
+     "caffeine_mg": 186.0,
+     "caffeine_variants": [],
+     "caffeine_range": null,
+     "estimated": true
+    }
+   ]
+  },
+  {
+   "id": "ie-basic:caramel-macchiato:both",
+   "brand_id": "ie-basic",
+   "name": "Caramel Macchiato",
+   "name_en": null,
+   "category": "Coffee",
+   "temperature": "both",
+   "liquid_color": "#B07A3B",
+   "servings": [
+    {
+     "id": "ie-basic:caramel-macchiato:both:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 24.0,
+     "caffeine_mg": 146.0,
+     "caffeine_variants": [],
+     "caffeine_range": null,
+     "estimated": true
+    }
+   ]
+  },
+  {
+   "id": "ie-basic:chamomile:both",
+   "brand_id": "ie-basic",
+   "name": "Chamomile",
+   "name_en": null,
+   "category": "Tea",
+   "temperature": "both",
+   "liquid_color": "#B5651D",
+   "servings": [
+    {
+     "id": "ie-basic:chamomile:both:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": 0.0,
+     "caffeine_variants": [],
+     "caffeine_range": null,
+     "estimated": true
+    }
+   ]
+  },
+  {
+   "id": "ie-basic:cold-brew:both",
+   "brand_id": "ie-basic",
+   "name": "Cold Brew",
+   "name_en": null,
+   "category": "Coffee",
+   "temperature": "both",
+   "liquid_color": "#4A2C1D",
+   "servings": [
+    {
+     "id": "ie-basic:cold-brew:both:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": 185.5,
+     "caffeine_variants": [],
+     "caffeine_range": null,
+     "estimated": true
+    }
+   ]
+  },
+  {
+   "id": "ie-basic:cold-brew-latte:both",
+   "brand_id": "ie-basic",
+   "name": "Cold Brew Latte",
+   "name_en": null,
+   "category": "Coffee",
+   "temperature": "both",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "ie-basic:cold-brew-latte:both:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 11.0,
+     "caffeine_mg": 181.0,
+     "caffeine_variants": [],
+     "caffeine_range": null,
+     "estimated": true
+    }
+   ]
+  },
+  {
+   "id": "ie-basic:decaf-americano:both",
+   "brand_id": "ie-basic",
+   "name": "Decaf Americano",
+   "name_en": null,
+   "category": "Coffee",
+   "temperature": "both",
+   "liquid_color": "#4A2C1D",
+   "servings": [
+    {
+     "id": "ie-basic:decaf-americano:both:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": 8.4,
+     "caffeine_variants": [],
+     "caffeine_range": null,
+     "estimated": true
+    }
+   ]
+  },
+  {
+   "id": "ie-basic:decaf-latte:both",
+   "brand_id": "ie-basic",
+   "name": "Decaf Latte",
+   "name_en": null,
+   "category": "Coffee",
+   "temperature": "both",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "ie-basic:decaf-latte:both:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 11.0,
+     "caffeine_mg": 9.0,
+     "caffeine_variants": [],
+     "caffeine_range": null,
+     "estimated": true
+    }
+   ]
+  },
+  {
+   "id": "ie-basic:earl-grey:both",
+   "brand_id": "ie-basic",
+   "name": "Earl Grey",
+   "name_en": null,
+   "category": "Tea",
+   "temperature": "both",
+   "liquid_color": "#B5651D",
+   "servings": [
+    {
+     "id": "ie-basic:earl-grey:both:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": 65.0,
+     "caffeine_variants": [],
+     "caffeine_range": null,
+     "estimated": true
+    }
+   ]
+  },
+  {
+   "id": "ie-basic:espresso:both",
+   "brand_id": "ie-basic",
+   "name": "Espresso",
+   "name_en": null,
+   "category": "Coffee",
+   "temperature": "both",
+   "liquid_color": "#2E1B12",
+   "servings": [
+    {
+     "id": "ie-basic:espresso:both:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": 109.5,
+     "caffeine_variants": [],
+     "caffeine_range": null,
+     "estimated": true
+    }
+   ]
+  },
+  {
+   "id": "ie-basic:flat-white:both",
+   "brand_id": "ie-basic",
+   "name": "Flat White",
+   "name_en": null,
+   "category": "Coffee",
+   "temperature": "both",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "ie-basic:flat-white:both:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 9.0,
+     "caffeine_mg": 185.0,
+     "caffeine_variants": [],
+     "caffeine_range": null,
+     "estimated": true
+    }
+   ]
+  },
+  {
+   "id": "ie-basic:hazelnut-latte:both",
+   "brand_id": "ie-basic",
+   "name": "Hazelnut Latte",
+   "name_en": null,
+   "category": "Coffee",
+   "temperature": "both",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "ie-basic:hazelnut-latte:both:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 22.0,
+     "caffeine_mg": 210.0,
+     "caffeine_variants": [],
+     "caffeine_range": null,
+     "estimated": true
+    }
+   ]
+  },
+  {
+   "id": "ie-basic:hot-chocolate:both",
+   "brand_id": "ie-basic",
+   "name": "Hot Chocolate",
+   "name_en": null,
+   "category": "Latte",
+   "temperature": "both",
+   "liquid_color": "#6B3E26",
+   "servings": [
+    {
+     "id": "ie-basic:hot-chocolate:both:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 45.5,
+     "caffeine_mg": 15.8,
+     "caffeine_variants": [],
+     "caffeine_range": null,
+     "estimated": true
+    }
+   ]
+  },
+  {
+   "id": "ie-basic:latte:both",
+   "brand_id": "ie-basic",
+   "name": "Latte",
+   "name_en": null,
+   "category": "Coffee",
+   "temperature": "both",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "ie-basic:latte:both:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 11.0,
+     "caffeine_mg": 168.0,
+     "caffeine_variants": [],
+     "caffeine_range": null,
+     "estimated": true
+    }
+   ]
+  },
+  {
+   "id": "ie-basic:lemonade:both",
+   "brand_id": "ie-basic",
+   "name": "Lemonade",
+   "name_en": null,
+   "category": "Other",
+   "temperature": "both",
+   "liquid_color": "#F3D34A",
+   "servings": [
+    {
+     "id": "ie-basic:lemonade:both:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 47.5,
+     "caffeine_mg": 0.0,
+     "caffeine_variants": [],
+     "caffeine_range": null,
+     "estimated": true
+    }
+   ]
+  },
+  {
+   "id": "ie-basic:mango-smoothie:both",
+   "brand_id": "ie-basic",
+   "name": "Mango Smoothie",
+   "name_en": null,
+   "category": "Other",
+   "temperature": "both",
+   "liquid_color": "#EADBC8",
+   "servings": [
+    {
+     "id": "ie-basic:mango-smoothie:both:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 67.0,
+     "caffeine_mg": 0.0,
+     "caffeine_variants": [],
+     "caffeine_range": null,
+     "estimated": true
+    }
+   ]
+  },
+  {
+   "id": "ie-basic:matcha-latte:both",
+   "brand_id": "ie-basic",
+   "name": "Matcha Latte",
+   "name_en": null,
+   "category": "Latte",
+   "temperature": "both",
+   "liquid_color": "#8DB255",
+   "servings": [
+    {
+     "id": "ie-basic:matcha-latte:both:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 39.8,
+     "caffeine_mg": 88.3,
+     "caffeine_variants": [],
+     "caffeine_range": null,
+     "estimated": true
+    }
+   ]
+  },
+  {
+   "id": "ie-basic:milk-tea:both",
+   "brand_id": "ie-basic",
+   "name": "Milk Tea",
+   "name_en": null,
+   "category": "Tea",
+   "temperature": "both",
+   "liquid_color": "#C8A27C",
+   "servings": [
+    {
+     "id": "ie-basic:milk-tea:both:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 33.5,
+     "caffeine_mg": 138.1,
+     "caffeine_variants": [],
+     "caffeine_range": null,
+     "estimated": true
+    }
+   ]
+  },
+  {
+   "id": "ie-basic:mocha:both",
+   "brand_id": "ie-basic",
+   "name": "Mocha",
+   "name_en": null,
+   "category": "Coffee",
+   "temperature": "both",
+   "liquid_color": "#6B3E26",
+   "servings": [
+    {
+     "id": "ie-basic:mocha:both:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 30.0,
+     "caffeine_mg": 192.0,
+     "caffeine_variants": [],
+     "caffeine_range": null,
+     "estimated": true
+    }
+   ]
+  },
+  {
+   "id": "ie-basic:peach-iced-tea:both",
+   "brand_id": "ie-basic",
+   "name": "Peach Iced Tea",
+   "name_en": null,
+   "category": "Tea",
+   "temperature": "both",
+   "liquid_color": "#F7A57A",
+   "servings": [
+    {
+     "id": "ie-basic:peach-iced-tea:both:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 55.0,
+     "caffeine_mg": 20.2,
+     "caffeine_variants": [],
+     "caffeine_range": null,
+     "estimated": true
+    }
+   ]
+  },
+  {
+   "id": "ie-basic:peppermint-tea:both",
+   "brand_id": "ie-basic",
+   "name": "Peppermint Tea",
+   "name_en": null,
+   "category": "Tea",
+   "temperature": "both",
+   "liquid_color": "#9ED9C3",
+   "servings": [
+    {
+     "id": "ie-basic:peppermint-tea:both:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": 0.0,
+     "caffeine_variants": [],
+     "caffeine_range": null,
+     "estimated": true
+    }
+   ]
+  },
+  {
+   "id": "ie-basic:strawberry-latte:both",
+   "brand_id": "ie-basic",
+   "name": "Strawberry Latte",
+   "name_en": null,
+   "category": "Latte",
+   "temperature": "both",
+   "liquid_color": "#E8587A",
+   "servings": [
+    {
+     "id": "ie-basic:strawberry-latte:both:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 58.0,
+     "caffeine_mg": 0.0,
+     "caffeine_variants": [],
+     "caffeine_range": null,
+     "estimated": true
+    }
+   ]
+  },
+  {
+   "id": "ie-basic:vanilla-latte:both",
+   "brand_id": "ie-basic",
+   "name": "Vanilla Latte",
+   "name_en": null,
+   "category": "Coffee",
+   "temperature": "both",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "ie-basic:vanilla-latte:both:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 27.5,
+     "caffeine_mg": 194.0,
+     "caffeine_variants": [],
+     "caffeine_range": null,
+     "estimated": true
+    }
+   ]
+  },
+  {
+   "id": "ie-basic:yogurt-smoothie:both",
+   "brand_id": "ie-basic",
+   "name": "Yogurt Smoothie",
+   "name_en": null,
+   "category": "Other",
+   "temperature": "both",
+   "liquid_color": "#F7F3EA",
+   "servings": [
+    {
+     "id": "ie-basic:yogurt-smoothie:both:regular",
+     "size_label": "Regular",
+     "volume_ml": null,
+     "sugar_g": 65.8,
+     "caffeine_mg": 0.0,
+     "caffeine_variants": [],
+     "caffeine_range": null,
+     "estimated": true
+    }
+   ]
+  }
+ ]
+}

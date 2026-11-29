@@ -1311,12 +1311,13 @@ struct TodayView: View {
                 catalog: catalog,
                 onFeed: { request in try isGateRehearsal ? [] : feed(request) },
                 onAddDrink: { entry, request in
-                    try isGateRehearsal ? Self.rehearse(entry, on: request) : addDrink(entry, to: request)
+                    if isGateRehearsal { return Self.rehearse(entry, on: request) }
+                    let updated = try addDrink(entry, to: request)
+                    // 어제 기록이 생겼으니 먹이기를 도중에 닫으면 "안 마셨나요?" 대신 어젯밤 마감으로 돌아온다.
+                    prompt = .feedYesterday(gate.day)
+                    return updated
                 },
-                weekSlots: { request in try isGateRehearsal ? [] : weekSlots(for: request) },
-                onDrank: {
-                    if isGateRehearsal { self.gate = nil } else { dismissPastDay(gate.day) }
-                }
+                weekSlots: { request in try isGateRehearsal ? [] : weekSlots(for: request) }
             )
         }
     }
@@ -1749,20 +1750,6 @@ struct TodayView: View {
             .filter { $0.dayKey(boundaryHour: boundaryHour) == day }
             .map(\.consumption)
         return DayMath.totals(consumptions, limits: limits)
-    }
-
-    private func dismissPastDay(_ day: DayKey) {
-        do {
-            try SettlementStore.dismissPastDay(day, now: AppClock.now, in: context)
-            try context.save()
-            UsageReporter.shared?.log(UsageEvents.dayClosed(.drank))
-            consentDue = true
-            prompt = nil
-            gate = nil
-        } catch {
-            Self.logger.error("어제 닫기 실패(\(day.rawValue, privacy: .public)): \(String(describing: error), privacy: .public)")
-            failureMessage = String(localized: "저장하지 못했어요. 다시 시도해 주세요.")
-        }
     }
 
     /// 설정 테스트 카드(TestFlight·Debug)에서 고른 일. 설정 시트가 다 닫힌 뒤에 부른다.

@@ -1,6 +1,6 @@
 {
  "schema_version": 3,
- "built_at": "2026-11-28T03:57:27+00:00",
+ "built_at": "2026-12-01T08:45:03+00:00",
  "brands": [
   {
    "id": "basic",
@@ -359842,9 +359842,13 @@
      "size_label": "기본",
      "volume_ml": 660,
      "sugar_g": 86.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -359902,9 +359906,13 @@
      "size_label": "기본",
      "volume_ml": 660,
      "sugar_g": 49.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -360542,9 +360550,13 @@
      "size_label": "기본",
      "volume_ml": 660,
      "sugar_g": 52.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -360882,9 +360894,13 @@
      "size_label": "기본",
      "volume_ml": 660,
      "sugar_g": 54.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -361102,9 +361118,13 @@
      "size_label": "기본",
      "volume_ml": 990,
      "sugar_g": 48.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -368109,18 +368129,26 @@
      "size_label": "레귤러",
      "volume_ml": 355,
      "sugar_g": 39.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.5,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "twosome:구운-밤-라떼:hot:라지",
      "size_label": "라지",
      "volume_ml": 473,
      "sugar_g": 52.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.5,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -368138,27 +368166,39 @@
      "size_label": "레귤러",
      "volume_ml": 414,
      "sugar_g": 38.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.5,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "twosome:구운-밤-라떼:iced:라지",
      "size_label": "라지",
      "volume_ml": 473,
      "sugar_g": 43.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.5,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "twosome:구운-밤-라떼:iced:맥스",
      "size_label": "맥스",
      "volume_ml": 591,
      "sugar_g": 54.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.5,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -368283,18 +368323,26 @@
      "size_label": "레귤러",
      "volume_ml": 355,
      "sugar_g": 38.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "twosome:꿀-고구마-라떼:hot:라지",
      "size_label": "라지",
      "volume_ml": 473,
      "sugar_g": 51.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -368312,27 +368360,39 @@
      "size_label": "레귤러",
      "volume_ml": 414,
      "sugar_g": 33.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "twosome:꿀-고구마-라떼:iced:라지",
      "size_label": "라지",
      "volume_ml": 473,
      "sugar_g": 37.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "twosome:꿀-고구마-라떼:iced:맥스",
      "size_label": "맥스",
      "volume_ml": 591,
      "sugar_g": 46.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -369042,27 +369102,39 @@
      "size_label": "레귤러",
      "volume_ml": 414,
      "sugar_g": 49.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "twosome:바닐라-밀크-쉐이크:iced:라지",
      "size_label": "라지",
      "volume_ml": 473,
      "sugar_g": 60.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "twosome:바닐라-밀크-쉐이크:iced:맥스",
      "size_label": "맥스",
      "volume_ml": 591,
      "sugar_g": 68.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -370408,18 +370480,26 @@
      "size_label": "레귤러",
      "volume_ml": 355,
      "sugar_g": 43.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "twosome:유자-생강차:hot:라지",
      "size_label": "라지",
      "volume_ml": 473,
      "sugar_g": 56.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -370437,27 +370517,39 @@
      "size_label": "레귤러",
      "volume_ml": 414,
      "sugar_g": 44.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "twosome:유자-생강차:iced:라지",
      "size_label": "라지",
      "volume_ml": 473,
      "sugar_g": 56.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "twosome:유자-생강차:iced:맥스",
      "size_label": "맥스",
      "volume_ml": 591,
      "sugar_g": 64.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -370475,18 +370567,26 @@
      "size_label": "레귤러",
      "volume_ml": 355,
      "sugar_g": 30.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "twosome:율무-라떼:hot:라지",
      "size_label": "라지",
      "volume_ml": 473,
      "sugar_g": 39.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -370504,27 +370604,39 @@
      "size_label": "레귤러",
      "volume_ml": 414,
      "sugar_g": 20.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "twosome:율무-라떼:iced:라지",
      "size_label": "라지",
      "volume_ml": 473,
      "sugar_g": 22.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "twosome:율무-라떼:iced:맥스",
      "size_label": "맥스",
      "volume_ml": 591,
      "sugar_g": 28.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -370542,18 +370654,26 @@
      "size_label": "라지",
      "volume_ml": 473,
      "sugar_g": 33.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "twosome:자몽에이드:iced:맥스",
      "size_label": "맥스",
      "volume_ml": 591,
      "sugar_g": 39.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -371167,9 +371287,13 @@
      "size_label": "라지",
      "volume_ml": 473,
      "sugar_g": 31.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -371341,18 +371465,26 @@
      "size_label": "라지",
      "volume_ml": 473,
      "sugar_g": 41.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "twosome:허니-레몬-에이드:iced:맥스",
      "size_label": "맥스",
      "volume_ml": 591,
      "sugar_g": 50.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -371410,18 +371542,26 @@
      "size_label": "레귤러",
      "volume_ml": 355,
      "sugar_g": 32.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "twosome:현미-미숫가루:hot:라지",
      "size_label": "라지",
      "volume_ml": 473,
      "sugar_g": 42.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -371439,27 +371579,39 @@
      "size_label": "레귤러",
      "volume_ml": 414,
      "sugar_g": 26.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "twosome:현미-미숫가루:iced:라지",
      "size_label": "라지",
      "volume_ml": 473,
      "sugar_g": 29.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "twosome:현미-미숫가루:iced:맥스",
      "size_label": "맥스",
      "volume_ml": 591,
      "sugar_g": 37.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -371477,18 +371629,26 @@
      "size_label": "레귤러",
      "volume_ml": 355,
      "sugar_g": 24.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 46.5,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "twosome:흑임자-라떼:hot:라지",
      "size_label": "라지",
      "volume_ml": 473,
      "sugar_g": 32.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 46.5,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -371506,27 +371666,39 @@
      "size_label": "레귤러",
      "volume_ml": 414,
      "sugar_g": 17.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 46.5,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "twosome:흑임자-라떼:iced:라지",
      "size_label": "라지",
      "volume_ml": 473,
      "sugar_g": 19.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 46.5,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "twosome:흑임자-라떼:iced:맥스",
      "size_label": "맥스",
      "volume_ml": 591,
      "sugar_g": 24.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 46.5,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -374195,9 +374367,13 @@
      "size_label": "Standard",
      "volume_ml": 360,
      "sugar_g": 27.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -374255,9 +374431,13 @@
      "size_label": "Standard",
      "volume_ml": 360,
      "sugar_g": 30.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -374361,10 +374541,14 @@
      "id": "paulbassett:아메리카노:hot:standard",
      "size_label": "Standard",
      "volume_ml": 360,
-     "sugar_g": null,
+     "sugar_g": 0.0,
      "caffeine_mg": 160.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "sugar"
+     ]
     }
    ]
   },
@@ -374982,10 +375166,14 @@
      "id": "paulbassett:아이스-아메리카노:iced:standard",
      "size_label": "Standard",
      "volume_ml": 360,
-     "sugar_g": null,
+     "sugar_g": 0.0,
      "caffeine_mg": 160.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "sugar"
+     ]
     },
     {
      "id": "paulbassett:아이스-아메리카노:iced:venti",
@@ -375410,10 +375598,14 @@
      "id": "paulbassett:에스프레소:hot:original",
      "size_label": "Original",
      "volume_ml": 60,
-     "sugar_g": null,
+     "sugar_g": 0.0,
      "caffeine_mg": 225.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "sugar"
+     ]
     }
    ]
   },
@@ -376039,9 +376231,13 @@
      "size_label": "기본",
      "volume_ml": null,
      "sugar_g": 22.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -376239,9 +376435,13 @@
      "size_label": "기본",
      "volume_ml": null,
      "sugar_g": 1.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -376899,9 +377099,13 @@
      "size_label": "기본",
      "volume_ml": null,
      "sugar_g": 1.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -378299,9 +378503,13 @@
      "size_label": "기본",
      "volume_ml": null,
      "sugar_g": 6.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -378359,9 +378567,13 @@
      "size_label": "기본",
      "volume_ml": null,
      "sugar_g": 0.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 7.8,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -378439,9 +378651,13 @@
      "size_label": "기본",
      "volume_ml": null,
      "sugar_g": 58.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -378579,9 +378795,13 @@
      "size_label": "기본",
      "volume_ml": null,
      "sugar_g": 70.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -378659,9 +378879,13 @@
      "size_label": "기본",
      "volume_ml": 100,
      "sugar_g": 10.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -378699,9 +378923,13 @@
      "size_label": "기본",
      "volume_ml": null,
      "sugar_g": 30.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -378739,9 +378967,13 @@
      "size_label": "기본",
      "volume_ml": null,
      "sugar_g": 13.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -378759,9 +378991,13 @@
      "size_label": "기본",
      "volume_ml": null,
      "sugar_g": 44.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -378819,9 +379055,13 @@
      "size_label": "기본",
      "volume_ml": 190,
      "sugar_g": 9.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -378919,9 +379159,13 @@
      "size_label": "기본",
      "volume_ml": null,
      "sugar_g": 13.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 78.5,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -378999,9 +379243,13 @@
      "size_label": "기본",
      "volume_ml": null,
      "sugar_g": 0.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -379099,9 +379347,13 @@
      "size_label": "기본",
      "volume_ml": null,
      "sugar_g": 0.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -379279,9 +379531,13 @@
      "size_label": "기본",
      "volume_ml": null,
      "sugar_g": 11.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 78.5,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -379319,9 +379575,13 @@
      "size_label": "기본",
      "volume_ml": null,
      "sugar_g": 25.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -379379,9 +379639,13 @@
      "size_label": "기본",
      "volume_ml": null,
      "sugar_g": 12.8,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -379639,9 +379903,13 @@
      "size_label": "기본",
      "volume_ml": null,
      "sugar_g": 0.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -379739,9 +380007,13 @@
      "size_label": "기본",
      "volume_ml": null,
      "sugar_g": 0.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -384340,9 +384612,13 @@
      "size_label": "기본",
      "volume_ml": 591,
      "sugar_g": 51.25,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -384360,9 +384636,13 @@
      "size_label": "기본",
      "volume_ml": 591,
      "sugar_g": 42.05,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -384380,9 +384660,13 @@
      "size_label": "기본",
      "volume_ml": 591,
      "sugar_g": 47.85,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -384400,9 +384684,13 @@
      "size_label": "기본",
      "volume_ml": 591,
      "sugar_g": 45.35,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -384420,9 +384708,13 @@
      "size_label": "기본",
      "volume_ml": 591,
      "sugar_g": 41.4,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -384500,9 +384792,13 @@
      "size_label": "기본",
      "volume_ml": 591,
      "sugar_g": 44.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -384779,10 +385075,14 @@
      "id": "compose:디카페인-아메리카노:hot:기본",
      "size_label": "기본",
      "volume_ml": 591,
-     "sugar_g": null,
+     "sugar_g": 0.0,
      "caffeine_mg": 9.16,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "sugar"
+     ]
     }
    ]
   },
@@ -384799,10 +385099,14 @@
      "id": "compose:디카페인-아메리카노:iced:기본",
      "size_label": "기본",
      "volume_ml": 591,
-     "sugar_g": null,
+     "sugar_g": 0.0,
      "caffeine_mg": 9.16,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "sugar"
+     ]
     }
    ]
   },
@@ -384939,10 +385243,14 @@
      "id": "compose:디카페인콜드브루:hot:기본",
      "size_label": "기본",
      "volume_ml": 591,
-     "sugar_g": null,
+     "sugar_g": 0.0,
      "caffeine_mg": 8.5,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "sugar"
+     ]
     }
    ]
   },
@@ -384959,10 +385267,14 @@
      "id": "compose:디카페인콜드브루:iced:기본",
      "size_label": "기본",
      "volume_ml": 591,
-     "sugar_g": null,
+     "sugar_g": 0.0,
      "caffeine_mg": 8.5,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "sugar"
+     ]
     }
    ]
   },
@@ -385109,9 +385421,13 @@
      "size_label": "기본",
      "volume_ml": 591,
      "sugar_g": 69.25,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -385209,9 +385525,13 @@
      "size_label": "기본",
      "volume_ml": 591,
      "sugar_g": 49.9,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -385229,9 +385549,13 @@
      "size_label": "기본",
      "volume_ml": 591,
      "sugar_g": 44.18,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -385289,9 +385613,13 @@
      "size_label": "기본",
      "volume_ml": 591,
      "sugar_g": 98.2,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -385589,9 +385917,13 @@
      "size_label": "기본",
      "volume_ml": 591,
      "sugar_g": 50.78,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -385649,9 +385981,13 @@
      "size_label": "기본",
      "volume_ml": 591,
      "sugar_g": 67.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -385728,10 +386064,14 @@
      "id": "compose:빅포즈-디카페인-아메리카노:iced:기본",
      "size_label": "기본",
      "volume_ml": 946,
-     "sugar_g": null,
+     "sugar_g": 4.6,
      "caffeine_mg": 18.32,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "sugar"
+     ]
     }
    ]
   },
@@ -386038,9 +386378,13 @@
      "size_label": "기본",
      "volume_ml": 591,
      "sugar_g": 54.01,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -386077,10 +386421,14 @@
      "id": "compose:아메리카노:hot:기본",
      "size_label": "기본",
      "volume_ml": 591,
-     "sugar_g": null,
+     "sugar_g": 0.0,
      "caffeine_mg": 185.81,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "sugar"
+     ]
     }
    ]
   },
@@ -386097,10 +386445,14 @@
      "id": "compose:아메리카노:iced:기본",
      "size_label": "기본",
      "volume_ml": 591,
-     "sugar_g": null,
+     "sugar_g": 0.0,
      "caffeine_mg": 185.81,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "sugar"
+     ]
     }
    ]
   },
@@ -386217,10 +386569,14 @@
      "id": "compose:에스프레소:both:기본",
      "size_label": "기본",
      "volume_ml": 45,
-     "sugar_g": null,
+     "sugar_g": 0.0,
      "caffeine_mg": 185.81,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "sugar"
+     ]
     }
    ]
   },
@@ -386378,9 +386734,13 @@
      "size_label": "기본",
      "volume_ml": 591,
      "sugar_g": 48.51,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -386538,9 +386898,13 @@
      "size_label": "기본",
      "volume_ml": 591,
      "sugar_g": 52.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -386747,9 +387111,13 @@
      "size_label": "기본",
      "volume_ml": 591,
      "sugar_g": 0.12,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -386767,9 +387135,13 @@
      "size_label": "기본",
      "volume_ml": 591,
      "sugar_g": 0.12,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -386787,9 +387159,13 @@
      "size_label": "기본",
      "volume_ml": 591,
      "sugar_g": 68.9,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -386955,10 +387331,14 @@
      "id": "compose:콜드브루:hot:기본",
      "size_label": "기본",
      "volume_ml": 591,
-     "sugar_g": null,
+     "sugar_g": 0.0,
      "caffeine_mg": 181.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "sugar"
+     ]
     }
    ]
   },
@@ -386975,10 +387355,14 @@
      "id": "compose:콜드브루:iced:기본",
      "size_label": "기본",
      "volume_ml": 591,
-     "sugar_g": null,
+     "sugar_g": 0.0,
      "caffeine_mg": 181.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "sugar"
+     ]
     }
    ]
   },
@@ -387036,9 +387420,13 @@
      "size_label": "기본",
      "volume_ml": 591,
      "sugar_g": 66.21,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -387116,9 +387504,13 @@
      "size_label": "기본",
      "volume_ml": 591,
      "sugar_g": 43.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -387136,9 +387528,13 @@
      "size_label": "기본",
      "volume_ml": 591,
      "sugar_g": 96.49,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -387156,9 +387552,13 @@
      "size_label": "기본",
      "volume_ml": 591,
      "sugar_g": 0.05,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -387176,9 +387576,13 @@
      "size_label": "기본",
      "volume_ml": 591,
      "sugar_g": 0.05,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -387196,9 +387600,13 @@
      "size_label": "기본",
      "volume_ml": 591,
      "sugar_g": 52.5,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -387216,9 +387624,13 @@
      "size_label": "기본",
      "volume_ml": 591,
      "sugar_g": 59.95,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -387236,9 +387648,13 @@
      "size_label": "기본",
      "volume_ml": 591,
      "sugar_g": 54.62,
-     "caffeine_mg": null,
+     "caffeine_mg": 58.5,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -387256,9 +387672,13 @@
      "size_label": "기본",
      "volume_ml": 591,
      "sugar_g": 54.62,
-     "caffeine_mg": null,
+     "caffeine_mg": 58.5,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -387416,9 +387836,13 @@
      "size_label": "기본",
      "volume_ml": 591,
      "sugar_g": 46.5,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -387436,9 +387860,13 @@
      "size_label": "기본",
      "volume_ml": 591,
      "sugar_g": 49.6,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -387496,9 +387924,13 @@
      "size_label": "기본",
      "volume_ml": 591,
      "sugar_g": 0.05,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -387516,9 +387948,13 @@
      "size_label": "기본",
      "volume_ml": 591,
      "sugar_g": 0.05,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -387536,9 +387972,13 @@
      "size_label": "Regular",
      "volume_ml": 354,
      "sugar_g": 50.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -387556,9 +387996,13 @@
      "size_label": "Regular",
      "volume_ml": 354,
      "sugar_g": 50.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -387956,9 +388400,13 @@
      "size_label": "Grande",
      "volume_ml": 472,
      "sugar_g": 60.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -387976,9 +388424,13 @@
      "size_label": "Regular",
      "volume_ml": 354,
      "sugar_g": 44.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -388116,9 +388568,13 @@
      "size_label": "Grande",
      "volume_ml": 472,
      "sugar_g": 49.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -388756,9 +389212,13 @@
      "size_label": "Regular",
      "volume_ml": 354,
      "sugar_g": 34.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -388776,9 +389236,13 @@
      "size_label": "Regular",
      "volume_ml": 354,
      "sugar_g": 34.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -389236,9 +389700,13 @@
      "size_label": "Grande",
      "volume_ml": 472,
      "sugar_g": 0.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -389256,9 +389724,13 @@
      "size_label": "Grande",
      "volume_ml": 472,
      "sugar_g": 0.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -389376,9 +389848,13 @@
      "size_label": "Grande",
      "volume_ml": 472,
      "sugar_g": 0.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -389396,9 +389872,13 @@
      "size_label": "Grande",
      "volume_ml": 472,
      "sugar_g": 0.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -389436,9 +389916,13 @@
      "size_label": "Regular",
      "volume_ml": 354,
      "sugar_g": 47.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -393556,9 +394040,13 @@
      "size_label": "라지",
      "volume_ml": 600,
      "sugar_g": 51.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -393676,9 +394164,13 @@
      "size_label": "라지",
      "volume_ml": 600,
      "sugar_g": 46.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -393836,9 +394328,13 @@
      "size_label": "라지",
      "volume_ml": 600,
      "sugar_g": 67.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -393916,9 +394412,13 @@
      "size_label": "라지",
      "volume_ml": 600,
      "sugar_g": 26.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -393956,9 +394456,13 @@
      "size_label": "라지",
      "volume_ml": 600,
      "sugar_g": 60.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -394105,9 +394609,13 @@
      "size_label": "라지",
      "volume_ml": 600,
      "sugar_g": 46.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -394145,9 +394653,13 @@
      "size_label": "라지",
      "volume_ml": 600,
      "sugar_g": 38.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -394205,9 +394717,13 @@
      "size_label": "라지",
      "volume_ml": 600,
      "sugar_g": 60.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -394452,9 +394968,13 @@
      "size_label": "라지",
      "volume_ml": 600,
      "sugar_g": 39.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -394472,9 +394992,13 @@
      "size_label": "라지",
      "volume_ml": 600,
      "sugar_g": 33.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -394630,9 +395154,13 @@
      "size_label": "라지",
      "volume_ml": 600,
      "sugar_g": 60.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -394650,9 +395178,13 @@
      "size_label": "라지",
      "volume_ml": 600,
      "sugar_g": 56.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -395019,9 +395551,13 @@
      "size_label": "라지",
      "volume_ml": 600,
      "sugar_g": 45.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -395406,9 +395942,13 @@
      "size_label": "라지",
      "volume_ml": 600,
      "sugar_g": 0.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -395666,9 +396206,13 @@
      "size_label": "라지",
      "volume_ml": 600,
      "sugar_g": 20.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -395686,9 +396230,13 @@
      "size_label": "라지",
      "volume_ml": 600,
      "sugar_g": 45.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -395706,9 +396254,13 @@
      "size_label": "라지",
      "volume_ml": 600,
      "sugar_g": 45.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -395755,9 +396307,13 @@
      "size_label": "라지",
      "volume_ml": 600,
      "sugar_g": 46.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 58.5,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },

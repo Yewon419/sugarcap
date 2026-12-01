@@ -9,6 +9,7 @@ catalog layer (`Brand` / `Drink` / `Serving`) consumed by the app.
 from __future__ import annotations
 
 from enum import StrEnum
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -81,11 +82,20 @@ def _is_false(value: bool) -> bool:
     return not value
 
 
+def _is_empty(value: tuple[str, ...]) -> bool:
+    return not value
+
+
+EstimatedSide = Literal["sugar", "caffeine"]
+
+
 class Serving(BaseModel):
     """One published cup. A `None` value is a value the brand does not publish.
 
     `estimated` marks values the brand never published, filled from other brands' cups
     (`estimate.py`). The key is written only when true, so published cups stay as they were.
+    `estimated_sides` names the estimated values when a publishing brand left only some blank
+    (`estimate.fill_gaps`); without it an estimated cup is estimated on both sides.
     """
 
     model_config = ConfigDict(frozen=True)
@@ -98,6 +108,7 @@ class Serving(BaseModel):
     caffeine_variants: tuple[CaffeineVariant, ...] = ()
     caffeine_range: CaffeineRange | None = None
     estimated: bool = Field(default=False, exclude_if=_is_false)
+    estimated_sides: tuple[EstimatedSide, ...] = Field(default=(), exclude_if=_is_empty)
 
 
 class Drink(BaseModel):

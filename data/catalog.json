@@ -1,6 +1,6 @@
 {
  "schema_version": 3,
- "built_at": "2026-12-01T08:48:41+00:00",
+ "built_at": "2026-12-01T09:06:12+00:00",
  "brands": [
   {
    "id": "basic",
@@ -368129,26 +368129,18 @@
      "size_label": "레귤러",
      "volume_ml": 355,
      "sugar_g": 39.0,
-     "caffeine_mg": 0.5,
+     "caffeine_mg": null,
      "caffeine_variants": [],
-     "caffeine_range": null,
-     "estimated": true,
-     "estimated_sides": [
-      "caffeine"
-     ]
+     "caffeine_range": null
     },
     {
      "id": "twosome:구운-밤-라떼:hot:라지",
      "size_label": "라지",
      "volume_ml": 473,
      "sugar_g": 52.0,
-     "caffeine_mg": 0.5,
+     "caffeine_mg": null,
      "caffeine_variants": [],
-     "caffeine_range": null,
-     "estimated": true,
-     "estimated_sides": [
-      "caffeine"
-     ]
+     "caffeine_range": null
     }
    ]
   },
@@ -368166,39 +368158,27 @@
      "size_label": "레귤러",
      "volume_ml": 414,
      "sugar_g": 38.0,
-     "caffeine_mg": 0.5,
+     "caffeine_mg": null,
      "caffeine_variants": [],
-     "caffeine_range": null,
-     "estimated": true,
-     "estimated_sides": [
-      "caffeine"
-     ]
+     "caffeine_range": null
     },
     {
      "id": "twosome:구운-밤-라떼:iced:라지",
      "size_label": "라지",
      "volume_ml": 473,
      "sugar_g": 43.0,
-     "caffeine_mg": 0.5,
+     "caffeine_mg": null,
      "caffeine_variants": [],
-     "caffeine_range": null,
-     "estimated": true,
-     "estimated_sides": [
-      "caffeine"
-     ]
+     "caffeine_range": null
     },
     {
      "id": "twosome:구운-밤-라떼:iced:맥스",
      "size_label": "맥스",
      "volume_ml": 591,
      "sugar_g": 54.0,
-     "caffeine_mg": 0.5,
+     "caffeine_mg": null,
      "caffeine_variants": [],
-     "caffeine_range": null,
-     "estimated": true,
-     "estimated_sides": [
-      "caffeine"
-     ]
+     "caffeine_range": null
     }
    ]
   },

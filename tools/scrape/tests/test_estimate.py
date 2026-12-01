@@ -195,3 +195,23 @@ def test_estimated_sides_key_is_written_only_when_set() -> None:
     )
     servings = [d["servings"][0] for d in json.loads(filled.model_dump_json())["drinks"]]
     assert [s.get("estimated_sides") for s in servings] == [None, None, ["sugar"]]
+
+
+def test_gap_fills_a_drink_with_sizes_only_with_zero() -> None:
+    small = _drink("c", "카페모카", 30, None)
+    large = small.servings[0].model_copy(update={"id": "c:카페모카:both:L", "sugar_g": 40})
+    sized = small.model_copy(update={"servings": (small.servings[0], large)})
+    filled = _gaps(_drink("a", "카페모카", 30, 95), _drink("b", "카페모카", 32, 100), sized)
+    assert [s.caffeine_mg for s in filled.drinks[2].servings] == [None, None]
+    tea = _drink("c", "레몬에이드", None, None)
+    two = tea.model_copy(update={"servings": (tea.servings[0], tea.servings[0])})
+    filled = _gaps(_drink("a", "레몬에이드", 30, 0), _drink("b", "레몬에이드", 32, 0), two)
+    assert [s.caffeine_mg for s in filled.drinks[2].servings] == [0, 0]
+    assert [s.sugar_g for s in filled.drinks[2].servings] == [None, None]
+
+
+def test_gap_caffeine_words_cover_english_and_chinese_names() -> None:
+    pool = [_ref("dirtychailatte", 30, 120), _ref("chailatte", 30, 60), _ref("chailatte", 31, 62)]
+    assert gap_estimate("Chai Latte", pool).caffeine_mg == 61
+    pool = [_ref("紅茶拿鐵", 30, 120), _ref("紅茶拿鐵", 30, 130)]
+    assert gap_estimate("拿鐵", pool).caffeine_mg is None

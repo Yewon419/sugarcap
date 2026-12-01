@@ -47,10 +47,19 @@ TEMPERATURE_WORDS = frozenset({"아이스", "핫", "ice", "iced", "hot"})
 _BRACKETED = re.compile(r"\(.*?\)|\[.*?\]")
 GAP_MIN_ONE_WORD = 3
 GAP_SPREAD: Mapping[EstimatedSide, float] = {"sugar": 10.0, "caffeine": 20.0}
-NO_SUGAR_WORDS = ("제로", "zero", "무가당", "저당", "슈가프리", "sugar free")
+NO_SUGAR_WORDS = (
+    "제로", "무가당", "저당", "슈가프리",
+    "zero", "sugar free", "sugar-free", "unsweetened", "no sugar",
+    "無糖", "零卡",
+)  # fmt: skip
+# Matched inside space-less keys, so no bare "tea" ("steamer") and multi-word names joined.
 CAFFEINE_WORDS = (
     "카페", "커피", "에스프레소", "샷", "아메리카노", "콜드브루", "모카", "초코", "쿠키",
-    "밀크티", "홍차", "녹차", "말차", "그린티", "얼그레이", "에너지", "coffee", "espresso",
+    "밀크티", "홍차", "녹차", "말차", "그린티", "얼그레이", "에너지",
+    "coffee", "espresso", "shot", "americano", "coldbrew", "mocha", "chocolate", "cocoa",
+    "caffe", "cafe", "dirty", "chai", "matcha", "greentea", "blacktea", "earlgrey",
+    "breakfast", "energy",
+    "咖啡", "美式", "濃縮", "可可", "巧克力", "抹茶", "紅茶", "綠茶", "烏龍", "青茶",
 )  # fmt: skip
 
 # brand id -> {drink name: comparable drink name, or None for "do not estimate"}
@@ -218,6 +227,11 @@ def gap_estimate(name: str, pool: Sequence[Reference]) -> Estimate:
     )
 
 
+def _fits(value: float | None, sized: bool) -> bool:
+    """A reference is one cup of another brand, so only 0 holds for every size of a drink."""
+    return value is not None and (value == 0 or not sized)
+
+
 def fill_gaps(catalog: Catalog, skip_brands: frozenset[str], pool: Sequence[Reference]) -> Catalog:
     """`catalog` with the blank sugar and caffeine of publishing brands estimated from `pool`.
 
@@ -238,11 +252,12 @@ def fill_gaps(catalog: Catalog, skip_brands: frozenset[str], pool: Sequence[Refe
                 servings.append(serving)
                 continue
             guess = guess or gap_estimate(drink.name, pool)
+            sized = len(drink.servings) > 1
             sides: list[EstimatedSide] = []
-            if sugar is None and guess.sugar_g is not None:
+            if sugar is None and _fits(guess.sugar_g, sized):
                 sugar = guess.sugar_g
                 sides.append("sugar")
-            if caffeine is None and guess.caffeine_mg is not None:
+            if caffeine is None and _fits(guess.caffeine_mg, sized):
                 caffeine = guess.caffeine_mg
                 sides.append("caffeine")
             servings.append(

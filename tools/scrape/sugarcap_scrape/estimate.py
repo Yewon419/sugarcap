@@ -21,9 +21,10 @@ A brand module can replace a drink's query (`LIKE`): a comparable drink for name
 not say what they are (지브롤터 -> 플랫화이트), or None to leave the drink unestimated.
 
 `fill_gaps` also estimates the blanks a publishing brand left (SPEC §2.1, 2026-12-01), with
-stricter matching: widening down to one word ("쑥 라떼" -> "라떼") is used only when at least
-`GAP_MIN_ONE_WORD` cups agree within `GAP_SPREAD`, since one word can cover coffee and no
-coffee alike. A caffeine reference whose name has a caffeine source the drink's name lacks
+stricter matching: the first level with values must agree within `GAP_SPREAD`, or the side
+stays blank (a 0 mg and a 93 mg 흑임자 latte say nothing about a third one),
+and widening down to one word ("쑥 라떼" -> "라떼") also needs `GAP_MIN_ONE_WORD` cups.
+A caffeine reference whose name has a caffeine source the drink's name lacks
 (`CAFFEINE_WORDS`: "바나나 라떼" is not "바나나 카페라떼") is left out. Names that say they have
 no sugar (`NO_SUGAR_WORDS`) get no sugar estimate.
 Only the blank side is filled and named in `estimated_sides`.
@@ -136,7 +137,7 @@ def _gap_median(
     sources: Sequence[str],
 ) -> float | None:
     """`_median` for a publishing brand's blank (module doc). References naming one of
-    `sources` that the query does not name are left out; a one-word widening must agree."""
+    `sources` that the query does not name are left out; the cups used must agree."""
     name = "".join(query)
     extra = [word for word in sources if word not in name]
     for level in levels(query, pool):
@@ -145,9 +146,9 @@ def _gap_median(
         if len(published) < MIN_REFERENCES:
             continue
         one_word = level.widened is not None and len(level.widened) == 1
-        if one_word and (
-            len(published) < GAP_MIN_ONE_WORD or max(published) - min(published) > spread
-        ):
+        if (one_word and len(published) < GAP_MIN_ONE_WORD) or max(published) - min(
+            published
+        ) > spread:
             return None
         return round(statistics.median(published), 1)
     return None

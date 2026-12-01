@@ -1,6 +1,6 @@
 {
  "schema_version": 3,
- "built_at": "2026-12-01T08:45:03+00:00",
+ "built_at": "2026-12-01T08:48:41+00:00",
  "brands": [
   {
    "id": "basic",
@@ -371629,26 +371629,18 @@
      "size_label": "레귤러",
      "volume_ml": 355,
      "sugar_g": 24.0,
-     "caffeine_mg": 46.5,
+     "caffeine_mg": null,
      "caffeine_variants": [],
-     "caffeine_range": null,
-     "estimated": true,
-     "estimated_sides": [
-      "caffeine"
-     ]
+     "caffeine_range": null
     },
     {
      "id": "twosome:흑임자-라떼:hot:라지",
      "size_label": "라지",
      "volume_ml": 473,
      "sugar_g": 32.0,
-     "caffeine_mg": 46.5,
+     "caffeine_mg": null,
      "caffeine_variants": [],
-     "caffeine_range": null,
-     "estimated": true,
-     "estimated_sides": [
-      "caffeine"
-     ]
+     "caffeine_range": null
     }
    ]
   },
@@ -371666,39 +371658,27 @@
      "size_label": "레귤러",
      "volume_ml": 414,
      "sugar_g": 17.0,
-     "caffeine_mg": 46.5,
+     "caffeine_mg": null,
      "caffeine_variants": [],
-     "caffeine_range": null,
-     "estimated": true,
-     "estimated_sides": [
-      "caffeine"
-     ]
+     "caffeine_range": null
     },
     {
      "id": "twosome:흑임자-라떼:iced:라지",
      "size_label": "라지",
      "volume_ml": 473,
      "sugar_g": 19.0,
-     "caffeine_mg": 46.5,
+     "caffeine_mg": null,
      "caffeine_variants": [],
-     "caffeine_range": null,
-     "estimated": true,
-     "estimated_sides": [
-      "caffeine"
-     ]
+     "caffeine_range": null
     },
     {
      "id": "twosome:흑임자-라떼:iced:맥스",
      "size_label": "맥스",
      "volume_ml": 591,
      "sugar_g": 24.0,
-     "caffeine_mg": 46.5,
+     "caffeine_mg": null,
      "caffeine_variants": [],
-     "caffeine_range": null,
-     "estimated": true,
-     "estimated_sides": [
-      "caffeine"
-     ]
+     "caffeine_range": null
     }
    ]
   },
@@ -378923,13 +378903,9 @@
      "size_label": "기본",
      "volume_ml": null,
      "sugar_g": 30.0,
-     "caffeine_mg": 0.0,
+     "caffeine_mg": null,
      "caffeine_variants": [],
-     "caffeine_range": null,
-     "estimated": true,
-     "estimated_sides": [
-      "caffeine"
-     ]
+     "caffeine_range": null
     }
    ]
   },
@@ -379159,13 +379135,9 @@
      "size_label": "기본",
      "volume_ml": null,
      "sugar_g": 13.0,
-     "caffeine_mg": 78.5,
+     "caffeine_mg": null,
      "caffeine_variants": [],
-     "caffeine_range": null,
-     "estimated": true,
-     "estimated_sides": [
-      "caffeine"
-     ]
+     "caffeine_range": null
     }
    ]
   },
@@ -379531,13 +379503,9 @@
      "size_label": "기본",
      "volume_ml": null,
      "sugar_g": 11.0,
-     "caffeine_mg": 78.5,
+     "caffeine_mg": null,
      "caffeine_variants": [],
-     "caffeine_range": null,
-     "estimated": true,
-     "estimated_sides": [
-      "caffeine"
-     ]
+     "caffeine_range": null
     }
    ]
   },
@@ -386064,14 +386032,10 @@
      "id": "compose:빅포즈-디카페인-아메리카노:iced:기본",
      "size_label": "기본",
      "volume_ml": 946,
-     "sugar_g": 4.6,
+     "sugar_g": null,
      "caffeine_mg": 18.32,
      "caffeine_variants": [],
-     "caffeine_range": null,
-     "estimated": true,
-     "estimated_sides": [
-      "sugar"
-     ]
+     "caffeine_range": null
     }
    ]
   },

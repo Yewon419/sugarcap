@@ -166,6 +166,12 @@ def test_gap_one_word_widening_needs_agreeing_cups() -> None:
     assert gap_estimate("멜론 주스", juices).caffeine_mg == 0
 
 
+def test_gap_leaves_a_side_blank_when_its_cups_disagree() -> None:
+    pool = [_ref("흑임자크림라떼", 30, 0), _ref("흑임자버터크림라떼", 32, 93)]
+    assert gap_estimate("흑임자 라떼", pool).caffeine_mg is None
+    assert gap_estimate("흑임자 라떼", pool).sugar_g == 31
+
+
 def test_gap_caffeine_skips_references_with_a_caffeine_source_the_name_lacks() -> None:
     pool = [
         _ref("바나나카페라떼", 30, 94),

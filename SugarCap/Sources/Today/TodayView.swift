@@ -88,6 +88,10 @@ struct TodayView: View {
     @State private var levelUpFrames: [CupSide: CGRect] = [:]
     /// 테스트 카드 "캐릭터 소개 바로 보기"가 먹이기 리허설을 열었으면 켠다. 닫히면 첫 만남 무대를 이어 띄운다.
     @State private var rehearsesFirstMeeting = false
+    /// 첫날 기록 안내 뒤 이어 붙인 마감 안내(저장 없음)가 닫히면 빈 스탬프판을 띄운다.
+    @State private var stampAfterCloseGuide = false
+    /// "오늘 마감" 버튼 자리(화면 좌표). 첫날 마감 안내가 이 자리만 밝힌다.
+    @State private var closeButtonFrame: CGRect = .zero
     /// 저장하지 않은 첫 만남(Lv1) 무대들. 실제 첫 만남과 같은 길(`nextLevelUp`)로 한 면씩 뜨고, 닫으면 빠진다.
     @State private var rehearsalMeetings: [GiftEvent] = []
     /// 방금 먹이기로 기준 지킨 주 선물이 생겼으면 채운다. 먹이기 화면이 닫히면 축하 화면으로 넘긴다(§4.9 2026-10-12).
@@ -248,6 +252,10 @@ struct TodayView: View {
                     .transition(.move(edge: .bottom).combined(with: .opacity))
                     // 잔 수를 고칠 때마다 4초를 다시 센다.
                     .task(id: undoToast) {
+                        #if DEBUG
+                        // UI 테스트(`-toastHold YES`): 느린 CI에서 누르는 사이 4초가 지나 토스트가 닫혔다(2026-12-01 main f5c92e9).
+                        if UserDefaults.standard.bool(forKey: "toastHold") { return }
+                        #endif
                         try? await Task.sleep(for: .seconds(4))
                         if self.undoToast == undoToast { self.undoToast = nil }
                     }
@@ -1685,7 +1693,7 @@ struct TodayView: View {
     /// 마감 가능 시각 이후에만 연다(이른 마감 방지). 마감한 뒤에도 기록은 계속 된다.
     @ViewBuilder
     private func closeControl(now: Date, today: DayKey, totals: DayTotals) -> some View {
-        let isClosed = settlements.first { $0.day == today.rawValue }?.isClosed == true
+        let isClosed = tutorial != .closeDay && settlements.first { $0.day == today.rawValue }?.isClosed == true
         if isClosed {
             Label("마감함", systemImage: "moon.stars")
                 .font(.system(.footnote, weight: .medium))
@@ -1693,7 +1701,7 @@ struct TodayView: View {
                 .padding(.horizontal, 14)
                 .padding(.vertical, 9)
                 .background(.ultraThinMaterial, in: Capsule())
-        } else if CloseWindow.isOpen(at: now, closeFromHour: closeFromHour, boundaryHour: boundaryHour) {
+        } else if tutorial == .closeDay || CloseWindow.isOpen(at: now, closeFromHour: closeFromHour, boundaryHour: boundaryHour) {
             Button {
                 openFeeding(FeedingRequest(
                     kind: .closeToday,
@@ -1715,6 +1723,7 @@ struct TodayView: View {
             }
             .buttonStyle(.plain)
             .disabled(locksControls)
+            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { closeButtonFrame = $0 }
             .accessibilityIdentifier("close-today")
         }
     }
@@ -1902,6 +1911,11 @@ struct TodayView: View {
 
     /// 먹이기(오늘·어젯밤) 화면이 닫힌 뒤. 기준 지킨 주를 방금 채웠으면 축하부터, 아니면 첫 마감 알림 질문.
     private func afterFeedingClosed() {
+        if stampAfterCloseGuide {
+            stampAfterCloseGuide = false
+            isStampCardPresented = true
+            return
+        }
         if rehearsesFirstMeeting {
             rehearsesFirstMeeting = false
             rehearsalMeetings = trackedSides.map { GiftEvent(kind: .levelUp, side: $0, level: 1, createdAt: AppClock.now) }
@@ -2029,17 +2043,7 @@ struct TodayView: View {
         case .widgetGuide:
             isWidgetGuidePresented = true
         case .closeGuide:
-            // 첫 마감 때 본 그대로: 로슈·카인 소개 → 안내 먹이기. 저장하지 않고 "처음 만난 사이" 무대도 없다.
-            let todayTotals = todayTotals(now: now)
-            let request = FeedingRequest(
-                kind: .closeToday, sugarLeftG: todayTotals.leftSugarG, caffeineLeftMg: todayTotals.leftCaffeineMg,
-                limits: limits, sugarOverG: todayTotals.overSugarG, caffeineOverMg: todayTotals.overCaffeineMg
-            )
-            var transaction = Transaction()
-            transaction.disablesAnimations = true
-            withTransaction(transaction) {
-                feeding = FeedingPresentation(request: request, opening: .companionIntro, snapshot: nil, isRehearsal: true)
-            }
+            presentCloseGuide(now: now)
         case .firstRun:
             // 루트가 완료 플래그를 지켜보다 온보딩으로 바꾼다. 기록·정산·호감도는 그대로다.
             UserDefaults.standard.removeObject(forKey: CompanionIntro.seenKey)
@@ -2191,6 +2195,7 @@ struct TodayView: View {
             case "number": tutorial = .number
             case "edit": tutorial = .log; isDayLogPresented = true
             case "close": tutorial = .close; isDayLogPresented = true
+            case "closeday": tutorial = .closeDay
             default: tutorial = .cup
             }
         }
@@ -2372,15 +2377,34 @@ struct TodayView: View {
         persist(String(localized: "기록 수정"))
     }
 
-    /// 하루 기록 시트가 닫히면 안내가 끝난다. 첫날 안내(온보딩 직후)면 이어서 빈 스탬프판을 보여 준다.
-    /// 설정 「음료 기록법」으로 다시 본 안내는 스탬프판 없이 끝난다.
+    /// 하루 기록 시트가 닫히면 음료 기록 안내가 끝난다. 첫날 안내(온보딩 직후)면 "오늘 마감" 버튼 단계로 이어 간다.
+    /// 설정 「음료 기록법」으로 다시 본 안내는 그대로 끝난다.
     private func finishTutorial() {
         guard tutorial == .log || tutorial == .close else { return }
-        let isFirstRun = tutorialPending
-        tutorial = nil
         tutorialEntry = nil
+        tutorial = tutorialPending ? .closeDay : nil
+    }
+
+    /// 첫날 "오늘 마감"을 누르면 안내를 끝내고 로슈·카인 소개 → 안내 먹이기(저장 없음) → 빈 스탬프판.
+    private func startCloseGuide() {
+        tutorial = nil
         tutorialPending = false
-        if isFirstRun { isStampCardPresented = true }
+        stampAfterCloseGuide = true
+        presentCloseGuide(now: AppClock.now)
+    }
+
+    /// 로슈·카인 소개 → 안내 먹이기. 저장하지 않고 "처음 만난 사이" 무대도 없다(첫 실제 마감 때 뜬다).
+    private func presentCloseGuide(now: Date) {
+        let todayTotals = todayTotals(now: now)
+        let request = FeedingRequest(
+            kind: .closeToday, sugarLeftG: todayTotals.leftSugarG, caffeineLeftMg: todayTotals.leftCaffeineMg,
+            limits: limits, sugarOverG: todayTotals.overSugarG, caffeineOverMg: todayTotals.overCaffeineMg
+        )
+        var transaction = Transaction()
+        transaction.disablesAnimations = true
+        withTransaction(transaction) {
+            feeding = FeedingPresentation(request: request, opening: .companionIntro, snapshot: nil, isRehearsal: true)
+        }
     }
 
     @ViewBuilder
@@ -2418,6 +2442,13 @@ struct TodayView: View {
                 tutorial = .log
                 isDayLogPresented = true
             }
+        case .closeDay:
+            CoachMark(
+                hole: closeButtonFrame == .zero ? .zero : closeButtonFrame.insetBy(dx: -6, dy: -6),
+                radius: closeButtonFrame.height / 2 + 6,
+                text: String(localized: "오늘 마감을 탭하세요"),
+                onTap: startCloseGuide
+            )
         case .record, .log, .close, nil:
             EmptyView()
         }

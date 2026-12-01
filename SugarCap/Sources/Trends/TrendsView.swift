@@ -168,6 +168,7 @@ struct TrendsView: View {
                 limits: limits,
                 catalog: catalog,
                 onDelete: delete,
+                onChangeCount: changeCount,
                 onAdd: onAdd
             )
         }
@@ -995,6 +996,19 @@ struct TrendsView: View {
             Self.logger.error("기록 삭제 실패: \(String(describing: error), privacy: .public)")
             context.rollback()
             failureMessage = String(localized: "기록 삭제에 실패했어요. 다시 시도해 주세요.")
+        }
+    }
+
+    /// 하루 기록 시트 편집에서 바꾼 잔 수.
+    private func changeCount(_ entry: Entry, _ count: CupCount) {
+        entry.setCount(count)
+        do {
+            try context.save()
+            WidgetCenter.shared.reloadAllTimelines()
+        } catch {
+            Self.logger.error("기록 잔 수 저장 실패(\(entry.id.uuidString, privacy: .public)): \(String(describing: error), privacy: .public)")
+            context.rollback()
+            failureMessage = String(localized: "기록 수정에 실패했어요. 다시 시도해 주세요.")
         }
     }
 

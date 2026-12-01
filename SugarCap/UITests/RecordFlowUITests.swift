@@ -193,7 +193,54 @@ extension RecordFlowUITests {
         summary.tap()
         let half = app.staticTexts.matching(NSPredicate(format: "label ENDSWITH %@", "×½")).firstMatch
         XCTAssertTrue(half.waitForExistence(timeout: 5), "하루 기록에 반 잔 줄이 없음")
+
+        // 편집 중 줄 스테퍼로 잔 수를 바꾼다(2026-11-29). 맨 위 줄이 방금 넣은 반 잔이다. ½ → 2로 올렸다가 ½로 되돌려 뒤 테스트의 기록은 그대로 둔다.
+        app.buttons["daylog-edit"].tap()
+        let rowPlus = app.buttons.matching(identifier: "quantity-plus").firstMatch
+        let rowMinus = app.buttons.matching(identifier: "quantity-minus").firstMatch
+        XCTAssertTrue(rowPlus.waitForExistence(timeout: 5), "편집 중 줄에 잔 수 스테퍼가 없음")
+        rowPlus.tap()
+        rowPlus.tap()
+        let two = app.staticTexts.matching(NSPredicate(format: "label ENDSWITH %@", "×2")).firstMatch
+        XCTAssertTrue(two.waitForExistence(timeout: 5), "스테퍼로 올려도 줄이 2잔으로 안 바뀜")
+        rowMinus.tap()
+        rowMinus.tap()
+        XCTAssertTrue(half.waitForExistence(timeout: 5), "스테퍼로 내려도 반 잔으로 안 돌아옴")
+        XCTAssertFalse(rowMinus.isEnabled, "편집 스테퍼가 반 잔 아래로 내려감")
+        app.buttons["daylog-edit"].tap()
+        XCTAssertFalse(rowPlus.waitForExistence(timeout: 2), "완료 뒤에도 스테퍼가 남음")
         app.buttons["daylog-close"].tap()
+    }
+
+    /// 즐겨찾기·최근 음료 `+`로 바로 기록한 뒤 토스트 스테퍼로 잔 수를 고친다(2026-11-29).
+    /// 앞선 테스트들이 남긴 기록으로 최근 음료 줄이 있다. 끝에 되돌리기로 그 잔을 지워 뒤 테스트의 기록은 그대로 둔다.
+    @MainActor
+    func testToastStepperChangesQuickAddedCups() throws {
+        continueAfterFailure = false
+        let app = XCUIApplication.withTestSkips()
+        app.launch()
+        completeOnboardingIfPresented(app)
+
+        let summary = app.descendants(matching: .any)["cup-summary"]
+        XCTAssertTrue(summary.waitForExistence(timeout: 15))
+        app.buttons["record-add"].tap()
+        let quickAdd = app.buttons.matching(identifier: "quick-add").firstMatch
+        XCTAssertTrue(quickAdd.waitForExistence(timeout: 5), "기록 시트에 즐겨찾기·최근 음료 줄이 없음")
+        quickAdd.tap()
+
+        let plus = app.buttons["quantity-plus"]
+        let minus = app.buttons["quantity-minus"]
+        let value = app.descendants(matching: .any)["quantity-value"]
+        XCTAssertTrue(plus.waitForExistence(timeout: 5), "토스트에 잔 수 스테퍼가 없음")
+        let oneCup = value.label
+        plus.tap()
+        XCTAssertNotEqual(value.label, oneCup, "토스트 스테퍼로 올려도 잔 수가 안 바뀜")
+        minus.tap()
+        minus.tap()
+        XCTAssertFalse(minus.isEnabled, "토스트 스테퍼가 반 잔 아래로 내려감")
+
+        app.buttons["toast-undo"].tap()
+        XCTAssertFalse(plus.waitForExistence(timeout: 2), "되돌리기 뒤에도 토스트가 남음")
     }
 
     /// 설정의 하루 기준 줄에서도 같은 화면이 열리고, 바꾸면 오늘 화면 분모가 바뀐다(대표님 2026-11-21 "설정탭에서 하루 기준 바꿀 수 있게").

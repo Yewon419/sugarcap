@@ -29,19 +29,24 @@ struct ServingSelection: Equatable {
         return variants[min(max(variantIndex, 0), variants.count - 1)]
     }
 
+    /// 잔 수 규칙(½ → 1 → 2 …)은 `CupCount` 한 곳에 있다. 하루 기록 편집도 같은 스테퍼를 쓴다.
+    var count: CupCount {
+        get { CupCount(quantity: quantity, isHalf: isHalf) }
+        set {
+            quantity = newValue.quantity
+            isHalf = newValue.isHalf
+        }
+    }
+
     /// 한 잔에 곱할 값. 반 잔이면 0.5.
-    var cups: Double { isHalf ? 0.5 : Double(quantity) }
+    var cups: Double { count.cups }
 
-    var canStepDown: Bool { !isHalf }
-    var canStepUp: Bool { quantity < 99 }
+    var canStepDown: Bool { count.canStepDown }
+    var canStepUp: Bool { count.canStepUp }
 
-    mutating func stepDown() {
-        if quantity > 1 { quantity -= 1 } else { isHalf = true }
-    }
+    mutating func stepDown() { count.stepDown() }
 
-    mutating func stepUp() {
-        if isHalf { isHalf = false } else if quantity < 99 { quantity += 1 }
-    }
+    mutating func stepUp() { count.stepUp() }
 
     /// 수량을 곱한 총량. 기록에는 이 값을 스냅샷한다(`Consumption` 주석 참고).
     var sugarG: Double? {

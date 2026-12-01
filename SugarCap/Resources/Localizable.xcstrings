@@ -1924,6 +1924,38 @@
         }
       }
     },
+    "기록 수정" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Updating the entry"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "修改記錄"
+          }
+        }
+      }
+    },
+    "기록 수정에 실패했어요. 다시 시도해 주세요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't update the entry. Please try again."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法修改記錄。請再試一次。"
+          }
+        }
+      }
+    },
     "기록 없음" : {
       "localizations" : {
         "en" : {

@@ -243,12 +243,13 @@ struct TodayView: View {
         }
         .overlay(alignment: .bottom) {
             if let undoToast {
-                UndoToastView(toast: undoToast) { undo(undoToast) }
+                UndoToastView(toast: undoToast, onChangeCount: { changeToastCount(undoToast, to: $0) }) { undo(undoToast) }
                     .padding(.bottom, 110)
                     .transition(.move(edge: .bottom).combined(with: .opacity))
-                    .task(id: undoToast.id) {
+                    // 잔 수를 고칠 때마다 4초를 다시 센다.
+                    .task(id: undoToast) {
                         try? await Task.sleep(for: .seconds(4))
-                        if self.undoToast?.id == undoToast.id { self.undoToast = nil }
+                        if self.undoToast == undoToast { self.undoToast = nil }
                     }
             }
         }
@@ -301,7 +302,8 @@ struct TodayView: View {
                 entries: todaysEntries(now: now),
                 limits: limits,
                 catalog: catalog,
-                onDelete: deleteFromLog
+                onDelete: deleteFromLog,
+                onChangeCount: changeCountFromLog
             )
         }
         .fullScreenCover(item: $feeding, onDismiss: afterFeedingClosed) { presentation in
@@ -1320,6 +1322,19 @@ struct TodayView: View {
         undoToast = nil
         guard let entry = entries.first(where: { $0.id == toast.entryID }) else { return }
         delete([entry])
+    }
+
+    /// 방금 기록한 한 잔의 잔 수를 토스트에서 고친다. 이미 지워졌으면 토스트를 닫는다.
+    private func changeToastCount(_ toast: UndoToast, to count: CupCount) {
+        guard let entry = entries.first(where: { $0.id == toast.entryID }) else {
+            undoToast = nil
+            return
+        }
+        entry.setCount(count)
+        persist(String(localized: "기록 수정"))
+        var updated = toast
+        updated.count = entry.count
+        undoToast = updated
     }
 
     /// 오늘 화면(2026-09-24 디자인). 컵 장면이 화면을 꽉 채우고 수치·조작부가 그 위에 얹힌다.
@@ -2348,6 +2363,13 @@ struct TodayView: View {
             return
         }
         delete(targets)
+    }
+
+    /// 하루 기록 시트의 잔 수 바꾸기. 연습 음료는 저장소에 없으니 값만 바꾼다.
+    private func changeCountFromLog(_ entry: Entry, _ count: CupCount) {
+        entry.setCount(count)
+        if let tutorialEntry, entry === tutorialEntry { return }
+        persist(String(localized: "기록 수정"))
     }
 
     /// 하루 기록 시트가 닫히면 안내가 끝난다. 첫날 안내(온보딩 직후)면 이어서 빈 스탬프판을 보여 준다.

@@ -983,7 +983,7 @@ struct TodayView: View {
 
     // MARK: - 위젯 다는 법(WidgetGuide)
 
-    /// 세 번째 마감 뒤, 아직 안 봤을 때. Debug는 스크린샷·UI 테스트가 마감을 많이 남겨 `-widgetGuide on|reset`일 때만.
+    /// 첫 실제 마감 뒤(저장 없는 마감 안내는 안 셈), 아직 안 봤을 때. Debug는 스크린샷·UI 테스트가 마감을 많이 남겨 `-widgetGuide on|reset`일 때만.
     private var widgetGuideDue: Bool {
         #if DEBUG
         let mode = UserDefaults.standard.string(forKey: "widgetGuide")
@@ -993,13 +993,14 @@ struct TodayView: View {
             && settlements.filter(\.isClosed).count >= WidgetGuide.closesNeeded
     }
 
-    /// 컵 스킨 안내·체험 권유 페이월이 다 끝나고 오늘 화면이 비었을 때.
+    /// 첫 마감 연출(첫 만남 무대·선물 상자·알림 질문·스탬프판)과 컵 스킨 안내·체험 권유 페이월이 다 끝나고 오늘 화면이 비었을 때.
     private var widgetGuideCue: Bool {
         guard widgetGuideDue, !isWidgetGuidePresented, !cupSkinGuideDue, cupSkinGuideStep == nil, cupSkinGuideStage == 0,
               !trialPaywallPending, trade == nil, tradeApply == nil, leavingOffer == nil, levelUp == nil, levelUpSide == nil,
               opening == nil, reveal == nil, revealLead == nil, feeding == nil, gate == nil, paywall == nil,
               !isProPaywallPresented, weekKept == nil, tutorial == nil, !tutorialPending, !isStampCardPresented,
-              !hasUnseenStamp, !asksReminder, !isConsentPresented
+              !hasUnseenStamp, !asksReminder, !isConsentPresented,
+              !trackedSides.contains(where: { carriedGift(for: $0) != nil })
         else { return false }
         return isOnScreen && !isSliding && !isSettingsPresented && !isTrendsPresented && !isRecordSheetPresented
             && !isDayLogPresented && !isManualEntryPresented && path.isEmpty

@@ -12,6 +12,7 @@ from sugarcap_scrape.brands.cvs_caffeine import (
     read_labels,
     with_caffeine,
 )
+from sugarcap_scrape.ids import slugify
 from sugarcap_scrape.models import RawServing, Temperature
 from sugarcap_scrape.parse import ParseError
 
@@ -64,12 +65,18 @@ def test_only_the_labelled_pack_gets_caffeine() -> None:
     assert [p.caffeine_mg for p in filled] == [74, None, None]
 
 
+def test_a_label_matches_packs_spelled_differently_in_one_drink() -> None:
+    caffeine = pack_caffeine([_label("코카·콜라 제로", "350ml", 0)])
+    filled = with_caffeine([_pack("코카-콜라 제로", "350ml")], caffeine)
+    assert [p.caffeine_mg for p in filled] == [0]
+
+
 def test_label_file_lines_are_valid_and_each_matches_a_catalog_pack() -> None:
     labels = read_labels(LABELS)
     caffeine = pack_caffeine(labels)
     catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
     packs = {
-        (drink["name"], serving["size_label"]): serving["caffeine_mg"]
+        (slugify(drink["name"]), serving["size_label"]): serving["caffeine_mg"]
         for drink in catalog["drinks"]
         if drink["brand_id"] == "cvs"
         for serving in drink["servings"]

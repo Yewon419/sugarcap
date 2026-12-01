@@ -8,7 +8,9 @@ release, a 식약처 page), one JSON object per line with the source. Nothing he
 estimated: a product without a published number stays None.
 
 A per-100ml number becomes the pack's number with the pack's own ml, the same single
-conversion `cvs.py` makes for sugar.
+conversion `cvs.py` makes for sugar. Names match by `slugify`, the key the build groups
+drinks by, so a label names the catalog drink even when K-FIND spells one of its packs
+differently (코카·콜라 / 코카-콜라).
 """
 
 from __future__ import annotations
@@ -20,6 +22,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from sugarcap_scrape.ids import slugify
 from sugarcap_scrape.models import RawServing
 from sugarcap_scrape.parse import ParseError
 
@@ -54,7 +57,7 @@ def read_labels(path: Path) -> list[LabelCaffeine]:
 
 
 def pack_caffeine(labels: Iterable[LabelCaffeine]) -> Mapping[tuple[str, str], float]:
-    """(name, size label) -> caffeine of the whole pack. Raises `ParseError` on conflicts."""
+    """(name slug, size label) -> caffeine of the whole pack. Raises `ParseError` on conflicts."""
     found: dict[tuple[str, str], float] = {}
     for label in labels:
         if label.basis == "package":
@@ -63,7 +66,7 @@ def pack_caffeine(labels: Iterable[LabelCaffeine]) -> Mapping[tuple[str, str], f
             if not label.size_label.endswith("ml"):
                 raise ParseError(f"{label.name} {label.size_label}: per-100ml caffeine on a g pack")
             value = round(label.caffeine_mg * float(label.size_label[:-2]) / 100.0, 1)
-        key = (label.name, label.size_label)
+        key = (slugify(label.name), label.size_label)
         if key in found and found[key] != value:
             raise ParseError(f"{label.name} {label.size_label}: {found[key]} mg and {value} mg")
         found[key] = value
@@ -76,7 +79,7 @@ def with_caffeine(
     """`servings` with the published pack caffeine filled in where `caffeine` has the pack."""
     return [
         serving.model_copy(update={"caffeine_mg": value})
-        if (value := caffeine.get((serving.drink_name, serving.size_label))) is not None
+        if (value := caffeine.get((slugify(serving.drink_name), serving.size_label))) is not None
         else serving
         for serving in servings
     ]

@@ -218,6 +218,8 @@ extension RecordFlowUITests {
     func testToastStepperChangesQuickAddedCups() throws {
         continueAfterFailure = false
         let app = XCUIApplication.withTestSkips()
+        // 토스트는 4초 뒤 저절로 닫혀 느린 CI가 스테퍼를 누르기 전에 사라진다. 되돌리기로 닫을 때까지 붙잡아 둔다.
+        app.launchArguments += ["-toastHold", "YES"]
         app.launch()
         completeOnboardingIfPresented(app)
 

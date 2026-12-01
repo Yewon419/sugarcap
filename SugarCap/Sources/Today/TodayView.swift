@@ -252,6 +252,10 @@ struct TodayView: View {
                     .transition(.move(edge: .bottom).combined(with: .opacity))
                     // 잔 수를 고칠 때마다 4초를 다시 센다.
                     .task(id: undoToast) {
+                        #if DEBUG
+                        // UI 테스트(`-toastHold YES`): 느린 CI에서 누르는 사이 4초가 지나 토스트가 닫혔다(2026-12-01 main f5c92e9).
+                        if UserDefaults.standard.bool(forKey: "toastHold") { return }
+                        #endif
                         try? await Task.sleep(for: .seconds(4))
                         if self.undoToast == undoToast { self.undoToast = nil }
                     }

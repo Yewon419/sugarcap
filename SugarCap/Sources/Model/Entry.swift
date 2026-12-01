@@ -22,6 +22,8 @@ final class Entry {
     var caffeineMg: Double?
     /// 비공개 브랜드의 추정치로 기록했는지(`Serving.isEstimated`). 기본값이 있어 옛 저장소도 그대로 열린다.
     var estimated: Bool = false
+    /// 한 면만 추정이면 그 면의 `CupSide.rawValue`(`Serving.estimatedOnly`). nil은 추정이 없거나 두 면 다 추정.
+    var estimatedOnly: String? = nil
 
     /// 표시용 스냅샷. 카탈로그를 다시 조회하지 않고도 기록 리스트를 그릴 수 있어야 한다.
     var drinkName: String
@@ -38,6 +40,7 @@ final class Entry {
         sugarG: Double?,
         caffeineMg: Double?,
         estimated: Bool = false,
+        estimatedOnly: CupSide? = nil,
         drinkName: String,
         brandName: String,
         sizeLabel: String
@@ -51,9 +54,14 @@ final class Entry {
         self.sugarG = sugarG
         self.caffeineMg = caffeineMg
         self.estimated = estimated
+        self.estimatedOnly = estimatedOnly?.rawValue
         self.drinkName = drinkName
         self.brandName = brandName
         self.sizeLabel = sizeLabel
+    }
+
+    var estimatedOnlySide: CupSide? {
+        estimatedOnly.flatMap(CupSide.init(rawValue:))
     }
 
     var consumption: Consumption {

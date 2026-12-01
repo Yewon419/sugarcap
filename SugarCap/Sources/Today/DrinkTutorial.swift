@@ -31,7 +31,7 @@ enum DrinkTutorial {
         )
         let serving = Serving(
             id: "\(brandID):strawberry-latte:iced:regular", sizeLabel: "기본", volumeMl: nil, sugarG: 20, caffeineMg: 0,
-            caffeineVariants: [], caffeineRange: nil, estimated: nil
+            caffeineVariants: [], caffeineRange: nil, estimated: nil, estimatedSides: nil
         )
         let drink = Drink(
             id: "\(brandID):strawberry-latte:iced", brandId: brandID, name: String(localized: "딸기 라떼"), nameEn: nil,

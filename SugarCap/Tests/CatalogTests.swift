@@ -72,13 +72,24 @@ final class CatalogTests: XCTestCase {
         }
     }
 
-    /// 추정치는 영양정보를 아예 공개하지 않는 브랜드와 기본 메뉴에만 있다(SPEC §2 예외). 게시값 브랜드에 섞이면 파이프라인 버그다.
+    /// 통째 추정은 영양정보를 아예 공개하지 않는 브랜드와 기본 메뉴에만 있다(SPEC §2 예외). 게시 브랜드의 추정은
+    /// 빈 칸 채우기뿐이라 채운 면이 적혀 있다(2026-12-01). 편의점은 어느 쪽도 아니다.
     func testEstimatesStayInBrandsThatPublishNothing() throws {
         let catalog = try loadCatalog()
-        let estimatedBrands = Set(
-            catalog.drinks.filter { $0.servings.contains(where: \.isEstimated) }.map(\.brandId)
+        let wholeBrands = Set(
+            catalog.drinks.filter { $0.servings.contains { $0.isEstimated && $0.estimatedSides == nil } }.map(\.brandId)
         )
-        XCTAssertEqual(estimatedBrands, ["basic", "bluebottle", "amasvin", "oozy"])
+        XCTAssertEqual(wholeBrands, ["basic", "bluebottle", "amasvin", "oozy"])
+        let gaps = catalog.drinks.filter { $0.servings.contains { $0.estimatedSides != nil } }
+        XCTAssertFalse(gaps.isEmpty)
+        XCTAssertTrue(Set(gaps.map(\.brandId)).isDisjoint(with: wholeBrands.union(["cvs"])))
+
+        let caffeineOnly = try XCTUnwrap(
+            catalog.drinks.flatMap(\.servings).first { $0.estimatedSides == ["caffeine"] }
+        )
+        XCTAssertEqual(caffeineOnly.estimatedOnly, .caffeine)
+        XCTAssertTrue(caffeineOnly.isEstimated(.caffeine))
+        XCTAssertFalse(caffeineOnly.isEstimated(.sugar))
 
         let latte = try XCTUnwrap(catalog.drinks.first { $0.brandId == "bluebottle" && $0.name == "카페라떼" })
         let cup = try XCTUnwrap(latte.servings.first)

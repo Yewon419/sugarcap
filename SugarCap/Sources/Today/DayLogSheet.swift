@@ -180,7 +180,10 @@ struct DayLogSheet: View {
         // 편집 중엔 수치 자리에 스테퍼가 선다. 둘 다 두면 작은 화면에서 이름이 몇 글자만 남는다. 바뀐 양은 위 합계로 본다.
         let figure: DrinkFigure? = isEditing
             ? nil
-            : DrinkFigure(name: entry.drinkName, sugarG: entry.sugarG, caffeineMg: entry.caffeineMg, estimated: entry.estimated)
+            : DrinkFigure(
+                name: entry.drinkName, sugarG: entry.sugarG, caffeineMg: entry.caffeineMg,
+                estimated: entry.estimated, estimatedOnly: entry.estimatedOnlySide
+            )
         return DrinkLine(title: name, meta: meta, figure: figure, liquid: liquid) {
             if isEditing {
                 Button {

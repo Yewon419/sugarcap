@@ -519,6 +519,22 @@
     "%@ %@" : {
       "shouldTranslate" : false
     },
+    "%@ 추정 %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ est. %2$@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ 估計 %2$@"
+          }
+        }
+      }
+    },
     "%@ %@ %@를 %@에게 주기" : {
       "localizations" : {
         "en" : {

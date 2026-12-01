@@ -80,6 +80,7 @@ struct ServingSelection: Equatable {
             sugarG: sugarG,
             caffeineMg: caffeineMg,
             estimated: serving.isEstimated,
+            estimatedOnly: serving.estimatedOnly,
             drinkName: drink.name,
             brandName: brandName,
             sizeLabel: serving.sizeLabel

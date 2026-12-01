@@ -157,7 +157,7 @@ struct OnboardingView: View {
         .onReceive(
             NotificationCenter.default.publisher(for: AVPlayerItem.didPlayToEndTimeNotification).receive(on: DispatchQueue.main)
         ) { note in
-            guard frozenReelAt == nil, let item = note.object as? AVPlayerItem, item === player?.currentItem else { return }
+            guard frozenReelAt == nil, !FirstRunSkip.holdsVideoEnd, let item = note.object as? AVPlayerItem, item === player?.currentItem else { return }
             finishReel()
         }
         .accessibilityElement(children: .contain)

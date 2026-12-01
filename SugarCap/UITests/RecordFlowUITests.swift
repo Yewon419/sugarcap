@@ -115,9 +115,9 @@ extension RecordFlowUITests {
     /// 하루 기준 화면 → 추이 → 오늘로 두 번 뒤로 간다.
     @MainActor
     private func backToToday(_ app: XCUIApplication) {
-        app.navigationBars.buttons.element(boundBy: 0).tap()
+        app.tapNavigationBack()
         XCTAssertTrue(app.buttons["trend-limit"].waitForExistence(timeout: 5), "추이로 안 돌아옴")
-        app.navigationBars.buttons.element(boundBy: 0).tap()
+        app.tapNavigationBack()
     }
 
     /// 추이의 하루 기준 화면에서 당 기준을 바꾸면 오늘 화면 수치의 분모가 바로 바뀐다(§4.4).
@@ -266,7 +266,7 @@ extension RecordFlowUITests {
         let preset100 = app.buttons["limit-sugar-100"]
         XCTAssertTrue(preset100.waitForExistence(timeout: 5), "설정에서 하루 기준 화면이 안 열림")
         preset100.tap()
-        app.navigationBars.buttons.element(boundBy: 0).tap()
+        app.tapNavigationBack()
         XCTAssertTrue(row.waitForExistence(timeout: 5))
         XCTAssertTrue(row.label.contains("100 g"), "바꾼 기준이 설정 줄에 안 보임: \(row.label)")
         close.tap()
@@ -281,7 +281,7 @@ extension RecordFlowUITests {
         preset50.tap()
         expectation(for: NSPredicate(format: "isSelected == true"), evaluatedWith: preset50)
         waitForExpectations(timeout: 5)
-        app.navigationBars.buttons.element(boundBy: 0).tap()
+        app.tapNavigationBack()
         XCTAssertTrue(close.waitForExistence(timeout: 5))
         close.tap()
         XCTAssertTrue(summary.waitForExistence(timeout: 5))
@@ -370,6 +370,8 @@ extension RecordFlowUITests {
     func testReplayOnboardingFromSettings() throws {
         continueAfterFailure = false
         let app = XCUIApplication.withTestSkips()
+        // 영상이 끝나 당 단계로 저절로 넘어가면 누르려던 "다음 장"이 사라진다. 끝 장면에 멈춰 두고 눌러서 넘긴다.
+        app.launchArguments += ["-videoHold", "YES"]
         app.launch()
 
         completeOnboardingIfPresented(app)
@@ -462,7 +464,8 @@ extension RecordFlowUITests {
         continueAfterFailure = false
         let app = XCUIApplication.withTestSkips()
         // 무대는 4초 뒤 저절로 닫혀 느린 CI가 놓친다. 한 장면에 멈춰 두고 눌러서 닫는다(testSkipping…과 같은 이유).
-        app.launchArguments += ["-levelUpAt", "2.5", "-developerMode", "YES"]
+        // 소개 영상도 끝나면 먹이기로 저절로 넘어가 누르려던 건너뛰기가 사라진다. 끝 장면에 멈춰 둔다.
+        app.launchArguments += ["-levelUpAt", "2.5", "-developerMode", "YES", "-videoHold", "YES"]
         app.launch()
         completeOnboardingIfPresented(app)
 
@@ -529,7 +532,7 @@ extension RecordFlowUITests {
         app.swipeRight()
         XCTAssertTrue(app.buttons["trend-side-sugar"].waitForSelected(), "오른쪽으로 밀어도 당으로 안 돌아옴")
 
-        app.navigationBars.buttons.element(boundBy: 0).tap()
+        app.tapNavigationBack()
         XCTAssertTrue(app.descendants(matching: .any)["cup-summary"].waitForExistence(timeout: 5), "뒤로 가기로 오늘에 안 돌아옴")
     }
 
@@ -570,14 +573,14 @@ extension RecordFlowUITests {
         XCTAssertTrue(monthDay.waitForExistence(timeout: 5), "첫 추이 안내 뒤 월 보기로 안 바뀜")
         app.segmentedControls["trend-range"].buttons["주"].tap()
         XCTAssertTrue(monthDay.waitForNonExistence(timeout: 5), "월 보기에서 주 보기로 안 돌아옴")
-        app.navigationBars.buttons.element(boundBy: 0).tap()
+        app.tapNavigationBack()
         XCTAssertTrue(ui.element("cup-summary").waitForExistence(timeout: 5), "뒤로 가기로 오늘에 안 돌아옴")
         XCTAssertFalse(unlocked.exists, "추이에 다녀왔는데 어둠이 남아 있음")
 
         app.buttons["open-trends"].tap()
         XCTAssertTrue(ui.element("trend-range").waitForExistence(timeout: 5), "선물을 열었는데 추이가 다시 안 열림")
         XCTAssertFalse(next.waitForExistence(timeout: 6), "두 번째로 연 추이에 안내가 또 뜸")
-        app.navigationBars.buttons.element(boundBy: 0).tap()
+        app.tapNavigationBack()
         XCTAssertTrue(ui.element("cup-summary").waitForExistence(timeout: 5), "뒤로 가기로 오늘에 안 돌아옴")
     }
 
@@ -974,7 +977,7 @@ extension RecordFlowUITests {
         XCTAssertTrue(header.isSelected, "즐겨찾기한 브랜드인데 별이 꺼져 있음")
         header.tap()
         wait(for: [expectation(for: NSPredicate(format: "isSelected == false"), evaluatedWith: header)], timeout: 5)
-        app.navigationBars.buttons.element(boundBy: 0).tap()
+        app.tapNavigationBack()
 
         XCTAssertTrue(add.waitForExistence(timeout: 10))
         add.tap()
@@ -1157,6 +1160,21 @@ private extension XCUIApplication {
         app.launchArguments += ["-uiTestSkip", "YES", "-uiClockStart", String(clockStart)]
         return app
     }
+
+    /// 뒤로 가기. 시스템 알림 배너(시뮬레이터 "Ready for Apple Intelligence")가 위 막대를 덮으면 배너가 눌려 설정 앱이 열렸다
+    /// (2026-12-01 main c9c08b2). 배너가 사라질 때까지 기다렸다 누르고, 그래도 앱이 밀려났으면 앞으로 불러 다시 누른다.
+    @MainActor
+    func tapNavigationBack() {
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let banner = springboard.descendants(matching: .any)
+            .matching(NSPredicate(format: "label CONTAINS %@", "Apple Intelligence")).firstMatch
+        if banner.exists { _ = banner.waitForNonExistence(timeout: 10) }
+        navigationBars.buttons.element(boundBy: 0).tap()
+        if XCUIApplication(bundleIdentifier: "com.apple.Preferences").wait(for: .runningForeground, timeout: 2) {
+            activate()
+            navigationBars.buttons.element(boundBy: 0).tap()
+        }
+    }
 }
 
 private extension XCUIElement {
@@ -1317,7 +1335,7 @@ extension RecordFlowUITests {
         let latte = ui.element("inventory-cup-strawberry-latte")
         latte.tap()
         XCTAssertTrue(latte.waitForSelected(), "기본 잔으로 안 돌아감")
-        app.navigationBars.buttons.element(boundBy: 0).tap()
+        app.tapNavigationBack()
         app.buttons["settings-close"].tap()
         XCTAssertTrue(app.buttons["open-settings"].waitForExistence(timeout: 5), "설정이 안 닫힘")
     }
@@ -1352,7 +1370,7 @@ extension RecordFlowUITests {
             expectMessage("누르면", "보관함 컵 스킨 단계가 안 뜸")
             next.tap()
             XCTAssertTrue(next.waitForNonExistence(timeout: 5), "확인을 눌렀는데 안내가 남음")
-            app.navigationBars.buttons.element(boundBy: 0).tap()
+            app.tapNavigationBack()
             app.buttons["settings-close"].tap()
             XCTAssertTrue(app.buttons["open-settings"].waitForExistence(timeout: 5), "설정이 안 닫힘")
         }
@@ -1394,7 +1412,7 @@ extension RecordFlowUITests {
         next.tap()
         XCTAssertTrue(next.waitForNonExistence(timeout: 5), "확인을 눌렀는데 안내가 남음")
 
-        app.navigationBars.buttons.element(boundBy: 0).tap()
+        app.tapNavigationBack()
         XCTAssertTrue(app.buttons["open-trends"].waitForExistence(timeout: 5), "뒤로 가기로 오늘에 안 돌아옴")
         app.terminate()
 
@@ -1403,7 +1421,7 @@ extension RecordFlowUITests {
         app.buttons["open-trends"].tap()
         XCTAssertTrue(app.descendants(matching: .any)["trend-range"].waitForExistence(timeout: 5), "추이가 안 열림")
         XCTAssertFalse(next.waitForExistence(timeout: 3), "본 하루 기준 안내가 다시 뜸")
-        app.navigationBars.buttons.element(boundBy: 0).tap()
+        app.tapNavigationBack()
         XCTAssertTrue(app.buttons["open-trends"].waitForExistence(timeout: 5), "뒤로 가기로 오늘에 안 돌아옴")
     }
 }

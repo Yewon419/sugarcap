@@ -31,6 +31,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -49,6 +50,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.util.VelocityTracker
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -84,6 +86,7 @@ import com.sugarcap.app.settlement.LevelUpCue
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlin.math.max
 import kotlin.math.roundToInt
 
 /**
@@ -164,6 +167,10 @@ fun TodayScreen(
 
     val widest = widestNumber(tracked.map { Amount.number(it.remaining(totals)) })
     val topInset = WindowInsets.statusBars.getTop(LocalDensity.current).toFloat()
+    // 첫 안내 글은 큰 글자에서 여러 줄로 자란다. 머리기사가 피하는 윗줄 바닥(+50)을 그 아래(간격 8)까지 내린다.
+    var hintHeight by remember { mutableIntStateOf(0) }
+    val hintDensity = LocalDensity.current.density
+    val mastheadInset = if (hasAnyEntry) topInset else max(topInset, topInset + (HINT_TOP + 8 - 50) * hintDensity + hintHeight)
 
     // 덮개 구멍은 창 좌표라 이 화면이 창 어디에 놓였는지 잰다.
     var origin by remember { mutableStateOf(Offset.Zero) }
@@ -331,7 +338,7 @@ fun TodayScreen(
                         day = day,
                         notice = notice,
                     ),
-                    topInset = topInset,
+                    topInset = mastheadInset,
                     onNumberFrame = { numberFrames[cupSide] = it },
                     // 첫 마감에서 로슈·카인을 소개하기 전에는 대기 캐릭터·구경꾼도 안 보인다. 무대 중이면 무대에 선 캐릭터가 그 캐릭터다.
                     idle = companions?.takeIf { introSeen }?.let {
@@ -378,7 +385,11 @@ fun TodayScreen(
         if (!hasAnyEntry) {
             Text(
                 "컵을 눌러 마신 음료 적기",
-                Modifier.statusBarsPadding().padding(start = 24.dp, end = 196.dp, top = 14.dp).clearAndSetSemantics {},
+                Modifier
+                    .statusBarsPadding()
+                    .padding(start = 24.dp, end = 196.dp, top = HINT_TOP.dp)
+                    .onSizeChanged { hintHeight = it.height }
+                    .clearAndSetSemantics {},
                 style = AppFont.style(15.sp, FontWeight.SemiBold, color = AppColors.secondaryLabel),
             )
         }
@@ -566,6 +577,9 @@ private fun saveLastSide(context: Context, side: CupSide) {
 }
 
 private const val NOTICE_MILLIS = 3_500L
+
+/** 첫 안내 글 윗여백(dp). 상태 표시줄 아래부터 잰다. */
+private const val HINT_TOP = 14
 private const val LEVEL_UP_DELAY_MS = 800L
 private const val LEVEL_UP_SWITCH_MS = 600L
 

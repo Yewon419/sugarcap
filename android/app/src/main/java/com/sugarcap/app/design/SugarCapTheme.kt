@@ -29,6 +29,8 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.intl.LocaleList
+import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -77,7 +79,20 @@ object AppFont {
     const val TABULAR = "tnum"
 
     fun style(size: TextUnit, weight: FontWeight, tracking: TextUnit = 0.sp, color: Color = Color.Unspecified) =
-        TextStyle(fontFamily = pretendard, fontSize = size, fontWeight = weight, letterSpacing = tracking, color = color)
+        TextStyle(
+            fontFamily = pretendard,
+            fontSize = size,
+            fontWeight = weight,
+            letterSpacing = tracking,
+            color = color,
+            localeList = KOREAN,
+            lineBreak = WORD_BREAK,
+        )
+
+    // 한글은 기기 언어에 한국어가 없으면 글자마다 줄이 바뀐다("먹/일"). 문구가 한국어라 로케일을 한국어로 두고
+    // 어절(띄어쓰기) 단위로 끊는다. 구절 끊기는 API 33부터, 그 아래는 글자 단위 그대로다.
+    private val KOREAN = LocaleList("ko-KR")
+    private val WORD_BREAK = LineBreak.Simple.copy(wordBreak = LineBreak.WordBreak.Phrase)
 }
 
 object AppText {

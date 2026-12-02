@@ -110,6 +110,7 @@ import androidx.core.view.WindowCompat
 import com.sugarcap.app.R
 import com.sugarcap.app.brand.BrandMenuScreen
 import com.sugarcap.app.catalog.CatalogIndex
+import com.sugarcap.app.day.DayKey
 import com.sugarcap.app.design.AppColors
 import com.sugarcap.app.design.AppFont
 import com.sugarcap.app.design.AppText
@@ -168,6 +169,7 @@ private data class FeedingBrand(val brandId: String, val menuQuery: String)
 @Composable
 fun FeedingScreen(
     initial: FeedingRequest,
+    day: DayKey,
     opening: FeedingOpening,
     catalog: CatalogIndex,
     companions: IdleCompanions?,
@@ -216,7 +218,7 @@ fun FeedingScreen(
     val isLastSide = stepAt >= sides.lastIndex
     // 튜토리얼 덮개를 깔 단계. 컵 누르기 → (빈 컵 털기) → 방울 주기. 먹고 나면 걷는다.
     val isCoaching = isTutorial && !isDone && stage != Stage.EATEN
-    val date = remember { dateText(Instant.now()) }
+    val date = remember(day) { dateText(day) }
     val drops = mapOf(
         CupSide.SUGAR to ImageBitmap.imageResource(R.drawable.drop_sugar),
         CupSide.CAFFEINE to ImageBitmap.imageResource(R.drawable.drop_caffeine),
@@ -668,10 +670,10 @@ private fun arrowLabel(stage: Stage, isLastSide: Boolean, sides: List<CupSide>, 
 }
 
 /** "11월 28일 토요일". 순서·꼴은 기기 언어를 따른다. */
-private fun dateText(now: Instant): String {
+private fun dateText(day: DayKey): String {
     val locale = Locale.getDefault()
     val pattern = DateFormat.getBestDateTimePattern(locale, "MMMMdEEEE")
-    return now.atZone(ZoneId.systemDefault()).format(DateTimeFormatter.ofPattern(pattern, locale))
+    return LocalDate.of(day.year, day.month, day.day).format(DateTimeFormatter.ofPattern(pattern, locale))
 }
 
 /** 글자 크기 설정을 따르지 않는 크기(iOS `pretendardFixed`). */

@@ -110,35 +110,38 @@ fun ServingPanel(
     } else {
         null
     }
-    AppSheet(onDismiss = onDismiss, fullHeight = false, coach = coach) { close ->
+    // 반쯤 펼친 상태로 열면 좁은 화면·큰 글자에서 추가 버튼이 화면 밖에 남고, 안내 중엔 시트를 끌 수도 없다.
+    // 내용 높이만큼 열고, 넘치면 위쪽만 스크롤해서 수량·추가 줄은 늘 보이게 둔다.
+    AppSheet(onDismiss = onDismiss, fullHeight = true, coach = coach) { close ->
         Column(
             Modifier
-                .verticalScroll(rememberScrollState())
                 .padding(start = 20.dp, end = 20.dp, top = 6.dp, bottom = 24.dp)
                 .navigationBarsPadding(),
         ) {
-            Row(verticalAlignment = Alignment.Top) {
-                // 고른 메뉴만 천천히 출렁인다(목록 썸네일은 정지, SPEC §9.7).
-                LiquidBadge(drink.liquid, size = 56.dp, isFlowing = true)
-                Column(Modifier.weight(1f).padding(start = 12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Kicker(kicker(selection))
-                    Text(drink.name, style = AppFont.style(24.sp, FontWeight.Bold, (-0.5).sp))
+            Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) {
+                Row(verticalAlignment = Alignment.Top) {
+                    // 고른 메뉴만 천천히 출렁인다(목록 썸네일은 정지, SPEC §9.7).
+                    LiquidBadge(drink.liquid, size = 56.dp, isFlowing = true)
+                    Column(Modifier.weight(1f).padding(start = 12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Kicker(kicker(selection))
+                        Text(drink.name, style = AppFont.style(24.sp, FontWeight.Bold, (-0.5).sp))
+                    }
+                    Spacer(Modifier.size(8.dp))
+                    Box(Modifier.tapTarget().pressScale({ close {} }), contentAlignment = Alignment.Center) {
+                        Text("닫기", style = AppFont.style(15.sp, FontWeight.Normal))
+                    }
                 }
-                Spacer(Modifier.size(8.dp))
-                Box(Modifier.tapTarget().pressScale({ close {} }), contentAlignment = Alignment.Center) {
-                    Text("닫기", style = AppFont.style(15.sp, FontWeight.Normal))
+
+                if (drink.servings.size > 1) {
+                    Segments(drink.servings.map { it.sizeLabel }, selection.servingIndex) { selection = selection.withServing(it) }
                 }
-            }
+                val variants = selection.serving.caffeineVariants
+                if (variants.isNotEmpty()) {
+                    Segments(variants.map { it.label }, selection.variantIndex) { selection = selection.withVariant(it) }
+                }
 
-            if (drink.servings.size > 1) {
-                Segments(drink.servings.map { it.sizeLabel }, selection.servingIndex) { selection = selection.withServing(it) }
+                Impact(selection, todayTotals, limits, Modifier.padding(vertical = 20.dp))
             }
-            val variants = selection.serving.caffeineVariants
-            if (variants.isNotEmpty()) {
-                Segments(variants.map { it.label }, selection.variantIndex) { selection = selection.withVariant(it) }
-            }
-
-            Impact(selection, todayTotals, limits, Modifier.padding(vertical = 20.dp))
 
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                 QuantityStepper(selection) { selection = it }

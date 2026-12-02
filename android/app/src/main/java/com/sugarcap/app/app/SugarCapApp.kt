@@ -71,6 +71,7 @@ import com.sugarcap.app.today.TodayScreen
 import kotlinx.coroutines.delay
 import kotlinx.serialization.Serializable
 import java.time.Instant
+import java.time.ZoneId
 
 @Serializable
 data object TodayRoute : NavKey
@@ -396,8 +397,15 @@ private fun Record(
     val shownGate = gate
     if (shownFeeding != null) {
         key(shownFeeding) {
+            // 머리 날짜는 먹이는 그날. 새벽(경계 전) 마감이 달력상 다음 날로 찍히지 않게 하루 경계로 잰다.
+            val feedingDay = remember {
+                (shownFeeding.request.kind as? FeedingKind.PastDay)?.day
+                    ?: day
+                    ?: DayKey.at(Instant.now(), settings.dayBoundaryHour, ZoneId.systemDefault())
+            }
             FeedingScreen(
                 initial = shownFeeding.request,
+                day = feedingDay,
                 opening = shownFeeding.opening,
                 catalog = catalog,
                 companions = companions,

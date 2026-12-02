@@ -24,6 +24,8 @@ import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.ui.compose.ContentFrame
+import com.sugarcap.app.R
+import com.sugarcap.app.shared.L10n
 import java.util.Locale
 
 /**
@@ -103,4 +105,4 @@ internal fun introVideoName(locale: Locale): String = when {
 }
 
 private const val TAG = "intro"
-private const val DESCRIPTION = "로슈와 카인 소개. 남긴 당은 로슈가, 남긴 카페인은 카인이 먹어요. 많이 남길수록 더 가까워져요."
+private val DESCRIPTION: String get() = L10n.text(R.string.companion_intro_description)

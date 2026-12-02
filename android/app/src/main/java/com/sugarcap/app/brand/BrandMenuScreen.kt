@@ -37,6 +37,7 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -54,6 +55,7 @@ import com.sugarcap.app.design.Kicker
 import com.sugarcap.app.design.pressScale
 import com.sugarcap.app.design.rowPress
 import com.sugarcap.app.design.tapTarget
+import com.sugarcap.app.shared.L10n
 import com.sugarcap.app.today.CaptionNote
 import com.sugarcap.app.today.CoachMark
 import com.sugarcap.app.today.CupSide
@@ -67,7 +69,7 @@ import com.sugarcap.app.today.PillButton
 import com.sugarcap.app.today.SearchField
 import java.text.NumberFormat
 
-private const val ALL_CATEGORY = "전체"
+private val ALL_CATEGORY: String get() = L10n.text(R.string.brand_all)
 
 /** 이보다 메뉴가 많으면(편의점) 전체 목록·분류 칩 대신 검색부터 보여 준다. 카페 최대는 빽다방 296개. */
 private const val SEARCH_FIRST_THRESHOLD = 1000
@@ -125,7 +127,7 @@ fun BrandMenuScreen(
                 if (tutorial == null) {
                     Icon(
                         painterResource(R.drawable.ic_chevron_right),
-                        contentDescription = "뒤로",
+                        contentDescription = stringResource(R.string.common_back),
                         Modifier.size(28.dp).graphicsLayer { scaleX = -1f },
                         tint = AppColors.accent,
                     )
@@ -144,7 +146,7 @@ fun BrandMenuScreen(
                 }
                 item {
                     SearchField(
-                        prompt = if (isSearchFirst) "제품 이름 검색" else "메뉴 검색",
+                        prompt = if (isSearchFirst) stringResource(R.string.brand_search_product) else stringResource(R.string.brand_search_menu),
                         text = query,
                         onText = { query = it },
                         modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 8.dp),
@@ -152,14 +154,14 @@ fun BrandMenuScreen(
                 }
                 if (isSearchFirst) {
                     if (DrinkQuery(query).isEmpty) {
-                        item { CaptionNote("제품 이름으로 찾아 주세요. 띄어쓰기는 상관없어요. 예: 바나나맛우유") }
+                        item { CaptionNote(stringResource(R.string.brand_search_hint)) }
                     } else {
                         val found = results()
                         menuList(found.take(SEARCH_FIRST_LIMIT), onManualEntry) { focus.clearFocus(); panelDrink = it }
                         if (found.size > SEARCH_FIRST_LIMIT) {
                             item {
                                 val total = NumberFormat.getIntegerInstance().format(found.size)
-                                CaptionNote("${total}개 중 ${SEARCH_FIRST_LIMIT}개만 보여요. 이름을 더 입력해 주세요.")
+                                CaptionNote(stringResource(R.string.brand_search_limited, total, SEARCH_FIRST_LIMIT))
                             }
                         }
                     }
@@ -172,7 +174,7 @@ fun BrandMenuScreen(
         // 첫 기록 안내: 맨 위 음료만 밝힌다.
         val first = if (tutorial == DrinkTutorialStep.RECORD && panelDrink == null) results().firstOrNull() else null
         if (first != null) {
-            CoachMark(firstDrinkFrame, "마신 음료를 탭하세요", onTap = { panelDrink = first })
+            CoachMark(firstDrinkFrame, stringResource(R.string.brand_tap_drink), onTap = { panelDrink = first })
         }
     }
 
@@ -193,8 +195,8 @@ private fun LazyListScope.menuList(
     if (found.isEmpty()) {
         item {
             Column {
-                CaptionNote("맞는 메뉴가 없어요.")
-                PillButton("직접 입력", onManualEntry, Modifier.padding(horizontal = 24.dp))
+                CaptionNote(stringResource(R.string.brand_no_match))
+                PillButton(stringResource(R.string.common_manual_entry), onManualEntry, Modifier.padding(horizontal = 24.dp))
             }
         }
         return

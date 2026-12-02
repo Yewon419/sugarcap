@@ -42,6 +42,7 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -88,7 +89,7 @@ fun DayLogSheet(
     LaunchedEffect(entries.isEmpty()) { if (entries.isEmpty()) isEditing = false }
     val totals = DayMath.totals(entries.map { it.consumption }, limits)
     val tracked = LocalTrackedSides.current
-    val title = if (entries.isEmpty()) "오늘 기록" else "오늘 기록 · ${entries.size}잔"
+    val title = if (entries.isEmpty()) stringResource(R.string.day_log_title) else stringResource(R.string.day_log_title_count, stringResource(R.string.day_log_title), entries.size)
     val time = DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).withZone(zone)
 
     val coach: (@Composable (close: (then: () -> Unit) -> Unit) -> Unit)? = if (tutorial != null) {
@@ -97,11 +98,11 @@ fun DayLogSheet(
             val first = entries.firstOrNull()
             when {
                 tutorial == DrinkTutorialStep.LOG && !isEditing ->
-                    CoachMark(editFrame, "편집을 탭하세요", onTap = { isEditing = true }, textTop = textTop)
+                    CoachMark(editFrame, stringResource(R.string.day_log_tap_edit), onTap = { isEditing = true }, textTop = textTop)
                 tutorial == DrinkTutorialStep.LOG && first != null ->
-                    CoachMark(deleteFrame, "빨간 동그라미를 탭하면 지워져요", onTap = { onDelete(first) }, radius = 22.dp, textTop = textTop)
+                    CoachMark(deleteFrame, stringResource(R.string.day_log_tap_red), onTap = { onDelete(first) }, radius = 22.dp, textTop = textTop)
                 tutorial == DrinkTutorialStep.CLOSE ->
-                    CoachMark(closeFrame, "닫기를 탭하세요", onTap = { close {} }, textTop = textTop)
+                    CoachMark(closeFrame, stringResource(R.string.day_log_tap_close), onTap = { close {} }, textTop = textTop)
             }
         }
     } else {
@@ -113,12 +114,12 @@ fun DayLogSheet(
             SheetHeader(title) {
                 if (entries.isNotEmpty()) {
                     HeaderAction(
-                        if (isEditing) "완료" else "편집",
+                        if (isEditing) stringResource(R.string.common_done) else stringResource(R.string.common_edit),
                         { isEditing = !isEditing },
                         modifier = Modifier.onGloballyPositioned { editFrame = it.boundsInWindow() },
                     )
                 }
-                HeaderAction("닫기", { close {} }, modifier = Modifier.onGloballyPositioned { closeFrame = it.boundsInWindow() })
+                HeaderAction(stringResource(R.string.common_close), { close {} }, modifier = Modifier.onGloballyPositioned { closeFrame = it.boundsInWindow() })
             }
             LazyColumn(Modifier.fillMaxWidth().weight(1f), contentPadding = PaddingValues(bottom = 40.dp)) {
                 item(key = "figures") {
@@ -136,7 +137,7 @@ fun DayLogSheet(
                 }
                 if (entries.isEmpty()) {
                     item(key = "empty") {
-                        CaptionNote("아직 기록이 없어요. 컵은 가득 찬 채로 기다리고 있어요.", Modifier.padding(top = 8.dp))
+                        CaptionNote(stringResource(R.string.day_log_empty), Modifier.padding(top = 8.dp))
                     }
                 } else {
                     items(entries, key = { it.id }) { entry ->
@@ -147,7 +148,7 @@ fun DayLogSheet(
                     }
                     if (isEditing) {
                         item(key = "edit-note") {
-                            CaptionNote("지운 음료만큼 컵이 다시 차요.", Modifier.padding(top = 6.dp).animateItem())
+                            CaptionNote(stringResource(R.string.day_log_refill), Modifier.padding(top = 6.dp).animateItem())
                         }
                     }
                 }
@@ -178,7 +179,7 @@ private fun Figure(totals: DayTotals, side: CupSide, limits: DailyLimits) {
             )
         }
         Text(
-            "${side.label} · 기준 ${Amount.number(side.limit(limits))} ${side.unit}",
+            stringResource(R.string.day_log_side_limit, side.label, Amount.number(side.limit(limits)), side.unit),
             style = AppFont.style(12.sp, FontWeight.Normal, color = AppColors.secondaryLabel),
         )
     }
@@ -223,7 +224,7 @@ private fun EntryRow(
                     contentAlignment = Alignment.Center,
                 ) {
                     Box(Modifier.size(24.dp).background(AppColors.destructive, CircleShape), contentAlignment = Alignment.Center) {
-                        Icon(painterResource(R.drawable.ic_remove), contentDescription = "$name 삭제", Modifier.size(16.dp), tint = Color.White)
+                        Icon(painterResource(R.drawable.ic_remove), contentDescription = stringResource(R.string.day_log_delete, name), Modifier.size(16.dp), tint = Color.White)
                     }
                 }
             }

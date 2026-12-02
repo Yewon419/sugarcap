@@ -8,6 +8,8 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import com.sugarcap.app.app.SugarCapApp
 import com.sugarcap.app.design.SugarCapTheme
+import com.sugarcap.app.shared.ContextLookup
+import com.sugarcap.app.shared.L10n
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -15,6 +17,7 @@ class MainActivity : ComponentActivity() {
         val bars = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
         enableEdgeToEdge(statusBarStyle = bars, navigationBarStyle = bars)
         super.onCreate(savedInstanceState)
+        L10n.install(ContextLookup(this))
         setContent {
             SugarCapTheme {
                 SugarCapApp()

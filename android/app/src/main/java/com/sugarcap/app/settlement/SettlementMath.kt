@@ -1,6 +1,8 @@
 package com.sugarcap.app.settlement
 
+import com.sugarcap.app.R
 import com.sugarcap.app.day.DayKey
+import com.sugarcap.app.shared.L10n
 import com.sugarcap.app.today.CupSide
 import java.time.Instant
 import java.time.ZoneId
@@ -46,11 +48,11 @@ object AffinityMath {
 
     /** 화면에 단계 숫자 대신 보이는 이름(2026-09-26, §4.8). 모두 "사이"로 끝나 "~가 됐어요"로 붙는다. */
     val STAGE_NAMES = listOf(
-        "처음 만난 사이", "눈인사하는 사이", "이름 부르는 사이", "기다려지는 사이", "반가운 사이",
-        "편한 사이", "친한 사이", "단짝 사이", "속마음 나누는 사이", "둘도 없는 사이",
+        R.string.stage_01, R.string.stage_02, R.string.stage_03, R.string.stage_04, R.string.stage_05,
+        R.string.stage_06, R.string.stage_07, R.string.stage_08, R.string.stage_09, R.string.stage_10,
     )
 
-    fun stageName(level: Int): String = STAGE_NAMES[level.coerceIn(1, MAX_LEVEL) - 1]
+    fun stageName(level: Int): String = L10n.text(STAGE_NAMES[level.coerceIn(1, MAX_LEVEL) - 1])
 
     /** 지금 단계 안에서 다음 단계까지 얼마나 왔는지, 0~1. 마지막 단계면 1. */
     fun progressToNext(points: Int): Double {

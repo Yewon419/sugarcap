@@ -51,6 +51,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -71,6 +72,7 @@ import com.sugarcap.app.design.AppFont
 import com.sugarcap.app.design.Kicker
 import com.sugarcap.app.design.pressScale
 import com.sugarcap.app.model.MenuCountry
+import com.sugarcap.app.shared.L10n
 import com.sugarcap.app.today.Amount
 import kotlinx.coroutines.delay
 import kotlin.math.abs
@@ -110,15 +112,15 @@ internal fun LocaleCheck(country: MenuCountry, isMoving: Boolean, onCountry: (Me
                     .fillMaxHeight(),
             ) {
                 Column(Modifier.padding(top = 18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Kicker("메뉴 국가")
-                    Text("어디에서\n마셔요?", style = AppFont.style(30.sp, FontWeight.ExtraBold, (-0.6).sp).copy(lineHeight = 39.sp))
+                    Kicker(stringResource(R.string.common_menu_country))
+                    Text(stringResource(R.string.locale_where), style = AppFont.style(30.sp, FontWeight.ExtraBold, (-0.6).sp).copy(lineHeight = 39.sp))
                 }
                 Spacer(Modifier.height(24.dp))
                 Spacer(Modifier.weight(1f))
                 CountryPick(country, onCountry)
                 Spacer(Modifier.height(24.dp))
                 Spacer(Modifier.weight(1f))
-                Text("나중에 설정에서 언제든 바꿀 수 있어요.", style = AppFont.style(12.sp, FontWeight.Normal, color = AppColors.secondaryLabel))
+                Text(stringResource(R.string.locale_change_later), style = AppFont.style(12.sp, FontWeight.Normal, color = AppColors.secondaryLabel))
                 Box(
                     Modifier
                         .padding(top = 18.dp)
@@ -126,7 +128,7 @@ internal fun LocaleCheck(country: MenuCountry, isMoving: Boolean, onCountry: (Me
                         .pressScale(onNext)
                         .background(AppColors.ink, CircleShape)
                         .semantics {
-                            contentDescription = "다음"
+                            contentDescription = L10n.text(R.string.common_next)
                             role = Role.Button
                         },
                     contentAlignment = Alignment.Center,
@@ -146,11 +148,11 @@ private fun CountryPick(country: MenuCountry, onCountry: (MenuCountry) -> Unit) 
     val codeSize = with(LocalDensity.current) { 64.dp.toSp() }
     Column(
         Modifier.clearAndSetSemantics {
-            contentDescription = "메뉴 국가"
+            contentDescription = L10n.text(R.string.common_menu_country)
             stateDescription = country.label
             customActions = listOf(
-                CustomAccessibilityAction("다음 나라") { onCountry(all[(index + 1) % all.size]).let { true } },
-                CustomAccessibilityAction("이전 나라") { onCountry(all[(index + all.size - 1) % all.size]).let { true } },
+                CustomAccessibilityAction(L10n.text(R.string.locale_next_country)) { onCountry(all[(index + 1) % all.size]).let { true } },
+                CustomAccessibilityAction(L10n.text(R.string.locale_previous_country)) { onCountry(all[(index + all.size - 1) % all.size]).let { true } },
             )
         },
     ) {
@@ -169,7 +171,7 @@ private fun CountryPick(country: MenuCountry, onCountry: (MenuCountry) -> Unit) 
         )
         Text(country.label, Modifier.padding(top = 10.dp), style = AppFont.style(17.sp, FontWeight.Bold, color = AppColors.ink))
         Text(
-            "카페인 하루 기준",
+            stringResource(R.string.locale_caffeine_daily),
             Modifier.padding(top = 18.dp),
             style = AppFont.style(11.sp, FontWeight.SemiBold, 1.3.sp, AppColors.secondaryLabel),
         )
@@ -191,7 +193,7 @@ private fun CountryPick(country: MenuCountry, onCountry: (MenuCountry) -> Unit) 
 
 /** 그 나라 카탈로그의 앞쪽 브랜드(`data/catalog*.json` 표기 그대로). 한국은 셋만 적고 나머지는 "외". */
 private fun brands(country: MenuCountry): String = when (country) {
-    MenuCountry.KR -> "스타벅스 · 메가MGC커피 · 컴포즈커피 외"
+    MenuCountry.KR -> L10n.text(R.string.locale_brands_more, "스타벅스 · 메가MGC커피 · 컴포즈커피")
     MenuCountry.US -> "Starbucks · Dutch Bros"
     MenuCountry.TW -> "cama café · 可不可熟成紅茶"
 }

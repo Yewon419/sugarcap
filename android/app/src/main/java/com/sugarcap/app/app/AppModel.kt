@@ -5,6 +5,7 @@ import android.database.SQLException
 import android.util.Log
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.sugarcap.app.R
 import com.sugarcap.app.catalog.CatalogException
 import com.sugarcap.app.catalog.CatalogIndex
 import com.sugarcap.app.catalog.CatalogStore
@@ -27,6 +28,7 @@ import com.sugarcap.app.settlement.SettlementPlan
 import com.sugarcap.app.settlement.SettlementPlanner
 import com.sugarcap.app.settlement.SettlementStore
 import com.sugarcap.app.settlement.YesterdayGate
+import com.sugarcap.app.shared.L10n
 import com.sugarcap.app.shared.Nickname
 import com.sugarcap.app.today.CupSide
 import com.sugarcap.app.today.DrinkTutorial
@@ -161,9 +163,9 @@ class AppModel(application: Application) : AndroidViewModel(application) {
      */
     val notice: StateFlow<String?> = combine(day, settings, yesterdayRow, creditNotice, dismissedShrankDay) { day, settings, row, credited, dismissed ->
         when {
-            credited != null -> "지난밤 먹인 음료가 반영됐어요"
+            credited != null -> L10n.text(R.string.app_fed_reflected)
             day == null || settings == null -> null
-            row?.shrankAfterClose(settings.trackedSides) == true && dismissed != day.shifted(-1).rawValue -> "어젯밤 이후 마신 만큼 빠졌어요"
+            row?.shrankAfterClose(settings.trackedSides) == true && dismissed != day.shifted(-1).rawValue -> L10n.text(R.string.app_dropped_since_last_night)
             else -> null
         }
     }.stateIn(viewModelScope, SharingStarted.Eagerly, null)
@@ -241,7 +243,7 @@ class AppModel(application: Application) : AndroidViewModel(application) {
             enqueueLevelUps(LevelUpQueue.raised(credited, ::newCueId))
         } catch (error: SQLException) {
             Log.e(TAG, "정산 실패(${today.rawValue}): $error", error)
-            _failure.value = "지난 기록을 정리하지 못했어요. 앱을 다시 열어 주세요."
+            _failure.value = L10n.text(R.string.app_settle_failed)
         }
     }
 
@@ -373,7 +375,7 @@ class AppModel(application: Application) : AndroidViewModel(application) {
                     _gate.value = null
                 } catch (error: SQLException) {
                     Log.e(TAG, "어제 닫기 실패(${day.rawValue}): $error", error)
-                    _failure.value = "저장하지 못했어요. 다시 시도해 주세요."
+                    _failure.value = L10n.text(R.string.common_save_failed_retry)
                 }
             }
         }
@@ -403,13 +405,13 @@ class AppModel(application: Application) : AndroidViewModel(application) {
             CatalogState.Ready(CatalogIndex(catalog))
         } catch (error: CatalogException) {
             Log.e(TAG, "카탈로그 읽기 실패(${country.code}): ${error.message}", error)
-            CatalogState.Failed("메뉴 목록을 읽지 못했어요. 앱을 다시 설치해 주세요.")
+            CatalogState.Failed(L10n.text(R.string.catalog_load_failed))
         }
     }
 
-    fun record(entry: Entry) = write("기록 저장", entry) { database.entries().insert(it) }
+    fun record(entry: Entry) = write(L10n.text(R.string.app_action_save_entry), entry) { database.entries().insert(it) }
 
-    fun delete(entry: Entry) = write("기록 삭제", entry) { database.entries().delete(it) }
+    fun delete(entry: Entry) = write(L10n.text(R.string.app_action_delete_entry), entry) { database.entries().delete(it) }
 
     /** 마지막 남은 면은 끌 수 없다(둘 다 끄면 기록할 게 없다). 화면이 스위치를 막지만 여기서도 무시한다. */
     fun setTracks(side: CupSide, isOn: Boolean) = updateSettings("기록할 것 ${side.code} $isOn") { settings ->
@@ -459,7 +461,7 @@ class AppModel(application: Application) : AndroidViewModel(application) {
                 block(entry)
             } catch (error: SQLException) {
                 Log.e(TAG, "$action 실패(${entry.id}): $error", error)
-                _failure.value = "${action}에 실패했어요. 다시 시도해 주세요."
+                _failure.value = L10n.text(R.string.app_action_failed, action)
             }
         }
     }
@@ -475,7 +477,7 @@ class AppModel(application: Application) : AndroidViewModel(application) {
                     if (next != current) dao.update(next)
                 } catch (error: SQLException) {
                     Log.e(TAG, "설정 저장 실패($action): $error", error)
-                    _failure.value = "설정을 저장하지 못했어요."
+                    _failure.value = L10n.text(R.string.app_settings_save_failed)
                 }
             }
         }

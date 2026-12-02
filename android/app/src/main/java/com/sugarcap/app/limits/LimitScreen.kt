@@ -18,11 +18,13 @@ import androidx.compose.runtime.mutableDoubleStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.sugarcap.app.R
 import com.sugarcap.app.design.AppColors
 import com.sugarcap.app.design.AppFont
 import com.sugarcap.app.design.BackButton
@@ -38,7 +40,7 @@ import com.sugarcap.app.today.CupSide
 fun LimitScreen(side: CupSide, initial: Double, country: MenuCountry, onLimit: (Double) -> Unit, onBack: () -> Unit) {
     // 끄는 동안 저장이 돌아오기를 기다리지 않게 화면 값은 따로 들고, 바뀔 때마다 저장한다.
     var value by remember(side) { mutableDoubleStateOf(initial) }
-    val title = if (side == CupSide.SUGAR) "하루에 당은\n얼마까지 마실래요?" else "카페인은\n얼마까지 마실래요?"
+    val title = if (side == CupSide.SUGAR) stringResource(R.string.limit_ask_sugar) else stringResource(R.string.limit_ask_caffeine)
 
     Column(Modifier.fillMaxSize().background(AppColors.wall).windowInsetsPadding(WindowInsets.safeDrawing)) {
         BackButton(onBack)
@@ -47,7 +49,7 @@ fun LimitScreen(side: CupSide, initial: Double, country: MenuCountry, onLimit: (
                 Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(top = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                Kicker("하루 기준")
+                Kicker(stringResource(R.string.limit_daily))
                 Text(
                     title,
                     Modifier.semantics { heading() },

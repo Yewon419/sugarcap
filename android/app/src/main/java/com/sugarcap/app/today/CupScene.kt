@@ -55,12 +55,14 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.sp
+import com.sugarcap.app.R
 import com.sugarcap.app.day.DayKey
 import com.sugarcap.app.design.AppColors
 import com.sugarcap.app.design.AppFont
 import com.sugarcap.app.idle.IdleCharacterLayer
 import com.sugarcap.app.idle.IdleCompanions
 import com.sugarcap.app.idle.IdleSprite
+import com.sugarcap.app.shared.L10n
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.time.LocalDate
@@ -569,9 +571,9 @@ private class HeroLayout(
                 "/${Amount.number(hero.limit)} ${side.unit}",
                 AppFont.style(13.sp, FontWeight.Normal, 0.3.sp),
             )
-            val label = measurer.measure("오늘 남은 ${side.label}", AppFont.style(11.sp, FontWeight.SemiBold, 1.3.sp))
+            val label = measurer.measure(L10n.text(R.string.today_left, side.label), AppFont.style(11.sp, FontWeight.SemiBold, 1.3.sp))
             val over = if (hero.overflow > 0) {
-                measurer.measure("+${Amount.number(hero.overflow)} ${side.unit} 넘김", AppFont.style(11.sp, FontWeight.Medium))
+                measurer.measure(L10n.text(R.string.today_over, Amount.number(hero.overflow), side.unit), AppFont.style(11.sp, FontWeight.Medium))
             } else {
                 null
             }

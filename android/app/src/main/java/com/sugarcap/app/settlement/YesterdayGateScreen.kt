@@ -25,6 +25,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.role
@@ -33,6 +34,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import com.sugarcap.app.R
 import com.sugarcap.app.design.AppColors
 import com.sugarcap.app.design.AppFont
 import com.sugarcap.app.design.AppText
@@ -89,23 +91,23 @@ fun YesterdayGateScreen(
 
         Column(Modifier.statusBarsPadding().padding(horizontal = 24.dp)) {
             Text(
-                "어제 · $date",
+                stringResource(R.string.gate_yesterday_date, date),
                 // 큰 글자에서 오른쪽 위 건너뛰기와 겹치지 않게 그 너비만큼 비운다.
                 Modifier.padding(top = 8.dp, end = (skipWidth / density - 24f).coerceAtLeast(0f).dp),
                 style = AppFont.style(11.sp, FontWeight.Medium, 1.5.sp, secondary),
             )
             Text(
-                if (isFeed) "남은 음료를 아직 못 먹였어요" else "어제는 기록이 없어요",
+                if (isFeed) stringResource(R.string.gate_not_fed_yet) else stringResource(R.string.gate_no_record),
                 Modifier.padding(top = 28.dp),
                 style = AppText.kicker,
             )
             Text(
-                if (isFeed) "어젯밤 마감" else "어제 음료를\n안 마셨나요?",
+                if (isFeed) stringResource(R.string.gate_last_night_close) else stringResource(R.string.gate_ask_no_drink),
                 Modifier.padding(top = 12.dp).semantics { heading() },
                 style = AppFont.style(34.sp, FontWeight.Bold, (-0.02).em, AppColors.label).copy(lineHeight = 43.sp),
             )
             Text(
-                if (isFeed) "어제 남긴 만큼 먹이고 오늘을 시작해요." else "안 마셨다면 하루 기준만큼 가득 먹일 수 있어요.",
+                if (isFeed) stringResource(R.string.gate_feed_body) else stringResource(R.string.gate_no_drink_body),
                 Modifier.padding(top = 10.dp),
                 style = AppFont.style(13.sp, FontWeight.Normal, color = secondary).copy(lineHeight = 19.sp),
             )
@@ -119,7 +121,7 @@ fun YesterdayGateScreen(
         // 먹이기 화면과 같은 자리의 건너뛰기. 먹이는 모션 없이 저장하고 요약으로 간다. 첫 먹이기(소개 영상 뒤 튜토리얼)에는 없다.
         if (isFeed && opening != FeedingOpening.COMPANION_INTRO) {
             Text(
-                "건너뛰기",
+                stringResource(R.string.common_skip),
                 Modifier
                     .align(Alignment.TopEnd)
                     .statusBarsPadding()
@@ -138,14 +140,14 @@ fun YesterdayGateScreen(
             verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             if (isFeed) {
-                GateButton("먹이러 가기") { onStart(gate.request(asNoDrink = false), opening) }
+                GateButton(stringResource(R.string.common_go_feed)) { onStart(gate.request(asNoDrink = false), opening) }
             } else {
-                GateButton("안 마셨어요") { onStart(gate.request(asNoDrink = true), opening) }
+                GateButton(stringResource(R.string.common_no_drink)) { onStart(gate.request(asNoDrink = true), opening) }
                 Box(
                     Modifier.tapTarget().pressScale(onDrank).padding(horizontal = 12.dp).semantics { role = Role.Button },
                     contentAlignment = Alignment.Center,
                 ) {
-                    Text("마셨어요", style = AppFont.style(15.sp, FontWeight.SemiBold, color = AppColors.accent))
+                    Text(stringResource(R.string.common_drank), style = AppFont.style(15.sp, FontWeight.SemiBold, color = AppColors.accent))
                 }
             }
         }
@@ -163,7 +165,7 @@ private fun GateAmount(value: Double, side: CupSide) {
             )
             Text(side.unit, Modifier.alignByBaseline(), style = AppFont.style(13.sp, FontWeight.Medium, color = AppColors.label))
         }
-        Text("남은 ${side.label}", style = AppFont.style(12.sp, FontWeight.Normal, color = AppColors.secondaryLabel))
+        Text(stringResource(R.string.feeding_left, side.label), style = AppFont.style(12.sp, FontWeight.Normal, color = AppColors.secondaryLabel))
     }
 }
 

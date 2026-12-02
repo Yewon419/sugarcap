@@ -44,6 +44,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -53,6 +54,7 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.sugarcap.app.R
 import com.sugarcap.app.design.AppFont
 import com.sugarcap.app.idle.IdleCompanions
 import com.sugarcap.app.idle.IdleFrame
@@ -64,6 +66,7 @@ import com.sugarcap.app.settlement.AffinityMath
 import com.sugarcap.app.settlement.Ease
 import com.sugarcap.app.settlement.LevelUpCue
 import com.sugarcap.app.settlement.Motion
+import com.sugarcap.app.shared.L10n
 import kotlinx.coroutines.delay
 import kotlin.math.PI
 import kotlin.math.cos
@@ -414,8 +417,8 @@ fun LevelUpStageOverlay(show: LevelUpShow, foot: Offset, figureHeight: Float, re
             .clearAndSetSemantics {
                 contentDescription = line.replace("\n", " ")
                 role = Role.Button
-                stateDescription = if (isClosable) "닫기 가능" else "연출 중"
-                onClick(label = if (isClosable) "닫기" else null) {
+                stateDescription = if (isClosable) L10n.text(R.string.level_up_can_close) else L10n.text(R.string.level_up_playing)
+                onClick(label = if (isClosable) L10n.text(R.string.common_close) else null) {
                     if (isClosable) currentFinish()
                     true
                 }
@@ -457,7 +460,7 @@ fun LevelUpStageOverlay(show: LevelUpShow, foot: Offset, figureHeight: Float, re
                 .graphicsLayer { alpha = text.opacity.toFloat() },
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Text("사이", style = AppFont.style(11.sp, FontWeight.SemiBold, 1.3.sp, Color.White.copy(alpha = 0.7f)))
+            Text(stringResource(R.string.stage_suffix), style = AppFont.style(11.sp, FontWeight.SemiBold, 1.3.sp, Color.White.copy(alpha = 0.7f)))
             Text(line, style = AppFont.style(28.sp, FontWeight.Bold, (-0.5).sp, Color.White).copy(lineHeight = 40.sp))
         }
     }
@@ -491,7 +494,8 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawFanfare(t: Doub
 }
 
 /** "로슈와\n처음 만난 사이가\n됐어요!" */
-fun levelUpLine(cue: LevelUpCue): String = "${cue.side.characterNameWithGwa}\n${AffinityMath.stageName(cue.level)}가\n됐어요!"
+fun levelUpLine(cue: LevelUpCue): String =
+    L10n.text(R.string.level_up_line, cue.side.characterNameWithGwa, AffinityMath.stageName(cue.level))
 
 /** 조명 색. */
 private val BEAM = Color(0xFFFFF8E2)

@@ -1,9 +1,11 @@
 package com.sugarcap.app.today
 
+import com.sugarcap.app.R
 import com.sugarcap.app.catalog.Drink
 import com.sugarcap.app.day.DailyLimits
 import com.sugarcap.app.day.DayTotals
 import com.sugarcap.app.shared.Josa
+import com.sugarcap.app.shared.L10n
 import com.sugarcap.app.shared.Nickname
 
 /**
@@ -17,8 +19,8 @@ enum class CupSide(val code: String) {
 
     val label: String
         get() = when (this) {
-            SUGAR -> "당"
-            CAFFEINE -> "카페인"
+            SUGAR -> L10n.text(R.string.side_sugar)
+            CAFFEINE -> L10n.text(R.string.side_caffeine)
         }
 
     val unit: String
@@ -37,8 +39,8 @@ enum class CupSide(val code: String) {
     /** 원래 캐릭터 이름. 별명 칸에서 별명 없을 때 보인다. */
     val defaultCharacterName: String
         get() = when (this) {
-            SUGAR -> "로슈"
-            CAFFEINE -> "카인"
+            SUGAR -> L10n.text(R.string.character_roshu)
+            CAFFEINE -> L10n.text(R.string.character_kain)
         }
 
     /** 화면에 쓰는 이름(iOS `characterName`). 별명(Lv7)이 있으면 별명. */
@@ -48,15 +50,15 @@ enum class CupSide(val code: String) {
     /** 주격 조사를 붙인 이름("로슈가" · "카인이"). 별명이면 끝 글자 받침으로 고른다. */
     val characterNameWithIga: String
         get() = Nickname.stored(characterId)?.let(Josa::withIga) ?: when (this) {
-            SUGAR -> "로슈가"
-            CAFFEINE -> "카인이"
+            SUGAR -> L10n.text(R.string.character_roshu_iga)
+            CAFFEINE -> L10n.text(R.string.character_kain_iga)
         }
 
     /** 공동격 조사를 붙인 이름("로슈와" · "카인과"). 별명이면 끝 글자 받침으로 고른다. */
     val characterNameWithGwa: String
         get() = Nickname.stored(characterId)?.let(Josa::withGwa) ?: when (this) {
-            SUGAR -> "로슈와"
-            CAFFEINE -> "카인과"
+            SUGAR -> L10n.text(R.string.character_roshu_gwa)
+            CAFFEINE -> L10n.text(R.string.character_kain_gwa)
         }
 
     /** 기본 잔. 당 컵은 단 음료, 카페인 컵은 커피. */

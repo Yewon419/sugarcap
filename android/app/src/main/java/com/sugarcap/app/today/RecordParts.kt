@@ -44,6 +44,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -142,7 +143,7 @@ fun DrinkFigure(
             Row(verticalAlignment = Alignment.Bottom) {
                 if (estimated) {
                     Text(
-                        "추정",
+                        stringResource(R.string.common_estimate),
                         Modifier.padding(end = 4.dp).alignByBaseline(),
                         style = AppFont.style(12.sp, FontWeight.Medium, color = AppColors.secondaryLabel),
                     )
@@ -281,7 +282,7 @@ fun SearchField(prompt: String, text: String, onText: (String) -> Unit, modifier
         )
         if (text.isNotEmpty()) {
             Box(Modifier.tapTarget().pressScale({ onText("") }), contentAlignment = Alignment.Center) {
-                Icon(painterResource(R.drawable.ic_cancel), contentDescription = "검색어 지우기", Modifier.size(18.dp), tint = AppColors.secondaryLabel)
+                Icon(painterResource(R.drawable.ic_cancel), contentDescription = stringResource(R.string.record_search_clear), Modifier.size(18.dp), tint = AppColors.secondaryLabel)
             }
         } else {
             Spacer(Modifier.width(12.dp))

@@ -2,6 +2,7 @@ package com.sugarcap.app.settlement
 
 import com.sugarcap.app.day.DayKey
 import com.sugarcap.app.model.DaySettlement
+import com.sugarcap.app.shared.TestStrings
 import com.sugarcap.app.today.CupSide
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -14,6 +15,10 @@ import java.time.ZoneId
 // iOS SugarCap/Tests/SettlementTests.swift의 순수 계산 부분. 저장 시나리오는 androidTest SettlementStoreTests.
 
 class AffinityMathTests {
+    init {
+        TestStrings.install()
+    }
+
     @Test
     fun pointsRangeFromOneToTen() {
         assertEquals(10, AffinityMath.points(left = 50.0, limit = 50.0))

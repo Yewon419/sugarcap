@@ -13,6 +13,8 @@ import android.util.Log
 import com.sugarcap.app.R
 import com.sugarcap.app.app.AppPreferences
 import com.sugarcap.app.day.DayKey
+import com.sugarcap.app.shared.ContextLookup
+import com.sugarcap.app.shared.L10n
 import com.sugarcap.app.shared.Nickname
 import com.sugarcap.app.today.CupSide
 import java.time.Instant
@@ -38,34 +40,36 @@ enum class ReminderSlot(val code: String, val hour: Int, val minute: Int) {
 
     private fun copies(): List<ReminderCopy> = when (this) {
         MORNING -> listOf(
-            ReminderCopy("커피 사러 가는 길이에요?", "주문하기 전에 오늘 남은 양부터 봐요."),
-            ReminderCopy("아침 커피 한 잔 했어요?", "마셨으면 슈가캡에 담아 둬요."),
-            ReminderCopy("오늘 첫 잔은 뭐예요?", "고르기 전에 남은 당과 카페인을 한 번 봐요."),
-            ReminderCopy("출근길에 카페 들를 거예요?", "샷 추가 전에 오늘 기준을 확인해요."),
+            line(R.string.reminder_morning_1_title, R.string.reminder_morning_1_body),
+            line(R.string.reminder_morning_2_title, R.string.reminder_morning_2_body),
+            line(R.string.reminder_morning_3_title, R.string.reminder_morning_3_body),
+            line(R.string.reminder_morning_4_title, R.string.reminder_morning_4_body),
         )
         AFTERNOON -> listOf(
-            ReminderCopy("오후 카페 시간이에요", "마시기 전에 남은 양부터 봐요."),
-            ReminderCopy("점심 먹고 한 잔 할 거예요?", "달달한 음료면 당이 얼마나 남았는지 먼저 봐요."),
-            ReminderCopy("졸린 오후죠", "커피 한 잔 더 마셔도 되는지 슈가캡에서 봐요."),
-            ReminderCopy("오전에 마신 건 다 담았어요?", "빠뜨린 음료가 있으면 지금 기록해요."),
+            line(R.string.reminder_afternoon_1_title, R.string.reminder_afternoon_1_body),
+            line(R.string.reminder_afternoon_2_title, R.string.reminder_afternoon_2_body),
+            line(R.string.reminder_afternoon_3_title, R.string.reminder_afternoon_3_body),
+            line(R.string.reminder_afternoon_4_title, R.string.reminder_afternoon_4_body),
         )
         CLOSE -> listOf(
             ReminderCopy(
-                "오늘 마감할 시간이에요",
-                "남은 당과 카페인을 ${CupSide.SUGAR.characterNameWithGwa} ${CupSide.CAFFEINE.characterName}에게 먹여 줘요.",
+                L10n.text(R.string.reminder_close_1_title),
+                L10n.text(R.string.reminder_close_1_body, CupSide.SUGAR.characterNameWithGwa, CupSide.CAFFEINE.characterName),
             ),
-            ReminderCopy("먹이기가 열렸어요", "오늘 남긴 당과 카페인을 먹여 줘요."),
-            ReminderCopy("오늘 하루 어땠어요?", "마감하고 남은 만큼 먹여 줘요."),
+            line(R.string.reminder_close_2_title, R.string.reminder_close_2_body),
+            line(R.string.reminder_close_3_title, R.string.reminder_close_3_body),
         )
         NOT_FED -> listOf(
-            ReminderCopy("아직 안 먹였어요", "자기 전에 오늘 남은 걸 먹여 줘요."),
+            line(R.string.reminder_not_fed_1_title, R.string.reminder_not_fed_1_body),
             ReminderCopy(
-                "${CupSide.SUGAR.characterNameWithGwa} ${CupSide.CAFFEINE.characterNameWithIga} 기다려요",
-                "오늘 마감을 아직 안 했어요. 남은 당과 카페인을 먹여 줘요.",
+                L10n.text(R.string.reminder_not_fed_2_title, CupSide.SUGAR.characterNameWithGwa, CupSide.CAFFEINE.characterNameWithIga),
+                L10n.text(R.string.reminder_not_fed_2_body),
             ),
-            ReminderCopy("잊은 거 없죠?", "오늘 마감이 아직 열려 있어요. 남은 양을 먹여 줘요."),
+            line(R.string.reminder_not_fed_3_title, R.string.reminder_not_fed_3_body),
         )
     }
+
+    private fun line(title: Int, body: Int) = ReminderCopy(L10n.text(title), L10n.text(body))
 }
 
 data class ReminderCopy(val title: String, val body: String)
@@ -166,7 +170,8 @@ object CloseReminder {
         cancelScheduled(context)
         ensureChannel(context)
         val preferences = AppPreferences.of(context)
-        // 문구는 예약할 때 굳는다. 기기를 다시 켜고 처음 예약할 때도 별명이 들어가게 먼저 읽는다.
+        // 문구는 예약할 때 굳는다. 기기를 다시 켜고 처음 예약할 때도 별명·문구가 들어가게 먼저 읽는다.
+        L10n.install(ContextLookup(context))
         Nickname.load(preferences, CupSide.entries.map { it.characterId })
         val alarms = ReminderPlan.alarms(now, ZoneId.systemDefault(), preferences.getString(FED_DAY_KEY, null))
         val manager = context.getSystemService(AlarmManager::class.java)
@@ -203,8 +208,8 @@ object CloseReminder {
     fun ensureChannel(context: Context) {
         val manager = context.getSystemService(NotificationManager::class.java)
         if (manager.getNotificationChannel(CHANNEL_ID) != null) return
-        val channel = NotificationChannel(CHANNEL_ID, "하루 알림", NotificationManager.IMPORTANCE_DEFAULT)
-        channel.description = "기록·마감·먹이기 알림"
+        val channel = NotificationChannel(CHANNEL_ID, context.getString(R.string.reminder_channel_name), NotificationManager.IMPORTANCE_DEFAULT)
+        channel.description = context.getString(R.string.reminder_channel_description)
         val sound = Uri.Builder()
             .scheme(ContentResolver.SCHEME_ANDROID_RESOURCE)
             .authority(context.packageName)

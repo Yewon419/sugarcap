@@ -58,6 +58,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -87,6 +88,7 @@ import com.sugarcap.app.limits.LimitCupPicker
 import com.sugarcap.app.model.MenuCountry
 import com.sugarcap.app.settlement.Ease
 import com.sugarcap.app.settlement.Motion
+import com.sugarcap.app.shared.L10n
 import com.sugarcap.app.today.CupSide
 import java.util.Locale
 import kotlin.math.max
@@ -178,7 +180,7 @@ fun OnboardingScreen(
                         side = side,
                         value = if (side == CupSide.SUGAR) sugarValue else caffeineValue,
                         country = country,
-                        finishLabel = if (onClose == null) "시작" else "완료",
+                        finishLabel = if (onClose == null) stringResource(R.string.onboarding_start) else stringResource(R.string.common_done),
                         onValue = { if (side == CupSide.SUGAR) sugar = it else caffeine = it },
                         onNext = {
                             if (side == CupSide.SUGAR) stage = OnboardingStage.CAFFEINE else onFinish(sugarValue, caffeineValue)
@@ -208,7 +210,7 @@ private fun CloseButton(onDark: Boolean, onClose: () -> Unit, modifier: Modifier
         contentAlignment = Alignment.Center,
     ) {
         Text(
-            "닫기",
+            stringResource(R.string.common_close),
             style = AppFont.style(14.sp, FontWeight.Medium, color = tint).copy(
                 shadow = if (onDark) Shadow(Color.Black.copy(alpha = 0.45f), Offset(0f, 2f), 8f) else null,
             ),
@@ -269,7 +271,7 @@ private fun Reel(onDone: () -> Unit, onClose: (() -> Unit)?) {
         Modifier
             .fillMaxSize()
             .background(Color.Black)
-            .semantics { contentDescription = "슈가캡 소개 영상. 하루 당과 카페인을 기록하고, 정한 만큼 덜 마셔 봐요." },
+            .semantics { contentDescription = L10n.text(R.string.onboarding_film_description) },
     ) {
         ContentFrame(
             player = player,
@@ -287,7 +289,7 @@ private fun Reel(onDone: () -> Unit, onClose: (() -> Unit)?) {
                     if (next >= OnboardingFilm.chapters.end) finish() else player.seekTo((next * 1000).roundToInt().toLong())
                 }
                 .semantics {
-                    contentDescription = "다음 장"
+                    contentDescription = L10n.text(R.string.onboarding_next_chapter)
                     role = Role.Button
                 },
         )
@@ -377,7 +379,7 @@ private fun LimitSetup(
     onNext: () -> Unit,
     onBack: () -> Unit,
 ) {
-    val title = if (side == CupSide.SUGAR) "하루에 당은\n얼마까지 마실래요?" else "카페인은\n얼마까지 마실래요?"
+    val title = if (side == CupSide.SUGAR) stringResource(R.string.limit_ask_sugar) else stringResource(R.string.limit_ask_caffeine)
     Column(Modifier.fillMaxSize().background(AppColors.wall).windowInsetsPadding(WindowInsets.safeDrawing)) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp).padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(5.dp)) {
             Box(Modifier.weight(1f).height(3.dp).background(AppColors.ink, CircleShape))
@@ -391,13 +393,13 @@ private fun LimitSetup(
         Box(Modifier.fillMaxWidth().heightIn(min = 44.dp).padding(horizontal = 12.dp), contentAlignment = Alignment.CenterStart) {
             if (side == CupSide.CAFFEINE) {
                 Box(Modifier.tapTarget().pressScale(onBack).semantics { role = Role.Button }, contentAlignment = Alignment.Center) {
-                    Text("이전", style = AppFont.style(14.sp, FontWeight.Medium, color = AppColors.ink.copy(alpha = 0.72f)))
+                    Text(stringResource(R.string.common_previous), style = AppFont.style(14.sp, FontWeight.Medium, color = AppColors.ink.copy(alpha = 0.72f)))
                 }
             }
         }
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
             Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Kicker("하루 기준 ${if (side == CupSide.SUGAR) 1 else 2}/2")
+                Kicker(stringResource(R.string.limit_step_of_two, if (side == CupSide.SUGAR) 1 else 2))
                 Text(
                     title,
                     Modifier.semantics { heading() },
@@ -421,10 +423,10 @@ private fun LimitSetup(
                     .semantics(mergeDescendants = true) { role = Role.Button },
                 contentAlignment = Alignment.Center,
             ) {
-                Text(if (side == CupSide.SUGAR) "다음" else finishLabel, style = AppText.cta.copy(color = Color.White), maxLines = 1)
+                Text(if (side == CupSide.SUGAR) stringResource(R.string.common_next) else finishLabel, style = AppText.cta.copy(color = Color.White), maxLines = 1)
             }
             // iOS는 "추이 화면에서"다. Android 1차에는 추이가 없어 바꾸는 곳인 설정을 적는다.
-            Text("나중에 설정에서 언제든 바꿀 수 있어요.", style = AppFont.style(12.sp, FontWeight.Normal, color = AppColors.secondaryLabel))
+            Text(stringResource(R.string.locale_change_later), style = AppFont.style(12.sp, FontWeight.Normal, color = AppColors.secondaryLabel))
         }
     }
 }

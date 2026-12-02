@@ -1,10 +1,12 @@
 package com.sugarcap.app.today
 
+import com.sugarcap.app.R
+import com.sugarcap.app.shared.L10n
 import java.text.NumberFormat
 import java.util.Locale
 
 object Amount {
-    const val UNDISCLOSED = "미공개"
+    val UNDISCLOSED: String get() = L10n.text(R.string.common_undisclosed)
 
     /** null은 "브랜드 미공개"다. 0으로 적지 않는다(SPEC §9.2). */
     fun text(value: Double?, unit: String, locale: Locale = Locale.getDefault()): String =

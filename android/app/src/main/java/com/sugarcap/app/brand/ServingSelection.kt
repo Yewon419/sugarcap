@@ -1,9 +1,11 @@
 package com.sugarcap.app.brand
 
+import com.sugarcap.app.R
 import com.sugarcap.app.catalog.CaffeineVariant
 import com.sugarcap.app.catalog.Drink
 import com.sugarcap.app.catalog.Serving
 import com.sugarcap.app.model.Entry
+import com.sugarcap.app.shared.L10n
 import com.sugarcap.app.today.CupSide
 import java.text.NumberFormat
 import java.time.Instant
@@ -84,7 +86,7 @@ data class ServingSelection(
 }
 
 /** 브랜드 메뉴 수. 천 단위 구분을 살린다. */
-fun menuCount(count: Int): String = "메뉴 ${NumberFormat.getIntegerInstance().format(count)}"
+fun menuCount(count: Int): String = L10n.text(R.string.serving_menu_count, NumberFormat.getIntegerInstance().format(count))
 
 /** 목록 행의 온도 표기. `BOTH`는 브랜드가 온도를 구분하지 않았다는 뜻이라 비워 둔다. */
 val Drink.temperatureLabel: String?

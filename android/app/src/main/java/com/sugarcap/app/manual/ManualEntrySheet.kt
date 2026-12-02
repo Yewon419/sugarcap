@@ -25,24 +25,27 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.sugarcap.app.R
 import com.sugarcap.app.design.AppColors
 import com.sugarcap.app.design.AppFont
 import com.sugarcap.app.design.AppText
 import com.sugarcap.app.design.pressScale
 import com.sugarcap.app.design.tapTarget
 import com.sugarcap.app.model.Entry
+import com.sugarcap.app.shared.L10n
 import com.sugarcap.app.today.AppSheet
 import com.sugarcap.app.today.CupSide
 import com.sugarcap.app.today.LocalTrackedSides
 import java.time.Instant
 
-private const val MANUAL = "직접 입력"
+private val MANUAL: String get() = L10n.text(R.string.common_manual_entry)
 
 /** 직접 입력 시트(SPEC §4.2). iOS SugarCap/Sources/Manual/ManualEntrySheet.swift. 이름·당·카페인만 받는다. */
 @Composable
@@ -58,9 +61,9 @@ fun ManualEntrySheet(onDismiss: () -> Unit, onSave: (Entry) -> Unit) {
     AppSheet(onDismiss = onDismiss, fullHeight = false) { close ->
         Column(Modifier.imePadding().navigationBarsPadding().padding(bottom = 16.dp)) {
             Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-                TextButton("닫기", enabled = true) { close {} }
+                TextButton(stringResource(R.string.common_close), enabled = true) { close {} }
                 Text(MANUAL, Modifier.weight(1f), style = AppFont.style(17.sp, FontWeight.SemiBold).copy(textAlign = TextAlign.Center))
-                TextButton("저장", enabled = canSave, weight = FontWeight.SemiBold) {
+                TextButton(stringResource(R.string.common_save), enabled = canSave, weight = FontWeight.SemiBold) {
                     val trimmed = name.trim()
                     val entry = Entry(
                         servingId = null,
@@ -77,7 +80,7 @@ fun ManualEntrySheet(onDismiss: () -> Unit, onSave: (Entry) -> Unit) {
             }
             val shape = RoundedCornerShape(12.dp)
             Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 12.dp).fillMaxWidth().background(Color.White, shape)) {
-                Field(name, { name = it }, "이름", unit = null, isInvalid = false, KeyboardType.Text)
+                Field(name, { name = it }, stringResource(R.string.manual_name), unit = null, isInvalid = false, KeyboardType.Text)
                 // 끈 면(설정 "기록할 것")은 칸을 숨긴다. 비워 둔 값이라 "미공개"로 남는다.
                 if (CupSide.SUGAR in tracked) {
                     Divider()
@@ -91,7 +94,7 @@ fun ManualEntrySheet(onDismiss: () -> Unit, onSave: (Entry) -> Unit) {
                     )
                 }
             }
-            Text("모르는 값은 비워 두세요.", Modifier.padding(horizontal = 24.dp, vertical = 10.dp), style = AppText.caption)
+            Text(stringResource(R.string.manual_blank_hint), Modifier.padding(horizontal = 24.dp, vertical = 10.dp), style = AppText.caption)
         }
     }
 }

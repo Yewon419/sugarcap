@@ -1,6 +1,8 @@
 package com.sugarcap.app.today
 
+import com.sugarcap.app.R
 import com.sugarcap.app.day.DayKey
+import com.sugarcap.app.shared.L10n
 import java.time.LocalDate
 
 /**
@@ -11,52 +13,52 @@ object CupFacts {
     fun line(side: CupSide, day: DayKey): String {
         val lines = if (side == CupSide.SUGAR) SUGAR else CAFFEINE
         val ordinal = LocalDate.of(day.year, day.month, day.day).toEpochDay()
-        return lines[Math.floorMod(ordinal, lines.size.toLong()).toInt()]
+        return L10n.text(lines[Math.floorMod(ordinal, lines.size.toLong()).toInt()])
     }
 
     private val SUGAR = listOf(
-        "각설탕 한 개는\n3~4 g 정도예요.",
-        "적당한 당은 기분에도 좋아요.\n물론 생존에도 필요하고요.",
-        "WHO는 첨가당을\n하루 열량의 10% 아래로 권해요.",
-        "미지근해지면 같은 음료도\n더 달게 느껴져요.",
-        "당 50 g은\n각설탕 열두 개 반쯤이에요.",
-        "'혀 지도'는 사실이 아니에요.\n단맛은 혀 어디서든 느껴요.",
-        "뇌는 하루에\n포도당을 100 g 넘게 써요.",
-        "콜라 한 캔(355 ml)엔\n당이 40 g 가까이 있어요.",
-        "사람은 태어날 때부터\n단맛을 좋아해요.",
-        "과일 주스의 당도\nWHO는 첨가당과 같이 쳐요.",
-        "꿀과 시럽도\n당은 당이에요.",
-        "'디저트 배는 따로 있다'는 말,\n조금은 근거가 있어요.",
-        "달콤한 음료 한 잔이면\n하루 기준의 절반을 넘기기 쉬워요.",
-        "꿀은 잘 보관하면\n거의 상하지 않아요.",
-        "우유 한 컵(200 ml)엔\n유당이 10 g쯤 있어요.",
-        "단 걸 먹으면 뇌의 보상 회로가 반응해요.\n기분 탓만은 아니에요.",
-        "사과 한 개에도\n당이 20 g쯤 들어 있어요.",
-        "버블티 한 잔의 당은\n각설탕 열 개를 넘기도 해요.",
-        "설탕은\n사탕수수나 사탕무에서 나와요.",
-        "영양성분표 '당류'엔\n재료에 원래 든 당도 포함돼요.",
-        "단맛은 다섯 가지 기본 맛 중 하나예요.\n나머지 넷도 맛있긴 해요.",
+        R.string.fact_sugar_01,
+        R.string.fact_sugar_02,
+        R.string.fact_sugar_03,
+        R.string.fact_sugar_04,
+        R.string.fact_sugar_05,
+        R.string.fact_sugar_06,
+        R.string.fact_sugar_07,
+        R.string.fact_sugar_08,
+        R.string.fact_sugar_09,
+        R.string.fact_sugar_10,
+        R.string.fact_sugar_11,
+        R.string.fact_sugar_12,
+        R.string.fact_sugar_13,
+        R.string.fact_sugar_14,
+        R.string.fact_sugar_15,
+        R.string.fact_sugar_16,
+        R.string.fact_sugar_17,
+        R.string.fact_sugar_18,
+        R.string.fact_sugar_19,
+        R.string.fact_sugar_20,
+        R.string.fact_sugar_21,
     )
 
     private val CAFFEINE = listOf(
-        "에스프레소 한 샷엔\n카페인이 60 mg 안팎 있어요.",
-        "전설에 따르면\n커피 열매는 염소가 먼저 맛봤어요.",
-        "카페인이 몸에서 반으로 줄기까지\n평균 5시간쯤 걸려요.",
-        "커피가 맛있는 건 죄가 아니에요.\n숫자만 지켜 주세요.",
-        "카페인은 식물이\n벌레를 쫓으려고 만든 물질이에요.",
-        "진하게 볶은 원두라고\n카페인이 더 많은 건 아니에요.",
-        "오후 늦게 마신 커피는\n잠들 때까지 꽤 남아 있어요.",
-        "꿀벌도 카페인이 든 꽃꿀을\n더 잘 기억해요.",
-        "카페인은 마신 뒤 45분 안에\n대부분 흡수돼요.",
-        "카페인은 졸음 신호를 잠깐 막을 뿐,\n피로를 없애진 않아요.",
-        "디카페인 커피에도\n카페인이 조금 남아 있어요.",
-        "커피 마시고 바로 20분 자는\n'커피 낮잠'이란 게 있어요.",
-        "큰 사이즈 아메리카노 두 잔이면\n하루 기준에 금방 닿아요.",
-        "홍차 잎은 무게로 치면\n커피콩보다 카페인이 많아요.",
-        "커피 열매는 빨갛게 익어서\n'커피 체리'라고 불러요.",
-        "녹차와 초콜릿에도\n카페인이 들어 있어요.",
-        "카페인이 듣는 정도는\n유전자 영향도 받아요.",
-        "'커피는 석유 다음가는 교역품'이라는 말은\n사실이 아니에요.",
-        "성인 카페인 하루 권고량은\n400 mg 이하예요.",
+        R.string.fact_caffeine_01,
+        R.string.fact_caffeine_02,
+        R.string.fact_caffeine_03,
+        R.string.fact_caffeine_04,
+        R.string.fact_caffeine_05,
+        R.string.fact_caffeine_06,
+        R.string.fact_caffeine_07,
+        R.string.fact_caffeine_08,
+        R.string.fact_caffeine_09,
+        R.string.fact_caffeine_10,
+        R.string.fact_caffeine_11,
+        R.string.fact_caffeine_12,
+        R.string.fact_caffeine_13,
+        R.string.fact_caffeine_14,
+        R.string.fact_caffeine_15,
+        R.string.fact_caffeine_16,
+        R.string.fact_caffeine_17,
+        R.string.fact_caffeine_18,
+        R.string.fact_caffeine_19,
     )
 }

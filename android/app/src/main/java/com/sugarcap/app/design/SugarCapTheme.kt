@@ -25,6 +25,7 @@ import androidx.compose.ui.composed
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
@@ -158,7 +159,7 @@ fun BackButton(onBack: () -> Unit) {
     Box(Modifier.padding(start = 8.dp).tapTarget().pressScale(onBack), contentAlignment = Alignment.Center) {
         Icon(
             painterResource(R.drawable.ic_chevron_right),
-            contentDescription = "뒤로",
+            contentDescription = stringResource(R.string.common_back),
             Modifier.size(28.dp).graphicsLayer { scaleX = -1f },
             tint = AppColors.accent,
         )

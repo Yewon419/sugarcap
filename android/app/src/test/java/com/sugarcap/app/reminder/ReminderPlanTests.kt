@@ -1,6 +1,7 @@
 package com.sugarcap.app.reminder
 
 import com.sugarcap.app.day.DayKey
+import com.sugarcap.app.shared.TestStrings
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -9,6 +10,10 @@ import java.time.LocalDateTime
 import java.time.ZoneId
 
 class ReminderPlanTests {
+    init {
+        TestStrings.install()
+    }
+
     private val zone = ZoneId.of("Asia/Seoul")
 
     private fun at(text: String) = LocalDateTime.parse(text).atZone(zone).toInstant()

@@ -1,11 +1,16 @@
 package com.sugarcap.app.today
 
 import com.sugarcap.app.day.DayKey
+import com.sugarcap.app.shared.TestStrings
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Test
 
 class CupFactsTests {
+    init {
+        TestStrings.install()
+    }
+
     @Test
     fun sameDayGivesSameLineAndNextDayMovesOn() {
         val day = DayKey(2026, 11, 27)

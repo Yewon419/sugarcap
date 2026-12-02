@@ -51,6 +51,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -72,6 +73,7 @@ import com.sugarcap.app.design.BackButton
 import com.sugarcap.app.design.rowPress
 import com.sugarcap.app.model.AppSettings
 import com.sugarcap.app.model.MenuCountry
+import com.sugarcap.app.shared.L10n
 import com.sugarcap.app.shared.Nickname
 import com.sugarcap.app.today.Amount
 import com.sugarcap.app.today.CupSide
@@ -109,7 +111,7 @@ fun SettingsScreen(
         Box(Modifier.fillMaxWidth()) {
             BackButton(onBack)
             Text(
-                "설정",
+                stringResource(R.string.common_settings),
                 Modifier.align(Alignment.Center).semantics { heading() },
                 style = AppFont.style(17.sp, FontWeight.SemiBold, color = AppColors.label),
             )
@@ -118,7 +120,7 @@ fun SettingsScreen(
             Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(top = 12.dp, bottom = 32.dp),
             verticalArrangement = Arrangement.spacedBy(28.dp),
         ) {
-            Section(header = "기록할 것", footer = "끈 쪽도 음료 값은 계속 저장돼요. 다시 켜면 지난 기록이 그대로 보여요.") {
+            Section(header = stringResource(R.string.track_title), footer = stringResource(R.string.settings_track_footer)) {
                 CupSide.entries.forEachIndexed { index, side ->
                     if (index > 0) RowDivider()
                     val isOn = settings.tracks(side)
@@ -126,40 +128,40 @@ fun SettingsScreen(
                     SwitchRow(side.label, isOn, enabled = !(isOn && !settings.tracks(side.other))) { onTracks(side, it) }
                 }
             }
-            Section(header = "하루 기준") {
+            Section(header = stringResource(R.string.limit_daily)) {
                 settings.trackedSides.forEachIndexed { index, side ->
                     if (index > 0) RowDivider()
                     LinkRow(side.label, "${Amount.number(side.limit(settings.limits))} ${side.unit}") { onLimit(side) }
                 }
             }
-            Section(footer = "브랜드와 메뉴가 이 나라 것으로 바뀌어요. 지난 기록은 그대로예요.") {
+            Section(footer = stringResource(R.string.settings_country_footer)) {
                 CountryRow(country, onMenuCountry)
             }
-            Section(footer = "아침 8시 30분과 오후 2시엔 기록을, 저녁 8시엔 마감을, 밤 10시엔 아직 안 먹였으면 먹이기를 알려 줘요.") {
-                SwitchRow("알림", reminderOn, enabled = true, onChange = onReminder)
+            Section(footer = stringResource(R.string.settings_reminder_footer)) {
+                SwitchRow(stringResource(R.string.settings_reminder), reminderOn, enabled = true, onChange = onReminder)
             }
             if (nameableSides.isNotEmpty()) {
-                Section(header = "별명") {
+                Section(header = stringResource(R.string.settings_nickname)) {
                     nameableSides.forEachIndexed { index, side ->
                         if (index > 0) RowDivider()
-                        LinkRow(side.defaultCharacterName, Nickname.stored(side.characterId) ?: "별명 붙이기") { namingSide = side }
+                        LinkRow(side.defaultCharacterName, Nickname.stored(side.characterId) ?: stringResource(R.string.settings_nickname_add)) { namingSide = side }
                     }
                 }
             }
             // 사용설명서(iOS DisclosureGroup). 펼치면 안내를 연습 음료로 다시 본다. "하루 마감법"은 첫 마감 뒤에 붙는다.
             Section {
-                DisclosureRow("사용설명서", showsManual) { showsManual = !showsManual }
+                DisclosureRow(stringResource(R.string.settings_manual), showsManual) { showsManual = !showsManual }
                 if (showsManual) {
                     RowDivider()
-                    LinkRow("음료 기록법", "", onDrinkGuide)
+                    LinkRow(stringResource(R.string.app_drink_manual), "", onDrinkGuide)
                     if (hasClosedDay) {
                         RowDivider()
-                        LinkRow("하루 마감법", "", onCloseGuide)
+                        LinkRow(stringResource(R.string.app_close_manual), "", onCloseGuide)
                     }
                 }
             }
             Section {
-                LinkRow("앱 소개 다시 보기", "", onReplayOnboarding)
+                LinkRow(stringResource(R.string.app_replay_intro), "", onReplayOnboarding)
             }
             VersionNote(catalog)
         }
@@ -183,11 +185,11 @@ private fun NicknameDialog(side: CupSide, onSave: (String) -> Unit, onDismiss: (
     AlertDialog(
         onDismissRequest = onDismiss,
         containerColor = Color.White,
-        title = { Text("별명", style = AppFont.style(17.sp, FontWeight.SemiBold, color = AppColors.label)) },
+        title = { Text(stringResource(R.string.settings_nickname), style = AppFont.style(17.sp, FontWeight.SemiBold, color = AppColors.label)) },
         text = {
             Column {
                 Text(
-                    "${Nickname.MAX_LENGTH}자까지예요. 비워 두면 원래 이름(${side.defaultCharacterName})으로 돌아가요.",
+                    stringResource(R.string.settings_nickname_footer, Nickname.MAX_LENGTH, side.defaultCharacterName),
                     style = AppFont.style(14.sp, FontWeight.Normal, color = AppColors.secondaryLabel).copy(lineHeight = 20.sp),
                 )
                 Spacer(Modifier.height(16.dp))
@@ -221,10 +223,10 @@ private fun NicknameDialog(side: CupSide, onSave: (String) -> Unit, onDismiss: (
             TextButton({
                 onSave(draft.text)
                 onDismiss()
-            }) { Text("저장", style = AppFont.style(16.sp, FontWeight.SemiBold, color = AppColors.accent)) }
+            }) { Text(stringResource(R.string.common_save), style = AppFont.style(16.sp, FontWeight.SemiBold, color = AppColors.accent)) }
         },
         dismissButton = {
-            TextButton(onDismiss) { Text("취소", style = AppFont.style(16.sp, FontWeight.Normal, color = AppColors.accent)) }
+            TextButton(onDismiss) { Text(stringResource(R.string.common_cancel), style = AppFont.style(16.sp, FontWeight.Normal, color = AppColors.accent)) }
         },
     )
 }
@@ -309,7 +311,7 @@ private fun DisclosureRow(label: String, isExpanded: Boolean, onToggle: () -> Un
             .fillMaxWidth()
             .heightIn(min = 52.dp)
             .rowPress(onToggle)
-            .semantics { stateDescription = if (isExpanded) "펼침" else "접힘" }
+            .semantics { stateDescription = if (isExpanded) L10n.text(R.string.settings_expanded) else L10n.text(R.string.settings_collapsed) }
             .padding(horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -331,7 +333,7 @@ private fun CountryRow(country: MenuCountry, onPick: (MenuCountry) -> Unit) {
         Modifier.fillMaxWidth().heightIn(min = 52.dp).rowPress { expanded = true }.padding(horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text("메뉴 국가", Modifier.weight(1f), style = rowText)
+        Text(stringResource(R.string.common_menu_country), Modifier.weight(1f), style = rowText)
         Box {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(country.label, style = rowText.copy(color = AppColors.secondaryLabel))
@@ -370,10 +372,10 @@ private fun VersionNote(catalog: Catalog) {
     val built = catalog.builtAtDate?.format(DateTimeFormatter.ofPattern(pattern, Locale.getDefault())) ?: catalog.builtAt
     val style = AppFont.style(11.sp, FontWeight.Normal, color = AppColors.secondaryLabel).copy(textAlign = TextAlign.Center)
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-        Text("슈가캡 ${BuildConfig.VERSION_NAME} · 메뉴 데이터 $built", style = style)
+        Text(stringResource(R.string.settings_version, BuildConfig.VERSION_NAME, built), style = style)
         if (catalog.brands.any { it.id == CatalogIndex.CONVENIENCE_STORE_ID }) {
             Spacer(Modifier.height(4.dp))
-            Text("편의점 음료: 식품의약품안전처 식품영양성분 데이터베이스", style = style)
+            Text(stringResource(R.string.settings_source_cvs), style = style)
         }
     }
 }

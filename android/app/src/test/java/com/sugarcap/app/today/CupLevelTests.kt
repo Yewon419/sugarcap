@@ -1,5 +1,6 @@
 package com.sugarcap.app.today
 
+import com.sugarcap.app.shared.TestStrings
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import java.util.Locale
@@ -61,6 +62,10 @@ class CupLevelTests {
 }
 
 class AmountTests {
+    init {
+        TestStrings.install()
+    }
+
     @Test
     fun missingValueReadsAsUndisclosedNotZero() {
         assertEquals("미공개", Amount.text(null, "g"))

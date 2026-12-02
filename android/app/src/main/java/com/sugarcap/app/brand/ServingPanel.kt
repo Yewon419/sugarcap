@@ -41,6 +41,7 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
@@ -62,6 +63,7 @@ import com.sugarcap.app.design.AppText
 import com.sugarcap.app.design.Kicker
 import com.sugarcap.app.design.pressScale
 import com.sugarcap.app.design.tapTarget
+import com.sugarcap.app.shared.L10n
 import com.sugarcap.app.today.Amount
 import com.sugarcap.app.today.AppSheet
 import com.sugarcap.app.today.CupCrop
@@ -101,7 +103,7 @@ fun ServingPanel(
                 val inset = with(density) { 6.dp.toPx() }
                 CoachMark(
                     if (addFrame == Rect.Zero) Rect.Zero else addFrame.inflate(inset),
-                    "추가를 탭하면 기록돼요",
+                    stringResource(R.string.serving_tap_add),
                     onTap = { close { onAdd(selection) } },
                     textTop = noteBottom?.let { it + with(density) { 24.dp.toPx() } },
                 )
@@ -128,7 +130,7 @@ fun ServingPanel(
                     }
                     Spacer(Modifier.size(8.dp))
                     Box(Modifier.tapTarget().pressScale({ close {} }), contentAlignment = Alignment.Center) {
-                        Text("닫기", style = AppFont.style(15.sp, FontWeight.Normal))
+                        Text(stringResource(R.string.common_close), style = AppFont.style(15.sp, FontWeight.Normal))
                     }
                 }
 
@@ -154,7 +156,7 @@ fun ServingPanel(
                         .background(AppColors.accent, CircleShape),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Text("추가", style = AppText.cta.copy(color = Color.White), maxLines = 1)
+                    Text(stringResource(R.string.common_add), style = AppText.cta.copy(color = Color.White), maxLines = 1)
                 }
             }
 
@@ -174,7 +176,7 @@ private val COACH_TEXT_ROOM = 72.dp
 private fun kicker(selection: ServingSelection): String {
     val size = selection.serving.sizeLabel.takeIf { it != "기본" }
     val parts = listOfNotNull(selection.drink.temperatureLabel, size)
-    return if (parts.isEmpty()) "메뉴" else parts.joinToString(" · ")
+    return if (parts.isEmpty()) L10n.text(R.string.common_menu) else parts.joinToString(" · ")
 }
 
 @Composable
@@ -217,10 +219,10 @@ private fun Impact(selection: ServingSelection, todayTotals: DayTotals, limits: 
     val afterOver = maxOf(0.0, afterUsed - limit)
     val otherAfter = maxOf(0.0, other.limit(limits) - other.used(todayTotals) - (selection.amount(other) ?: 0.0))
     val note = when {
-        amount == null -> "${side.label} 미공개 메뉴라 컵은 그대로예요"
-        afterOver > 0 -> "하루 기준을 ${Amount.number(afterOver)} ${side.unit} 넘겨요"
-        selection.serving.isEstimated -> "이 잔은 ${side.label} 추정 ${Amount.number(amount)} ${side.unit}"
-        else -> "이 잔은 ${side.label} ${Amount.number(amount)} ${side.unit}"
+        amount == null -> stringResource(R.string.serving_undisclosed, side.label)
+        afterOver > 0 -> stringResource(R.string.serving_goes_over, Amount.number(afterOver), side.unit)
+        selection.serving.isEstimated -> stringResource(R.string.serving_this_cup_estimate, side.label, Amount.number(amount), side.unit)
+        else -> stringResource(R.string.serving_this_cup, side.label, Amount.number(amount), side.unit)
     }
     val small = AppFont.style(12.sp, FontWeight.Normal, color = AppColors.secondaryLabel).copy(textAlign = TextAlign.Center)
     val big = AppFont.style(36.sp, FontWeight.Bold, (-1.2f / 36f).em).copy(fontFeatureSettings = AppFont.TABULAR, color = AppColors.label)
@@ -228,7 +230,7 @@ private fun Impact(selection: ServingSelection, todayTotals: DayTotals, limits: 
     Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         ImpactCup(side, CupLevel.step(remaining = beforeLeft, limit = limit))
         Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Kicker("마시면 남는 ${side.label}")
+            Kicker(stringResource(R.string.serving_left_after, side.label))
             // iOS lineLimit(1) + minimumScaleFactor(0.6). 화살표·단위는 em이라 큰 숫자와 같이 줄어든다.
             val figures = buildAnnotatedString {
                 append(Amount.number(beforeLeft))
@@ -251,10 +253,10 @@ private fun Impact(selection: ServingSelection, todayTotals: DayTotals, limits: 
             val range = selection.serving.caffeineRange
             val bound = selection.serving.caffeineMg
             if (range != null && bound != null && CupSide.CAFFEINE in tracked) {
-                Text("카페인은 구간(${range.numbers} mg)으로 게시돼 ${Amount.number(bound)} mg으로 셌어요", style = small)
+                Text(stringResource(R.string.serving_caffeine_range, range.numbers, Amount.number(bound)), style = small)
             }
             if (other in tracked) {
-                Text("${other.label}은 ${Amount.number(otherAfter)} ${other.unit} 남아요", style = small)
+                Text(stringResource(R.string.serving_other_left, other.label, Amount.number(otherAfter), other.unit), style = small)
             }
         }
         ImpactCup(side, CupLevel.step(remaining = afterLeft, limit = limit))
@@ -286,7 +288,7 @@ fun QuantityStepper(selection: ServingSelection, onChange: (ServingSelection) ->
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         StepButton(
             R.drawable.ic_remove,
-            if (selection.quantity == 1) "반 잔으로" else "한 잔 빼기",
+            if (selection.quantity == 1) stringResource(R.string.serving_to_half) else stringResource(R.string.serving_minus_one),
             selection.canStepDown,
         ) { change(selection.steppedDown()) }
         val value = if (selection.isHalf) "½" else "${selection.quantity}"
@@ -294,10 +296,10 @@ fun QuantityStepper(selection: ServingSelection, onChange: (ServingSelection) ->
             value,
             Modifier
                 .defaultMinSize(minWidth = 18.dp)
-                .semantics { contentDescription = if (selection.isHalf) "반 잔" else "${selection.quantity}잔" },
+                .semantics { contentDescription = if (selection.isHalf) L10n.text(R.string.serving_half) else L10n.plural(R.plurals.serving_cups, selection.quantity, selection.quantity) },
             style = AppFont.style(17.sp, FontWeight.Bold).copy(fontFeatureSettings = AppFont.TABULAR, textAlign = TextAlign.Center),
         )
-        StepButton(R.drawable.ic_add, if (selection.isHalf) "한 잔으로" else "한 잔 더", selection.canStepUp) {
+        StepButton(R.drawable.ic_add, if (selection.isHalf) stringResource(R.string.serving_to_one) else stringResource(R.string.serving_plus_one), selection.canStepUp) {
             change(selection.steppedUp())
         }
     }

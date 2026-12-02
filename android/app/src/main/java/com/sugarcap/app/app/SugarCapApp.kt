@@ -27,6 +27,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -38,6 +39,7 @@ import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
+import com.sugarcap.app.R
 import com.sugarcap.app.brand.BrandMenuScreen
 import com.sugarcap.app.catalog.CatalogIndex
 import com.sugarcap.app.day.Consumption
@@ -136,7 +138,7 @@ fun SugarCapApp(model: AppModel = viewModel()) {
     failure?.let { message ->
         AlertDialog(
             onDismissRequest = model::clearFailure,
-            confirmButton = { TextButton(model::clearFailure) { Text("확인") } },
+            confirmButton = { TextButton(model::clearFailure) { Text(stringResource(R.string.common_ok)) } },
             text = { Text(message) },
         )
     }
@@ -431,10 +433,10 @@ private fun Record(
         AlertDialog(
             onDismissRequest = model::reminderAsked,
             containerColor = Color.White,
-            title = { Text("밤 10시에 마감을 알려 줄까요?", style = AppFont.style(17.sp, FontWeight.SemiBold, color = AppColors.label)) },
+            title = { Text(stringResource(R.string.app_reminder_ask_title), style = AppFont.style(17.sp, FontWeight.SemiBold, color = AppColors.label)) },
             text = {
                 Text(
-                    "아침 8시 반·오후 2시엔 기록을 알려 줘요. 설정에서 끌 수 있어요.",
+                    stringResource(R.string.app_reminder_ask_body),
                     style = AppFont.style(14.sp, FontWeight.Normal, color = AppColors.secondaryLabel).copy(lineHeight = 20.sp),
                 )
             },
@@ -442,10 +444,10 @@ private fun Record(
                 TextButton({
                     model.reminderAsked()
                     turnOnReminder(fromSettings = false)
-                }) { Text("알려 줘요", style = AppFont.style(16.sp, FontWeight.SemiBold, color = AppColors.accent)) }
+                }) { Text(stringResource(R.string.app_reminder_ask_allow), style = AppFont.style(16.sp, FontWeight.SemiBold, color = AppColors.accent)) }
             },
             dismissButton = {
-                TextButton(model::reminderAsked) { Text("괜찮아요", style = AppFont.style(16.sp, FontWeight.Normal, color = AppColors.accent)) }
+                TextButton(model::reminderAsked) { Text(stringResource(R.string.app_reminder_ask_deny), style = AppFont.style(16.sp, FontWeight.Normal, color = AppColors.accent)) }
             },
         )
     }
@@ -454,11 +456,11 @@ private fun Record(
             onDismissRequest = { reminderBlocked = false },
             containerColor = Color.White,
             confirmButton = {
-                TextButton({ reminderBlocked = false }) { Text("확인", style = AppFont.style(16.sp, FontWeight.SemiBold, color = AppColors.accent)) }
+                TextButton({ reminderBlocked = false }) { Text(stringResource(R.string.common_ok), style = AppFont.style(16.sp, FontWeight.SemiBold, color = AppColors.accent)) }
             },
             text = {
                 Text(
-                    "휴대전화 설정 > 애플리케이션 > 슈가캡 > 알림에서 알림을 허용해 주세요.",
+                    stringResource(R.string.notification_permission_hint),
                     style = AppFont.style(15.sp, FontWeight.Normal, color = AppColors.label).copy(lineHeight = 21.sp),
                 )
             },

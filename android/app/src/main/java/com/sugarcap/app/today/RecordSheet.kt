@@ -42,6 +42,7 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -103,7 +104,7 @@ fun RecordSheet(
             if (tutorial == DrinkTutorialStep.RECORD) {
                 CoachMark(
                     firstBrandFrame,
-                    "마신 음료의 브랜드를 탭하세요",
+                    stringResource(R.string.record_tap_brand),
                     onTap = { close { onBrand(firstBrand.id, "") } },
                     textTop = gridBottom?.let { it + with(density) { 24.dp.toPx() } },
                 )
@@ -115,15 +116,15 @@ fun RecordSheet(
     AppSheet(onDismiss = onDismiss, fullHeight = true, coach = coach) { close ->
         Column(Modifier.fillMaxHeight().imePadding()) {
             val closeAction: @Composable RowScope.() -> Unit = {
-                HeaderAction("닫기", { close {} })
+                HeaderAction(stringResource(R.string.common_close), { close {} })
             }
             if (todayCount > 0) {
-                SheetHeader("오늘 기록 · ${todayCount}잔", onTitle = { close(onTodayLog) }, actions = closeAction)
+                SheetHeader(stringResource(R.string.day_log_title_count, stringResource(R.string.day_log_title), todayCount), onTitle = { close(onTodayLog) }, actions = closeAction)
             } else {
-                SheetHeader("기록", actions = closeAction)
+                SheetHeader(stringResource(R.string.record_title), actions = closeAction)
             }
             SearchField(
-                prompt = "메뉴 이름으로 찾기",
+                prompt = stringResource(R.string.record_search_hint),
                 text = query,
                 onText = { query = it },
                 modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 14.dp, bottom = 6.dp),
@@ -166,7 +167,7 @@ private fun LazyListScope.brandGrid(
     onFirstFrame: (Rect) -> Unit,
     onGridBottom: (Float) -> Unit,
 ) {
-    item { SectionKicker("브랜드", topPadding = 6.dp) }
+    item { SectionKicker(stringResource(R.string.common_brand), topPadding = 6.dp) }
     val cards: List<Brand?> = catalog.catalog.brands + listOf(null)
     // 큰 글자에서는 한 줄에 하나.
     item(key = "grid") {
@@ -181,7 +182,7 @@ private fun LazyListScope.brandGrid(
                         val isFirst = brand != null && brand == cards.first()
                         Box(Modifier.weight(1f).then(if (isFirst) Modifier.onGloballyPositioned { onFirstFrame(it.boundsInWindow()) } else Modifier)) {
                             if (brand == null) {
-                                BrandCard("＋ 직접 입력", "목록에 없을 때", brand = null, onClick = onManualEntry)
+                                BrandCard(stringResource(R.string.record_manual_plus), stringResource(R.string.record_manual_note), brand = null, onClick = onManualEntry)
                             } else {
                                 BrandCard(brand.name, menuCount(catalog.drinks(brand.id).size), brand) { onBrand(brand.id) }
                             }
@@ -249,19 +250,19 @@ private fun LazyListScope.searchResults(
     val brands = catalog.brandMatches(query)
     val scoped = brands.filter { it.menuQuery.isNotEmpty() }
     if (brands.isNotEmpty()) {
-        item { SectionKicker("브랜드", topPadding = 6.dp) }
+        item { SectionKicker(stringResource(R.string.common_brand), topPadding = 6.dp) }
         items(brands, key = { "brand-${it.id}" }) { BrandRow(it, catalog, onBrand) }
     }
     if (scoped.isEmpty()) {
         val hits = catalog.search(query)
         if (hits.isNotEmpty()) {
-            item { SectionKicker("${catalog.catalog.brands.size}개 브랜드에서 찾은 메뉴", topPadding = if (brands.isEmpty()) 6.dp else 30.dp) }
+            item { SectionKicker(stringResource(R.string.record_found_in_brands, catalog.catalog.brands.size), topPadding = if (brands.isEmpty()) 6.dp else 30.dp) }
             items(hits, key = { it.id }) { drink -> MenuRow(drink, meta(catalog, drink)) { onDrink(drink) } }
         } else if (brands.isEmpty()) {
             item {
                 Column {
-                    CaptionNote("\"$query\" 메뉴가 없어요. 직접 입력으로 남길 수 있어요.", Modifier.padding(top = 10.dp))
-                    PillButton("직접 입력", onManualEntry, Modifier.padding(horizontal = 24.dp))
+                    CaptionNote(stringResource(R.string.record_no_menu, query), Modifier.padding(top = 10.dp))
+                    PillButton(stringResource(R.string.common_manual_entry), onManualEntry, Modifier.padding(horizontal = 24.dp))
                 }
             }
         }
@@ -269,7 +270,7 @@ private fun LazyListScope.searchResults(
         for (match in scoped) {
             val hits = catalog.drinks(match.brand.id, DrinkQuery(match.menuQuery)).take(SCOPED_LIMIT)
             if (hits.isEmpty()) continue
-            item { SectionKicker("${match.brand.name}에서 찾은 메뉴") }
+            item { SectionKicker(stringResource(R.string.record_found_in_brand, match.brand.name)) }
             items(hits, key = { "${match.id}-${it.id}" }) { drink -> MenuRow(drink, meta(catalog, drink)) { onDrink(drink) } }
         }
     }

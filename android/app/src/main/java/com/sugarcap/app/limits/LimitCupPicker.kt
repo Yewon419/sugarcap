@@ -48,6 +48,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -67,10 +68,12 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import com.sugarcap.app.R
 import com.sugarcap.app.design.AppColors
 import com.sugarcap.app.design.AppFont
 import com.sugarcap.app.design.pressScale
 import com.sugarcap.app.model.MenuCountry
+import com.sugarcap.app.shared.L10n
 import com.sugarcap.app.today.Amount
 import com.sugarcap.app.today.CupSide
 import kotlin.math.abs
@@ -92,14 +95,18 @@ object LimitScale {
     /** 권고 기관 칩은 나라마다 자리가 다르다(한국·미국 400, 대만 300). */
     fun chips(side: CupSide, country: MenuCountry): List<LimitChip> {
         if (side == CupSide.SUGAR) {
-            return listOf(LimitChip(25.0, "더 줄이기"), LimitChip(50.0, "WHO 권고"), LimitChip(100.0, "넉넉하게"))
+            return listOf(
+                LimitChip(25.0, L10n.text(R.string.limit_reduce_more)),
+                LimitChip(50.0, L10n.text(R.string.limit_who)),
+                LimitChip(100.0, L10n.text(R.string.limit_generous)),
+            )
         }
         val advice = country.caffeineAdviceMg
         return listOf(
-            LimitChip(200.0, "가볍게"),
+            LimitChip(200.0, L10n.text(R.string.limit_light)),
             LimitChip(300.0, if (advice == 300.0) country.caffeineAdviceNote else null),
             LimitChip(400.0, if (advice == 400.0) country.caffeineAdviceNote else null),
-            LimitChip(600.0, "최대"),
+            LimitChip(600.0, L10n.text(R.string.limit_max)),
         )
     }
 
@@ -183,7 +190,7 @@ fun LimitCupPicker(side: CupSide, value: Double, country: MenuCountry, onValue: 
                         }
                     }
                     .clearAndSetSemantics {
-                        contentDescription = "${side.label} 하루 기준"
+                        contentDescription = L10n.text(R.string.limit_side_daily, side.label)
                         stateDescription = "${Amount.number(value)} ${side.unit}"
                         progressBarRangeInfo = ProgressBarRangeInfo(value.toFloat(), LimitScale.min(side).toFloat()..maxValue.toFloat())
                         setProgress { target ->
@@ -241,7 +248,7 @@ fun LimitCupPicker(side: CupSide, value: Double, country: MenuCountry, onValue: 
                 }
             }
             Text(
-                "위아래로 끌어 봐요",
+                stringResource(R.string.limit_drag_hint),
                 Modifier.align(Alignment.BottomCenter).offset(y = 30.dp),
                 style = AppFont.style(12.sp, FontWeight.Normal, color = AppColors.secondaryLabel),
             )

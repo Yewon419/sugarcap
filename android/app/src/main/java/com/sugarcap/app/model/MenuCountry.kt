@@ -1,5 +1,8 @@
 package com.sugarcap.app.model
 
+import com.sugarcap.app.R
+import com.sugarcap.app.shared.L10n
+
 enum class MenuCountry(val code: String) {
     KR("kr"),
     US("us"),
@@ -17,17 +20,17 @@ enum class MenuCountry(val code: String) {
     /** 설정 메뉴 국가 줄에 보이는 이름. */
     val label: String
         get() = when (this) {
-            KR -> "한국"
-            US -> "미국"
-            TW -> "대만"
+            KR -> L10n.text(R.string.country_kr)
+            US -> L10n.text(R.string.country_us)
+            TW -> L10n.text(R.string.country_tw)
         }
 
     /** 카페인 하루 권고량 칩에 붙는 근거 기관(SPEC §3, 미국·대만은 §9.9). 당 50g은 세 나라 다 WHO. */
     val caffeineAdviceNote: String
         get() = when (this) {
-            KR -> "식약처 권고"
-            US -> "FDA 권고"
-            TW -> "대만 식약서 권고"
+            KR -> L10n.text(R.string.advice_kr)
+            US -> L10n.text(R.string.advice_us)
+            TW -> L10n.text(R.string.advice_tw)
         }
 
     /** 카페인 하루 권고량. 한국 식약처·미국 FDA 400mg, 대만 식약서 300mg. */

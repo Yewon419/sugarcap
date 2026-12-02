@@ -87,6 +87,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.imageResource
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -122,6 +123,7 @@ import com.sugarcap.app.design.tapTarget
 import com.sugarcap.app.idle.IdleCompanions
 import com.sugarcap.app.manual.ManualEntrySheet
 import com.sugarcap.app.model.Entry
+import com.sugarcap.app.shared.L10n
 import com.sugarcap.app.today.Amount
 import com.sugarcap.app.today.CupLevel
 import com.sugarcap.app.today.CupPhoto
@@ -185,7 +187,7 @@ fun FeedingScreen(
     val reduceMotion = remember(context) {
         Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
     }
-    val title = if (initial.kind == FeedingKind.CloseToday) "오늘 마감" else "어제 마감"
+    val title = if (initial.kind == FeedingKind.CloseToday) stringResource(R.string.app_close_today) else stringResource(R.string.feeding_close_yesterday)
 
     var request by remember { mutableStateOf(initial) }
     var stepIndex by remember { mutableIntStateOf(0) }
@@ -252,7 +254,7 @@ fun FeedingScreen(
             isDone = true
         } catch (error: SQLException) {
             Log.e(TAG, "먹이기 저장 실패(${request.kind}): $error", error)
-            errorText = "저장하지 못했어요. 다시 시도해 주세요."
+            errorText = L10n.text(R.string.common_save_failed_retry)
         } finally {
             isSaving = false
         }
@@ -390,7 +392,7 @@ fun FeedingScreen(
                 errorText = null
             } catch (error: SQLException) {
                 Log.e(TAG, "정산 중 음료 추가 실패(${request.kind}, ${entry.id}): $error", error)
-                errorText = "음료를 저장하지 못했어요. 다시 시도해 주세요."
+                errorText = L10n.text(R.string.feeding_drink_save_failed)
             }
         }
     }
@@ -471,7 +473,7 @@ fun FeedingScreen(
 
                         if (stage == Stage.ASK) {
                             CupButton(
-                                label = "${side.label} 컵 누르기",
+                                label = L10n.text(R.string.feeding_tap_side_cup, side.label),
                                 reduceMotion = reduceMotion,
                                 offset = IntOffset((70 * sx).roundToInt(), (250 * sy).roundToInt()),
                                 width = ((width - 140 * sx) / density).dp,
@@ -569,7 +571,7 @@ fun FeedingScreen(
                         // 첫 먹이기(튜토리얼)에는 건너뛰기가 없다. 둘째 날부터는 그대로.
                         if (!isTutorial) {
                             Text(
-                                "건너뛰기",
+                                stringResource(R.string.common_skip),
                                 Modifier
                                     .align(Alignment.TopEnd)
                                     .statusBarsPadding()
@@ -654,19 +656,19 @@ private fun mood(stage: Stage, beat: SearchBeat, left: Double, over: Double, isO
 }
 
 private fun bubble(stage: Stage, beat: SearchBeat, side: CupSide, left: Double): String = when (stage) {
-    Stage.ASK -> "주세요!"
+    Stage.ASK -> L10n.text(R.string.feeding_bubble_please)
     Stage.SEARCHING -> when (beat) {
-        SearchBeat.EMPTIED -> "주세요!"
-        SearchBeat.PUZZLED -> "어라?"
-        SearchBeat.PATTING -> "톡, 톡"
+        SearchBeat.EMPTIED -> L10n.text(R.string.feeding_bubble_please)
+        SearchBeat.PUZZLED -> L10n.text(R.string.feeding_bubble_huh)
+        SearchBeat.PATTING -> L10n.text(R.string.feeding_bubble_tap)
     }
-    Stage.DROPPED -> "여기요!"
-    Stage.EATEN -> if (left <= 0) "냠, 고마워요" else "냠, ${Amount.number(left)} ${side.unit}"
+    Stage.DROPPED -> L10n.text(R.string.feeding_bubble_here)
+    Stage.EATEN -> if (left <= 0) L10n.text(R.string.feeding_bubble_thanks) else L10n.text(R.string.feeding_bubble_amount, Amount.number(left), side.unit)
 }
 
 private fun arrowLabel(stage: Stage, isLastSide: Boolean, sides: List<CupSide>, stepAt: Int): String {
-    if (stage != Stage.EATEN) return "다음"
-    return if (isLastSide) "마무리" else "다음 · ${sides[stepAt + 1].characterName}"
+    if (stage != Stage.EATEN) return L10n.text(R.string.common_next)
+    return if (isLastSide) L10n.text(R.string.feeding_finish) else L10n.text(R.string.feeding_next_character, sides[stepAt + 1].characterName)
 }
 
 /** "11월 28일 토요일". 순서·꼴은 기기 언어를 따른다. */
@@ -749,24 +751,24 @@ private fun Headline(
     val density = LocalDensity.current.density
     val shadow = Shadow(Color.Black.copy(alpha = 0.28f), Offset(0f, density), 10 * density)
     val caption: String? = when (stage) {
-        Stage.ASK -> if (over > 0) "${Amount.number(over)} ${side.unit} 넘겼어요." else null
-        Stage.SEARCHING -> if (beat == SearchBeat.PATTING) "컵이 비었어요.\n${side.characterNameWithIga} 털어 보는 중이에요." else "컵이 비었어요."
-        Stage.DROPPED -> if (left <= 0) "마지막 한 방울이 나왔어요.\n${side.characterName}에게 끌어다 주세요." else "방울을 ${side.characterName}에게 끌어다 주세요."
+        Stage.ASK -> if (over > 0) stringResource(R.string.feeding_went_over, Amount.number(over), side.unit) else null
+        Stage.SEARCHING -> if (beat == SearchBeat.PATTING) stringResource(R.string.feeding_cup_empty_shaking, side.characterNameWithIga) else stringResource(R.string.feeding_cup_empty)
+        Stage.DROPPED -> if (left <= 0) stringResource(R.string.feeding_last_drop, side.characterName) else stringResource(R.string.feeding_drag_drop, side.characterName)
         // 다음 차례는 글로 알리지 않는다. 전환이 대신 넘긴다.
-        Stage.EATEN -> if (isLastSide && sides.size > 1) "둘 다 먹었어요." else "${side.characterNameWithIga} 다 먹었어요."
+        Stage.EATEN -> if (isLastSide && sides.size > 1) stringResource(R.string.feeding_both_ate) else stringResource(R.string.feeding_ate_all, side.characterNameWithIga)
     }
     // 첫 먹이기 튜토리얼: 할 일과 캐릭터 이름을 크게, 큰 숫자 자리에. 방울 단계는 원래 안내를 키워 쓴다.
     val coach: String? = if (!isCoaching) {
         null
     } else {
         when (stage) {
-            Stage.ASK -> "컵을 눌러 남은 ${side.label}을 ${side.characterName}에게 주세요."
+            Stage.ASK -> stringResource(R.string.feeding_tap_cup_give, side.label, side.characterName)
             Stage.DROPPED -> caption
             Stage.SEARCHING, Stage.EATEN -> null
         }
     }
     val smallCaption = if (stage == Stage.DROPPED && coach != null) null else caption
-    val kindText = if (kind == FeedingKind.CloseToday) "오늘 마감" else "어제 남은 음료"
+    val kindText = if (kind == FeedingKind.CloseToday) stringResource(R.string.app_close_today) else stringResource(R.string.feeding_yesterday_left)
     val number = Amount.number(if (stage == Stage.EATEN) 0.0 else left)
 
     Column(Modifier.padding(horizontal = 24.dp)) {
@@ -797,7 +799,7 @@ private fun Headline(
         }
         if (coach == null) {
             Text(
-                if (smallCaption != null) "남은 ${side.label} · $smallCaption" else "남은 ${side.label}",
+                if (smallCaption != null) stringResource(R.string.feeding_left_caption, side.label, smallCaption) else stringResource(R.string.feeding_left, side.label),
                 Modifier.padding(top = 8.dp),
                 style = AppFont.style(13.sp, FontWeight.Normal, 0.3.sp, Color.White.copy(alpha = 0.78f)).copy(lineHeight = 20.sp, shadow = shadow),
             )
@@ -812,7 +814,7 @@ private fun Headline(
             // 자리는 늘 잡아 둬서 안내가 떠도 아래가 밀리지 않는다. TalkBack은 컵 버튼 이름이 같은 안내를 한다.
             val alpha by animateFloatAsState(if (isCupHintShown) 1f else 0f, tween(300), label = "hint")
             Text(
-                "컵을 눌러 주세요.",
+                stringResource(R.string.feeding_tap_cup),
                 Modifier.padding(top = 4.dp).graphicsLayer { this.alpha = alpha }.clearAndSetSemantics {},
                 style = AppFont.style(13.sp, FontWeight.Normal, 0.3.sp, Color.White.copy(alpha = 0.78f)).copy(shadow = shadow),
             )
@@ -848,7 +850,7 @@ private fun AddDrinkButton(modifier: Modifier, onClick: () -> Unit) {
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Icon(painterResource(R.drawable.ic_add), contentDescription = null, Modifier.size(18.dp), tint = AppColors.accent)
-        Text("음료 추가", style = AppFont.style(14.sp, FontWeight.Bold, color = AppColors.accent))
+        Text(stringResource(R.string.common_add_drink), style = AppFont.style(14.sp, FontWeight.Bold, color = AppColors.accent))
     }
 }
 
@@ -900,7 +902,11 @@ private fun Drop(
     val currentOffset by rememberUpdatedState(dragOffset)
     val currentOnDrag by rememberUpdatedState(onDrag)
     val currentOnRelease by rememberUpdatedState(onRelease)
-    val label = if (isCrumb) "마지막 한 방울을 ${side.characterName}에게 주기" else "${side.label} ${Amount.number(left)} ${side.unit}를 ${side.characterName}에게 주기"
+    val label = if (isCrumb) {
+        stringResource(R.string.feeding_give_last_drop, side.characterName)
+    } else {
+        stringResource(R.string.feeding_give_amount, side.label, Amount.number(left), side.unit, side.characterName)
+    }
 
     Column(
         Modifier
@@ -1025,7 +1031,7 @@ private fun FeedingSummary(request: FeedingRequest, title: String, date: String,
                 )
                 Text(title, style = AppFont.style(34.sp, FontWeight.Bold, (-0.02).em, AppColors.ink))
                 Text(
-                    if (request.kind == FeedingKind.CloseToday) "호감도는 내일 아침에 반영돼요." else "호감도에 바로 반영했어요.",
+                    if (request.kind == FeedingKind.CloseToday) stringResource(R.string.feeding_affinity_tomorrow) else stringResource(R.string.feeding_affinity_now),
                     style = AppFont.style(14.sp, FontWeight.Normal, color = AppColors.ink.copy(alpha = 0.55f)),
                 )
             }
@@ -1044,11 +1050,11 @@ private fun FeedingSummary(request: FeedingRequest, title: String, date: String,
                     .semantics(mergeDescendants = true) { role = Role.Button },
                 contentAlignment = Alignment.Center,
             ) {
-                Text("완료", style = AppText.cta.copy(color = Color.White), maxLines = 1)
+                Text(stringResource(R.string.common_done), style = AppText.cta.copy(color = Color.White), maxLines = 1)
             }
         }
         Text(
-            "닫기",
+            stringResource(R.string.common_close),
             Modifier
                 .align(Alignment.TopEnd)
                 .statusBarsPadding()
@@ -1077,9 +1083,9 @@ private fun SummaryPanel(request: FeedingRequest, side: CupSide, isConfetti: Boo
         horizontalAlignment = align,
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        Text("${side.characterNameWithIga} 먹은 ${side.label}", style = AppFont.style(13.sp, FontWeight.SemiBold, color = Color.White))
+        Text(stringResource(R.string.feeding_ate_side, side.characterNameWithIga, side.label), style = AppFont.style(13.sp, FontWeight.SemiBold, color = Color.White))
         if (over > 0) {
-            Text("${Amount.number(over)} ${side.unit} 넘겼어요.", style = AppFont.style(13.sp, FontWeight.Normal, color = Color.White.copy(alpha = 0.8f)))
+            Text(stringResource(R.string.feeding_went_over, Amount.number(over), side.unit), style = AppFont.style(13.sp, FontWeight.Normal, color = Color.White.copy(alpha = 0.8f)))
         }
         Spacer(Modifier.weight(1f).heightIn(min = 8.dp))
         Box(contentAlignment = Alignment.Center) {

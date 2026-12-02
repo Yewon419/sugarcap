@@ -36,6 +36,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.sugarcap.app.R
 import com.sugarcap.app.catalog.Brand
 import com.sugarcap.app.catalog.Catalog
 import com.sugarcap.app.catalog.CatalogIndex
@@ -46,6 +47,7 @@ import com.sugarcap.app.design.AppFont
 import com.sugarcap.app.design.CoachDim
 import com.sugarcap.app.design.CoachHole
 import com.sugarcap.app.design.rememberCoachReveal
+import com.sugarcap.app.shared.L10n
 import kotlin.math.roundToInt
 
 /**
@@ -78,7 +80,7 @@ object DrinkTutorial {
 
     /** 연습용 카탈로그: 브랜드 하나, 음료 하나(당 20 g, 카페인 0 mg). */
     val catalog: CatalogIndex by lazy {
-        val brand = Brand(id = BRAND_ID, name = "슈가캡 카페", servingNote = "연습용 메뉴", hasSizeChoice = false)
+        val brand = Brand(id = BRAND_ID, name = L10n.text(R.string.tutorial_brand), servingNote = L10n.text(R.string.tutorial_brand_note), hasSizeChoice = false)
         val serving = Serving(
             id = "$BRAND_ID:strawberry-latte:iced:regular",
             sizeLabel = "기본",
@@ -89,8 +91,8 @@ object DrinkTutorial {
         val drink = Drink(
             id = "$BRAND_ID:strawberry-latte:iced",
             brandId = BRAND_ID,
-            name = "딸기 라떼",
-            category = "라떼",
+            name = L10n.text(R.string.tutorial_drink),
+            category = L10n.text(R.string.tutorial_category),
             temperature = Drink.Temperature.ICED,
             liquidColor = "#F2A9BB",
             servings = listOf(serving),

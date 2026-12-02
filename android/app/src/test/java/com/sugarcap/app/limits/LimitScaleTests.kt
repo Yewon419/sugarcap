@@ -1,12 +1,17 @@
 package com.sugarcap.app.limits
 
 import com.sugarcap.app.model.MenuCountry
+import com.sugarcap.app.shared.TestStrings
 import com.sugarcap.app.today.CupSide
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
 // iOS Limits/LimitCupPicker.swift의 `snap`·끌기 비율·`accessibilityAdjustableAction`·`chips`와 같은 결과를 낸다.
 class LimitScaleTests {
+    init {
+        TestStrings.install()
+    }
+
     @Test
     fun sugarSnapsToNearestPreset() {
         assertEquals(25.0, LimitScale.snap(CupSide.SUGAR, 30.0), 0.0)

@@ -56,6 +56,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
@@ -83,6 +84,7 @@ import com.sugarcap.app.idle.IdleCompanions
 import com.sugarcap.app.idle.IdleSprite
 import com.sugarcap.app.settlement.AffinityMath
 import com.sugarcap.app.settlement.LevelUpCue
+import com.sugarcap.app.shared.L10n
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -318,7 +320,7 @@ fun TodayScreen(
                     }
                 }
                 .clearAndSetSemantics {
-                    contentDescription = "음료 추가"
+                    contentDescription = L10n.text(R.string.common_add_drink)
                     role = Role.Button
                     onClick { onRecord(); true }
                 },
@@ -384,7 +386,7 @@ fun TodayScreen(
         // 처음 한 번만: 기록 버튼이 따로 없으니 컵을 누르면 된다고 알려 준다. 첫 기록을 남기면 사라진다.
         if (!hasAnyEntry) {
             Text(
-                "컵을 눌러 마신 음료 적기",
+                stringResource(R.string.today_tap_cup_hint),
                 Modifier
                     .statusBarsPadding()
                     .padding(start = 24.dp, end = 196.dp, top = HINT_TOP.dp)
@@ -407,7 +409,7 @@ fun TodayScreen(
             Box(Modifier.size(36.dp).background(Color.White.copy(alpha = 0.22f), CircleShape), contentAlignment = Alignment.Center) {
                 Icon(
                     painterResource(R.drawable.ic_nav_settings),
-                    contentDescription = "설정",
+                    contentDescription = stringResource(R.string.common_settings),
                     Modifier.size(20.dp),
                     tint = Color.Black.copy(alpha = 0.7f),
                 )
@@ -444,13 +446,13 @@ fun TodayScreen(
             DrinkTutorialStep.CUP, DrinkTutorialStep.DROP -> {
                 val cup = coachCupRect(width, height, side, CupLevel.step(side.remaining(totals), side.limit(limits))).translate(origin)
                 if (tutorial == DrinkTutorialStep.CUP) {
-                    CoachMark(cup, "음료를 기록하려면 컵을 탭하세요", radius = 28.dp, onTap = {
+                    CoachMark(cup, stringResource(R.string.today_tutorial_tap_cup), radius = 28.dp, onTap = {
                         haptic.performHapticFeedback(HapticFeedbackType.ContextClick)
                         onTutorial(DrinkTutorialStep.RECORD)
                         onRecord()
                     })
                 } else {
-                    CoachMark(cup, "마신 만큼 컵이 줄었어요", radius = 28.dp, onTap = null)
+                    CoachMark(cup, stringResource(R.string.today_tutorial_cup_dropped), radius = 28.dp, onTap = null)
                 }
             }
             DrinkTutorialStep.NUMBER -> {
@@ -459,7 +461,7 @@ fun TodayScreen(
                     val dy = with(density) { 8.dp.toPx() }
                     Rect(it.left - dx, it.top - dy, it.right + dx, it.bottom + dy).translate(origin)
                 }
-                CoachMark(frame ?: Rect.Zero, "음료 기록을 수정하려면 여기를 탭하세요", onTap = {
+                CoachMark(frame ?: Rect.Zero, stringResource(R.string.today_tutorial_tap_here), onTap = {
                     haptic.performHapticFeedback(HapticFeedbackType.ContextClick)
                     onTutorial(DrinkTutorialStep.LOG)
                     onDayLog()
@@ -503,7 +505,7 @@ private fun CloseButton(close: CloseControl, onCloseToday: () -> Unit) {
             horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             Icon(painterResource(R.drawable.ic_bedtime), contentDescription = null, Modifier.size(14.dp), tint = AppColors.secondaryLabel)
-            Text("마감함", style = AppFont.style(13.sp, FontWeight.Medium, color = AppColors.secondaryLabel))
+            Text(stringResource(R.string.app_closed_badge), style = AppFont.style(13.sp, FontWeight.Medium, color = AppColors.secondaryLabel))
         }
         CloseControl.OPEN -> Row(
             Modifier
@@ -517,7 +519,7 @@ private fun CloseButton(close: CloseControl, onCloseToday: () -> Unit) {
             horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             Icon(painterResource(R.drawable.ic_bedtime), contentDescription = null, Modifier.size(16.dp), tint = AppColors.label)
-            Text("오늘 마감", style = AppFont.style(15.sp, FontWeight.SemiBold, color = AppColors.label))
+            Text(stringResource(R.string.app_close_today), style = AppFont.style(15.sp, FontWeight.SemiBold, color = AppColors.label))
         }
     }
 }
@@ -539,7 +541,7 @@ private fun NumberProxy(
     if (frame == null) return
     val density = LocalDensity.current
     val unit = side.unit
-    val description = "${side.label} 남은 ${Amount.number(side.remaining(totals))} $unit / ${Amount.number(side.limit(limits))} $unit"
+    val description = stringResource(R.string.today_cup_description, side.label, Amount.number(side.remaining(totals)), unit, Amount.number(side.limit(limits)), unit)
     Box(
         Modifier
             .offset { IntOffset(frame.left.roundToInt(), frame.top.roundToInt()) }
@@ -547,10 +549,10 @@ private fun NumberProxy(
             .clearAndSetSemantics {
                 contentDescription = description
                 role = Role.Button
-                onClick(label = "오늘 기록 보기") { onDayLog(); true }
+                onClick(label = L10n.text(R.string.today_view_day_log)) { onDayLog(); true }
                 if (tracked.size > 1) {
                     customActions = listOf(
-                        CustomAccessibilityAction("${side.other.label} 컵 보기") { onSwitch(side.other); true },
+                        CustomAccessibilityAction(L10n.text(R.string.today_view_side_cup, side.other.label)) { onSwitch(side.other); true },
                     )
                 }
             },

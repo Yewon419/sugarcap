@@ -36,6 +36,7 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.sugarcap.app.R
+import com.sugarcap.app.shared.L10n
 
 // iOS SugarCap/Sources/DesignSystem(AppFont·Typography)와 시스템 색. 라이트 모드만 쓴다(SPEC §5).
 
@@ -86,25 +87,25 @@ object AppFont {
             fontWeight = weight,
             letterSpacing = tracking,
             color = color,
-            localeList = KOREAN,
+            localeList = LocaleList(L10n.locale.toLanguageTag()),
             lineBreak = WORD_BREAK,
         )
 
-    // 한글은 기기 언어에 한국어가 없으면 글자마다 줄이 바뀐다("먹/일"). 문구가 한국어라 로케일을 한국어로 두고
-    // 어절(띄어쓰기) 단위로 끊는다. 구절 끊기는 API 33부터, 그 아래는 글자 단위 그대로다.
-    private val KOREAN = LocaleList("ko-KR")
+    // 글꼴 로케일은 기기 언어가 아니라 문구 언어를 따른다. 한글은 기기 언어에 한국어가 없으면 글자마다 줄이 바뀌고
+    // ("먹/일"), 번체 한자는 한국어 로케일이면 한국 글리프로 나온다. 한국어는 어절(띄어쓰기) 단위로 끊는다.
+    // 구절 끊기는 API 33부터, 그 아래는 글자 단위 그대로다.
     private val WORD_BREAK = LineBreak.Simple.copy(wordBreak = LineBreak.WordBreak.Phrase)
 }
 
 object AppText {
     /** 자간을 벌린 11pt 소제목. 액센트 색. */
-    val kicker = AppFont.style(11.sp, FontWeight.SemiBold, 1.3.sp, AppColors.accent)
+    val kicker get() = AppFont.style(11.sp, FontWeight.SemiBold, 1.3.sp, AppColors.accent)
 
     /** 안내 캡션(빈 상태·주의). 13pt 보조색. */
-    val caption = AppFont.style(13.sp, FontWeight.Normal, color = AppColors.secondaryLabel).copy(lineHeight = 19.sp)
+    val caption get() = AppFont.style(13.sp, FontWeight.Normal, color = AppColors.secondaryLabel).copy(lineHeight = 19.sp)
 
     /** 하단 주 동작 버튼 글자. */
-    val cta = AppFont.style(17.sp, FontWeight.SemiBold)
+    val cta get() = AppFont.style(17.sp, FontWeight.SemiBold)
 }
 
 @Composable

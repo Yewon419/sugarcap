@@ -138,7 +138,6 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
-import java.util.Locale
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.max
@@ -671,9 +670,9 @@ private fun arrowLabel(stage: Stage, isLastSide: Boolean, sides: List<CupSide>, 
     return if (isLastSide) L10n.text(R.string.feeding_finish) else L10n.text(R.string.feeding_next_character, sides[stepAt + 1].characterName)
 }
 
-/** "11월 28일 토요일". 순서·꼴은 기기 언어를 따른다. */
+/** "11월 28일 토요일". 순서·꼴은 앱 문구 언어를 따른다. */
 private fun dateText(day: DayKey): String {
-    val locale = Locale.getDefault()
+    val locale = L10n.locale
     val pattern = DateFormat.getBestDateTimePattern(locale, "MMMMdEEEE")
     return LocalDate.of(day.year, day.month, day.day).format(DateTimeFormatter.ofPattern(pattern, locale))
 }

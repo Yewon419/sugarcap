@@ -237,7 +237,9 @@
     <string name="today_tutorial_tap_here">음료 기록을 수정하려면 여기를 탭하세요</string>
     <string name="today_cup_description">%1$s 남은 %2$s %3$s / %4$s %5$s</string>
     <string name="day_log_title">오늘 기록</string>
-    <string name="day_log_title_count">%1$s · %2$d잔</string>
+    <plurals name="day_log_title_count">
+        <item quantity="other">%1$s · %2$d잔</item>
+    </plurals>
     <string name="day_log_tap_edit">편집을 탭하세요</string>
     <string name="day_log_tap_red">빨간 동그라미를 탭하면 지워져요</string>
     <string name="day_log_tap_close">닫기를 탭하세요</string>
@@ -269,4 +271,5 @@
     <string name="today_view_side_cup">%1$s 컵 보기</string>
     <string name="reminder_channel_name">하루 알림</string>
     <string name="reminder_channel_description">기록·마감·먹이기 알림</string>
+    <string name="app_language">ko-KR</string>
 </resources>

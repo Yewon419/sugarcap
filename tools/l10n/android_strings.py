@@ -21,8 +21,21 @@ MAPPING = Path(__file__).with_name("android-strings.json")
 EXTRAS = Path(__file__).with_name("android-extra-strings.json")
 RES = ROOT / "android/app/src/main/res"
 
-# 언어 → (xcstrings 언어 코드, values 폴더). 한국어가 기본(iOS 개발 언어 ko).
-LOCALES: dict[str, str] = {"ko": "values"}
+
+@dataclass(frozen=True)
+class Target:
+    folder: str
+    # 그 폴더 문구의 언어(`app_language`). 앱의 날짜·글꼴·조사가 이걸 따른다.
+    tag: str
+
+
+# xcstrings 언어 코드 → values 폴더. 한국어가 기본(iOS 개발 언어 ko).
+LOCALES: dict[str, Target] = {
+    "ko": Target("values", "ko-KR"),
+    "en": Target("values-en", "en"),
+    "zh-Hant": Target("values-b+zh+Hant", "zh-Hant"),
+}
+APP_LANGUAGE = "app_language"
 
 # %@ · %lld · %d 와 번호 붙은 %1$@ · %2$lld. %%는 글자 %.
 SPECIFIER = re.compile(r"%(?:(\d+)\$)?(@|lld|ld|d)|%%")
@@ -108,20 +121,58 @@ def localized(
         raise ValueError(f"{name}: {language} 항목 형식이 다름")
     variations = unit.get("variations")
     if isinstance(variations, dict):
-        plural = variations.get("plural")
-        if not isinstance(plural, dict):
-            raise ValueError(
-                f"{name}: plural이 아닌 variations는 다루지 않음: {variations}"
-            )
-        one = plural.get("one")
-        other = plural.get("other")
-        if not isinstance(other, dict):
-            raise ValueError(f"{name}: plural에 other가 없음")
-        return Plural(
-            unit_value(one, name) if isinstance(one, dict) else None,
-            unit_value(other, name),
-        )
+        return plural_cases(variations, name)
+    substitutions = unit.get("substitutions")
+    if isinstance(substitutions, dict):
+        return substituted(unit_value(unit, name), substitutions, name)
     return unit_value(unit, name)
+
+
+def plural_cases(variations: dict[str, object], name: str) -> Plural:
+    plural = variations.get("plural")
+    if not isinstance(plural, dict):
+        raise ValueError(
+            f"{name}: plural이 아닌 variations는 다루지 않음: {variations}"
+        )
+    one = plural.get("one")
+    other = plural.get("other")
+    if not isinstance(other, dict):
+        raise ValueError(f"{name}: plural에 other가 없음")
+    return Plural(
+        unit_value(one, name) if isinstance(one, dict) else None,
+        unit_value(other, name),
+    )
+
+
+def substituted(template: str, substitutions: dict[str, object], name: str) -> Plural:
+    """`%#@arg2@` 치환 하나를 수량 문구로 펼친다. Android 문구 안에는 수량 구분을 넣을 수 없다."""
+    if len(substitutions) != 1:
+        raise ValueError(f"{name}: 치환은 하나만 다룸: {list(substitutions)}")
+    [(key, substitution)] = substitutions.items()
+    if not isinstance(substitution, dict):
+        raise ValueError(f"{name}: 치환 {key} 형식이 다름")
+    arg_num = substitution.get("argNum")
+    specifier = substitution.get("formatSpecifier")
+    variations = substitution.get("variations")
+    if (
+        not isinstance(arg_num, int)
+        or not isinstance(specifier, str)
+        or not isinstance(variations, dict)
+    ):
+        raise ValueError(
+            f"{name}: 치환 {key}에 argNum·formatSpecifier·variations가 없음"
+        )
+    placeholder = f"%#@{key}@"
+    if placeholder not in template:
+        raise ValueError(f"{name}: 문구에 {placeholder}가 없음: {template!r}")
+    cases = plural_cases(variations, name)
+
+    def fill(case: str) -> str:
+        return template.replace(
+            placeholder, case.replace("%arg", f"%{arg_num}${specifier}")
+        )
+
+    return Plural(fill(cases.one) if cases.one is not None else None, fill(cases.other))
 
 
 def is_plural_key(record: dict[str, object]) -> bool:
@@ -129,12 +180,12 @@ def is_plural_key(record: dict[str, object]) -> bool:
     if not isinstance(localizations, dict):
         return False
     return any(
-        isinstance(unit, dict) and "variations" in unit
+        isinstance(unit, dict) and ("variations" in unit or "substitutions" in unit)
         for unit in localizations.values()
     )
 
 
-def load_entries(language: str) -> list[Entry]:
+def load_entries(language: str, tag: str) -> list[Entry]:
     catalog = json.loads(XCSTRINGS.read_text(encoding="utf-8"))
     source = catalog["sourceLanguage"]
     strings: dict[str, dict[str, object]] = catalog["strings"]
@@ -156,6 +207,9 @@ def load_entries(language: str) -> list[Entry]:
         if language not in texts:
             raise ValueError(f"{name}: 추가 문구에 {language}가 없음")
         entries.append(Entry(name, texts[language]))
+    if APP_LANGUAGE in mapping or APP_LANGUAGE in extras:
+        raise ValueError(f"{APP_LANGUAGE}: 생성기가 채우는 이름이라 쓸 수 없음")
+    entries.append(Entry(APP_LANGUAGE, tag))
     return entries
 
 
@@ -181,10 +235,11 @@ def render(entries: list[Entry]) -> str:
 
 
 def main() -> None:
-    for language, folder in LOCALES.items():
-        path = RES / folder / "strings.xml"
+    for language, target in LOCALES.items():
+        path = RES / target.folder / "strings.xml"
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(render(load_entries(language)), encoding="utf-8", newline="\n")
+        entries = load_entries(language, target.tag)
+        path.write_text(render(entries), encoding="utf-8", newline="\n")
         print(f"{path.relative_to(ROOT)}")
 
 

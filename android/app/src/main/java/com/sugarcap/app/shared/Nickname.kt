@@ -35,6 +35,9 @@ object Nickname {
 
     private val names = mutableStateMapOf<String, String>()
 
+    /** 조사는 한국어 문구에서만 붙인다(iOS `usesJosa`). */
+    val usesJosa: Boolean get() = L10n.locale.language == "ko"
+
     fun key(characterId: String): String = "nickname.$characterId"
 
     fun load(preferences: SharedPreferences, characterIds: List<String>) {

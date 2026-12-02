@@ -67,7 +67,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
-import java.util.Locale
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
@@ -695,13 +694,13 @@ private fun factText(text: String, side: CupSide, maxWidth: Float, measurer: Tex
 }
 
 private fun weekdayText(day: DayKey): String {
-    val locale = Locale.getDefault()
+    val locale = L10n.locale
     return LocalDate.of(day.year, day.month, day.day).format(DateTimeFormatter.ofPattern("EEEE", locale))
 }
 
-/** "11월 27일" / "November 27". 순서·꼴은 기기 언어를 따른다. */
+/** "11월 27일" / "November 27". 순서·꼴은 앱 문구 언어를 따른다. */
 private fun monthDayText(day: DayKey): String {
-    val locale = Locale.getDefault()
+    val locale = L10n.locale
     val pattern = DateFormat.getBestDateTimePattern(locale, "MMMMd")
     return LocalDate.of(day.year, day.month, day.day).format(DateTimeFormatter.ofPattern(pattern, locale))
 }

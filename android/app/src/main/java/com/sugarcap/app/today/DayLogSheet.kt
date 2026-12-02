@@ -42,6 +42,7 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -58,6 +59,7 @@ import com.sugarcap.app.design.AppFont
 import com.sugarcap.app.design.pressScale
 import com.sugarcap.app.design.tapTarget
 import com.sugarcap.app.model.Entry
+import com.sugarcap.app.shared.L10n
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
@@ -89,8 +91,8 @@ fun DayLogSheet(
     LaunchedEffect(entries.isEmpty()) { if (entries.isEmpty()) isEditing = false }
     val totals = DayMath.totals(entries.map { it.consumption }, limits)
     val tracked = LocalTrackedSides.current
-    val title = if (entries.isEmpty()) stringResource(R.string.day_log_title) else stringResource(R.string.day_log_title_count, stringResource(R.string.day_log_title), entries.size)
-    val time = DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).withZone(zone)
+    val title = if (entries.isEmpty()) stringResource(R.string.day_log_title) else pluralStringResource(R.plurals.day_log_title_count, entries.size, stringResource(R.string.day_log_title), entries.size)
+    val time = DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).withLocale(L10n.locale).withZone(zone)
 
     val coach: (@Composable (close: (then: () -> Unit) -> Unit) -> Unit)? = if (tutorial != null) {
         { close ->

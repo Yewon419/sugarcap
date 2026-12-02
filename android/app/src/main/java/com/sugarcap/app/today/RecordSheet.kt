@@ -42,6 +42,7 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -119,7 +120,7 @@ fun RecordSheet(
                 HeaderAction(stringResource(R.string.common_close), { close {} })
             }
             if (todayCount > 0) {
-                SheetHeader(stringResource(R.string.day_log_title_count, stringResource(R.string.day_log_title), todayCount), onTitle = { close(onTodayLog) }, actions = closeAction)
+                SheetHeader(pluralStringResource(R.plurals.day_log_title_count, todayCount, stringResource(R.string.day_log_title), todayCount), onTitle = { close(onTodayLog) }, actions = closeAction)
             } else {
                 SheetHeader(stringResource(R.string.record_title), actions = closeAction)
             }

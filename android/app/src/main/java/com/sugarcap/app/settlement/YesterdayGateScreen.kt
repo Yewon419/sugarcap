@@ -41,6 +41,7 @@ import com.sugarcap.app.design.AppText
 import com.sugarcap.app.design.pressScale
 import com.sugarcap.app.design.tapTarget
 import com.sugarcap.app.day.DayKey
+import com.sugarcap.app.shared.L10n
 import com.sugarcap.app.today.Amount
 import com.sugarcap.app.today.CupLevel
 import com.sugarcap.app.today.CupPhoto
@@ -48,7 +49,6 @@ import com.sugarcap.app.today.CupSide
 import com.sugarcap.app.today.LocalTrackedSides
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
-import java.util.Locale
 
 /**
  * 어젯밤 마감을 못 한 날 앱을 열면 가장 먼저 뜨는 전체 화면(iOS YesterdayGateView).
@@ -184,9 +184,9 @@ private fun GateButton(text: String, onClick: () -> Unit) {
     }
 }
 
-/** "11월 27일 금요일". 순서·꼴은 기기 언어를 따른다. */
+/** "11월 27일 금요일". 순서·꼴은 앱 문구 언어를 따른다. */
 private fun gateDateText(day: DayKey): String {
-    val locale = Locale.getDefault()
+    val locale = L10n.locale
     val pattern = DateFormat.getBestDateTimePattern(locale, "MMMMdEEEE")
     return LocalDate.of(day.year, day.month, day.day).format(DateTimeFormatter.ofPattern(pattern, locale))
 }

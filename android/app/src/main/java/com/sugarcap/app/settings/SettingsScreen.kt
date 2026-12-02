@@ -78,7 +78,6 @@ import com.sugarcap.app.shared.Nickname
 import com.sugarcap.app.today.Amount
 import com.sugarcap.app.today.CupSide
 import java.time.format.DateTimeFormatter
-import java.util.Locale
 
 /**
  * 설정(iOS Settings/SettingsView.swift, SPEC §4.4). 오늘 화면 오른쪽 위 버튼으로 밀려 들어온다.
@@ -257,7 +256,7 @@ private fun RowDivider() {
     HorizontalDivider(Modifier.padding(start = 16.dp), thickness = 0.5.dp, color = AppColors.separator)
 }
 
-private val rowText = AppFont.style(16.sp, FontWeight.Normal, color = AppColors.ink)
+private val rowText get() = AppFont.style(16.sp, FontWeight.Normal, color = AppColors.ink)
 
 @Composable
 private fun SwitchRow(label: String, isOn: Boolean, enabled: Boolean, onChange: (Boolean) -> Unit) {
@@ -368,8 +367,9 @@ private fun CountryRow(country: MenuCountry, onPick: (MenuCountry) -> Unit) {
 /** 편의점 음료 출처 표기는 필수다(SPEC §2, 식약처 공공데이터). 편의점이 든 카탈로그(한국)에서만 보인다. */
 @Composable
 private fun VersionNote(catalog: Catalog) {
-    val pattern = DateFormat.getBestDateTimePattern(Locale.getDefault(), "yMMMd")
-    val built = catalog.builtAtDate?.format(DateTimeFormatter.ofPattern(pattern, Locale.getDefault())) ?: catalog.builtAt
+    val locale = L10n.locale
+    val pattern = DateFormat.getBestDateTimePattern(locale, "yMMMd")
+    val built = catalog.builtAtDate?.format(DateTimeFormatter.ofPattern(pattern, locale)) ?: catalog.builtAt
     val style = AppFont.style(11.sp, FontWeight.Normal, color = AppColors.secondaryLabel).copy(textAlign = TextAlign.Center)
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         Text(stringResource(R.string.settings_version, BuildConfig.VERSION_NAME, built), style = style)

@@ -49,14 +49,14 @@ enum class CupSide(val code: String) {
 
     /** 주격 조사를 붙인 이름("로슈가" · "카인이"). 별명이면 끝 글자 받침으로 고른다. */
     val characterNameWithIga: String
-        get() = Nickname.stored(characterId)?.let(Josa::withIga) ?: when (this) {
+        get() = Nickname.stored(characterId)?.let { if (Nickname.usesJosa) Josa.withIga(it) else it } ?: when (this) {
             SUGAR -> L10n.text(R.string.character_roshu_iga)
             CAFFEINE -> L10n.text(R.string.character_kain_iga)
         }
 
     /** 공동격 조사를 붙인 이름("로슈와" · "카인과"). 별명이면 끝 글자 받침으로 고른다. */
     val characterNameWithGwa: String
-        get() = Nickname.stored(characterId)?.let(Josa::withGwa) ?: when (this) {
+        get() = Nickname.stored(characterId)?.let { if (Nickname.usesJosa) Josa.withGwa(it) else it } ?: when (this) {
             SUGAR -> L10n.text(R.string.character_roshu_gwa)
             CAFFEINE -> L10n.text(R.string.character_kain_gwa)
         }

@@ -1072,6 +1072,22 @@
         }
       }
     },
+    "%@ 추정 %@ %@ · %@ %@ 남아요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ est. %2$@ %3$@ · %4$@ %5$@ left"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ 估計 %2$@ %3$@ · 還剩 %4$@ %5$@"
+          }
+        }
+      }
+    },
     "%@을\n조금씩 줄이는 중이에요" : {
       "localizations" : {
         "en" : {

@@ -181,7 +181,11 @@ struct ServingPanel: View {
                     Text("카페인은 구간(\(range.numbers) mg)으로 게시돼 \(Amount.number(bound)) mg으로 셌어요")
                 }
                 if trackedSides.contains(other) {
-                    Text("\(other.label)은 \(Amount.number(otherAfter)) \(other.unit) 남아요")
+                    if let otherAmount = selection.amount(other), selection.serving.isEstimated(other) {
+                        Text("\(other.label) 추정 \(Amount.number(otherAmount)) \(other.unit) · \(Amount.number(otherAfter)) \(other.unit) 남아요")
+                    } else {
+                        Text("\(other.label)은 \(Amount.number(otherAfter)) \(other.unit) 남아요")
+                    }
                 }
             }
             .font(AppFont.pretendard(12, .regular, relativeTo: .caption))

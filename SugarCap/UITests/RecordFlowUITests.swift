@@ -218,6 +218,8 @@ extension RecordFlowUITests {
     func testToastStepperChangesQuickAddedCups() throws {
         continueAfterFailure = false
         let app = XCUIApplication.withTestSkips()
+        // 토스트는 4초 뒤 저절로 닫혀 느린 CI가 스테퍼를 누르기 전에 사라진다. 되돌리기로 닫을 때까지 붙잡아 둔다.
+        app.launchArguments += ["-toastHold", "YES"]
         app.launch()
         completeOnboardingIfPresented(app)
 
@@ -1108,17 +1110,37 @@ extension RecordFlowUITests {
                 XCTAssertEqual(XCTWaiter().wait(for: [dropped], timeout: 10), .completed, "연습 음료를 넣었는데 컵이 안 줄었음: \(summary.label)")
             }
         }
+        if firstRun {
+            // 첫날은 이어서 "오늘 마감" 버튼만 밝힌다(정오라 마감 시간 전이어도 뜬다).
+            let closeDay = app.buttons
+                .matching(NSPredicate(format: "identifier == %@ AND label == %@", "coach-target", "오늘 마감을 탭하세요"))
+                .firstMatch
+            XCTAssertTrue(closeDay.waitForExistence(timeout: 10), "첫날 기록 안내 뒤 오늘 마감 안내가 안 뜸")
+            closeDay.tap()
+        }
         XCTAssertTrue(app.buttons["coach-target"].waitForNonExistence(timeout: 5), "닫기 뒤에도 안내가 남아 있음")
         // 연습 음료는 저장하지 않는다. 지웠으니 컵은 안내 전 그대로.
         XCTAssertEqual(summary.label, before, "안내가 끝났는데 컵이 안내 전과 다름")
 
         let stampClose = app.buttons["stamp-close"]
         if firstRun {
+            // 오늘 마감 → 로슈·카인 소개 → 안내 먹이기(저장 없음) → 빈 스탬프판.
+            let introSkip = app.buttons["intro-skip"]
+            XCTAssertTrue(introSkip.waitForExistence(timeout: 10), "첫날 기록 안내 뒤 캐릭터 소개가 안 뜸")
+            introSkip.tap()
+            let feedingSkip = app.buttons["feeding-skip"]
+            XCTAssertTrue(feedingSkip.waitForExistence(timeout: 15), "소개 뒤 안내 먹이기로 안 이어짐")
+            feedingSkip.tap()
+            let done = app.buttons["feeding-done"]
+            XCTAssertTrue(done.waitForExistence(timeout: 5), "건너뛰기 뒤 요약이 안 뜸")
+            done.tap()
+            XCTAssertTrue(done.waitForNonExistence(timeout: 5), "완료를 눌러도 먹이기 화면이 안 닫힘")
             XCTAssertTrue(stampClose.waitForExistence(timeout: 5), "첫날 안내 끝에 스탬프판이 안 뜸")
             let count = app.descendants(matching: .any)["stamp-count"]
             XCTAssertEqual(count.label, "0 / 14", "첫날 스탬프판이 비어 있지 않음")
             stampClose.tap()
             XCTAssertTrue(stampClose.waitForNonExistence(timeout: 5), "X를 눌러도 스탬프판이 안 닫힘")
+            XCTAssertFalse(app.staticTexts["마감함"].exists, "첫날 안내 먹이기가 오늘을 마감해 버림")
         } else {
             XCTAssertFalse(stampClose.waitForExistence(timeout: 2), "다시 본 안내 끝에 스탬프판이 뜸")
         }

@@ -40953,7 +40953,7 @@
      "size_label": "200ml",
      "volume_ml": 200,
      "sugar_g": 12.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 14.0,
      "caffeine_variants": [],
      "caffeine_range": null
     }
@@ -48640,7 +48640,7 @@
      "size_label": "355ml",
      "volume_ml": 355,
      "sugar_g": 0.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 100.0,
      "caffeine_variants": [],
      "caffeine_range": null
     }
@@ -74811,7 +74811,7 @@
      "size_label": "200ml",
      "volume_ml": 200,
      "sugar_g": 0.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 9.0,
      "caffeine_variants": [],
      "caffeine_range": null
     }
@@ -74871,7 +74871,7 @@
      "size_label": "500ml",
      "volume_ml": 500,
      "sugar_g": 0.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 3.0,
      "caffeine_variants": [],
      "caffeine_range": null
     }
@@ -90991,7 +90991,7 @@
      "size_label": "500ml",
      "volume_ml": 500,
      "sugar_g": 0.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 70.0,
      "caffeine_variants": [],
      "caffeine_range": null
     }
@@ -91011,7 +91011,7 @@
      "size_label": "500ml",
      "volume_ml": 500,
      "sugar_g": 0.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 70.0,
      "caffeine_variants": [],
      "caffeine_range": null
     }
@@ -116828,7 +116828,7 @@
      "size_label": "350ml",
      "volume_ml": 350,
      "sugar_g": 14.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 100.0,
      "caffeine_variants": [],
      "caffeine_range": null
     }
@@ -136985,7 +136985,7 @@
      "size_label": "150g",
      "volume_ml": null,
      "sugar_g": 0.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
      "caffeine_range": null
     }
@@ -161013,7 +161013,7 @@
      "size_label": "250ml",
      "volume_ml": 250,
      "sugar_g": 22.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 70.0,
      "caffeine_variants": [],
      "caffeine_range": null
     }
@@ -191623,7 +191623,7 @@
      "size_label": "500ml",
      "volume_ml": 500,
      "sugar_g": 0.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 17.0,
      "caffeine_variants": [],
      "caffeine_range": null
     }
@@ -217151,7 +217151,7 @@
      "size_label": "500ml",
      "volume_ml": 500,
      "sugar_g": 34.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 105.0,
      "caffeine_variants": [],
      "caffeine_range": null
     }
@@ -217171,7 +217171,7 @@
      "size_label": "500ml",
      "volume_ml": 500,
      "sugar_g": 95.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 50.0,
      "caffeine_variants": [],
      "caffeine_range": null
     }
@@ -217191,7 +217191,7 @@
      "size_label": "400ml",
      "volume_ml": 400,
      "sugar_g": 29.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 84.0,
      "caffeine_variants": [],
      "caffeine_range": null
     }
@@ -242814,7 +242814,7 @@
      "size_label": "250ml",
      "volume_ml": 250,
      "sugar_g": 0.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 150.0,
      "caffeine_variants": [],
      "caffeine_range": null
     }
@@ -242834,7 +242834,7 @@
      "size_label": "250ml",
      "volume_ml": 250,
      "sugar_g": 0.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 150.0,
      "caffeine_variants": [],
      "caffeine_range": null
     }
@@ -242854,7 +242854,7 @@
      "size_label": "250ml",
      "volume_ml": 250,
      "sugar_g": 0.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 150.0,
      "caffeine_variants": [],
      "caffeine_range": null
     }
@@ -283331,7 +283331,7 @@
      "size_label": "190ml",
      "volume_ml": 190,
      "sugar_g": 0.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
      "caffeine_range": null
     },
@@ -283340,7 +283340,7 @@
      "size_label": "350ml",
      "volume_ml": 350,
      "sugar_g": 0.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
      "caffeine_range": null
     }
@@ -291190,7 +291190,7 @@
      "size_label": "355ml",
      "volume_ml": 355,
      "sugar_g": 0.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 200.0,
      "caffeine_variants": [],
      "caffeine_range": null
     }
@@ -291210,7 +291210,7 @@
      "size_label": "355ml",
      "volume_ml": 355,
      "sugar_g": 0.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 200.0,
      "caffeine_variants": [],
      "caffeine_range": null
     }
@@ -291259,7 +291259,7 @@
      "size_label": "500ml",
      "volume_ml": 500,
      "sugar_g": 0.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 250.0,
      "caffeine_variants": [],
      "caffeine_range": null
     }
@@ -291346,7 +291346,7 @@
      "size_label": "500ml",
      "volume_ml": 500,
      "sugar_g": 0.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 250.0,
      "caffeine_variants": [],
      "caffeine_range": null
     }
@@ -306323,7 +306323,7 @@
      "size_label": "500ml",
      "volume_ml": 500,
      "sugar_g": 0.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 150.0,
      "caffeine_variants": [],
      "caffeine_range": null
     }
@@ -306343,7 +306343,7 @@
      "size_label": "500ml",
      "volume_ml": 500,
      "sugar_g": 0.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 150.0,
      "caffeine_variants": [],
      "caffeine_range": null
     }
@@ -310117,7 +310117,7 @@
      "size_label": "355ml",
      "volume_ml": 355,
      "sugar_g": 0.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
      "caffeine_range": null
     }
@@ -310204,7 +310204,7 @@
      "size_label": "355ml",
      "volume_ml": 355,
      "sugar_g": 0.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
      "caffeine_range": null
     }
@@ -333482,7 +333482,7 @@
      "size_label": "250ml",
      "volume_ml": 250,
      "sugar_g": 0.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 70.0,
      "caffeine_variants": [],
      "caffeine_range": null
     }
@@ -333622,7 +333622,7 @@
      "size_label": "250ml",
      "volume_ml": 250,
      "sugar_g": 0.1,
-     "caffeine_mg": null,
+     "caffeine_mg": 70.0,
      "caffeine_variants": [],
      "caffeine_range": null
     }

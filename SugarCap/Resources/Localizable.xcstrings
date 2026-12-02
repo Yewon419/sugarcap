@@ -8260,6 +8260,22 @@
         }
       }
     },
+    "오늘 마감을 탭하세요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap Close today"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "點「今天結算」"
+          }
+        }
+      }
+    },
     "사용설명서" : {
       "localizations" : {
         "en" : {

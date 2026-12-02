@@ -104,7 +104,7 @@ jobs:
             shot "$d" cup-hint-type-ax-xl accessibility-extra-large -screenshotCupHint YES
             shot "$d" notice-credit large -screenshotCreditNotice YES
             shot "$d" today-caffeine large -lastCupSide caffeine
-            for step in cup brand drink number edit close; do
+            for step in cup brand drink number edit close closeday; do
               shot "$d" "tutorial-$step" large -screenshotTutorial "$step"
             done
             shot "$d" tutorial-add large -screenshotTutorial drink -screenshotBrandPanel YES

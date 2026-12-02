@@ -178,8 +178,8 @@ jobs:
           shoot slide-30 light large -screenshotCupSlide 0.3
           shoot slide-50 light large -screenshotCupSlide 0.5
           shoot slide-70 light large -screenshotCupSlide 0.7
-          # 첫 기록 안내(DrinkTutorial) 단계별 덮개: 컵 → 브랜드 → 맨 위 음료 → 추가 → 큰 숫자 → 편집 → 닫기.
-          for step in cup brand drink number edit close; do
+          # 첫 기록 안내(DrinkTutorial) 단계별 덮개: 컵 → 브랜드 → 맨 위 음료 → 추가 → 큰 숫자 → 편집 → 닫기 → 오늘 마감(첫날).
+          for step in cup brand drink number edit close closeday; do
             shoot "tutorial-$step" light large -screenshotTutorial "$step"
           done
           shoot tutorial-add light large -screenshotTutorial drink -screenshotBrandPanel YES

@@ -90,6 +90,8 @@ struct TodayView: View {
     @State private var rehearsesFirstMeeting = false
     /// 첫날 기록 안내 뒤 이어 붙인 마감 안내(저장 없음)가 닫히면 빈 스탬프판을 띄운다.
     @State private var stampAfterCloseGuide = false
+    /// 테스트 카드 「첫날 안내 바로 보기」: 음료 기록 안내 끝에 첫날처럼 "오늘 마감" 단계로 잇는다. 저장 값(`tutorialPending`)은 안 건드린다.
+    @State private var rehearsesFirstDay = false
     /// "오늘 마감" 버튼 자리(화면 좌표). 첫날 마감 안내가 이 자리만 밝힌다.
     @State private var closeButtonFrame: CGRect = .zero
     /// 저장하지 않은 첫 만남(Lv1) 무대들. 실제 첫 만남과 같은 길(`nextLevelUp`)로 한 면씩 뜨고, 닫으면 빠진다.
@@ -2037,6 +2039,10 @@ struct TodayView: View {
             screenshotOffer = TradeOffer(itemID: item.id, side: item.side, price: TradeMath.firstPrice, offeredAt: now)
             pickedSide = item.side
         case .drinkGuide:
+            rehearsesFirstDay = false
+            startTutorial()
+        case .firstDayGuide:
+            rehearsesFirstDay = true
             startTutorial()
         case .cupSkinGuide:
             cupSkinGuideAfterTrade = false
@@ -2383,13 +2389,14 @@ struct TodayView: View {
     private func finishTutorial() {
         guard tutorial == .log || tutorial == .close else { return }
         tutorialEntry = nil
-        tutorial = tutorialPending ? .closeDay : nil
+        tutorial = tutorialPending || rehearsesFirstDay ? .closeDay : nil
     }
 
     /// 첫날 "오늘 마감"을 누르면 안내를 끝내고 로슈·카인 소개 → 안내 먹이기(저장 없음) → 빈 스탬프판.
     private func startCloseGuide() {
         tutorial = nil
         tutorialPending = false
+        rehearsesFirstDay = false
         stampAfterCloseGuide = true
         presentCloseGuide(now: AppClock.now)
     }

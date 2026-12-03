@@ -454,6 +454,9 @@ private struct SettingsContent: View {
             Button("캐릭터 소개 바로 보기") { onTestAction(.companionIntro) }
                 .font(AppFont.pretendard(16, .regular, relativeTo: .body))
                 .accessibilityIdentifier("test-intro")
+            Button("첫날 안내 바로 보기") { onTestAction(.firstDayGuide) }
+                .font(AppFont.pretendard(16, .regular, relativeTo: .body))
+                .accessibilityIdentifier("test-first-day")
             Button("레벨업 무대 바로 보기") { onTestAction(.levelUp) }
                 .font(AppFont.pretendard(16, .regular, relativeTo: .body))
                 .accessibilityIdentifier("test-level-up")

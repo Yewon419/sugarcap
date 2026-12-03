@@ -8292,6 +8292,22 @@
         }
       }
     },
+    "첫날 안내 바로 보기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preview first-day guide"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "直接看第一天導覽"
+          }
+        }
+      }
+    },
     "사용설명서" : {
       "localizations" : {
         "en" : {

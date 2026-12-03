@@ -880,7 +880,13 @@ extension RecordFlowUITests {
         let app = XCUIApplication.withTestSkips()
         app.launch()
         completeOnboardingIfPresented(app)
+        // 오늘 화면이 자리 잡기 전에 누른 설정 탭이 그냥 사라졌다(2026-12-01 main 0bc6b3b 녹화, 잠금 사유 없음).
+        // 오늘 화면을 기다렸다 누르고, 설정이 안 열렸으면 한 번 더 누른다.
+        XCTAssertTrue(app.descendants(matching: .any)["cup-summary"].waitForExistence(timeout: 15), "오늘 화면이 안 뜸")
+        let settingsClose = app.buttons["settings-close"]
         app.buttons["open-settings"].tap()
+        if !settingsClose.waitForExistence(timeout: 5) { app.buttons["open-settings"].tap() }
+        XCTAssertTrue(settingsClose.waitForExistence(timeout: 5), "설정이 안 열림")
         let ui = Driver(app: app)
 
         let text = app.buttons["consent-text"]

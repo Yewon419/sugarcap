@@ -1,6 +1,6 @@
 {
  "schema_version": 3,
- "built_at": "2026-11-28T03:57:30+00:00",
+ "built_at": "2026-12-01T09:06:14+00:00",
  "brands": [
   {
    "id": "us-basic",
@@ -12416,10 +12416,15 @@
      "id": "us-starbucks:charlie-brown™-mocha-frappuccino®-blended-beverage:iced:grande",
      "size_label": "Grande",
      "volume_ml": null,
-     "sugar_g": null,
-     "caffeine_mg": null,
+     "sugar_g": 37.5,
+     "caffeine_mg": 67.5,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "sugar",
+      "caffeine"
+     ]
     }
    ]
   },
@@ -13569,9 +13574,13 @@
      "size_label": "Grande",
      "volume_ml": null,
      "sugar_g": null,
-     "caffeine_mg": null,
+     "caffeine_mg": 170.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },

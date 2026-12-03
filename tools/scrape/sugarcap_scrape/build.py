@@ -15,7 +15,8 @@ Usage:
 `--kfind` is the hand-downloaded K-FIND 가공식품 xlsx behind the `cvs` brand
 (see `brands/cvs.py`). A full Korean build requires it so the brand cannot drop out.
 
-Korean catalogs then get `estimate.py` values for the brands that publish none.
+Korean catalogs then get `estimate.py` values for the brands that publish none, and every
+country but `global` gets its publishing brands' blanks estimated from its own cups.
 `--country global` (countries without a catalog) has only estimated drinks; their reference
 cups come from the Korean catalog given as `--reference`.
 
@@ -55,7 +56,7 @@ from sugarcap_scrape.brands import (
     us_registry,
 )
 from sugarcap_scrape.colors import liquid_color
-from sugarcap_scrape.estimate import fill_estimates, fill_estimates_from, references
+from sugarcap_scrape.estimate import fill_estimates, fill_estimates_from, fill_gaps, references
 from sugarcap_scrape.http import make_client
 from sugarcap_scrape.ids import drink_id, serving_id, slugify
 from sugarcap_scrape.models import Brand, Catalog, Drink, RawServing, Serving
@@ -255,6 +256,8 @@ def main(argv: list[str]) -> int:
         korean = Catalog.model_validate(json.loads(args.reference.read_text(encoding="utf-8")))
         pool = references(korean, frozenset(estimated_likes()))
         catalog = fill_estimates_from(catalog, likes, pool)
+    if args.country != "global":
+        catalog = fill_gaps(catalog, frozenset(likes), references(catalog, frozenset(likes)))
     problems = validate(catalog) if only is None or args.merge is not None else []
     if problems:
         for problem in problems:

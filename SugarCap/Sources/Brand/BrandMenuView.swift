@@ -214,7 +214,8 @@ struct BrandMenuView: View {
                             sugarG: drink.servings.first?.sugarG,
                             caffeineMg: drink.servings.first.flatMap { $0.caffeineVariants.first?.caffeineMg ?? $0.caffeineMg },
                             caffeineRange: drink.servings.first?.caffeineRange,
-                            estimated: drink.servings.first?.isEstimated ?? false
+                            estimated: drink.servings.first?.isEstimated ?? false,
+                            estimatedOnly: drink.servings.first?.estimatedOnly
                         ),
                         liquid: drink.liquid
                     )

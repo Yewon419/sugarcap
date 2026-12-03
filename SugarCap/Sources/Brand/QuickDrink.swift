@@ -55,7 +55,8 @@ extension ShelfDrink {
             caffeineMg: selection.caffeineMg,
             estimated: selection.serving.isEstimated,
             liquidHex: selection.drink.liquidColor,
-            brandID: quick.brand.id
+            brandID: quick.brand.id,
+            estimatedOnly: selection.serving.estimatedOnly?.rawValue
         )
     }
 }

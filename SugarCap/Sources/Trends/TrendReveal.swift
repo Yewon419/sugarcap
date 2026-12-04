@@ -14,6 +14,8 @@ enum TrendReveal {
     static let textStagger = 0.06
     static let textLength = 0.45
     static let coachAt = textStart + 0.9
+    /// 열쇠가 추이를 연 면(`CupSide.rawValue`). 첫 등장 안내 마지막 단계를 넘기면 비운다. 그 전에 앱이 꺼지면 다음 실행에 다시(2026-12-04).
+    static let pendingKey = "trendRevealPending"
 
     /// 잔 줄의 가로 밀림(pt). 화면 왼쪽 밖에서 들어와 살짝 지나쳤다 선다.
     static func cupShift(_ r: Double, index: Int, width: Double) -> Double {

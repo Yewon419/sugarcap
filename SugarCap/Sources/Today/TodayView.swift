@@ -47,6 +47,7 @@ struct TodayView: View {
     /// 이번 실행에서 실제로 먹였는지. 먹이기 화면이 닫히면 첫 마감 뒤 알림을 한 번 묻는 데 쓴다.
     @State private var didFeed = false
     @State private var asksReminder = false
+    @AppStorage(CloseReminder.pendingKey) private var reminderPending = false
     /// "어젯밤 이후 마신 만큼 빠졌어요"를 보여 준 날. 그날엔 다시 띄우지 않는다.
     @AppStorage("dismissedShrankNoticeDay") private var dismissedShrankDay = ""
     /// 보관함에서 잔을 바꾸면 컵을 다시 그린다(§4.10). 값은 `CupSide.cupSetID`가 읽는다.
@@ -90,6 +91,8 @@ struct TodayView: View {
     @State private var rehearsesFirstMeeting = false
     /// 첫날 기록 안내 뒤 이어 붙인 마감 안내(저장 없음)가 닫히면 빈 스탬프판을 띄운다.
     @State private var stampAfterCloseGuide = false
+    /// 첫날 마감 안내(소개 → 안내 먹이기 → 빈 스탬프판)를 시작했고 스탬프판을 아직 안 닫았다. 앱이 꺼지면 다음 실행에 다시(2026-12-04).
+    @AppStorage("closeGuidePending") private var closeGuidePending = false
     /// 테스트 카드 「첫날 안내 바로 보기」: 음료 기록 안내 끝에 첫날처럼 "오늘 마감" 단계로 잇는다. 저장 값(`tutorialPending`)은 안 건드린다.
     @State private var rehearsesFirstDay = false
     /// "오늘 마감" 버튼 자리(화면 좌표). 첫날 마감 안내가 이 자리만 밝힌다.
@@ -99,6 +102,11 @@ struct TodayView: View {
     /// 방금 먹이기로 기준 지킨 주 선물이 생겼으면 채운다. 먹이기 화면이 닫히면 축하 화면으로 넘긴다(§4.9 2026-10-12).
     @State private var pendingWeekKept: WeekKeptCelebration?
     @State private var weekKept: WeekKeptCelebration?
+    /// 축하를 끝까지 못 본 마감 날(`DayKey.rawValue`). 축하가 끝나면 비운다. 앱이 꺼지면 다음 실행에 다시(2026-12-04).
+    @AppStorage("weekKeptPending") private var weekKeptPending = ""
+    @AppStorage(TrendReveal.pendingKey) private var trendRevealPending = ""
+    /// 이번 실행에서 추이를 한 번 열었다. 첫 등장 도중 직접 나왔으면 같은 실행에서는 다시 밀어 넣지 않는다(다음 실행에 다시).
+    @State private var trendsOpenedThisRun = false
     /// 거래 제안(§4.10). 제안 순서대로.
     @Query(sort: \TradeOffer.offeredAt) private var trades: [TradeOffer]
     /// 열려 있는 거래 무대.
@@ -232,12 +240,13 @@ struct TodayView: View {
                 }
             }
             .navigationDestination(isPresented: $isTrendsPresented) {
-                TrendsView(catalog: catalog, reveal: trendsReveal)
+                // 첫 등장을 끝까지 못 봤으면 버튼으로 열어도 첫 등장으로 연다.
+                TrendsView(catalog: catalog, reveal: trendsReveal ?? CupSide(rawValue: trendRevealPending))
                     .navigationTitle("")
                     .navigationBarTitleDisplayMode(.inline)
             }
             .onChange(of: isTrendsPresented) { _, shown in
-                if !shown { trendsReveal = nil }
+                if shown { trendsOpenedThisRun = true } else { trendsReveal = nil }
             }
         }
         // 설정을 닫으면 컵 스킨 안내도 끝난다(보관함까지 안 갔어도 다시 띄우지 않는다).
@@ -334,16 +343,19 @@ struct TodayView: View {
             WeekKeptCelebrationView(celebration: celebration) {
                 // 끝나면 선물을 든 캐릭터 쪽 오늘 화면.
                 pickedSide = celebration.carrier
+                weekKeptPending = ""
                 weekKept = nil
             }
         }
         .sheet(item: $paywall) { feature in
             PaywallView(feature: feature, origin: PaywallOrigin(feature))
         }
-        .sheet(isPresented: $isProPaywallPresented) {
+        .sheet(isPresented: $isProPaywallPresented, onDismiss: {
+            if proPaywallOrigin == .trialAfterTrade { trialPaywallPending = false }
+        }) {
             PaywallView(feature: nil, origin: proPaywallOrigin)
         }
-        .sheet(isPresented: $isWidgetGuidePresented) {
+        .sheet(isPresented: $isWidgetGuidePresented, onDismiss: { widgetGuideSeen = true }) {
             WidgetGuideSheet(cups: widgetGuideCups, shelf: widgetGuideShelf)
         }
         .alert(
@@ -357,6 +369,7 @@ struct TodayView: View {
         }
         .alert("밤 10시에 마감을 알려 줄까요?", isPresented: $asksReminder) {
             Button("알려 줘요") {
+                answerReminder()
                 Task {
                     let granted = await CloseReminder.enable()
                     UsageReporter.shared?.log(
@@ -365,6 +378,7 @@ struct TodayView: View {
             }
             .accessibilityIdentifier("reminder-yes")
             Button("괜찮아요", role: .cancel) {
+                answerReminder()
                 UsageReporter.shared?.log(UsageEvents.reminderAnswered(place: .prompt, result: .notNow))
             }
             .accessibilityIdentifier("reminder-no")
@@ -557,7 +571,7 @@ struct TodayView: View {
     /// 첫 마감 알림 질문도 기다린다. 무대 위에 떠서 무대를 못 누르게 막았다(2026-10-27 CI).
     private var levelUpCue: UUID? {
         guard levelUp == nil, opening == nil, reveal == nil, revealLead == nil, trade == nil, feeding == nil, gate == nil,
-              paywall == nil, !asksReminder, tutorial == nil, !isStampCardPresented, !hasUnseenStamp,
+              paywall == nil, !asksReminder, !reminderPending, tutorial == nil, !isStampCardPresented, !hasUnseenStamp,
               isOnScreen, !isSliding, !isSettingsPresented, !isTrendsPresented, !isRecordSheetPresented,
               !isDayLogPresented, !isManualEntryPresented, path.isEmpty
         else { return nil }
@@ -676,6 +690,7 @@ struct TodayView: View {
             try? await Task.sleep(for: .seconds(GiftOpeningTimeline.unlock))
         }
         guard !Task.isCancelled, opening?.id == current.id else { return }
+        trendRevealPending = current.side.rawValue
         saveOpened(current.gift)
         opening?.isUnlocked = true
     }
@@ -683,7 +698,10 @@ struct TodayView: View {
     /// 밝아진 추이 버튼을 눌렀을 때. 연출을 걷고 추이를 연다.
     private func finishOpening() {
         guard let opening else { return }
-        if !opening.gift.isOpened { saveOpened(opening.gift) }
+        if !opening.gift.isOpened {
+            trendRevealPending = opening.side.rawValue
+            saveOpened(opening.gift)
+        }
         self.opening = nil
         trendsReveal = opening.side
         isTrendsPresented = true
@@ -903,14 +921,16 @@ struct TodayView: View {
     }
 
     /// 새 잔이 바뀌는 걸 본 뒤에 한 번 띄운다. 그 사이 Pro가 됐으면 띄우지 않는다.
+    /// 본 것은 페이월을 닫을 때 저장한다(띄운 채 앱이 꺼지면 다음 실행에 다시, 대표님 2026-12-04).
     private func presentTrialPaywall() async {
         try? await Task.sleep(for: .seconds(1.6))
         guard !Task.isCancelled, trialPaywallCue else { return }
-        trialPaywallPending = false
-        if !pro.isPro {
-            proPaywallOrigin = .trialAfterTrade
-            isProPaywallPresented = true
+        guard !pro.isPro else {
+            trialPaywallPending = false
+            return
         }
+        proPaywallOrigin = .trialAfterTrade
+        isProPaywallPresented = true
     }
 
     // MARK: - 컵 스킨 바꾸는 법(CupSkinGuide)
@@ -930,7 +950,7 @@ struct TodayView: View {
         guard cupSkinGuideDue, cupSkinGuideStep == nil, trade == nil, tradeApply == nil, pendingCupApply.isEmpty, leavingOffer == nil, levelUp == nil,
               levelUpSide == nil, opening == nil, reveal == nil, revealLead == nil, feeding == nil, gate == nil, paywall == nil,
               !isProPaywallPresented, weekKept == nil, tutorial == nil, !tutorialPending, !isStampCardPresented,
-              !hasUnseenStamp, !asksReminder, !isConsentPresented
+              !hasUnseenStamp, !asksReminder, !reminderPending, !isConsentPresented
         else { return false }
         return isOnScreen && !isSliding && !isSettingsPresented && !isTrendsPresented && !isRecordSheetPresented
             && !isDayLogPresented && !isManualEntryPresented && path.isEmpty
@@ -1012,7 +1032,7 @@ struct TodayView: View {
               !trialPaywallPending, trade == nil, tradeApply == nil, pendingCupApply.isEmpty, leavingOffer == nil, levelUp == nil, levelUpSide == nil,
               opening == nil, reveal == nil, revealLead == nil, feeding == nil, gate == nil, paywall == nil,
               !isProPaywallPresented, weekKept == nil, tutorial == nil, !tutorialPending, !isStampCardPresented,
-              !hasUnseenStamp, !asksReminder, !isConsentPresented,
+              !hasUnseenStamp, !asksReminder, !reminderPending, !isConsentPresented,
               !trackedSides.contains(where: { carriedGift(for: $0) != nil })
         else { return false }
         return isOnScreen && !isSliding && !isSettingsPresented && !isTrendsPresented && !isRecordSheetPresented
@@ -1032,8 +1052,12 @@ struct TodayView: View {
             return
         }
         guard !Task.isCancelled, widgetGuideCue else { return }
-        widgetGuideSeen = true
-        if installed == 0 { isWidgetGuidePresented = true }
+        // 시트로 보여 주면 닫을 때 본 것으로 둔다(띄운 채 앱이 꺼지면 다음 실행에 다시, 대표님 2026-12-04).
+        if installed == 0 {
+            isWidgetGuidePresented = true
+        } else {
+            widgetGuideSeen = true
+        }
     }
 
     /// 위젯 미리보기 잔: 기록하는 면의 지금 잔 스킨·남은 양.
@@ -1163,7 +1187,7 @@ struct TodayView: View {
         guard !pendingCupApply.isEmpty, tradeApply == nil, trade == nil, leavingOffer == nil, levelUp == nil,
               levelUpSide == nil, opening == nil, reveal == nil, revealLead == nil, feeding == nil, gate == nil,
               paywall == nil, !isProPaywallPresented, weekKept == nil, tutorial == nil, !tutorialPending,
-              !isStampCardPresented, !hasUnseenStamp, !asksReminder, !isConsentPresented, cupSkinGuideStep == nil
+              !isStampCardPresented, !hasUnseenStamp, !asksReminder, !reminderPending, !isConsentPresented, cupSkinGuideStep == nil
         else { return false }
         return isOnScreen && !isSliding && !isSettingsPresented && !isTrendsPresented && !isRecordSheetPresented
             && !isDayLogPresented && !isManualEntryPresented && path.isEmpty
@@ -1522,6 +1546,18 @@ struct TodayView: View {
         .animation(.easeOut(duration: 0.25), value: cupSkinGuideStep)
         .task(id: pendingCupApplyCue) {
             if pendingCupApplyCue { await replayPendingCupApply() }
+        }
+        .task(id: reminderReplayCue) {
+            if reminderReplayCue { await replayReminderQuestion() }
+        }
+        .task(id: weekKeptReplayCue) {
+            if weekKeptReplayCue { replayWeekKept() }
+        }
+        .task(id: closeGuideReplayCue) {
+            if closeGuideReplayCue { await replayCloseGuide() }
+        }
+        .task(id: trendRevealReplayCue) {
+            if trendRevealReplayCue { await replayTrendReveal() }
         }
         .task(id: cupSkinGuideCue) {
             if cupSkinGuideCue { await presentCupSkinGuide() }
@@ -1976,7 +2012,10 @@ struct TodayView: View {
         }
         didFeed = true
         consentDue = true
-        if let keptWeek { pendingWeekKept = try weekKeptCelebration(closed: keptWeek) }
+        if let keptWeek {
+            weekKeptPending = keptWeek.rawValue
+            pendingWeekKept = try weekKeptCelebration(closed: keptWeek)
+        }
         return results
     }
 
@@ -2014,8 +2053,95 @@ struct TodayView: View {
         didFeed = false
         let defaults = UserDefaults.standard
         guard !defaults.bool(forKey: CloseReminder.askedKey), !defaults.bool(forKey: CloseReminder.enabledKey) else { return }
-        defaults.set(true, forKey: CloseReminder.askedKey)
+        reminderPending = true
         asksReminder = true
+    }
+
+    /// 마감 알림 질문에 답했다. 그때 물은 것으로 저장한다(대표님 2026-12-04, 띄운 채 앱이 꺼지면 다음 실행에 다시).
+    private func answerReminder() {
+        UserDefaults.standard.set(true, forKey: CloseReminder.askedKey)
+        reminderPending = false
+    }
+
+    /// 답 못 받은 마감 알림 질문이 남았고 오늘 화면이 다른 연출·시트 없이 자리 잡았다(질문을 띄운 채 앱이 꺼진 경우).
+    private var reminderReplayCue: Bool {
+        // 다른 연출 cue가 `reminderPending`을 기다리므로 여기서는 이미 떠 있는 것만 기다린다(서로 기다리면 둘 다 멈춘다).
+        guard reminderPending, !asksReminder, feeding == nil, gate == nil, weekKept == nil, levelUp == nil,
+              opening == nil, reveal == nil, revealLead == nil, trade == nil, tradeApply == nil, paywall == nil,
+              !isProPaywallPresented, tutorial == nil, !tutorialPending, !isStampCardPresented, !isConsentPresented,
+              cupSkinGuideStep == nil, !isWidgetGuidePresented
+        else { return false }
+        return isOnScreen && !isSliding && !isSettingsPresented && !isTrendsPresented && !isRecordSheetPresented
+            && !isDayLogPresented && !isManualEntryPresented && path.isEmpty
+    }
+
+    private func replayReminderQuestion() async {
+        try? await Task.sleep(for: .seconds(0.8))
+        guard !Task.isCancelled, reminderReplayCue else { return }
+        // 이미 답했거나 그 사이 설정에서 켰으면 묻지 않는다.
+        let defaults = UserDefaults.standard
+        guard !defaults.bool(forKey: CloseReminder.askedKey), !defaults.bool(forKey: CloseReminder.enabledKey) else {
+            answerReminder()
+            return
+        }
+        asksReminder = true
+    }
+
+    /// 끝까지 못 본 주 축하가 남았고 오늘 화면이 자리 잡았다(축하 중에 앱이 꺼진 경우).
+    /// 처음처럼 마감 뒤 다른 연출보다 먼저 뜨도록 기다리지 않고 띄운다(다른 cue는 0.6~0.8초 뒤 `weekKept`를 다시 본다).
+    private var weekKeptReplayCue: Bool {
+        guard !weekKeptPending.isEmpty, weekKept == nil, pendingWeekKept == nil, feeding == nil, gate == nil else { return false }
+        return isOnScreen && !isSliding && !isSettingsPresented && !isTrendsPresented && !isRecordSheetPresented
+            && !isDayLogPresented && !isManualEntryPresented && path.isEmpty
+    }
+
+    private func replayWeekKept() {
+        let raw = weekKeptPending
+        guard let closed = DayKey(rawValue: raw) else {
+            Self.logger.error("주 축하 대기 값을 읽지 못해 지움: \(raw, privacy: .public)")
+            weekKeptPending = ""
+            return
+        }
+        do {
+            weekKept = try weekKeptCelebration(closed: closed)
+        } catch {
+            Self.logger.error("주 축하를 다시 띄우지 못함: \(String(describing: error), privacy: .public)")
+        }
+    }
+
+    /// 첫날 마감 안내를 시작했는데 빈 스탬프판을 닫기 전에 앱이 꺼졌다. 소개 → 안내 먹이기 → 빈 스탬프판을 처음부터 다시.
+    private var closeGuideReplayCue: Bool {
+        guard closeGuidePending, !stampAfterCloseGuide, tutorial == nil, !tutorialPending, feeding == nil, gate == nil,
+              weekKept == nil, !isStampCardPresented, opening == nil, reveal == nil, revealLead == nil, levelUp == nil,
+              trade == nil, tradeApply == nil, paywall == nil, !isProPaywallPresented, !asksReminder
+        else { return false }
+        return isOnScreen && !isSliding && !isSettingsPresented && !isTrendsPresented && !isRecordSheetPresented
+            && !isDayLogPresented && !isManualEntryPresented && path.isEmpty
+    }
+
+    private func replayCloseGuide() async {
+        try? await Task.sleep(for: .seconds(0.8))
+        guard !Task.isCancelled, closeGuideReplayCue else { return }
+        startCloseGuide()
+    }
+
+    /// 열쇠로 추이를 열었는데 첫 등장 안내를 끝까지 못 봤다. 오늘 화면이 비었을 때 추이를 첫 등장으로 다시 연다.
+    private var trendRevealReplayCue: Bool {
+        guard !trendsOpenedThisRun, CupSide(rawValue: trendRevealPending) != nil, opening == nil, reveal == nil, revealLead == nil,
+              levelUp == nil, trade == nil, tradeApply == nil, feeding == nil, gate == nil, weekKept == nil,
+              !asksReminder, !reminderPending, paywall == nil, !isProPaywallPresented, tutorial == nil, !tutorialPending,
+              !closeGuidePending, !isStampCardPresented, !isConsentPresented, cupSkinGuideStep == nil,
+              !isWidgetGuidePresented, !trackedSides.contains(where: { carriedGift(for: $0) != nil })
+        else { return false }
+        return isOnScreen && !isSliding && !isSettingsPresented && !isTrendsPresented && !isRecordSheetPresented
+            && !isDayLogPresented && !isManualEntryPresented && path.isEmpty
+    }
+
+    private func replayTrendReveal() async {
+        try? await Task.sleep(for: .seconds(0.8))
+        guard !Task.isCancelled, trendRevealReplayCue, let side = CupSide(rawValue: trendRevealPending) else { return }
+        trendsReveal = side
+        isTrendsPresented = true
     }
 
     /// 정산 화면에서 음료를 더 기록하고(§4.7), 그날 남은 양으로 요청을 다시 만든다.
@@ -2131,6 +2257,7 @@ struct TodayView: View {
             // 루트가 완료 플래그를 지켜보다 온보딩으로 바꾼다. 기록·정산·호감도는 그대로다.
             UserDefaults.standard.removeObject(forKey: CompanionIntro.seenKey)
             UserDefaults.standard.removeObject(forKey: CloseReminder.askedKey)
+            UserDefaults.standard.removeObject(forKey: CloseReminder.pendingKey)
             UserDefaults.standard.set(false, forKey: OnboardingView.completedKey)
         case .resetAll:
             do {
@@ -2289,7 +2416,7 @@ struct TodayView: View {
 
     /// 마감 뒤 새로 찍은 칸이 있고 오늘 화면이 다른 연출·시트 없이 자리 잡았을 때. 첫 마감 알림 질문·주 축하가 먼저다.
     private var stampCue: Bool {
-        guard hasUnseenStamp, !isStampCardPresented, feeding == nil, gate == nil, weekKept == nil, !asksReminder,
+        guard hasUnseenStamp, !isStampCardPresented, feeding == nil, gate == nil, weekKept == nil, !asksReminder, !reminderPending,
               levelUp == nil, opening == nil, reveal == nil, trade == nil, paywall == nil, !isProPaywallPresented,
               tutorial == nil
         else { return false }
@@ -2364,6 +2491,7 @@ struct TodayView: View {
                     }
                     earlyBirdTaken = false
                     screenshotStamps = nil
+                    closeGuidePending = false
                     isStampCardPresented = false
                     // 얼리버드 잔부터 적용하고, 남은 잔(14일 룰렛)은 그 연출이 끝난 뒤 `pendingCupApplyCue`가 이어 보여 준다.
                     if appliesEarlyBird {
@@ -2393,7 +2521,7 @@ struct TodayView: View {
         guard ConsentPrompt.isDue(consent: UsageConsent(stored: consentAnswer), closedDay: consentDue),
               !isConsentPresented, !hasUnseenStamp, !isStampCardPresented, levelUp == nil, levelUpSide == nil,
               giftWaitingSide == nil, opening == nil, reveal == nil, revealLead == nil, trade == nil, tradeApply == nil, pendingCupApply.isEmpty,
-              leavingOffer == nil, !trialPaywallPending, feeding == nil, gate == nil, weekKept == nil, !asksReminder,
+              leavingOffer == nil, !trialPaywallPending, feeding == nil, gate == nil, weekKept == nil, !asksReminder, !reminderPending,
               paywall == nil, !isProPaywallPresented, tutorial == nil, !tutorialPending, !isReviewDue,
               !cupSkinGuideDue, cupSkinGuideStep == nil, cupSkinGuideStage == 0, !widgetGuideDue, !isWidgetGuidePresented
         else { return false }
@@ -2483,6 +2611,7 @@ struct TodayView: View {
         tutorialPending = false
         rehearsesFirstDay = false
         stampAfterCloseGuide = true
+        closeGuidePending = true
         presentCloseGuide(now: AppClock.now)
     }
 

@@ -16,7 +16,8 @@ struct CoachDim: View {
 
     private static let dim = 0.74
     /// 번지는 폭(pt). 번진 만큼 안쪽이 덜 밝아지지 않게 구멍을 그만큼 넓혀 뚫는다.
-    private static let feather: CGFloat = 26
+    /// 26이었을 때는 번진 빛이 넓어 대상이 흐린 흰 카드처럼 보였다(대표님 2026-12-04 "흰 카드"). 번짐은 두고 좁혀 대상에 붙인다.
+    private static let feather: CGFloat = 12
 
     var body: some View {
         Canvas { context, size in

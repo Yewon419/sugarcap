@@ -10783,6 +10783,214 @@
           }
         }
       }
+    },
+    "컵에 남은 양이 오늘 더 마셔도 되는 당이에요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What's left in the cup is the sugar you can still have today"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "杯子裡剩下的，就是今天還能喝的糖"
+          }
+        }
+      }
+    },
+    "컵에 남은 양이 오늘 더 마셔도 되는 카페인이에요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What's left in the cup is the caffeine you can still have today"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "杯子裡剩下的，就是今天還能喝的咖啡因"
+          }
+        }
+      }
+    },
+    "연습으로 음료 하나를 담아 볼게요. 저장되지 않아요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Let's log one drink for practice. It won't be saved"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "先練習記錄一杯飲料，不會儲存"
+          }
+        }
+      }
+    },
+    "메뉴마다 당·카페인이 들어 있어요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Every menu item comes with its sugar and caffeine"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每個品項都標有糖和咖啡因"
+          }
+        }
+      }
+    },
+    "추가하면 이 음료의 당만큼 컵에서 빠져요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adding it takes this drink's sugar out of the cup"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "加入後，杯子會扣掉這杯飲料的糖"
+          }
+        }
+      }
+    },
+    "남은 양이 0이 되면 오늘 기준을 다 쓴 거예요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When it hits 0, you've used up today's limit"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "剩下的量歸零，就是用完今天的標準了"
+          }
+        }
+      }
+    },
+    "오늘 남은 당이에요. 누르면 오늘 마신 목록이 나와요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This is the sugar left for today. Tap it to see what you drank"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "這是今天剩下的糖。點一下可以看今天喝了什麼"
+          }
+        }
+      }
+    },
+    "오늘 남은 카페인이에요. 누르면 오늘 마신 목록이 나와요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This is the caffeine left for today. Tap it to see what you drank"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "這是今天剩下的咖啡因。點一下可以看今天喝了什麼"
+          }
+        }
+      }
+    },
+    "잘못 넣은 기록은 여기서 고치거나 지워요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fix or delete wrong entries here"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記錯的紀錄可以在這裡修改或刪除"
+          }
+        }
+      }
+    },
+    "연습 기록이라 지워도 괜찮아요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It's only practice, so it's fine to delete"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "這是練習紀錄，刪掉也沒關係"
+          }
+        }
+      }
+    },
+    "음료 기록 연습은 여기까지예요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That's it for drink logging practice"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "飲料紀錄練習到這裡結束"
+          }
+        }
+      }
+    },
+    "하루를 끝낼 때 눌러요. 남은 당과 카페인을 %@·%@에게 먹이고 스탬프를 받아요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap it to end your day. Feed your leftover sugar and caffeine to %1$@ and %2$@, and get a stamp"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一天結束時點這裡。把剩下的糖和咖啡因餵給%1$@和%2$@，再領一個章"
+          }
+        }
+      }
+    },
+    "지운 만큼 다시 채워졌어요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The cup filled back up by what you deleted"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "刪掉的份量又補回來了"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

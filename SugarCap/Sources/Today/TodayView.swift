@@ -148,6 +148,13 @@ struct TodayView: View {
     @State private var tutorial: DrinkTutorial.Step?
     /// 안내 중 "추가"한 연습 음료. 저장소에 넣지 않고 오늘 합계·하루 기록에만 얹는다. 지우면 비운다.
     @State private var tutorialEntry: Entry?
+    /// 연습 음료를 넣기 전·후 남은 양. 컵이 줄고(`.drop`) 다시 차는(`.refill`) 연출이 쓴다.
+    @State private var tutorialShift: DrinkTutorial.Shift?
+    /// 그 연출 동안 `tutorialShift.side` 컵에 보이는 사진 단계·큰 숫자. nil이면 실제 합계대로.
+    @State private var tutorialShownStep: Int?
+    @State private var tutorialShownRemaining: Double?
+    /// 컵이 줄 때 큰 숫자 옆에 떠오르는 빠진 양("−20 g").
+    @State private var tutorialDelta: String?
     @AppStorage(DrinkTutorial.pendingKey) private var tutorialPending = false
     /// 로슈·카인 소개(첫 마감)를 봤는지. 보기 전에는 대기 캐릭터·구경꾼을 숨긴다.
     @AppStorage(CompanionIntro.seenKey) private var companionIntroSeen = false
@@ -431,9 +438,10 @@ struct TodayView: View {
                         stage: staged.map { stage in
                             LevelUpStageLayer(stage: stage, onFrame: { levelUpFrames[cupSide] = $0 })
                         },
-                        // 컵 누르기·줄어든 컵 안내 글이 잔 위 숫자 자리에 오므로 그 두 단계 동안 숫자를 숨긴다(대표님 2026-11-05).
-                        hero: tutorial == .cup || tutorial == .drop ? nil : CupHero(
-                            side: cupSide, remaining: cupSide.remaining(totals), limit: cupSide.limit(limits),
+                        // 컵 누르기 안내 글이 잔 위 숫자 자리에 오므로 그동안 숫자를 숨긴다(대표님 2026-11-05).
+                        // 줄어든 컵·다시 찬 컵은 숫자가 세어 내려가는 걸 보여 주므로 숫자를 두고 글을 그 위로 올린다(2026-12-04).
+                        hero: tutorial == .cup ? nil : CupHero(
+                            side: cupSide, remaining: heroRemaining(cupSide, totals: totals), limit: cupSide.limit(limits),
                             overflow: cupSide.overflow(totals), widest: widestNumber(totals),
                             rimLine: CupLevel.rimLineName(setID: shownSetID(cupSide), step: step),
                             topping: CupLevel.toppingName(setID: shownSetID(cupSide), step: step),
@@ -1395,7 +1403,14 @@ struct TodayView: View {
             return UserDefaults.standard.integer(forKey: "idleStep")
         }
         #endif
+        if let tutorialShownStep, tutorialShift?.side == cupSide { return tutorialShownStep }
         return CupLevel.step(remaining: cupSide.remaining(totals), limit: cupSide.limit(limits))
+    }
+
+    /// 큰 숫자. 안내의 컵 줄기·다시 차기 동안은 세어 가는 값.
+    private func heroRemaining(_ cupSide: CupSide, totals: DayTotals) -> Double {
+        if let tutorialShownRemaining, tutorialShift?.side == cupSide { return tutorialShownRemaining }
+        return cupSide.remaining(totals)
     }
 
     /// 보이스오버의 위아래 쓸기로 컵을 오갈 때.
@@ -2391,7 +2406,8 @@ struct TodayView: View {
         if let brandID = defaults.string(forKey: "screenshotBrand") {
             path = [BrandRoute(brandID: brandID)]
         }
-        // 첫 기록 안내 한 단계(`-screenshotTutorial cup|brand|drink|number|edit|close`). 패널은 `-screenshotBrandPanel YES`를 같이 준다.
+        // 첫 기록 안내 한 단계(`-screenshotTutorial cup|brand|drink|drop|number|edit|close|refill|closeday`). 패널은 `-screenshotBrandPanel YES`를 같이 준다.
+        // 줄어든 컵·다시 찬 컵은 연출이 끝난 모습에 멈춘다(`runTimedTutorialStep`이 이 인자면 움직이지 않는다).
         if let raw = defaults.string(forKey: "screenshotTutorial") {
             let practice = DrinkTutorial.catalog
             if let drink = practice.catalog.drinks.first, let brand = practice.brand(id: drink.brandId),
@@ -2406,6 +2422,12 @@ struct TodayView: View {
             case "edit": tutorial = .log; isDayLogPresented = true
             case "close": tutorial = .close; isDayLogPresented = true
             case "closeday": tutorial = .closeDay
+            case "drop", "refill":
+                let full = CupSide.sugar.remaining(todayTotals(now: AppClock.now))
+                let drunk = max(full - 20, 0)
+                tutorialShift = DrinkTutorial.Shift(side: .sugar, full: full, drunk: drunk, limit: CupSide.sugar.limit(limits))
+                holdTutorialCup(at: raw == "drop" ? drunk : full)
+                tutorial = raw == "drop" ? .drop : .refill
             default: tutorial = .cup
             }
         }
@@ -2545,6 +2567,8 @@ struct TodayView: View {
 
     private func startTutorial() {
         tutorialEntry = nil
+        tutorialShift = nil
+        releaseTutorialCup()
         path = []
         tutorial = .slide
     }
@@ -2566,15 +2590,92 @@ struct TodayView: View {
             guard !Task.isCancelled, tutorial == .slide else { return }
             tutorial = .cup
         case .drop:
-            try? await Task.sleep(for: .seconds(2.2))
+            if Self.freezesTutorialForScreenshot { return }
+            await playTutorialCup(drinking: true)
+            releaseTutorialCup()
             guard !Task.isCancelled, tutorial == .drop else { return }
             tutorial = .number
+        case .refill:
+            if Self.freezesTutorialForScreenshot { return }
+            await playTutorialCup(drinking: false)
+            releaseTutorialCup()
+            tutorialShift = nil
+            guard !Task.isCancelled, tutorial == .refill else { return }
+            tutorial = tutorialPending || rehearsesFirstDay ? .closeDay : nil
         default:
             return
         }
     }
 
+    /// 컵이 줄거나(연습 음료를 넣은 뒤) 다시 차는(지운 뒤) 연출. 덮개가 내려앉은 뒤 사진을 한 단계씩 넘기며 큰 숫자를 세어 간다
+    /// (대표님 2026-12-04 "컵 양이 쑥쑥 줄어든다든지"). 끝난 값은 실제 합계와 같다.
+    private func playTutorialCup(drinking: Bool) async {
+        guard let shift = tutorialShift, shift.full != shift.drunk else { return }
+        let from: Double = drinking ? shift.full : shift.drunk
+        let to: Double = drinking ? shift.drunk : shift.full
+        let fromStep = CupLevel.step(remaining: from, limit: shift.limit)
+        let path = DrinkTutorial.stepPath(from: fromStep, to: CupLevel.step(remaining: to, limit: shift.limit))
+        holdTutorialCup(at: from)
+        // `CoachReveal`(0.6초 쉼 + 0.35초)이 끝난 뒤 움직인다.
+        try? await Task.sleep(for: .seconds(1.0))
+        guard !Task.isCancelled else { return }
+        if drinking {
+            tutorialDelta = "\u{2212}\(Amount.number(from - to)) \(shift.side.unit)"
+        }
+        let tick: Double = 0.05
+        let duration: Double = max(Double(path.count) * 0.45, 0.9)
+        let ticks = Int((duration / tick).rounded())
+        var nextStep = 0
+        for index in 1...ticks {
+            let k: Double = Double(index) / Double(ticks)
+            let eased: Double = 1 - (1 - k) * (1 - k)
+            tutorialShownRemaining = index == ticks ? to : (from + (to - from) * eased).rounded()
+            // 사진은 같은 간격으로 한 장씩(0초, 0.45초, …). 넘길 때마다 컵 사진이 크로스페이드한다.
+            let due: Double = Double(nextStep) * Double(ticks) / Double(max(path.count, 1))
+            if nextStep < path.count, Double(index - 1) >= due {
+                tutorialShownStep = path[nextStep]
+                nextStep += 1
+            }
+            try? await Task.sleep(for: .seconds(tick))
+            guard !Task.isCancelled else { return }
+        }
+        try? await Task.sleep(for: .seconds(drinking ? 1.3 : 0.8))
+    }
+
+    /// 안내 연출 동안 컵을 `remaining` 값에 붙잡아 둔다(애니메이션 없이).
+    private func holdTutorialCup(at remaining: Double) {
+        guard let shift = tutorialShift else { return }
+        var transaction = Transaction()
+        transaction.disablesAnimations = true
+        withTransaction(transaction) {
+            tutorialShownRemaining = remaining
+            tutorialShownStep = CupLevel.step(remaining: remaining, limit: shift.limit)
+        }
+    }
+
+    /// Debug 스크린샷(`-screenshotTutorial drop|refill`)은 연출 없이 멈춘 모습을 찍는다.
+    private static var freezesTutorialForScreenshot: Bool {
+        #if DEBUG
+        return UserDefaults.standard.string(forKey: "screenshotTutorial") != nil
+        #else
+        return false
+        #endif
+    }
+
+    private func releaseTutorialCup() {
+        tutorialShownStep = nil
+        tutorialShownRemaining = nil
+        tutorialDelta = nil
+    }
+
     private func addTutorialEntry(_ entry: Entry) {
+        let now = AppClock.now
+        let entries = todaysEntries(now: now)
+        let full = DayMath.totals(entries.map(\.consumption), limits: limits)
+        let drunk = DayMath.totals((entries + [entry]).map(\.consumption), limits: limits)
+        tutorialShift = DrinkTutorial.Shift(side: side, full: side.remaining(full), drunk: side.remaining(drunk), limit: side.limit(limits))
+        // 시트가 내려가는 동안 컵은 넣기 전 그대로다. 줄어드는 건 `.drop`에서 보여 준다.
+        holdTutorialCup(at: side.remaining(full))
         tutorialEntry = entry
         path = []
         tutorial = .drop
@@ -2583,6 +2684,8 @@ struct TodayView: View {
     /// 하루 기록 시트의 지우기. 연습 음료면 저장소를 건드리지 않고 비운다.
     private func deleteFromLog(_ targets: [Entry]) {
         if let tutorialEntry, targets.contains(where: { $0 === tutorialEntry }) {
+            // 시트 뒤 컵은 줄어든 그대로 두었다가, 시트를 닫으면 다시 차는 걸 보여 준다(`.refill`).
+            if let tutorialShift { holdTutorialCup(at: tutorialShift.drunk) }
             self.tutorialEntry = nil
             if tutorial == .log { tutorial = .close }
             return
@@ -2597,11 +2700,19 @@ struct TodayView: View {
         persist(String(localized: "기록 수정"))
     }
 
-    /// 하루 기록 시트가 닫히면 음료 기록 안내가 끝난다. 첫날 안내(온보딩 직후)면 "오늘 마감" 버튼 단계로 이어 간다.
-    /// 설정 「음료 기록법」으로 다시 본 안내는 그대로 끝난다.
+    /// 하루 기록 시트가 닫히면 지운 만큼 컵이 다시 차는 걸 보여 주고(`.refill`) 음료 기록 안내가 끝난다.
+    /// 첫날 안내(온보딩 직후)면 "오늘 마감" 버튼 단계로 이어 간다. 설정 「음료 기록법」으로 다시 본 안내는 그대로 끝난다.
     private func finishTutorial() {
         guard tutorial == .log || tutorial == .close else { return }
+        if let tutorialShift, tutorialShift.full != tutorialShift.drunk {
+            holdTutorialCup(at: tutorialShift.drunk)
+            tutorialEntry = nil
+            tutorial = .refill
+            return
+        }
         tutorialEntry = nil
+        tutorialShift = nil
+        releaseTutorialCup()
         tutorial = tutorialPending || rehearsesFirstDay ? .closeDay : nil
     }
 
@@ -2639,26 +2750,32 @@ struct TodayView: View {
                 .onTapGesture {}
                 .ignoresSafeArea()
                 .accessibilityHidden(true)
-        case .cup, .drop:
+        case .cup:
             GeometryReader { proxy in
                 let screen = proxy.frame(in: .global)
                 let cup = CoachDim.cupRect(screen: screen.size, side: side, step: cupStep(side, totals: totals))
                     .offsetBy(dx: screen.minX, dy: screen.minY)
-                if tutorial == .cup {
-                    CoachMark(hole: cup, radius: 28, text: String(localized: "음료를 기록하려면 컵을 탭하세요")) {
-                        cupTaps += 1
-                        tutorial = .record
-                        isRecordSheetPresented = true
-                    }
-                } else {
-                    CoachMark(hole: cup, radius: 28, text: String(localized: "마신 만큼 컵이 줄었어요"), onTap: nil)
+                CoachMark(
+                    hole: cup, radius: 28, text: String(localized: "음료를 기록하려면 컵을 탭하세요"),
+                    meaning: side == .sugar
+                        ? String(localized: "컵에 남은 양이 오늘 더 마셔도 되는 당이에요")
+                        : String(localized: "컵에 남은 양이 오늘 더 마셔도 되는 카페인이에요")
+                ) {
+                    cupTaps += 1
+                    tutorial = .record
+                    isRecordSheetPresented = true
                 }
             }
             .ignoresSafeArea()
+        case .drop, .refill:
+            cupShiftCoach(totals: totals)
         case .number:
             CoachMark(
                 hole: heroFrames[side].map { $0.insetBy(dx: -12, dy: -8) } ?? .zero,
-                text: String(localized: "음료 기록을 수정하려면 여기를 탭하세요")
+                text: String(localized: "음료 기록을 수정하려면 여기를 탭하세요"),
+                meaning: side == .sugar
+                    ? String(localized: "오늘 남은 당이에요. 누르면 오늘 마신 목록이 나와요")
+                    : String(localized: "오늘 남은 카페인이에요. 누르면 오늘 마신 목록이 나와요")
             ) {
                 cupTaps += 1
                 tutorial = .log
@@ -2669,11 +2786,42 @@ struct TodayView: View {
                 hole: closeButtonFrame == .zero ? .zero : closeButtonFrame.insetBy(dx: -6, dy: -6),
                 radius: closeButtonFrame.height / 2 + 6,
                 text: String(localized: "오늘 마감을 탭하세요"),
+                meaning: String(
+                    localized: "하루를 끝낼 때 눌러요. 남은 당과 카페인을 \(CupSide.sugar.characterName)·\(CupSide.caffeine.characterName)에게 먹이고 스탬프를 받아요"
+                ),
                 onTap: startCloseGuide
             )
         case .record, .log, .close, nil:
             EmptyView()
         }
+    }
+
+    /// 줄어든 컵·다시 찬 컵. 잔과 큰 숫자를 같이 밝혀 숫자가 세어 가는 걸 보이고, 글은 그 위에 둔다. 구멍은 연출 내내 넣기 전 잔 자리.
+    private func cupShiftCoach(totals: DayTotals) -> some View {
+        GeometryReader { proxy in
+            let screen = proxy.frame(in: .global)
+            let step = tutorialShift.map { CupLevel.step(remaining: $0.full, limit: $0.limit) } ?? cupStep(side, totals: totals)
+            let cup = CoachDim.cupRect(screen: screen.size, side: side, step: step)
+                .offsetBy(dx: screen.minX, dy: screen.minY)
+            let hero = heroFrames[side]
+            let hole = hero.map { cup.union($0.insetBy(dx: -12, dy: -8)) } ?? cup
+            ZStack(alignment: .topLeading) {
+                if tutorial == .refill {
+                    CoachMark(hole: hole, radius: 28, text: String(localized: "지운 만큼 다시 채워졌어요"), onTap: nil)
+                } else {
+                    CoachMark(
+                        hole: hole, radius: 28, text: String(localized: "마신 만큼 컵이 줄었어요"),
+                        meaning: String(localized: "남은 양이 0이 되면 오늘 기준을 다 쓴 거예요"), onTap: nil
+                    )
+                }
+                if let delta = tutorialDelta, let hero {
+                    let local = hero.offsetBy(dx: -screen.minX, dy: -screen.minY)
+                    let x: CGFloat = side == .sugar ? local.maxX + 44 : local.minX - 44
+                    CoachDeltaFloat(text: delta, color: CupHero.color(side), anchor: CGPoint(x: x, y: local.maxY - local.height * 0.3))
+                }
+            }
+        }
+        .ignoresSafeArea()
     }
 
     private func record(_ entry: Entry) {

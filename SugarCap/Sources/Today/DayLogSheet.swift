@@ -106,13 +106,22 @@ struct DayLogSheet: View {
     private var coach: some View {
         switch tutorial {
         case .log where !isEditing:
-            CoachMark(hole: editFrame, text: String(localized: "편집을 탭하세요"), textTop: listEndY + 16) { isEditing = true }
+            CoachMark(
+                hole: editFrame, text: String(localized: "편집을 탭하세요"),
+                meaning: String(localized: "잘못 넣은 기록은 여기서 고치거나 지워요"), textTop: listEndY + 16
+            ) { isEditing = true }
         case .log:
             if let first = entries.first {
-                CoachMark(hole: deleteFrame, radius: 22, text: String(localized: "빨간 동그라미를 탭하면 지워져요")) { onDelete([first]) }
+                CoachMark(
+                    hole: deleteFrame, radius: 22, text: String(localized: "빨간 동그라미를 탭하면 지워져요"),
+                    meaning: String(localized: "연습 기록이라 지워도 괜찮아요")
+                ) { onDelete([first]) }
             }
         case .close:
-            CoachMark(hole: closeFrame, text: String(localized: "닫기를 탭하세요"), textTop: listEndY + 16) { dismiss() }
+            CoachMark(
+                hole: closeFrame, text: String(localized: "닫기를 탭하세요"),
+                meaning: String(localized: "음료 기록 연습은 여기까지예요"), textTop: listEndY + 16
+            ) { dismiss() }
         default:
             EmptyView()
         }

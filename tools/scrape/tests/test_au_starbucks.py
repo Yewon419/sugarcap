@@ -254,6 +254,15 @@ def test_name_is_the_post_title_not_the_heading() -> None:
     assert {row.drink_name for row in parse_product(page, URL)} == {"Caffè Latte"}
 
 
+def test_known_misprints_are_read_as_unpublished_until_the_page_changes() -> None:
+    page = LATTE.replace(_rows("short", "hot", "9", "75"), _rows("short", "hot", "21", "130-180"))
+    hot_chocolate = "https://www.starbucks.com.au/product/classic-hot-chocolate/"
+    short = _by_size(parse_product(page, hot_chocolate))["Short"]
+    assert (short.sugar_g, short.caffeine_mg, short.caffeine_range) == (21.0, None, None)
+    assert _by_size(parse_product(page, URL))["Short"].caffeine_mg == 180.0
+    assert _by_size(parse_product(LATTE, hot_chocolate))["Short"].caffeine_mg == 75.0
+
+
 def test_same_cup_on_two_pages_raises() -> None:
     rows = parse_product(LATTE, URL)
     with pytest.raises(ParseError):

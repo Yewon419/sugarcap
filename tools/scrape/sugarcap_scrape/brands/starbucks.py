@@ -1,7 +1,9 @@
 """Starbucks Korea: category codes from the drink list page, nutrition from per-category JSON.
 
 Every product is a separate row in Tall (355ml). Hot and iced versions are
-separate products (the iced one carries "아이스" in its name).
+separate products (the iced one carries "아이스" in its name). Bottled products say so in
+their description ("(전용 보틀 /500ml)") and their values are for the bottle: they are one
+"보틀" cup of that volume (2026-12-04, 시그니처 더 블랙 콜드 브루 680 mg is per 500 ml).
 """
 
 from __future__ import annotations
@@ -32,6 +34,7 @@ CATEGORY_JSON_URL = "https://www.starbucks.co.kr/upload/json/menu/{code}.js"
 DETAIL_URL = "https://www.starbucks.co.kr/menu/drink_view.do?product_cd={product_cd}"
 SIZE_LABEL = "Tall"
 VOLUME_ML = 355
+BOTTLE_LABEL = "보틀"
 
 # Sections whose drinks are only served cold; product names there carry no "아이스" marker.
 ICED_ONLY_CATEGORIES = frozenset(
@@ -40,6 +43,7 @@ ICED_ONLY_CATEGORIES = frozenset(
 
 _CODE_MAPPING = re.compile(r'tmp_cate\s*==\s*"(product_\w+)"\)\s*\{\s*result\s*=\s*"(W\d+)"')
 _LABEL = re.compile(r'<label for="(product_\w+)">([^<]+)</label>')
+_BOTTLE = re.compile(r"전용\s*보틀\s*/\s*(\d+)\s*ml", re.IGNORECASE)
 
 
 class Category(NamedTuple):
@@ -98,6 +102,8 @@ def parse_category_json(text: str, category: Category) -> list[RawServing]:
         if not product_cd or not name:
             raise ParseError(f"empty product_CD or product_NM ({context})")
         name_en = clean_text(_field(item, "product_ENGNM", context)) or None
+        content = item.get("content")
+        bottle = _BOTTLE.search(content) if isinstance(content, str) else None
         rows.append(
             RawServing(
                 brand_id=BRAND.id,
@@ -105,8 +111,8 @@ def parse_category_json(text: str, category: Category) -> list[RawServing]:
                 drink_name_en=name_en,
                 category=category.name,
                 temperature=classify_temperature(name, category.name),
-                size_label=SIZE_LABEL,
-                volume_ml=VOLUME_ML,
+                size_label=SIZE_LABEL if bottle is None else BOTTLE_LABEL,
+                volume_ml=VOLUME_ML if bottle is None else int(bottle.group(1)),
                 sugar_g=optional_number(_field(item, "sugars", context)),
                 caffeine_mg=optional_number(_field(item, "caffeine", context)),
                 source_url=DETAIL_URL.format(product_cd=product_cd),

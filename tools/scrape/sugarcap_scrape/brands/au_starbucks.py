@@ -20,6 +20,10 @@ disagree the volume is left None. "8 fl oz" is left None too: outside the US a f
 imperial or US, so it is not converted (2026-11-28). Caffeine printed
 as a band ("260-360") is a `CaffeineRange`; the site marks caffeine as approximate.
 
+A few cells are misprints of the site (`MISPRINTS`, checked 2026-12-04 against the other
+sizes of the same page): they are read as unpublished, so the catalog estimates them like any
+blank. Each entry names the printed text, so a corrected page is read again as published.
+
 Kept: menu sections that sell made-to-order drinks. Cold foam add-ons sold by weight
 ("Serving Size (130g)") are not cups and are skipped.
 """
@@ -64,6 +68,16 @@ OTHER_CATEGORIES = frozenset(
     {"Bakery", "Lunch", "Snacks", "Sweet Treats", "Whole Bean Coffee", "VIA", ""}
 )
 TEMPERATURES = {"hot": Temperature.HOT, "cold": Temperature.ICED}
+# (page slug, size, temperature, row) -> the misprinted text.
+MISPRINTS: dict[tuple[str, str, str, str], str] = {
+    # Short 130-180 mg next to Tall 35, Grande 45, Venti 55.
+    ("classic-hot-chocolate", "short", "hot", "caffeine"): "130-180",
+    # Short 130-180 mg next to Tall 35-45 and Grande/Venti 80-90.
+    ("earl-grey-black-tea", "short", "hot", "caffeine"): "130-180",
+    # Venti 0 g sugar and 340-475 mg next to Grande 58 g and 150 mg.
+    ("white-chocolate-mocha", "venti", "hot", "total sugar"): "0",
+    ("white-chocolate-mocha", "venti", "hot", "caffeine"): "340-475",
+}
 
 _LOC = re.compile(r"<loc>\s*([^<\s]+)\s*</loc>")
 _ML = re.compile(r"\(\s*(\d+)\s*mL\s*\)", re.IGNORECASE)
@@ -141,6 +155,13 @@ def parse_caffeine(text: str, context: str) -> Caffeine | None:
             raise ParseError(f"caffeine: inverted band {text!r} ({context})")
         return Caffeine(mg=high, band=CaffeineRange(min_mg=low, max_mg=high))
     raise ParseError(f"caffeine: unreadable {text!r} ({context})")
+
+
+def as_published(url: str, size: str, temp: str, row: str, text: str) -> str:
+    """`text`, or "" (unpublished) when it is a known misprint of the site (`MISPRINTS`)."""
+    slug = url.rstrip("/").rsplit("/", 1)[-1]
+    misprint = MISPRINTS.get((slug, size, temp, row))
+    return "" if misprint is not None and clean_text(text) == misprint else text
 
 
 def _active_state(soup: BeautifulSoup) -> str | None:
@@ -279,7 +300,13 @@ def parse_product(page: str, url: str) -> list[RawServing]:
             if not cells:
                 continue
             where = f"{context} {cup.key}/{temp_key}"
-            caffeine = parse_caffeine(_one(cells, "caffeine", where), where)
+            sugar = as_published(
+                url, cup.key, temp_key, "total sugar", _one(cells, "total sugar", where)
+            )
+            caffeine_text = as_published(
+                url, cup.key, temp_key, "caffeine", _one(cells, "caffeine", where)
+            )
+            caffeine = parse_caffeine(caffeine_text, where)
             servings.append(
                 RawServing(
                     brand_id=BRAND.id,
@@ -288,7 +315,7 @@ def parse_product(page: str, url: str) -> list[RawServing]:
                     temperature=TEMPERATURES[temp_key],
                     size_label=cup.label,
                     volume_ml=cup.volume_ml,
-                    sugar_g=parse_sugar(_one(cells, "total sugar", where), where),
+                    sugar_g=parse_sugar(sugar, where),
                     caffeine_mg=None if caffeine is None else caffeine.mg,
                     caffeine_range=None if caffeine is None else caffeine.band,
                     source_url=url,

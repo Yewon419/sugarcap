@@ -1,14 +1,14 @@
 """Estimated values for brands that publish no nutrition at all (SPEC §2 exception).
 
-블루보틀 and 아마스빈 publish a menu but no sugar or caffeine. Their drinks get the median of
-the same drink at brands that do publish, and the serving is marked `estimated` so the app
+블루보틀 and 아마스빈 publish a menu but no sugar or caffeine. Their drinks get the median of the
+same drink at brands that do publish, and the serving is marked `estimated` so the app
 prefixes "추정". Nothing here touches a brand that publishes its own values.
 
-Reference cups are the first serving of every drink from a publishing brand, except the
-convenience store (packaged goods, not cafe cups) and the estimated brands themselves. A
-decaf target is matched against decaf drinks only, any other target against non-decaf only.
-공차 sugar is left out: it is published for the 0% sweetness recipe, not the cup people get
-by default.
+Reference cups are the smallest size (`SIZE_ORDER`, else the first serving; never a kids
+cup) of every drink from a publishing brand, except the convenience store (packaged goods,
+not cafe cups) and the estimated brands themselves. A decaf target is matched against decaf
+drinks only, any other target against non-decaf only. 공차 sugar is left out: it is published
+for the 0% sweetness recipe, not the cup people get by default.
 
 Sugar and caffeine are matched separately; for each, the first level with at least
 `MIN_REFERENCES` published values gives the median:
@@ -30,15 +30,19 @@ the drink's name lacks (`CAFFEINE_WORDS`: "바나나 라떼" is not "바나나 �
 that say they have no sugar (`NO_SUGAR_WORDS`) get no sugar estimate. Widened levels (only
 those keeping the drink's kind word) and kinds only take cups whose name ends with the
 matched words, and only the cups named just those words when there are enough ("ristretto
-espresso" -> espresso, not "shaken espresso with oat milk"). Two name rules come before any
-cups: no caffeine source and a caffeine-free word (`CAFFEINE_FREE_WORDS`: 쑥, chamomile) is 0
-mg, and a tea with nothing sweet in its name (`PLAIN_TEA_WORDS` without `SWEET_WORDS`) is 0
-g. A drink with several sizes takes the median per ml times the size's ml when the size and
-at least `MIN_REFERENCES` cups know their ml; a size without ml scales caffeine by the
-drink's own published sugar against its first size, and takes the plain median when that is
-unknown or 0; scaling stops at the largest cup. A size whose ml is known first takes the
-median per ml of the drink's own other published sizes (a Venti blank follows its Grande,
-not other drinks). Only the blank side is filled and named in `estimated_sides`.
+espresso" -> espresso, not "shaken espresso with oat milk"). Cups named exactly like the
+drink come first in every pool, and so do cups named just the kind ("Espresso" in Australia
+follows espresso abroad, not shaken espresso at home). Two name rules come before any cups:
+no caffeine source and a caffeine-free word (`CAFFEINE_FREE_WORDS`: 쑥, chamomile) is 0 mg,
+and a tea with nothing sweet in its name (`PLAIN_TEA_WORDS` without `SWEET_WORDS`) is 0 g. A
+drink with several sizes takes the median per ml times the size's ml when the size and at
+least `MIN_REFERENCES` cups know their ml; a size without ml scales caffeine by the drink's
+own published sugar against its first size, and takes the plain median when that is unknown
+or 0; scaling stops at the reference drinks' largest published size. A shot size (`SHOTS`:
+Double) is first scaled by its shots against the drink's first size. A size whose ml is
+known first takes the median per ml of the drink's own other published sizes (a Venti blank
+follows its Grande, not other drinks). Only the blank side is filled and named in
+`estimated_sides`.
 """
 
 from __future__ import annotations
@@ -94,11 +98,23 @@ UNSURE_CAFFEINE_KINDS = (
 KIND_WORDS = (
     "아메리카노", "콜드브루", "에스프레소", "카푸치노", "마키아또", "밀크티", "모카", "라떼",
     "에이드", "레모네이드", "스무디", "프라페", "쉐이크", "주스", "요거트", "초코", "티", "차",
-    "americano", "coldbrew", "espresso", "cappuccino", "macchiato", "flatwhite", "mocha",
+    "americano", "coldbrew", "espresso", "cappuccino", "capp", "macchiato", "flatwhite", "mocha",
     "frappuccino", "frappe", "latte", "smoothie", "shake", "lemonade", "juice", "refresher",
     "chocolate", "tea",
     "拿鐵", "美式", "奶茶", "紅茶", "綠茶", "烏龍", "果汁", "冰沙", "茶",
 )  # fmt: skip
+
+# Size labels smallest first. A reference is a drink's smallest cup when all its labels are
+# here, else its first listed cup; never a kids cup.
+SIZE_ORDER = (
+    "short", "small", "single", "solo", "tall", "regular", "medium", "grande", "double",
+    "doppio", "large", "venti", "triple", "trenta", "quad",
+)  # fmt: skip
+KIDS = "kids"
+# Espresso shots a size label means: a "Double" blank is twice its drink's "Single".
+SHOTS: Mapping[str, int] = {
+    "single": 1, "solo": 1, "double": 2, "doppio": 2, "triple": 3, "quad": 4,
+}  # fmt: skip
 
 # brand id -> {drink name: comparable drink name, or None for "do not estimate"}
 Likes = Mapping[str, Mapping[str, str | None]]
@@ -110,6 +126,7 @@ class Reference:
     sugar_g: float | None
     caffeine_mg: float | None
     volume_ml: int | None = None
+    largest_caffeine: float | None = None
 
 
 Side = Callable[[Reference], float | None]
@@ -133,19 +150,33 @@ def _published(serving: Serving, side: EstimatedSide) -> float | None:
     return serving.sugar_g if side == "sugar" else serving.caffeine_mg
 
 
+def _base(drink: Drink) -> Serving:
+    """The cup a drink is a reference with: its smallest known size (`SIZE_ORDER`)."""
+    cups = [serving for serving in drink.servings if serving.size_label.lower() != KIDS]
+    if cups and all(serving.size_label.lower() in SIZE_ORDER for serving in cups):
+        return min(cups, key=lambda serving: SIZE_ORDER.index(serving.size_label.lower()))
+    return (cups or list(drink.servings))[0]
+
+
+def _largest(drink: Drink) -> float | None:
+    caffeine = [_published(serving, "caffeine") for serving in drink.servings]
+    return max((value for value in caffeine if value is not None), default=None)
+
+
 def references(catalog: Catalog, skip_brands: frozenset[str]) -> list[Reference]:
-    """First cups of the publishing brands. Values `fill_gaps` estimated are not references."""
+    """Smallest cups (`_base`) of the publishing brands. Values `fill_gaps` estimated are not
+    references."""
     return [
         Reference(
             key="".join(words(drink.name)),
-            sugar_g=None
-            if drink.brand_id in ZERO_SWEETNESS_BRANDS
-            else _published(drink.servings[0], "sugar"),
-            caffeine_mg=_published(drink.servings[0], "caffeine"),
-            volume_ml=drink.servings[0].volume_ml,
+            sugar_g=None if drink.brand_id in ZERO_SWEETNESS_BRANDS else _published(base, "sugar"),
+            caffeine_mg=_published(base, "caffeine"),
+            volume_ml=base.volume_ml,
+            largest_caffeine=_largest(drink),
         )
         for drink in catalog.drinks
         if drink.brand_id not in skip_brands and drink.brand_id != CVS_BRAND
+        for base in (_base(drink),)
     ]
 
 
@@ -210,6 +241,9 @@ def gap_references(
     if kind in unsure and not any(word in name for word in sources):
         kind = None
     for pool in pools:
+        if (kept := _usable([ref for ref in pool if ref.key == name], side, extra)) is not None:
+            return kept
+    for pool in pools:
         for level in levels(query, pool):
             tail = "".join(level.widened or ())
             if level.widened and (kind is None or kind not in tail):
@@ -220,11 +254,12 @@ def gap_references(
     if kind is None:
         return []
     decaf = DECAF in name
-    for pool in pools:
-        same = [ref for ref in pool if (DECAF in ref.key) == decaf]
-        found = _ending(same, kind, side, extra)
-        if (kept := _usable(found, side, extra)) is not None:
-            return kept
+    same = [[ref for ref in pool if (DECAF in ref.key) == decaf] for pool in pools]
+    for match in (str.__eq__, str.endswith):
+        for cups in same:
+            found = [ref for ref in cups if match(ref.key, kind)]
+            if (kept := _usable(found, side, extra)) is not None:
+                return kept
     return []
 
 
@@ -350,6 +385,31 @@ def _own_sizes(drink: Drink, serving: Serving, side: EstimatedSide) -> float | N
     return round(statistics.median(rates) * serving.volume_ml, 1) if rates else None
 
 
+def _shots(serving: Serving) -> int | None:
+    return SHOTS.get(serving.size_label.lower())
+
+
+def _gap_caffeine(drink: Drink, serving: Serving, found: GapCups) -> float | None:
+    """Caffeine for a blank size from `found` (module doc): shots against the first size, else
+    ml, else the drink's own sugar against its first size up to the reference drinks' largest
+    cup."""
+    first = drink.servings[0]
+    if len(drink.servings) == 1:
+        return gap_value(found, _caffeine, None)
+    shots, first_shots = _shots(serving), _shots(first)
+    if shots and first_shots:
+        guess = gap_value(found, _caffeine, None)
+        return None if guess is None else round(guess * shots / first_shots, 1)
+    guess = gap_value(found, _caffeine, serving.volume_ml)
+    own_sugar, first_sugar = _published(serving, "sugar"), _published(first, "sugar")
+    if guess is None or serving.volume_ml is not None or not own_sugar or not first_sugar:
+        return guess
+    scaled = guess * own_sugar / first_sugar
+    if not isinstance(found, float):
+        scaled = min(scaled, max(ref.largest_caffeine or ref.caffeine_mg or 0.0 for ref in found))
+    return round(scaled, 1)
+
+
 def fill_gaps(
     catalog: Catalog,
     skip_brands: frozenset[str],
@@ -369,7 +429,6 @@ def fill_gaps(
             continue
         cups: Mapping[EstimatedSide, GapCups] | None = None
         sized = len(drink.servings) > 1
-        first_sugar = _published(drink.servings[0], "sugar")
         servings: list[Serving] = []
         for serving in drink.servings:
             sugar = _published(serving, "sugar")
@@ -391,15 +450,8 @@ def fill_gaps(
                 sides.append("caffeine")
             elif (
                 caffeine is None
-                and (guess := gap_value(cups["caffeine"], _caffeine, volume)) is not None
+                and (guess := _gap_caffeine(drink, serving, cups["caffeine"])) is not None
             ):
-                own_sugar = _published(serving, "sugar")
-                found = cups["caffeine"]
-                if sized and serving.volume_ml is None and first_sugar and own_sugar:
-                    scaled = guess * own_sugar / first_sugar
-                    if not isinstance(found, float):
-                        scaled = min(scaled, max(_caffeine(ref) or 0.0 for ref in found))
-                    guess = round(scaled, 1)
                 caffeine = guess
                 sides.append("caffeine")
             servings.append(

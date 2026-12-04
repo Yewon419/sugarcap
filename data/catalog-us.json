@@ -12416,8 +12416,8 @@
      "id": "us-starbucks:charlie-brown™-mocha-frappuccino®-blended-beverage:iced:grande",
      "size_label": "Grande",
      "volume_ml": null,
-     "sugar_g": 37.5,
-     "caffeine_mg": 67.5,
+     "sugar_g": 39.0,
+     "caffeine_mg": 72.5,
      "caffeine_variants": [],
      "caffeine_range": null,
      "estimated": true,
@@ -13573,12 +13573,13 @@
      "id": "us-starbucks:iced-banana-shaken-espresso:iced:grande",
      "size_label": "Grande",
      "volume_ml": null,
-     "sugar_g": null,
+     "sugar_g": 8.5,
      "caffeine_mg": 170.0,
      "caffeine_variants": [],
      "caffeine_range": null,
      "estimated": true,
      "estimated_sides": [
+      "sugar",
       "caffeine"
      ]
     }
@@ -17435,10 +17436,15 @@
      "id": "us-starbucks:pumpkin-cream-cold-brew-less-sugar-edit:iced:grande",
      "size_label": "Grande",
      "volume_ml": null,
-     "sugar_g": null,
-     "caffeine_mg": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": 228.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "sugar",
+      "caffeine"
+     ]
     }
    ]
   },
@@ -17719,10 +17725,14 @@
      "id": "us-starbucks:snoopy™-cookie-frappuccino®-blended-beverage:iced:grande",
      "size_label": "Grande",
      "volume_ml": null,
-     "sugar_g": null,
+     "sugar_g": 35.0,
      "caffeine_mg": null,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "sugar"
+     ]
     }
    ]
   },

@@ -9,6 +9,7 @@ Usage:
     python -m sugarcap_scrape.build --country tw --out ../../data/catalog-tw.json
     python -m sugarcap_scrape.build --country gb --out ../../data/catalog-gb.json  (also ie, ca, au)
         --reference ../../data/catalog.json
+        --neighbor ../../data/catalog-us.json --neighbor ../../data/catalog-au.json ...
     python -m sugarcap_scrape.build --country global --out ../../data/catalog-global.json
         --reference ../../data/catalog.json
 
@@ -16,7 +17,8 @@ Usage:
 (see `brands/cvs.py`). A full Korean build requires it so the brand cannot drop out.
 
 Korean catalogs then get `estimate.py` values for the brands that publish none, and every
-country but `global` gets its publishing brands' blanks estimated from its own cups.
+country but `global` gets its publishing brands' blanks estimated from its own cups, then from
+the published cups of each `--neighbor` catalog (the other English-menu countries).
 `--country global` (countries without a catalog) has only estimated drinks; their reference
 cups come from the Korean catalog given as `--reference`.
 
@@ -194,6 +196,15 @@ def in_registry_order(catalog: Catalog, registered: list[str]) -> Catalog:
     return catalog.model_copy(update={"brands": tuple(brands)})
 
 
+def whole_estimated(catalog: Catalog) -> frozenset[str]:
+    """Brands of `catalog` valued by `fill_estimates` (no published side to reference)."""
+    return frozenset(
+        drink.brand_id
+        for drink in catalog.drinks
+        if any(serving.estimated and not serving.estimated_sides for serving in drink.servings)
+    )
+
+
 def write_catalog(catalog: Catalog, out: Path) -> None:
     out.parent.mkdir(parents=True, exist_ok=True)
     payload = catalog.model_dump(mode="json")
@@ -213,6 +224,13 @@ def main(argv: list[str]) -> int:
     )
     parser.add_argument(
         "--reference", type=Path, default=None, help="Korean catalog for --country global"
+    )
+    parser.add_argument(
+        "--neighbor",
+        type=Path,
+        action="append",
+        default=[],
+        help="another country's catalog whose published cups fill blanks its own cups cannot",
     )
     parser.add_argument("-v", "--verbose", action="store_true")
     args = parser.parse_args(argv)
@@ -256,8 +274,18 @@ def main(argv: list[str]) -> int:
         korean = Catalog.model_validate(json.loads(args.reference.read_text(encoding="utf-8")))
         pool = references(korean, frozenset(estimated_likes()))
         catalog = fill_estimates_from(catalog, likes, pool)
+    if args.country == "global" and args.neighbor:
+        parser.error("--neighbor fills a publishing country's blanks, not --country global")
     if args.country != "global":
-        catalog = fill_gaps(catalog, frozenset(likes), references(catalog, frozenset(likes)))
+        foreign = [
+            ref
+            for path in args.neighbor
+            for neighbor in [Catalog.model_validate(json.loads(path.read_text(encoding="utf-8")))]
+            for ref in references(neighbor, whole_estimated(neighbor))
+        ]
+        catalog = fill_gaps(
+            catalog, frozenset(likes), references(catalog, frozenset(likes)), foreign
+        )
     problems = validate(catalog) if only is None or args.merge is not None else []
     if problems:
         for problem in problems:

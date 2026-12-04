@@ -2778,9 +2778,13 @@
      "size_label": "L",
      "volume_ml": null,
      "sugar_g": 26.5,
-     "caffeine_mg": null,
+     "caffeine_mg": 200.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },

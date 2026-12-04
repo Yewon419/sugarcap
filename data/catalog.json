@@ -365564,9 +365564,9 @@
    "liquid_color": "#F4EFE6",
    "servings": [
     {
-     "id": "starbucks:스타벅스-클래식-밀크-티-보틀:both:tall",
-     "size_label": "Tall",
-     "volume_ml": 355,
+     "id": "starbucks:스타벅스-클래식-밀크-티-보틀:both:보틀",
+     "size_label": "보틀",
+     "volume_ml": 500,
      "sugar_g": 44.0,
      "caffeine_mg": 155.0,
      "caffeine_variants": [],
@@ -365644,9 +365644,9 @@
    "liquid_color": "#4A2C1D",
    "servings": [
     {
-     "id": "starbucks:시그니처-더-블랙-콜드-브루:iced:tall",
-     "size_label": "Tall",
-     "volume_ml": 355,
+     "id": "starbucks:시그니처-더-블랙-콜드-브루:iced:보틀",
+     "size_label": "보틀",
+     "volume_ml": 500,
      "sugar_g": 0.0,
      "caffeine_mg": 680.0,
      "caffeine_variants": [],

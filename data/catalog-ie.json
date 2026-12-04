@@ -87,10 +87,14 @@
      "id": "ie-insomnia:berry-fruity-tea:hot:regular",
      "size_label": "Regular",
      "volume_ml": null,
-     "sugar_g": null,
+     "sugar_g": 0.0,
      "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "sugar"
+     ]
     }
    ]
   },
@@ -279,10 +283,14 @@
      "id": "ie-insomnia:chamomile-tea:hot:regular",
      "size_label": "Regular",
      "volume_ml": null,
-     "sugar_g": null,
+     "sugar_g": 0.0,
      "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "sugar"
+     ]
     }
    ]
   },
@@ -328,10 +336,14 @@
      "id": "ie-insomnia:chun-mee-green-tea:hot:regular",
      "size_label": "Regular",
      "volume_ml": null,
-     "sugar_g": null,
+     "sugar_g": 0.0,
      "caffeine_mg": 65.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "sugar"
+     ]
     }
    ]
   },
@@ -462,10 +474,14 @@
      "id": "ie-insomnia:earl-grey-tea:hot:regular",
      "size_label": "Regular",
      "volume_ml": null,
-     "sugar_g": null,
+     "sugar_g": 0.0,
      "caffeine_mg": 65.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "sugar"
+     ]
     }
    ]
   },
@@ -531,10 +547,14 @@
      "id": "ie-insomnia:ginger-zest-tea:hot:regular",
      "size_label": "Regular",
      "volume_ml": null,
-     "sugar_g": null,
+     "sugar_g": 0.0,
      "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "sugar"
+     ]
     }
    ]
   },
@@ -931,10 +951,14 @@
      "id": "ie-insomnia:jasmine-green-tea:hot:regular",
      "size_label": "Regular",
      "volume_ml": null,
-     "sugar_g": null,
+     "sugar_g": 0.0,
      "caffeine_mg": 65.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "sugar"
+     ]
     }
    ]
   },
@@ -1009,10 +1033,14 @@
      "id": "ie-insomnia:lemon-harmony-tea:hot:regular",
      "size_label": "Regular",
      "volume_ml": null,
-     "sugar_g": null,
+     "sugar_g": 0.0,
      "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "sugar"
+     ]
     }
    ]
   },
@@ -1259,10 +1287,14 @@
      "id": "ie-insomnia:peppermint-tea:hot:regular",
      "size_label": "Regular",
      "volume_ml": null,
-     "sugar_g": null,
+     "sugar_g": 0.0,
      "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "sugar"
+     ]
     }
    ]
   },
@@ -1337,10 +1369,14 @@
      "id": "ie-insomnia:rooibos-tea:hot:regular",
      "size_label": "Regular",
      "volume_ml": null,
-     "sugar_g": null,
+     "sugar_g": 0.0,
      "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "sugar"
+     ]
     }
    ]
   },
@@ -1741,10 +1777,14 @@
      "id": "ie-insomnia:white-tea:hot:regular",
      "size_label": "Regular",
      "volume_ml": null,
-     "sugar_g": null,
+     "sugar_g": 0.0,
      "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "sugar"
+     ]
     }
    ]
   },

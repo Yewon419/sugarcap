@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 
+from sugarcap_scrape.build import whole_estimated
 from sugarcap_scrape.estimate import (
     Reference,
     estimate,
@@ -127,9 +128,26 @@ def test_estimated_key_is_written_only_when_true() -> None:
     assert ["estimated" in s for s in servings] == [False, False, True]
 
 
-def _gaps(*drinks: Drink) -> Catalog:
+def _gaps(*drinks: Drink, foreign: tuple[Reference, ...] = ()) -> Catalog:
     catalog = _catalog(*drinks)
-    return fill_gaps(catalog, frozenset({"blue"}), references(catalog, frozenset({"blue"})))
+    blue = frozenset({"blue"})
+    return fill_gaps(catalog, blue, references(catalog, blue), foreign)
+
+
+def _sized(brand: str, name: str, *cups: tuple[int | None, float | None, float | None]) -> Drink:
+    drink = _drink(brand, name, None, None)
+    servings = tuple(
+        drink.servings[0].model_copy(
+            update={
+                "id": f"{drink.id}:{index}",
+                "volume_ml": ml,
+                "sugar_g": sugar,
+                "caffeine_mg": caffeine,
+            }
+        )
+        for index, (ml, sugar, caffeine) in enumerate(cups)
+    )
+    return drink.model_copy(update={"servings": servings})
 
 
 def test_gap_fills_only_the_blank_side_and_names_it() -> None:
@@ -151,42 +169,71 @@ def test_gap_fills_only_the_blank_side_and_names_it() -> None:
 
 def test_gap_estimates_are_not_references_and_vanish_when_unsupported() -> None:
     filled = _gaps(
-        _drink("a", "쑥라떼", 30, 0), _drink("b", "쑥라떼", 20, 0), _drink("c", "쑥라떼", 1, None)
+        _drink("a", "말차라떼", 30, 60),
+        _drink("b", "말차라떼", 20, 70),
+        _drink("c", "말차라떼", 1, None),
     )
     gap = next(d for d in filled.drinks if d.brand_id == "c")
-    alone = _gaps(gap, _drink("a", "쑥라떼", 30, 0))
+    assert gap.servings[0].caffeine_mg == 65
+    alone = _gaps(gap, _drink("a", "말차라떼", 30, 60))
     cup = next(d for d in alone.drinks if d.brand_id == "c").servings[0]
     assert (cup.caffeine_mg, cup.estimated, cup.estimated_sides) == (None, False, ())
 
 
-def test_gap_one_word_widening_needs_agreeing_cups() -> None:
-    lattes = [_ref("카페라떼", 10, 150), _ref("바닐라라떼", 30, 80), _ref("딸기라떼", 40, 0)]
-    assert gap_estimate("쑥 라떼", lattes).caffeine_mg is None
-    juices = [_ref("오렌지주스", 30, 0), _ref("사과주스", 25, 0), _ref("포도주스", 28, 0)]
-    assert gap_estimate("멜론 주스", juices).caffeine_mg == 0
+def test_gap_takes_the_median_even_when_cups_disagree() -> None:
+    pool = [_ref("슈크림라떼", 30, 0), _ref("슈크림라떼", 32, 93)]
+    assert gap_estimate("슈크림 라떼", pool, []).caffeine_mg == 46.5
 
 
-def test_gap_leaves_a_side_blank_when_its_cups_disagree() -> None:
-    pool = [_ref("흑임자크림라떼", 30, 0), _ref("흑임자버터크림라떼", 32, 93)]
-    assert gap_estimate("흑임자 라떼", pool).caffeine_mg is None
-    assert gap_estimate("흑임자 라떼", pool).sugar_g == 31
+def test_gap_widening_keeps_the_kind_and_the_ending() -> None:
+    pool = [_ref("카페라떼", 10, 150), _ref("카페라떼", 12, 170), _ref("카페라떼쉐이크", 50, 10)]
+    assert gap_estimate("헤이즐넛 카페 라떼", pool, []).caffeine_mg == 160
+    americanos = [_ref("americano", 0, 150), _ref("americano", 0, 170), _ref("withmilk", 9, 0)]
+    assert gap_estimate("Americano with milk", americanos, []).caffeine_mg == 160
+
+
+def test_gap_prefers_cups_named_just_the_kind() -> None:
+    pool = [
+        _ref("espresso", 0, 75),
+        _ref("espresso", 0, 75),
+        _ref("icedshakenespresso", 10, 255),
+        _ref("brownsugarshakenespresso", 12, 255),
+    ]
+    assert gap_estimate("Ristretto Espresso", pool, []).caffeine_mg == 75
+
+
+def test_gap_does_not_widen_caffeine_on_an_unsure_kind() -> None:
+    pool = [_ref("카페라떼", 10, 150), _ref("카페라떼", 12, 170), _ref("딸기라떼", 40, 0)]
+    guess = gap_estimate("토피넛 라떼", pool, [])
+    assert (guess.sugar_g, guess.caffeine_mg) == (12, None)
+    assert gap_estimate("토피넛 카페 라떼", pool, []).caffeine_mg == 160
+
+
+def test_gap_name_rules_fix_caffeine_free_drinks_and_plain_tea() -> None:
+    for name in ("캐모마일 티", "Peppermint Tea"):
+        guess = gap_estimate(name, [], [])
+        assert (guess.sugar_g, guess.caffeine_mg) == (0, 0)
+    assert gap_estimate("율무 라떼", [], []).caffeine_mg == 0
+    assert gap_estimate("Iced Peach Tea", [], []).sugar_g is None
+    assert gap_estimate("유자차", [], []).sugar_g is None
+    assert gap_estimate("바나나 카페라떼", [], []).caffeine_mg is None
 
 
 def test_gap_caffeine_skips_references_with_a_caffeine_source_the_name_lacks() -> None:
     pool = [
-        _ref("바나나카페라떼", 30, 94),
-        _ref("바나나카페라떼", 30, 105),
-        _ref("바나나라떼", 30, 0),
+        _ref("멜론카페라떼", 30, 94),
+        _ref("멜론카페라떼", 30, 105),
+        _ref("멜론라떼", 30, 0),
     ]
-    assert gap_estimate("바나나 라떼", pool).caffeine_mg is None
-    pool.append(_ref("바나나라떼", 32, 0))
-    assert gap_estimate("바나나 라떼", pool).caffeine_mg == 0
+    assert gap_estimate("멜론 라떼", pool, []).caffeine_mg is None
+    pool.append(_ref("멜론라떼", 32, 0))
+    assert gap_estimate("멜론 라떼", pool, []).caffeine_mg == 0
 
 
 def test_gap_leaves_sugar_of_no_sugar_names_blank() -> None:
     pool = [_ref("레모네이드", 60, 0), _ref("레모네이드", 62, 0), _ref("레모네이드", 58, 0)]
-    assert gap_estimate("제로슈거 레모네이드", pool).sugar_g is None
-    assert gap_estimate("제로슈거 레모네이드", pool).caffeine_mg == 0
+    assert gap_estimate("제로슈거 레모네이드", pool, []).sugar_g is None
+    assert gap_estimate("제로슈거 레모네이드", pool, []).caffeine_mg == 0
 
 
 def test_estimated_sides_key_is_written_only_when_set() -> None:
@@ -197,21 +244,49 @@ def test_estimated_sides_key_is_written_only_when_set() -> None:
     assert [s.get("estimated_sides") for s in servings] == [None, None, ["sugar"]]
 
 
-def test_gap_fills_a_drink_with_sizes_only_with_zero() -> None:
-    small = _drink("c", "카페모카", 30, None)
-    large = small.servings[0].model_copy(update={"id": "c:카페모카:both:L", "sugar_g": 40})
-    sized = small.model_copy(update={"servings": (small.servings[0], large)})
-    filled = _gaps(_drink("a", "카페모카", 30, 95), _drink("b", "카페모카", 32, 100), sized)
-    assert [s.caffeine_mg for s in filled.drinks[2].servings] == [None, None]
-    tea = _drink("c", "레몬에이드", None, None)
-    two = tea.model_copy(update={"servings": (tea.servings[0], tea.servings[0])})
-    filled = _gaps(_drink("a", "레몬에이드", 30, 0), _drink("b", "레몬에이드", 32, 0), two)
-    assert [s.caffeine_mg for s in filled.drinks[2].servings] == [0, 0]
-    assert [s.sugar_g for s in filled.drinks[2].servings] == [None, None]
+def _caffeine_of(drinks: Catalog, brand: str) -> list[float | None]:
+    drink = next(d for d in drinks.drinks if d.brand_id == brand)
+    return [s.caffeine_mg for s in drink.servings]
+
+
+def test_gap_sizes_scale_by_ml_inside_the_cups_ml() -> None:
+    refs = (_sized("a", "카페모카", (300, 30, 90)), _sized("b", "카페모카", (400, 32, 120)))
+    filled = _gaps(
+        *refs, _sized("c", "카페모카", (300, 30, None), (400, 40, None), (500, 50, None))
+    )
+    assert _caffeine_of(filled, "c") == [90, 120, 105]
+
+
+def test_gap_sizes_without_ml_scale_by_sugar_up_to_the_largest_cup() -> None:
+    refs = (_drink("a", "카페모카", 30, 100), _drink("b", "카페모카", 30, 120))
+    filled = _gaps(*refs, _sized("c", "카페모카", (None, 20, None), (None, 40, None)))
+    assert _caffeine_of(filled, "c") == [110, 120]
+    filled = _gaps(*refs, _sized("c", "카페모카", (None, None, None), (None, None, None)))
+    assert _caffeine_of(filled, "c") == [110, 110]
+
+
+def test_gap_falls_back_to_foreign_cups_after_its_own() -> None:
+    foreign = (_ref("flatwhite", 1, 130), _ref("flatwhite", 1, 150))
+    filled = _gaps(_drink("c", "Flat White", 1, None), foreign=foreign)
+    assert _caffeine_of(filled, "c") == [140]
+    own = (_drink("a", "Flat White", 1, 100), _drink("b", "Flat White", 1, 100))
+    filled = _gaps(*own, _drink("c", "Flat White", 1, None), foreign=foreign)
+    assert _caffeine_of(filled, "c") == [100]
 
 
 def test_gap_caffeine_words_cover_english_and_chinese_names() -> None:
     pool = [_ref("dirtychailatte", 30, 120), _ref("chailatte", 30, 60), _ref("chailatte", 31, 62)]
-    assert gap_estimate("Chai Latte", pool).caffeine_mg == 61
+    assert gap_estimate("Chai Latte", pool, []).caffeine_mg == 61
     pool = [_ref("紅茶拿鐵", 30, 120), _ref("紅茶拿鐵", 30, 130)]
-    assert gap_estimate("拿鐵", pool).caffeine_mg is None
+    assert gap_estimate("拿鐵", pool, []).caffeine_mg is None
+
+
+def test_whole_estimated_names_only_brands_valued_as_a_whole() -> None:
+    filled = fill_estimates(
+        _catalog(
+            _drink("a", "라떼", 10, 1), _drink("b", "라떼", 20, 1), _drink("x", "라떼", None, None)
+        ),
+        {"x": {}},
+    )
+    gaps = _gaps(*filled.drinks, _drink("c", "라떼", None, 1))
+    assert whole_estimated(gaps) == frozenset({"x"})

@@ -29,8 +29,10 @@ cd tools\scrape
 아일랜드·캐나다·영국·호주 카탈로그 `data/catalog-{ie,ca,gb,au}.json`(2026-11-28, SPEC §9.9)도 같은 방식이다. 추정 브랜드는 맨 앞 영어 기본 메뉴(`ie-basic` `ca-basic` `gb-basic` `au-basic`, `global-basic`과 같은 목록·값)뿐이라 `--reference`가 필요하다.
 
 ```
-..\..\.venv\Scripts\python -m sugarcap_scrape.build --country gb --out ..\..\data\catalog-gb.json --reference ..\..\data\catalog.json
+..\..\.venv\Scripts\python -m sugarcap_scrape.build --country gb --out ..\..\data\catalog-gb.json --reference ..\..\data\catalog.json --neighbor ..\..\data\catalog-us.json --neighbor ..\..\data\catalog-au.json --neighbor ..\..\data\catalog-ie.json --neighbor ..\..\data\catalog-ca.json
 ```
+
+영어권 다섯 나라(us·gb·au·ie·ca)는 공개 브랜드 빈칸의 근거로 나머지 네 카탈로그를 `--neighbor`로 하나씩 준다(미국 빌드도 같다). 빠뜨리면 다른 나라 근거로 채운 칸이 빈칸으로 돌아간다(SPEC §2).
 
 그 밖의 지역 카탈로그 `data/catalog-global.json`(2026-11-28)은 `global-basic` 한 브랜드뿐이고, 값은 한국 카탈로그를 근거로 매긴다.
 

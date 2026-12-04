@@ -5974,36 +5974,52 @@
      "size_label": "Short",
      "volume_ml": null,
      "sugar_g": 0.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 112.5,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:americano:hot:tall",
      "size_label": "Tall",
      "volume_ml": null,
      "sugar_g": 0.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 112.5,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:americano:hot:grande",
      "size_label": "Grande",
      "volume_ml": null,
      "sugar_g": 0.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 112.5,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:americano:hot:masai",
      "size_label": "Masai",
      "volume_ml": null,
      "sugar_g": 0.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 112.5,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -6021,9 +6037,13 @@
      "size_label": "Short",
      "volume_ml": 120,
      "sugar_g": 21.7,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -6041,36 +6061,52 @@
      "size_label": "Tall",
      "volume_ml": null,
      "sugar_g": 34.3,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:banana-smoothie:iced:grande",
      "size_label": "Grande",
      "volume_ml": null,
      "sugar_g": 46.7,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:banana-smoothie:iced:masai",
      "size_label": "Masai",
      "volume_ml": null,
      "sugar_g": 60.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:banana-smoothie:iced:jumbo",
      "size_label": "Jumbo",
      "volume_ml": null,
      "sugar_g": 70.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -6182,36 +6218,52 @@
      "size_label": "Short",
      "volume_ml": null,
      "sugar_g": 10.1,
-     "caffeine_mg": null,
+     "caffeine_mg": 75.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:caffe-latte:hot:tall",
      "size_label": "Tall",
      "volume_ml": null,
      "sugar_g": 13.4,
-     "caffeine_mg": null,
+     "caffeine_mg": 99.5,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:caffe-latte:hot:grande",
      "size_label": "Grande",
      "volume_ml": null,
      "sugar_g": 18.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 133.7,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:caffe-latte:hot:masai",
      "size_label": "Masai",
      "volume_ml": null,
      "sugar_g": 22.6,
-     "caffeine_mg": null,
+     "caffeine_mg": 150.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -6229,36 +6281,52 @@
      "size_label": "Short",
      "volume_ml": null,
      "sugar_g": 38.7,
-     "caffeine_mg": null,
+     "caffeine_mg": 90.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:caffe-mocha:hot:tall",
      "size_label": "Tall",
      "volume_ml": null,
      "sugar_g": 49.2,
-     "caffeine_mg": null,
+     "caffeine_mg": 95.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:caffe-mocha:hot:grande",
      "size_label": "Grande",
      "volume_ml": null,
      "sugar_g": 60.1,
-     "caffeine_mg": null,
+     "caffeine_mg": 95.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:caffe-mocha:hot:masai",
      "size_label": "Masai",
      "volume_ml": null,
      "sugar_g": 72.4,
-     "caffeine_mg": null,
+     "caffeine_mg": 95.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -6276,36 +6344,52 @@
      "size_label": "Short",
      "volume_ml": null,
      "sugar_g": 10.7,
-     "caffeine_mg": null,
+     "caffeine_mg": 75.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:cappuccino:hot:tall",
      "size_label": "Tall",
      "volume_ml": null,
      "sugar_g": 14.1,
-     "caffeine_mg": null,
+     "caffeine_mg": 75.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:cappuccino:hot:grande",
      "size_label": "Grande",
      "volume_ml": null,
      "sugar_g": 18.6,
-     "caffeine_mg": null,
+     "caffeine_mg": 75.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:cappuccino:hot:masai",
      "size_label": "Masai",
      "volume_ml": null,
      "sugar_g": 23.2,
-     "caffeine_mg": null,
+     "caffeine_mg": 75.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -6323,36 +6407,52 @@
      "size_label": "Short",
      "volume_ml": null,
      "sugar_g": 20.8,
-     "caffeine_mg": null,
+     "caffeine_mg": 75.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:caramelised-cappuccino:hot:tall",
      "size_label": "Tall",
      "volume_ml": null,
      "sugar_g": 26.2,
-     "caffeine_mg": null,
+     "caffeine_mg": 75.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:caramelised-cappuccino:hot:grande",
      "size_label": "Grande",
      "volume_ml": null,
      "sugar_g": 32.6,
-     "caffeine_mg": null,
+     "caffeine_mg": 75.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:caramelised-cappuccino:hot:masai",
      "size_label": "Masai",
      "volume_ml": null,
      "sugar_g": 39.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 75.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -6417,36 +6517,52 @@
      "size_label": "Short",
      "volume_ml": null,
      "sugar_g": 31.2,
-     "caffeine_mg": null,
+     "caffeine_mg": 82.5,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:caramelised-mocha:hot:tall",
      "size_label": "Tall",
      "volume_ml": null,
      "sugar_g": 43.7,
-     "caffeine_mg": null,
+     "caffeine_mg": 90.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:caramelised-mocha:hot:grande",
      "size_label": "Grande",
      "volume_ml": null,
      "sugar_g": 57.2,
-     "caffeine_mg": null,
+     "caffeine_mg": 90.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:caramelised-mocha:hot:masai",
      "size_label": "Masai",
      "volume_ml": null,
      "sugar_g": 70.7,
-     "caffeine_mg": null,
+     "caffeine_mg": 90.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -6464,36 +6580,52 @@
      "size_label": "Short",
      "volume_ml": null,
      "sugar_g": 36.3,
-     "caffeine_mg": null,
+     "caffeine_mg": 75.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:caramelised-white-chocolate-mocha:hot:tall",
      "size_label": "Tall",
      "volume_ml": null,
      "sugar_g": 52.9,
-     "caffeine_mg": null,
+     "caffeine_mg": 75.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:caramelised-white-chocolate-mocha:hot:grande",
      "size_label": "Grande",
      "volume_ml": null,
      "sugar_g": 70.8,
-     "caffeine_mg": null,
+     "caffeine_mg": 75.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:caramelised-white-chocolate-mocha:hot:masai",
      "size_label": "Masai",
      "volume_ml": null,
      "sugar_g": 88.6,
-     "caffeine_mg": null,
+     "caffeine_mg": 75.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -6511,36 +6643,52 @@
      "size_label": "Tall",
      "volume_ml": null,
      "sugar_g": 52.8,
-     "caffeine_mg": null,
+     "caffeine_mg": 75.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:caramelised-white-chocolate-mocha-fusion:iced:grande",
      "size_label": "Grande",
      "volume_ml": null,
      "sugar_g": 76.1,
-     "caffeine_mg": null,
+     "caffeine_mg": 90.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:caramelised-white-chocolate-mocha-fusion:iced:masai",
      "size_label": "Masai",
      "volume_ml": null,
      "sugar_g": 92.6,
-     "caffeine_mg": null,
+     "caffeine_mg": 90.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:caramelised-white-chocolate-mocha-fusion:iced:jumbo",
      "size_label": "Jumbo",
      "volume_ml": null,
      "sugar_g": 111.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 90.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -6558,36 +6706,52 @@
      "size_label": "Short",
      "volume_ml": null,
      "sugar_g": 45.3,
-     "caffeine_mg": null,
+     "caffeine_mg": 37.5,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:caramelised-white-hot-chocolate:hot:tall",
      "size_label": "Tall",
      "volume_ml": null,
      "sugar_g": 61.9,
-     "caffeine_mg": null,
+     "caffeine_mg": 51.2,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:caramelised-white-hot-chocolate:hot:grande",
      "size_label": "Grande",
      "volume_ml": null,
      "sugar_g": 81.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 67.1,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:caramelised-white-hot-chocolate:hot:masai",
      "size_label": "Masai",
      "volume_ml": null,
      "sugar_g": 99.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 75.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -6652,36 +6816,52 @@
      "size_label": "Short",
      "volume_ml": null,
      "sugar_g": 21.9,
-     "caffeine_mg": null,
+     "caffeine_mg": 60.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:chai-latte:hot:tall",
      "size_label": "Tall",
      "volume_ml": null,
      "sugar_g": 30.4,
-     "caffeine_mg": null,
+     "caffeine_mg": 70.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:chai-latte:hot:grande",
      "size_label": "Grande",
      "volume_ml": null,
      "sugar_g": 41.7,
-     "caffeine_mg": null,
+     "caffeine_mg": 70.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:chai-latte:hot:masai",
      "size_label": "Masai",
      "volume_ml": null,
      "sugar_g": 51.6,
-     "caffeine_mg": null,
+     "caffeine_mg": 70.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -6698,37 +6878,57 @@
      "id": "au-zarraffas:chai-tea:hot:short",
      "size_label": "Short",
      "volume_ml": null,
-     "sugar_g": null,
-     "caffeine_mg": null,
+     "sugar_g": 26.0,
+     "caffeine_mg": 60.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "sugar",
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:chai-tea:hot:tall",
      "size_label": "Tall",
      "volume_ml": null,
-     "sugar_g": null,
-     "caffeine_mg": null,
+     "sugar_g": 26.0,
+     "caffeine_mg": 60.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "sugar",
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:chai-tea:hot:grande",
      "size_label": "Grande",
      "volume_ml": null,
-     "sugar_g": null,
-     "caffeine_mg": null,
+     "sugar_g": 26.0,
+     "caffeine_mg": 60.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "sugar",
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:chai-tea:hot:masai",
      "size_label": "Masai",
      "volume_ml": null,
-     "sugar_g": null,
-     "caffeine_mg": null,
+     "sugar_g": 26.0,
+     "caffeine_mg": 60.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "sugar",
+      "caffeine"
+     ]
     }
    ]
   },
@@ -6745,37 +6945,57 @@
      "id": "au-zarraffas:chamomile-tea:hot:short",
      "size_label": "Short",
      "volume_ml": null,
-     "sugar_g": null,
-     "caffeine_mg": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "sugar",
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:chamomile-tea:hot:tall",
      "size_label": "Tall",
      "volume_ml": null,
-     "sugar_g": null,
-     "caffeine_mg": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "sugar",
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:chamomile-tea:hot:grande",
      "size_label": "Grande",
      "volume_ml": null,
-     "sugar_g": null,
-     "caffeine_mg": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "sugar",
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:chamomile-tea:hot:masai",
      "size_label": "Masai",
      "volume_ml": null,
-     "sugar_g": null,
-     "caffeine_mg": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "sugar",
+      "caffeine"
+     ]
     }
    ]
   },
@@ -6887,36 +7107,52 @@
      "size_label": "Tall",
      "volume_ml": null,
      "sugar_g": 61.9,
-     "caffeine_mg": null,
+     "caffeine_mg": 48.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:creme-caramelised-white-chocolate-fusion:iced:grande",
      "size_label": "Grande",
      "volume_ml": null,
      "sugar_g": 78.8,
-     "caffeine_mg": null,
+     "caffeine_mg": 61.1,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:creme-caramelised-white-chocolate-fusion:iced:masai",
      "size_label": "Masai",
      "volume_ml": null,
      "sugar_g": 93.4,
-     "caffeine_mg": null,
+     "caffeine_mg": 72.4,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:creme-caramelised-white-chocolate-fusion:iced:jumbo",
      "size_label": "Jumbo",
      "volume_ml": null,
      "sugar_g": 118.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 91.5,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -6981,36 +7217,52 @@
      "size_label": "Tall",
      "volume_ml": null,
      "sugar_g": 71.8,
-     "caffeine_mg": null,
+     "caffeine_mg": 48.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:creme-chocolate-fusion:iced:grande",
      "size_label": "Grande",
      "volume_ml": null,
      "sugar_g": 91.8,
-     "caffeine_mg": null,
+     "caffeine_mg": 61.4,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:creme-chocolate-fusion:iced:masai",
      "size_label": "Masai",
      "volume_ml": null,
      "sugar_g": 104.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 69.5,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:creme-chocolate-fusion:iced:jumbo",
      "size_label": "Jumbo",
      "volume_ml": null,
      "sugar_g": 128.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 85.6,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -7028,36 +7280,52 @@
      "size_label": "Tall",
      "volume_ml": null,
      "sugar_g": 65.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:creme-strawberry-fusion:iced:grande",
      "size_label": "Grande",
      "volume_ml": null,
      "sugar_g": 90.1,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:creme-strawberry-fusion:iced:masai",
      "size_label": "Masai",
      "volume_ml": null,
      "sugar_g": 103.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:creme-strawberry-fusion:iced:jumbo",
      "size_label": "Jumbo",
      "volume_ml": null,
      "sugar_g": 127.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -7075,36 +7343,52 @@
      "size_label": "Tall",
      "volume_ml": null,
      "sugar_g": 53.2,
-     "caffeine_mg": null,
+     "caffeine_mg": 48.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:creme-white-chocolate-fusion:iced:grande",
      "size_label": "Grande",
      "volume_ml": null,
      "sugar_g": 63.4,
-     "caffeine_mg": null,
+     "caffeine_mg": 57.2,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:creme-white-chocolate-fusion:iced:masai",
      "size_label": "Masai",
      "volume_ml": null,
      "sugar_g": 72.3,
-     "caffeine_mg": null,
+     "caffeine_mg": 65.2,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:creme-white-chocolate-fusion:iced:jumbo",
      "size_label": "Jumbo",
      "volume_ml": null,
      "sugar_g": 93.1,
-     "caffeine_mg": null,
+     "caffeine_mg": 84.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -7121,37 +7405,57 @@
      "id": "au-zarraffas:earl-grey-tea:hot:short",
      "size_label": "Short",
      "volume_ml": null,
-     "sugar_g": null,
-     "caffeine_mg": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": 11.5,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "sugar",
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:earl-grey-tea:hot:tall",
      "size_label": "Tall",
      "volume_ml": null,
-     "sugar_g": null,
-     "caffeine_mg": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": 11.5,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "sugar",
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:earl-grey-tea:hot:grande",
      "size_label": "Grande",
      "volume_ml": null,
-     "sugar_g": null,
-     "caffeine_mg": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": 11.5,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "sugar",
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:earl-grey-tea:hot:masai",
      "size_label": "Masai",
      "volume_ml": null,
-     "sugar_g": null,
-     "caffeine_mg": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": 11.5,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "sugar",
+      "caffeine"
+     ]
     }
    ]
   },
@@ -7168,37 +7472,57 @@
      "id": "au-zarraffas:english-breakfast-tea:hot:short",
      "size_label": "Short",
      "volume_ml": null,
-     "sugar_g": null,
-     "caffeine_mg": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": 45.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "sugar",
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:english-breakfast-tea:hot:tall",
      "size_label": "Tall",
      "volume_ml": null,
-     "sugar_g": null,
-     "caffeine_mg": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": 45.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "sugar",
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:english-breakfast-tea:hot:grande",
      "size_label": "Grande",
      "volume_ml": null,
-     "sugar_g": null,
-     "caffeine_mg": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": 45.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "sugar",
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:english-breakfast-tea:hot:masai",
      "size_label": "Masai",
      "volume_ml": null,
-     "sugar_g": null,
-     "caffeine_mg": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": 45.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "sugar",
+      "caffeine"
+     ]
     }
    ]
   },
@@ -7216,18 +7540,26 @@
      "size_label": "Single",
      "volume_ml": 30,
      "sugar_g": 0.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 170.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:espresso:hot:double",
      "size_label": "Double",
      "volume_ml": 60,
      "sugar_g": 0.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 170.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -7245,18 +7577,26 @@
      "size_label": "Single",
      "volume_ml": 120,
      "sugar_g": 14.3,
-     "caffeine_mg": null,
+     "caffeine_mg": 170.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:espresso-affogato:hot:double",
      "size_label": "Double",
      "volume_ml": 150,
      "sugar_g": 14.3,
-     "caffeine_mg": null,
+     "caffeine_mg": 170.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -7274,18 +7614,26 @@
      "size_label": "Single",
      "volume_ml": 40,
      "sugar_g": 1.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 75.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:espresso-con-panna:hot:double",
      "size_label": "Double",
      "volume_ml": 70,
      "sugar_g": 1.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 75.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -7303,18 +7651,26 @@
      "size_label": "Single",
      "volume_ml": 30,
      "sugar_g": 0.2,
-     "caffeine_mg": null,
+     "caffeine_mg": 75.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:espresso-macchiato:hot:double",
      "size_label": "Double",
      "volume_ml": 60,
      "sugar_g": 0.2,
-     "caffeine_mg": null,
+     "caffeine_mg": 75.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -7332,36 +7688,52 @@
      "size_label": "Short",
      "volume_ml": null,
      "sugar_g": 9.1,
-     "caffeine_mg": null,
+     "caffeine_mg": 130.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:flat-white:hot:tall",
      "size_label": "Tall",
      "volume_ml": null,
      "sugar_g": 12.5,
-     "caffeine_mg": null,
+     "caffeine_mg": 130.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:flat-white:hot:grande",
      "size_label": "Grande",
      "volume_ml": null,
      "sugar_g": 18.2,
-     "caffeine_mg": null,
+     "caffeine_mg": 130.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:flat-white:hot:masai",
      "size_label": "Masai",
      "volume_ml": null,
      "sugar_g": 21.6,
-     "caffeine_mg": null,
+     "caffeine_mg": 130.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -7378,37 +7750,57 @@
      "id": "au-zarraffas:green-tea:hot:short",
      "size_label": "Short",
      "volume_ml": null,
-     "sugar_g": null,
-     "caffeine_mg": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": 25.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "sugar",
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:green-tea:hot:tall",
      "size_label": "Tall",
      "volume_ml": null,
-     "sugar_g": null,
-     "caffeine_mg": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": 25.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "sugar",
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:green-tea:hot:grande",
      "size_label": "Grande",
      "volume_ml": null,
-     "sugar_g": null,
-     "caffeine_mg": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": 25.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "sugar",
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:green-tea:hot:masai",
      "size_label": "Masai",
      "volume_ml": null,
-     "sugar_g": null,
-     "caffeine_mg": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": 25.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "sugar",
+      "caffeine"
+     ]
     }
    ]
   },
@@ -7426,36 +7818,52 @@
      "size_label": "Tall",
      "volume_ml": null,
      "sugar_g": 43.9,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:hibiscus-&-cranberry-iced-tea:iced:grande",
      "size_label": "Grande",
      "volume_ml": null,
      "sugar_g": 59.9,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:hibiscus-&-cranberry-iced-tea:iced:masai",
      "size_label": "Masai",
      "volume_ml": null,
      "sugar_g": 66.5,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:hibiscus-&-cranberry-iced-tea:iced:jumbo",
      "size_label": "Jumbo",
      "volume_ml": null,
      "sugar_g": 78.5,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -7473,36 +7881,52 @@
      "size_label": "Short",
      "volume_ml": null,
      "sugar_g": 48.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 14.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:hot-chocolate:hot:tall",
      "size_label": "Tall",
      "volume_ml": null,
      "sugar_g": 58.4,
-     "caffeine_mg": null,
+     "caffeine_mg": 17.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:hot-chocolate:hot:grande",
      "size_label": "Grande",
      "volume_ml": null,
      "sugar_g": 70.8,
-     "caffeine_mg": null,
+     "caffeine_mg": 20.6,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:hot-chocolate:hot:masai",
      "size_label": "Masai",
      "volume_ml": null,
      "sugar_g": 83.3,
-     "caffeine_mg": null,
+     "caffeine_mg": 24.3,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -7520,36 +7944,52 @@
      "size_label": "Tall",
      "volume_ml": null,
      "sugar_g": 1.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 112.5,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:iced-americano:iced:grande",
      "size_label": "Grande",
      "volume_ml": null,
      "sugar_g": 1.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 112.5,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:iced-americano:iced:masai",
      "size_label": "Masai",
      "volume_ml": null,
      "sugar_g": 1.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 112.5,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:iced-americano:iced:jumbo",
      "size_label": "Jumbo",
      "volume_ml": null,
      "sugar_g": 1.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 112.5,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -7567,36 +8007,52 @@
      "size_label": "Tall",
      "volume_ml": null,
      "sugar_g": 27.3,
-     "caffeine_mg": null,
+     "caffeine_mg": 50.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:iced-chai:iced:grande",
      "size_label": "Grande",
      "volume_ml": null,
      "sugar_g": 36.7,
-     "caffeine_mg": null,
+     "caffeine_mg": 67.2,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:iced-chai:iced:masai",
      "size_label": "Masai",
      "volume_ml": null,
      "sugar_g": 44.1,
-     "caffeine_mg": null,
+     "caffeine_mg": 70.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:iced-chai:iced:jumbo",
      "size_label": "Jumbo",
      "volume_ml": null,
      "sugar_g": 51.6,
-     "caffeine_mg": null,
+     "caffeine_mg": 70.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -7614,36 +8070,52 @@
      "size_label": "Tall",
      "volume_ml": null,
      "sugar_g": 61.9,
-     "caffeine_mg": null,
+     "caffeine_mg": 48.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:iced-chocolate-float:iced:grande",
      "size_label": "Grande",
      "volume_ml": null,
      "sugar_g": 75.3,
-     "caffeine_mg": null,
+     "caffeine_mg": 58.4,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:iced-chocolate-float:iced:masai",
      "size_label": "Masai",
      "volume_ml": null,
      "sugar_g": 85.6,
-     "caffeine_mg": null,
+     "caffeine_mg": 66.4,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:iced-chocolate-float:iced:jumbo",
      "size_label": "Jumbo",
      "volume_ml": null,
      "sugar_g": 100.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 77.5,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -7661,36 +8133,52 @@
      "size_label": "Tall",
      "volume_ml": null,
      "sugar_g": null,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:iced-flavoured-milk:iced:grande",
      "size_label": "Grande",
      "volume_ml": null,
      "sugar_g": null,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:iced-flavoured-milk:iced:masai",
      "size_label": "Masai",
      "volume_ml": null,
      "sugar_g": null,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:iced-flavoured-milk:iced:jumbo",
      "size_label": "Jumbo",
      "volume_ml": null,
      "sugar_g": null,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -7708,36 +8196,52 @@
      "size_label": "Tall",
      "volume_ml": null,
      "sugar_g": 9.8,
-     "caffeine_mg": null,
+     "caffeine_mg": 75.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:iced-latte:iced:grande",
      "size_label": "Grande",
      "volume_ml": null,
      "sugar_g": 13.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 99.5,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:iced-latte:iced:masai",
      "size_label": "Masai",
      "volume_ml": null,
      "sugar_g": 14.4,
-     "caffeine_mg": null,
+     "caffeine_mg": 110.2,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:iced-latte:iced:jumbo",
      "size_label": "Jumbo",
      "volume_ml": null,
      "sugar_g": 16.1,
-     "caffeine_mg": null,
+     "caffeine_mg": 123.2,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -7755,36 +8259,52 @@
      "size_label": "Tall",
      "volume_ml": null,
      "sugar_g": 15.8,
-     "caffeine_mg": null,
+     "caffeine_mg": 62.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:iced-matcha:iced:grande",
      "size_label": "Grande",
      "volume_ml": null,
      "sugar_g": 21.2,
-     "caffeine_mg": null,
+     "caffeine_mg": 81.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:iced-matcha:iced:masai",
      "size_label": "Masai",
      "volume_ml": null,
      "sugar_g": 24.6,
-     "caffeine_mg": null,
+     "caffeine_mg": 81.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:iced-matcha:iced:jumbo",
      "size_label": "Jumbo",
      "volume_ml": null,
      "sugar_g": 27.8,
-     "caffeine_mg": null,
+     "caffeine_mg": 81.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -7802,36 +8322,52 @@
      "size_label": "Tall",
      "volume_ml": null,
      "sugar_g": 46.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 75.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:iced-mocha:iced:grande",
      "size_label": "Grande",
      "volume_ml": null,
      "sugar_g": 56.2,
-     "caffeine_mg": null,
+     "caffeine_mg": 91.6,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:iced-mocha:iced:masai",
      "size_label": "Masai",
      "volume_ml": null,
      "sugar_g": 65.4,
-     "caffeine_mg": null,
+     "caffeine_mg": 96.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:iced-mocha:iced:jumbo",
      "size_label": "Jumbo",
      "volume_ml": null,
      "sugar_g": 73.6,
-     "caffeine_mg": null,
+     "caffeine_mg": 96.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -7896,36 +8432,52 @@
      "size_label": "Tall",
      "volume_ml": null,
      "sugar_g": 30.4,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:lemon-iced-tea:iced:grande",
      "size_label": "Grande",
      "volume_ml": null,
      "sugar_g": 41.4,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:lemon-iced-tea:iced:masai",
      "size_label": "Masai",
      "volume_ml": null,
      "sugar_g": 46.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:lemon-iced-tea:iced:jumbo",
      "size_label": "Jumbo",
      "volume_ml": null,
      "sugar_g": 54.3,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -7990,36 +8542,52 @@
      "size_label": "Tall",
      "volume_ml": null,
      "sugar_g": 34.3,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:mango-iced-tea:iced:grande",
      "size_label": "Grande",
      "volume_ml": null,
      "sugar_g": 46.8,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:mango-iced-tea:iced:masai",
      "size_label": "Masai",
      "volume_ml": null,
      "sugar_g": 52.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:mango-iced-tea:iced:jumbo",
      "size_label": "Jumbo",
      "volume_ml": null,
      "sugar_g": 61.4,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -8037,36 +8605,52 @@
      "size_label": "Tall",
      "volume_ml": null,
      "sugar_g": 33.6,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:mango-smoothie:iced:grande",
      "size_label": "Grande",
      "volume_ml": null,
      "sugar_g": 46.5,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:mango-smoothie:iced:masai",
      "size_label": "Masai",
      "volume_ml": null,
      "sugar_g": 59.2,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:mango-smoothie:iced:jumbo",
      "size_label": "Jumbo",
      "volume_ml": null,
      "sugar_g": 70.4,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -8131,36 +8715,52 @@
      "size_label": "Short",
      "volume_ml": null,
      "sugar_g": 14.3,
-     "caffeine_mg": null,
+     "caffeine_mg": 62.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:matcha-latte:hot:tall",
      "size_label": "Tall",
      "volume_ml": null,
      "sugar_g": 19.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 81.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:matcha-latte:hot:grande",
      "size_label": "Grande",
      "volume_ml": null,
      "sugar_g": 26.2,
-     "caffeine_mg": null,
+     "caffeine_mg": 81.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:matcha-latte:hot:masai",
      "size_label": "Masai",
      "volume_ml": null,
      "sugar_g": 32.3,
-     "caffeine_mg": null,
+     "caffeine_mg": 81.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -8178,36 +8778,52 @@
      "size_label": "Tall",
      "volume_ml": null,
      "sugar_g": 30.7,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:mixed-berry-smoothie:iced:grande",
      "size_label": "Grande",
      "volume_ml": null,
      "sugar_g": 43.6,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:mixed-berry-smoothie:iced:masai",
      "size_label": "Masai",
      "volume_ml": null,
      "sugar_g": 54.7,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:mixed-berry-smoothie:iced:jumbo",
      "size_label": "Jumbo",
      "volume_ml": null,
      "sugar_g": 67.2,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -8225,36 +8841,52 @@
      "size_label": "Tall",
      "volume_ml": null,
      "sugar_g": 62.5,
-     "caffeine_mg": null,
+     "caffeine_mg": 82.5,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:mocha-float:iced:grande",
      "size_label": "Grande",
      "volume_ml": null,
      "sugar_g": 74.9,
-     "caffeine_mg": null,
+     "caffeine_mg": 90.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:mocha-float:iced:masai",
      "size_label": "Masai",
      "volume_ml": null,
      "sugar_g": 85.5,
-     "caffeine_mg": null,
+     "caffeine_mg": 90.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:mocha-float:iced:jumbo",
      "size_label": "Jumbo",
      "volume_ml": null,
      "sugar_g": 94.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 90.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -8272,36 +8904,52 @@
      "size_label": "Tall",
      "volume_ml": null,
      "sugar_g": 46.7,
-     "caffeine_mg": null,
+     "caffeine_mg": 82.5,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:mocha-fusion:iced:grande",
      "size_label": "Grande",
      "volume_ml": null,
      "sugar_g": 63.4,
-     "caffeine_mg": null,
+     "caffeine_mg": 90.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:mocha-fusion:iced:masai",
      "size_label": "Masai",
      "volume_ml": null,
      "sugar_g": 75.7,
-     "caffeine_mg": null,
+     "caffeine_mg": 90.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:mocha-fusion:iced:jumbo",
      "size_label": "Jumbo",
      "volume_ml": null,
      "sugar_g": 89.6,
-     "caffeine_mg": null,
+     "caffeine_mg": 90.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -8365,37 +9013,57 @@
      "id": "au-zarraffas:peppermint-tea:hot:short",
      "size_label": "Short",
      "volume_ml": null,
-     "sugar_g": null,
-     "caffeine_mg": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "sugar",
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:peppermint-tea:hot:tall",
      "size_label": "Tall",
      "volume_ml": null,
-     "sugar_g": null,
-     "caffeine_mg": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "sugar",
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:peppermint-tea:hot:grande",
      "size_label": "Grande",
      "volume_ml": null,
-     "sugar_g": null,
-     "caffeine_mg": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "sugar",
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:peppermint-tea:hot:masai",
      "size_label": "Masai",
      "volume_ml": null,
-     "sugar_g": null,
-     "caffeine_mg": null,
+     "sugar_g": 0.0,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "sugar",
+      "caffeine"
+     ]
     }
    ]
   },
@@ -8442,36 +9110,52 @@
      "size_label": "Tall",
      "volume_ml": null,
      "sugar_g": 51.4,
-     "caffeine_mg": null,
+     "caffeine_mg": 48.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:white-chocolate-fusion:iced:grande",
      "size_label": "Grande",
      "volume_ml": null,
      "sugar_g": 70.4,
-     "caffeine_mg": null,
+     "caffeine_mg": 65.7,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:white-chocolate-fusion:iced:masai",
      "size_label": "Masai",
      "volume_ml": null,
      "sugar_g": 81.4,
-     "caffeine_mg": null,
+     "caffeine_mg": 76.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:white-chocolate-fusion:iced:jumbo",
      "size_label": "Jumbo",
      "volume_ml": null,
      "sugar_g": 93.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 86.8,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -8489,36 +9173,52 @@
      "size_label": "Short",
      "volume_ml": null,
      "sugar_g": 41.1,
-     "caffeine_mg": null,
+     "caffeine_mg": 75.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:white-chocolate-mocha:hot:tall",
      "size_label": "Tall",
      "volume_ml": null,
      "sugar_g": 51.6,
-     "caffeine_mg": null,
+     "caffeine_mg": 75.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:white-chocolate-mocha:hot:grande",
      "size_label": "Grande",
      "volume_ml": null,
      "sugar_g": 63.3,
-     "caffeine_mg": null,
+     "caffeine_mg": 75.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:white-chocolate-mocha:hot:masai",
      "size_label": "Masai",
      "volume_ml": null,
      "sugar_g": 75.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 75.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -8536,36 +9236,52 @@
      "size_label": "Tall",
      "volume_ml": null,
      "sugar_g": 63.2,
-     "caffeine_mg": null,
+     "caffeine_mg": 75.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:white-chocolate-mocha-float:iced:grande",
      "size_label": "Grande",
      "volume_ml": null,
      "sugar_g": 75.5,
-     "caffeine_mg": null,
+     "caffeine_mg": 89.6,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:white-chocolate-mocha-float:iced:masai",
      "size_label": "Masai",
      "volume_ml": null,
      "sugar_g": 86.3,
-     "caffeine_mg": null,
+     "caffeine_mg": 90.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:white-chocolate-mocha-float:iced:jumbo",
      "size_label": "Jumbo",
      "volume_ml": null,
      "sugar_g": 94.8,
-     "caffeine_mg": null,
+     "caffeine_mg": 90.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -8583,36 +9299,52 @@
      "size_label": "Short",
      "volume_ml": null,
      "sugar_g": 50.3,
-     "caffeine_mg": null,
+     "caffeine_mg": 37.5,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:white-hot-chocolate:hot:tall",
      "size_label": "Tall",
      "volume_ml": null,
      "sugar_g": 60.8,
-     "caffeine_mg": null,
+     "caffeine_mg": 45.3,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:white-hot-chocolate:hot:grande",
      "size_label": "Grande",
      "volume_ml": null,
      "sugar_g": 74.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 55.2,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "au-zarraffas:white-hot-chocolate:hot:masai",
      "size_label": "Masai",
      "volume_ml": null,
      "sugar_g": 85.9,
-     "caffeine_mg": null,
+     "caffeine_mg": 64.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },

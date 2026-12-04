@@ -48,18 +48,26 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 0.8,
-     "caffeine_mg": null,
+     "caffeine_mg": 131.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-caffenero:americano:hot:grande",
      "size_label": "Grande",
      "volume_ml": null,
      "sugar_g": 1.2,
-     "caffeine_mg": null,
+     "caffeine_mg": 192.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -97,18 +105,26 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 7.9,
-     "caffeine_mg": null,
+     "caffeine_mg": 75.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-caffenero:cappuccino:hot:grande",
      "size_label": "Grande",
      "volume_ml": null,
      "sugar_g": 11.4,
-     "caffeine_mg": null,
+     "caffeine_mg": 108.2,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -126,9 +142,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 19.7,
-     "caffeine_mg": null,
+     "caffeine_mg": 190.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -146,9 +166,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 32.9,
-     "caffeine_mg": null,
+     "caffeine_mg": 25.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -166,9 +190,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 40.5,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -186,9 +214,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 41.7,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -206,9 +238,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 4.8,
-     "caffeine_mg": null,
+     "caffeine_mg": 230.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -226,18 +262,26 @@
      "size_label": "Single",
      "volume_ml": null,
      "sugar_g": 0.4,
-     "caffeine_mg": null,
+     "caffeine_mg": 75.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-caffenero:espresso:hot:double",
      "size_label": "Double",
      "volume_ml": null,
      "sugar_g": 0.8,
-     "caffeine_mg": null,
+     "caffeine_mg": 75.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -255,9 +299,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 52.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 75.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -275,9 +323,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 53.2,
-     "caffeine_mg": null,
+     "caffeine_mg": 75.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -295,9 +347,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 1.7,
-     "caffeine_mg": null,
+     "caffeine_mg": 75.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -315,9 +371,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 36.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 15.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -335,9 +395,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 7.2,
-     "caffeine_mg": null,
+     "caffeine_mg": 130.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -375,9 +439,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 25.9,
-     "caffeine_mg": null,
+     "caffeine_mg": 98.5,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -395,9 +463,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 19.7,
-     "caffeine_mg": null,
+     "caffeine_mg": 30.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -415,18 +487,26 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 30.2,
-     "caffeine_mg": null,
+     "caffeine_mg": 15.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-caffenero:hot-chocolate:hot:grande",
      "size_label": "Grande",
      "volume_ml": null,
      "sugar_g": 45.3,
-     "caffeine_mg": null,
+     "caffeine_mg": 15.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -444,18 +524,26 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 31.4,
-     "caffeine_mg": null,
+     "caffeine_mg": 15.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-caffenero:hot-chocolate-with-whipped-cream:hot:grande",
      "size_label": "Grande",
      "volume_ml": null,
      "sugar_g": 45.9,
-     "caffeine_mg": null,
+     "caffeine_mg": 15.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -473,9 +561,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 0.8,
-     "caffeine_mg": null,
+     "caffeine_mg": 131.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -553,9 +645,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 9.5,
-     "caffeine_mg": null,
+     "caffeine_mg": 75.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -573,9 +669,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 7.8,
-     "caffeine_mg": null,
+     "caffeine_mg": 130.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -593,9 +693,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 13.3,
-     "caffeine_mg": null,
+     "caffeine_mg": 131.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -613,9 +717,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 8.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 112.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -633,9 +741,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 18.2,
-     "caffeine_mg": null,
+     "caffeine_mg": 62.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -653,9 +765,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 9.8,
-     "caffeine_mg": null,
+     "caffeine_mg": 75.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -673,9 +789,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 9.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 30.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -693,9 +813,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 23.2,
-     "caffeine_mg": null,
+     "caffeine_mg": 15.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -713,18 +837,26 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 11.4,
-     "caffeine_mg": null,
+     "caffeine_mg": 112.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-caffenero:latte:hot:grande",
      "size_label": "Grande",
      "volume_ml": null,
      "sugar_g": 16.7,
-     "caffeine_mg": null,
+     "caffeine_mg": 164.1,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -782,9 +914,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 30.2,
-     "caffeine_mg": null,
+     "caffeine_mg": 15.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -802,9 +938,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 22.6,
-     "caffeine_mg": null,
+     "caffeine_mg": 190.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -822,18 +962,26 @@
      "size_label": "Single",
      "volume_ml": null,
      "sugar_g": 0.8,
-     "caffeine_mg": null,
+     "caffeine_mg": 93.5,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-caffenero:macchiato:hot:double",
      "size_label": "Double",
      "volume_ml": null,
      "sugar_g": 1.2,
-     "caffeine_mg": null,
+     "caffeine_mg": 112.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -851,9 +999,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 32.1,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -871,18 +1023,26 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 10.2,
-     "caffeine_mg": null,
+     "caffeine_mg": 30.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-caffenero:matcha-latte:hot:grande",
      "size_label": "Grande",
      "volume_ml": null,
      "sugar_g": 15.9,
-     "caffeine_mg": null,
+     "caffeine_mg": 40.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -900,18 +1060,26 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 19.6,
-     "caffeine_mg": null,
+     "caffeine_mg": 190.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-caffenero:mocha:hot:grande",
      "size_label": "Grande",
      "volume_ml": null,
      "sugar_g": 24.7,
-     "caffeine_mg": null,
+     "caffeine_mg": 190.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -929,9 +1097,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 26.5,
-     "caffeine_mg": null,
+     "caffeine_mg": 190.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -949,18 +1121,26 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 20.8,
-     "caffeine_mg": null,
+     "caffeine_mg": 190.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-caffenero:mocha-with-whipped-cream:hot:grande",
      "size_label": "Grande",
      "volume_ml": null,
      "sugar_g": 25.8,
-     "caffeine_mg": null,
+     "caffeine_mg": 190.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -978,9 +1158,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 21.4,
-     "caffeine_mg": null,
+     "caffeine_mg": 75.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -998,18 +1182,26 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 21.4,
-     "caffeine_mg": null,
+     "caffeine_mg": 75.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-caffenero:pistachio-latte:hot:grande",
      "size_label": "Grande",
      "volume_ml": null,
      "sugar_g": 31.6,
-     "caffeine_mg": null,
+     "caffeine_mg": 75.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -1027,9 +1219,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 17.8,
-     "caffeine_mg": null,
+     "caffeine_mg": 130.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -1047,9 +1243,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 0.3,
-     "caffeine_mg": null,
+     "caffeine_mg": 75.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -1067,9 +1267,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 40.1,
-     "caffeine_mg": null,
+     "caffeine_mg": 15.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -1127,9 +1331,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 60.1,
-     "caffeine_mg": null,
+     "caffeine_mg": 37.5,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -1147,9 +1355,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 53.2,
-     "caffeine_mg": null,
+     "caffeine_mg": 37.5,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -1167,9 +1379,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 16.2,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -1187,9 +1403,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 38.2,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -1207,9 +1427,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 39.3,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -1227,9 +1451,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 22.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 60.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -1247,9 +1475,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 31.8,
-     "caffeine_mg": null,
+     "caffeine_mg": 60.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -1267,9 +1499,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 19.9,
-     "caffeine_mg": null,
+     "caffeine_mg": 190.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -1287,9 +1523,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 13.1,
-     "caffeine_mg": null,
+     "caffeine_mg": 35.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -1307,9 +1547,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 34.9,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -1327,9 +1571,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 36.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -1347,9 +1595,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 35.9,
-     "caffeine_mg": null,
+     "caffeine_mg": 75.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -1367,9 +1619,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 37.1,
-     "caffeine_mg": null,
+     "caffeine_mg": 190.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -1387,18 +1643,26 @@
      "size_label": "Regular",
      "volume_ml": 285,
      "sugar_g": 0.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 131.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-greggs:americano:hot:large",
      "size_label": "Large",
      "volume_ml": 382,
      "sugar_g": 0.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 131.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -1416,18 +1680,26 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 32.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 15.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-greggs:candy-cane-mint-hot-chocolate:hot:large",
      "size_label": "Large",
      "volume_ml": null,
      "sugar_g": 44.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 15.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -1445,18 +1717,26 @@
      "size_label": "Regular",
      "volume_ml": 275,
      "sugar_g": 8.6,
-     "caffeine_mg": null,
+     "caffeine_mg": 87.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-greggs:cappuccino:hot:large",
      "size_label": "Large",
      "volume_ml": 327,
      "sugar_g": 11.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 103.5,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -1474,9 +1754,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 0.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 75.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -1494,9 +1778,13 @@
      "size_label": "Regular",
      "volume_ml": 222,
      "sugar_g": 6.1,
-     "caffeine_mg": null,
+     "caffeine_mg": 130.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -1514,9 +1802,13 @@
      "size_label": "Regular",
      "volume_ml": 330,
      "sugar_g": 0.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 20.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -1563,18 +1855,26 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 30.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 15.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-greggs:hot-chocolate:hot:large",
      "size_label": "Large",
      "volume_ml": null,
      "sugar_g": 42.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 15.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -1592,18 +1892,26 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 11.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 112.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-greggs:latte:hot:large",
      "size_label": "Large",
      "volume_ml": null,
      "sugar_g": 11.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 112.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -1621,18 +1929,26 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 30.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 190.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-greggs:mocha:hot:large",
      "size_label": "Large",
      "volume_ml": 390,
      "sugar_g": 34.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 190.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -1650,9 +1966,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 0.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -1670,18 +1990,26 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 27.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 190.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-greggs:salted-caramel-latte:hot:large",
      "size_label": "Large",
      "volume_ml": null,
      "sugar_g": 27.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 190.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -1699,18 +2027,26 @@
      "size_label": "Regular",
      "volume_ml": 316,
      "sugar_g": 0.9,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-greggs:tea:hot:large",
      "size_label": "Large",
      "volume_ml": 404,
      "sugar_g": 1.2,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -1728,18 +2064,26 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 24.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 190.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-greggs:vanilla-latte:hot:large",
      "size_label": "Large",
      "volume_ml": null,
      "sugar_g": 24.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 190.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -1786,9 +2130,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 0.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 131.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -1806,9 +2154,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 2.1,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -1826,9 +2178,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 43.8,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -1846,9 +2202,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 1.6,
-     "caffeine_mg": null,
+     "caffeine_mg": 42.5,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -1866,9 +2226,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 11.5,
-     "caffeine_mg": null,
+     "caffeine_mg": 75.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -1906,9 +2270,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 27.2,
-     "caffeine_mg": null,
+     "caffeine_mg": 25.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -1926,9 +2294,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 41.7,
-     "caffeine_mg": null,
+     "caffeine_mg": 112.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -1966,9 +2338,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 1.5,
-     "caffeine_mg": null,
+     "caffeine_mg": 52.5,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -1986,9 +2362,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 0.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 75.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -2026,9 +2406,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 10.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 130.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -2046,9 +2430,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 44.1,
-     "caffeine_mg": null,
+     "caffeine_mg": 15.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -2066,9 +2454,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 25.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 98.5,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -2106,9 +2498,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 34.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 15.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -2126,9 +2522,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 0.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 131.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -2146,9 +2546,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 23.2,
-     "caffeine_mg": null,
+     "caffeine_mg": 25.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -2166,9 +2570,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 29.1,
-     "caffeine_mg": null,
+     "caffeine_mg": 15.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -2186,9 +2594,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 10.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 112.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -2206,9 +2618,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 8.4,
-     "caffeine_mg": null,
+     "caffeine_mg": 30.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -2226,9 +2642,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 20.6,
-     "caffeine_mg": null,
+     "caffeine_mg": 190.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -2246,9 +2666,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 14.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 112.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -2266,9 +2690,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 0.6,
-     "caffeine_mg": null,
+     "caffeine_mg": 93.5,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -2286,9 +2714,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 42.4,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -2306,9 +2738,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 29.7,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -2326,9 +2762,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 11.8,
-     "caffeine_mg": null,
+     "caffeine_mg": 30.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -2346,9 +2786,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 24.2,
-     "caffeine_mg": null,
+     "caffeine_mg": 190.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -2366,9 +2810,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 32.9,
-     "caffeine_mg": null,
+     "caffeine_mg": 190.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -2386,9 +2834,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 42.3,
-     "caffeine_mg": null,
+     "caffeine_mg": 15.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -2406,9 +2858,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 0.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -2426,9 +2882,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 0.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 60.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -2466,9 +2926,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 34.2,
-     "caffeine_mg": null,
+     "caffeine_mg": 37.5,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -2486,27 +2950,39 @@
      "size_label": "Small",
      "volume_ml": null,
      "sugar_g": 0.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 131.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-timhortons:americano:hot:medium",
      "size_label": "Medium",
      "volume_ml": null,
      "sugar_g": 0.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 131.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-timhortons:americano:hot:large",
      "size_label": "Large",
      "volume_ml": null,
      "sugar_g": 0.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 131.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -2524,27 +3000,39 @@
      "size_label": "Small",
      "volume_ml": null,
      "sugar_g": 2.4,
-     "caffeine_mg": null,
+     "caffeine_mg": 42.5,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-timhortons:breakfast-tea:hot:medium",
      "size_label": "Medium",
      "volume_ml": null,
      "sugar_g": 3.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 45.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-timhortons:breakfast-tea:hot:large",
      "size_label": "Large",
      "volume_ml": null,
      "sugar_g": 3.7,
-     "caffeine_mg": null,
+     "caffeine_mg": 45.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -2562,27 +3050,39 @@
      "size_label": "Small",
      "volume_ml": null,
      "sugar_g": 9.1,
-     "caffeine_mg": null,
+     "caffeine_mg": 75.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-timhortons:cappuccino:hot:medium",
      "size_label": "Medium",
      "volume_ml": null,
      "sugar_g": 11.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 90.7,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-timhortons:cappuccino:hot:large",
      "size_label": "Large",
      "volume_ml": null,
      "sugar_g": 14.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 112.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -2676,27 +3176,39 @@
      "size_label": "Small",
      "volume_ml": null,
      "sugar_g": 16.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 75.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-timhortons:caramel-macchiato:hot:medium",
      "size_label": "Medium",
      "volume_ml": null,
      "sugar_g": 19.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 89.1,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-timhortons:caramel-macchiato:hot:large",
      "size_label": "Large",
      "volume_ml": null,
      "sugar_g": 23.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 107.8,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -2752,27 +3264,39 @@
      "size_label": "Small",
      "volume_ml": null,
      "sugar_g": 36.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 15.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-timhortons:chocolate-cream-frappé:iced:medium",
      "size_label": "Medium",
      "volume_ml": null,
      "sugar_g": 50.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 15.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-timhortons:chocolate-cream-frappé:iced:large",
      "size_label": "Large",
      "volume_ml": null,
      "sugar_g": 64.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 15.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -2942,9 +3466,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 0.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 75.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -2962,9 +3490,13 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 12.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 130.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -3096,27 +3628,39 @@
      "size_label": "Small",
      "volume_ml": null,
      "sugar_g": 63.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 15.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-timhortons:gingerbread-hot-chocolate:hot:medium",
      "size_label": "Medium",
      "volume_ml": null,
      "sugar_g": 81.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 15.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-timhortons:gingerbread-hot-chocolate:hot:large",
      "size_label": "Large",
      "volume_ml": null,
      "sugar_g": 103.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 15.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -3172,27 +3716,39 @@
      "size_label": "Small",
      "volume_ml": null,
      "sugar_g": 25.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 98.5,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-timhortons:gingerbread-latte:hot:medium",
      "size_label": "Medium",
      "volume_ml": null,
      "sugar_g": 32.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 126.1,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-timhortons:gingerbread-latte:hot:large",
      "size_label": "Large",
      "volume_ml": null,
      "sugar_g": 41.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 150.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -3210,27 +3766,39 @@
      "size_label": "Small",
      "volume_ml": null,
      "sugar_g": 0.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 20.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-timhortons:green-tea:hot:medium",
      "size_label": "Medium",
      "volume_ml": null,
      "sugar_g": 0.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 20.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-timhortons:green-tea:hot:large",
      "size_label": "Large",
      "volume_ml": null,
      "sugar_g": 0.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 20.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -3248,27 +3816,39 @@
      "size_label": "Small",
      "volume_ml": null,
      "sugar_g": 48.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 15.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-timhortons:hazelnut-&-white-chocolate-iced-capp®:iced:medium",
      "size_label": "Medium",
      "volume_ml": null,
      "sugar_g": 66.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 15.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-timhortons:hazelnut-&-white-chocolate-iced-capp®:iced:large",
      "size_label": "Large",
      "volume_ml": null,
      "sugar_g": 91.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 15.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -3286,27 +3866,39 @@
      "size_label": "Small",
      "volume_ml": null,
      "sugar_g": 47.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 190.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-timhortons:hazelnut-&-white-chocolate-latte:hot:medium",
      "size_label": "Medium",
      "volume_ml": null,
      "sugar_g": 65.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 190.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-timhortons:hazelnut-&-white-chocolate-latte:hot:large",
      "size_label": "Large",
      "volume_ml": null,
      "sugar_g": 84.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 190.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -3324,27 +3916,39 @@
      "size_label": "Small",
      "volume_ml": null,
      "sugar_g": 49.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 37.5,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-timhortons:hazelnut-&-white-hot-chocolate:hot:medium",
      "size_label": "Medium",
      "volume_ml": null,
      "sugar_g": 67.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 51.3,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-timhortons:hazelnut-&-white-hot-chocolate:hot:large",
      "size_label": "Large",
      "volume_ml": null,
      "sugar_g": 87.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 66.6,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -3362,27 +3966,39 @@
      "size_label": "Small",
      "volume_ml": null,
      "sugar_g": 43.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 15.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-timhortons:hot-chocolate:hot:medium",
      "size_label": "Medium",
      "volume_ml": null,
      "sugar_g": 53.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 15.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-timhortons:hot-chocolate:hot:large",
      "size_label": "Large",
      "volume_ml": null,
      "sugar_g": 66.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 15.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -3400,27 +4016,39 @@
      "size_label": "Small",
      "volume_ml": null,
      "sugar_g": 23.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 190.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-timhortons:iced-caramel-latte:iced:medium",
      "size_label": "Medium",
      "volume_ml": null,
      "sugar_g": 31.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 190.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-timhortons:iced-caramel-latte:iced:large",
      "size_label": "Large",
      "volume_ml": null,
      "sugar_g": 37.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 190.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -3438,27 +4066,39 @@
      "size_label": "Small",
      "volume_ml": null,
      "sugar_g": 16.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 75.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-timhortons:iced-caramel-macchiato:iced:medium",
      "size_label": "Medium",
      "volume_ml": null,
      "sugar_g": 19.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 89.1,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-timhortons:iced-caramel-macchiato:iced:large",
      "size_label": "Large",
      "volume_ml": null,
      "sugar_g": 22.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 103.1,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -3552,27 +4192,39 @@
      "size_label": "Small",
      "volume_ml": null,
      "sugar_g": 14.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 112.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-timhortons:iced-latte:iced:medium",
      "size_label": "Medium",
      "volume_ml": null,
      "sugar_g": 16.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 128.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-timhortons:iced-latte:iced:large",
      "size_label": "Large",
      "volume_ml": null,
      "sugar_g": 17.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 136.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -3590,27 +4242,39 @@
      "size_label": "Small",
      "volume_ml": null,
      "sugar_g": 14.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 190.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-timhortons:iced-vanilla-latte:iced:medium",
      "size_label": "Medium",
      "volume_ml": null,
      "sugar_g": 16.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 190.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-timhortons:iced-vanilla-latte:iced:large",
      "size_label": "Large",
      "volume_ml": null,
      "sugar_g": 17.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 190.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -3628,27 +4292,39 @@
      "size_label": "Small",
      "volume_ml": null,
      "sugar_g": 12.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 112.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-timhortons:latte:hot:medium",
      "size_label": "Medium",
      "volume_ml": null,
      "sugar_g": 14.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 130.7,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-timhortons:latte:hot:large",
      "size_label": "Large",
      "volume_ml": null,
      "sugar_g": 19.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 177.3,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -3666,27 +4342,39 @@
      "size_label": "Small",
      "volume_ml": null,
      "sugar_g": 14.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 25.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-timhortons:lemonade-refresher:iced:medium",
      "size_label": "Medium",
      "volume_ml": null,
      "sugar_g": 12.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 21.4,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-timhortons:lemonade-refresher:iced:large",
      "size_label": "Large",
      "volume_ml": null,
      "sugar_g": 14.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 25.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -3742,27 +4430,39 @@
      "size_label": "Small",
      "volume_ml": null,
      "sugar_g": 43.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 190.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-timhortons:mocha:hot:medium",
      "size_label": "Medium",
      "volume_ml": null,
      "sugar_g": 53.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 190.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-timhortons:mocha:hot:large",
      "size_label": "Large",
      "volume_ml": null,
      "sugar_g": 66.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 190.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -3780,27 +4480,39 @@
      "size_label": "Small",
      "volume_ml": null,
      "sugar_g": 45.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 190.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-timhortons:mocha-iced-capp®:iced:medium",
      "size_label": "Medium",
      "volume_ml": null,
      "sugar_g": 63.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 190.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-timhortons:mocha-iced-capp®:iced:large",
      "size_label": "Large",
      "volume_ml": null,
      "sugar_g": 84.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 190.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -3894,27 +4606,39 @@
      "size_label": "Small",
      "volume_ml": null,
      "sugar_g": 0.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-timhortons:peppermint-tea:hot:medium",
      "size_label": "Medium",
      "volume_ml": null,
      "sugar_g": 0.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-timhortons:peppermint-tea:hot:large",
      "size_label": "Large",
      "volume_ml": null,
      "sugar_g": 0.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -3970,27 +4694,39 @@
      "size_label": "Small",
      "volume_ml": null,
      "sugar_g": 12.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-timhortons:strawberry-lemonade-refresher:iced:medium",
      "size_label": "Medium",
      "volume_ml": null,
      "sugar_g": 22.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-timhortons:strawberry-lemonade-refresher:iced:large",
      "size_label": "Large",
      "volume_ml": null,
      "sugar_g": 29.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -4008,27 +4744,39 @@
      "size_label": "Small",
      "volume_ml": null,
      "sugar_g": 36.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-timhortons:tims®-shake-brownie:iced:medium",
      "size_label": "Medium",
      "volume_ml": null,
      "sugar_g": 53.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-timhortons:tims®-shake-brownie:iced:large",
      "size_label": "Large",
      "volume_ml": null,
      "sugar_g": 71.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -4046,27 +4794,39 @@
      "size_label": "Small",
      "volume_ml": null,
      "sugar_g": 29.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-timhortons:tims®-shake-chocolate:iced:medium",
      "size_label": "Medium",
      "volume_ml": null,
      "sugar_g": 44.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-timhortons:tims®-shake-chocolate:iced:large",
      "size_label": "Large",
      "volume_ml": null,
      "sugar_g": 64.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },
@@ -4084,27 +4844,39 @@
      "size_label": "Small",
      "volume_ml": null,
      "sugar_g": 29.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-timhortons:tims®-shake-strawberry:iced:medium",
      "size_label": "Medium",
      "volume_ml": null,
      "sugar_g": 44.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     },
     {
      "id": "gb-timhortons:tims®-shake-strawberry:iced:large",
      "size_label": "Large",
      "volume_ml": null,
      "sugar_g": 64.0,
-     "caffeine_mg": null,
+     "caffeine_mg": 0.0,
      "caffeine_variants": [],
-     "caffeine_range": null
+     "caffeine_range": null,
+     "estimated": true,
+     "estimated_sides": [
+      "caffeine"
+     ]
     }
    ]
   },

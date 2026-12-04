@@ -292,6 +292,53 @@ def test_gap_caffeine_words_cover_english_and_chinese_names() -> None:
     assert gap_estimate("拿鐵", pool, []).caffeine_mg is None
 
 
+def _labeled(drink: Drink, *labels: str) -> Drink:
+    servings = tuple(
+        serving.model_copy(update={"size_label": label})
+        for serving, label in zip(drink.servings, labels, strict=True)
+    )
+    return drink.model_copy(update={"servings": servings})
+
+
+def test_references_take_the_smallest_cup_never_kids() -> None:
+    cups = ((None, 62, 190), (None, 54, 95), (None, 39, 95), (None, 10, 0))
+    large_first = _labeled(_sized("a", "Mocha", *cups), "Large", "Medium", "Small", "Kids")
+    unknown = _labeled(_sized("b", "Mocha", *cups[:2]), "Standard", "Venti")
+    refs = references(_catalog(large_first, unknown), frozenset())
+    assert [(ref.sugar_g, ref.caffeine_mg, ref.largest_caffeine) for ref in refs] == [
+        (39, 95, 190),
+        (62, 190, 190),
+    ]
+
+
+def test_gap_same_name_abroad_beats_wider_names_at_home() -> None:
+    home = (_ref("vanillashakenespresso", 10, 170), _ref("hazelnutshakenespresso", 10, 170))
+    abroad = (_ref("espresso", 0, 75), _ref("espresso", 0, 75))
+    for name in ("Espresso", "Espresso Affogato"):
+        assert gap_estimate(name, home, abroad).caffeine_mg == 75
+
+
+def test_gap_shot_sizes_scale_by_shots() -> None:
+    refs = (_drink("a", "Espresso", 0, 75), _drink("b", "Espresso", 0, 75))
+    shots = _sized("c", "Espresso", (30, 0, None), (60, 0, None), (None, 0, None))
+    filled = _gaps(*refs, _labeled(shots, "Single", "Double", "Triple"))
+    assert _caffeine_of(filled, "c") == [75, 150, 225]
+
+
+def test_gap_iced_capp_is_its_own_kind() -> None:
+    pool = [_ref("hotchocolate", 30, 15), _ref("hotchocolate", 30, 15)]
+    assert gap_estimate("Hazelnut & White Chocolate Iced Capp®", pool, []).caffeine_mg is None
+
+
+def test_gap_sugar_scaling_stops_at_the_reference_drinks_largest_cup() -> None:
+    refs = tuple(
+        _labeled(_sized(b, "Mocha", (None, 39, 95), (None, 62, 190)), "Small", "Large")
+        for b in "ab"
+    )
+    sizes = _sized("c", "Mocha", (None, 43, None), (None, 53, None), (None, 66, None))
+    assert _caffeine_of(_gaps(*refs, sizes), "c") == [95, 117.1, 145.8]
+
+
 def test_whole_estimated_names_only_brands_valued_as_a_whole() -> None:
     filled = fill_estimates(
         _catalog(

@@ -117,8 +117,9 @@ struct TodayView: View {
     @AppStorage(CupSkinGuide.countKey) private var cupSkinGuideCount = 3
     /// 오늘 화면에 떠 있는 안내 단계(0부터). nil이면 안 떠 있다.
     @State private var cupSkinGuideStep: Int?
-    /// 이번 실행에 저장된 거래를 바꿨다. 안내 맨 앞에 "앞으로도 병뚜껑을 모아…"를 붙인다.
-    @State private var cupSkinGuideAfterTrade = false
+    /// 저장된 거래를 바꾼 뒤 아직 안내를 못 봤다. 안내 맨 앞에 "앞으로도 병뚜껑을 모아…"를 붙인다.
+    /// 적용 연출 중에 앱이 꺼져도 다음 실행 안내에 붙도록 저장한다(대표님 2026-12-04).
+    @AppStorage("cupSkinGuideAfterTrade") private var cupSkinGuideAfterTrade = false
     /// 사용설명서 「컵 스킨 바꾸는 법」으로 다시 보기.
     @State private var cupSkinGuideReplay = false
     /// Debug `-screenshotCupSkinGuide trade`를 이번 실행에 이미 넣었는지.
@@ -151,8 +152,8 @@ struct TodayView: View {
     @AppStorage(EarlyBird.seenKey) private var earlyBirdSeen = false
     /// 열린 스탬프판에서 얼리버드 잔을 받았다. 판이 닫히면 잔에 적용한다(`applyEarlyBirdCups`).
     @State private var earlyBirdTaken = false
-    /// 열린 스탬프판에서 14일 룰렛 잔을 처음 봤다. 판이 닫히면 잔에 적용한다(`applyRouletteCup`).
-    @State private var rouletteTaken: TradeItem?
+    /// 아직 잔에 적용하지 못한 컵 스킨(`PendingCupApply`). 앱이 중간에 꺼져도 남아 다음 실행에 적용 연출로 다시 보여 준다.
+    @AppStorage(PendingCupApply.key) private var pendingCupApply = ""
     @AppStorage(ReviewPrompt.askedKey) private var reviewAsked = false
     @State private var isReviewDue = false
     /// 이용 기록 동의 카드(SPEC §9.10). 마감하면 `consentDue`가 켜지고, 답하면 `consentAnswer`가 생겨 다시 안 뜬다.
@@ -893,7 +894,7 @@ struct TodayView: View {
     /// 첫 거래를 바꾼 뒤 띄울 체험 권유 페이월(SPEC §6, 대표님 2026-10-31). 오늘 화면이 다른 연출·시트 없이 자리 잡았을 때만.
     /// 컵 스킨 안내가 먼저다(대표님 2026-11-28 "체험 페이월은 안내 끝난 뒤").
     private var trialPaywallCue: Bool {
-        guard trialPaywallPending, !cupSkinGuideDue, cupSkinGuideStep == nil, cupSkinGuideStage == 0, trade == nil, tradeApply == nil, leavingOffer == nil, levelUp == nil, opening == nil, reveal == nil,
+        guard trialPaywallPending, !cupSkinGuideDue, cupSkinGuideStep == nil, cupSkinGuideStage == 0, trade == nil, tradeApply == nil, pendingCupApply.isEmpty, leavingOffer == nil, levelUp == nil, opening == nil, reveal == nil,
               feeding == nil, gate == nil, paywall == nil, !isProPaywallPresented, weekKept == nil, tutorial == nil,
               !isStampCardPresented, !hasUnseenStamp, !isWidgetGuidePresented
         else { return false }
@@ -926,7 +927,7 @@ struct TodayView: View {
 
     /// 오늘 화면이 다른 연출·시트 없이 자리 잡았을 때만(체험 권유 페이월과 같은 조건).
     private var cupSkinGuideCue: Bool {
-        guard cupSkinGuideDue, cupSkinGuideStep == nil, trade == nil, tradeApply == nil, leavingOffer == nil, levelUp == nil,
+        guard cupSkinGuideDue, cupSkinGuideStep == nil, trade == nil, tradeApply == nil, pendingCupApply.isEmpty, leavingOffer == nil, levelUp == nil,
               levelUpSide == nil, opening == nil, reveal == nil, revealLead == nil, feeding == nil, gate == nil, paywall == nil,
               !isProPaywallPresented, weekKept == nil, tutorial == nil, !tutorialPending, !isStampCardPresented,
               !hasUnseenStamp, !asksReminder, !isConsentPresented
@@ -1008,7 +1009,7 @@ struct TodayView: View {
     /// 첫 마감 연출(첫 만남 무대·선물 상자·알림 질문·스탬프판)과 컵 스킨 안내·체험 권유 페이월이 다 끝나고 오늘 화면이 비었을 때.
     private var widgetGuideCue: Bool {
         guard widgetGuideDue, !isWidgetGuidePresented, !cupSkinGuideDue, cupSkinGuideStep == nil, cupSkinGuideStage == 0,
-              !trialPaywallPending, trade == nil, tradeApply == nil, leavingOffer == nil, levelUp == nil, levelUpSide == nil,
+              !trialPaywallPending, trade == nil, tradeApply == nil, pendingCupApply.isEmpty, leavingOffer == nil, levelUp == nil, levelUpSide == nil,
               opening == nil, reveal == nil, revealLead == nil, feeding == nil, gate == nil, paywall == nil,
               !isProPaywallPresented, weekKept == nil, tutorial == nil, !tutorialPending, !isStampCardPresented,
               !hasUnseenStamp, !asksReminder, !isConsentPresented,
@@ -1084,53 +1085,94 @@ struct TodayView: View {
             }
             if wasFirstTrade, !pro.isPro { trialPaywallPending = true }
             cupSkinGuideAfterTrade = true
+            pendingCupApply = PendingCupApply.adding(item.id, to: pendingCupApply)
         } else {
             offer.accepted = true
         }
         trade = nil
         if reduceMotion {
             tradesAccepted += 1
-            applyCupSet(item)
+            applyPendingCup(item)
         } else {
             tradeApply = TradeApply(item: item, startedAt: Date())
         }
     }
 
-    /// 얼리버드 잔(당 = 유리 과일 소다, 카페인 = 유리 원두)을 잔에 적용한다(대표님 2026-11-18 "교환시 테마 획득 연출처럼").
+    /// 얼리버드 잔(당 = 유리 과일 소다, 카페인 = 유리 원두)을 적용 대기열에 넣는다. "본 것"을 저장하기 전에 부른다.
+    private func queueEarlyBirdCups() {
+        for perk in TradeCatalog.perks where trackedSides.contains(perk.side) {
+            pendingCupApply = PendingCupApply.adding(perk.id, to: pendingCupApply)
+        }
+    }
+
+    /// 얼리버드 잔을 잔에 적용한다(대표님 2026-11-18 "교환시 테마 획득 연출처럼").
     /// 보이는 면은 교환처럼 방울이 잔에 떨어지며 바뀌고(`TradeApplyOverlay`), 다른 면은 바로 바꾼다. 동작 줄이기면 연출 없이 바꾼다.
     private func applyEarlyBirdCups() {
         let perks = TradeCatalog.perks.filter { trackedSides.contains($0.side) }
         guard let shown = perks.first(where: { $0.side == side }) ?? perks.first else { return }
-        for perk in perks where perk.id != shown.id { applyCupSet(perk) }
+        for perk in perks where perk.id != shown.id { applyPendingCup(perk) }
         if reduceMotion {
             tradesAccepted += 1
-            applyCupSet(shown)
+            applyPendingCup(shown)
         } else {
             tradeApply = TradeApply(item: shown, startedAt: Date())
         }
     }
 
-    /// 본 칸 수를 올린다. 14칸을 처음 본 순간(받기·받기 뒤 닫기) 룰렛 잔을 적어 두고 판이 닫히면 적용한다(대표님 2026-12-04).
+    /// 본 칸 수를 올린다. 14칸을 처음 본 순간(받기) 룰렛 잔을 적용 대기열에 넣고 판이 닫히면 적용한다(대표님 2026-12-04).
+    /// 대기열에 먼저 넣고 본 칸을 저장한다(그 사이 앱이 꺼져도 잔이 빠지지 않게).
     private func markStampsSeen(_ count: Int) {
-        let before = stampSeen
+        let crossesFinal = stampSeen < StampMath.cells && count >= StampMath.cells
+        if crossesFinal,
+           let final = stamps.first(where: { $0.level == StampMath.cells }),
+           let setID = GiftContent.wonSets(in: [final]).first,
+           let item = TradeCatalog.item(setID), trackedSides.contains(item.side) {
+            pendingCupApply = PendingCupApply.adding(item.id, to: pendingCupApply)
+        }
         stampSeen = max(stampSeen, count)
-        guard before < StampMath.cells, stampSeen >= StampMath.cells,
-              let final = stamps.first(where: { $0.level == StampMath.cells }),
-              let setID = GiftContent.wonSets(in: [final]).first,
-              let item = TradeCatalog.item(setID)
-        else { return }
-        rouletteTaken = item
     }
 
-    /// 14일 룰렛 잔을 그 면으로 넘겨 교환처럼 방울이 잔에 떨어지며 바꾼다(`TradeApplyOverlay`). 동작 줄이기면 연출 없이 바꾼다.
-    private func applyRouletteCup(_ item: TradeItem) {
-        pickedSide = item.side
-        if reduceMotion {
-            tradesAccepted += 1
-            applyCupSet(item)
-        } else {
-            tradeApply = TradeApply(item: item, startedAt: Date())
+    /// 대기열의 다음 잔을 적용한다. 보이는 면 잔이 있으면 그것부터, 아니면 그 잔의 면으로 넘긴 뒤 교환처럼 방울이 떨어지며 바뀐다.
+    /// 모르는 잔·꺼 둔 면의 잔은 연출 없이 빼거나 바로 적용한다. 동작 줄이기면 남은 잔을 연출 없이 다 바꾼다.
+    private func applyNextPendingCup() {
+        var items: [TradeItem] = []
+        for id in PendingCupApply.ids(pendingCupApply) {
+            guard let item = TradeCatalog.item(id) else {
+                Self.logger.error("모르는 적용 대기 잔: \(id, privacy: .public)")
+                pendingCupApply = PendingCupApply.removing(id, from: pendingCupApply)
+                continue
+            }
+            guard trackedSides.contains(item.side) else {
+                applyPendingCup(item)
+                continue
+            }
+            items.append(item)
         }
+        guard let next = items.first(where: { $0.side == side }) ?? items.first else { return }
+        if reduceMotion {
+            for item in items { applyPendingCup(item) }
+            tradesAccepted += 1
+            return
+        }
+        pickedSide = next.side
+        tradeApply = TradeApply(item: next, startedAt: Date())
+    }
+
+    /// 적용 못 한 잔이 남았고 오늘 화면이 다른 연출·시트 없이 자리 잡았다(앱이 적용 연출 중에 꺼졌다가 다시 켜진 경우 등).
+    private var pendingCupApplyCue: Bool {
+        guard !pendingCupApply.isEmpty, tradeApply == nil, trade == nil, leavingOffer == nil, levelUp == nil,
+              levelUpSide == nil, opening == nil, reveal == nil, revealLead == nil, feeding == nil, gate == nil,
+              paywall == nil, !isProPaywallPresented, weekKept == nil, tutorial == nil, !tutorialPending,
+              !isStampCardPresented, !hasUnseenStamp, !asksReminder, !isConsentPresented, cupSkinGuideStep == nil
+        else { return false }
+        return isOnScreen && !isSliding && !isSettingsPresented && !isTrendsPresented && !isRecordSheetPresented
+            && !isDayLogPresented && !isManualEntryPresented && path.isEmpty
+    }
+
+    private func replayPendingCupApply() async {
+        try? await Task.sleep(for: .seconds(0.8))
+        guard !Task.isCancelled, pendingCupApplyCue else { return }
+        applyNextPendingCup()
     }
 
     private func shownSetID(_ cupSide: CupSide) -> String {
@@ -1146,6 +1188,12 @@ struct TodayView: View {
         WidgetCenter.shared.reloadAllTimelines()
     }
 
+    /// 잔을 바꾸고 적용 대기열에서 뺀다.
+    private func applyPendingCup(_ item: TradeItem) {
+        applyCupSet(item)
+        pendingCupApply = PendingCupApply.removing(item.id, from: pendingCupApply)
+    }
+
     /// 방울이 잔에 닿는 순간 잔을 바꾸고 햅틱을 울린다. 연출이 끝나면 지운다. 작업이 취소돼도 잔은 바꾸고 지운다
     /// (안 지우면 `locksForEvent`가 오늘 화면을 계속 막는다).
     /// CI 스크린샷(`-tradeApplyAt`)은 그 시각에 멈춰 두고, 닿은 뒤 시각이면 잔만 바꿔 둔다(저장된 잔 세트는 건드리지 않는다).
@@ -1157,7 +1205,7 @@ struct TodayView: View {
         try? await Task.sleep(for: .seconds(TradeApplyTimeline.contact))
         guard tradeApply?.id == apply.id else { return }
         tradesAccepted += 1
-        applyCupSet(apply.item)
+        applyPendingCup(apply.item)
         try? await Task.sleep(for: .seconds(TradeApplyTimeline.duration - TradeApplyTimeline.contact))
         if tradeApply?.id == apply.id { tradeApply = nil }
     }
@@ -1461,7 +1509,7 @@ struct TodayView: View {
         .overlay { stampCardOverlay() }
         .animation(.easeOut(duration: 0.25), value: isStampCardPresented)
         // 얼리버드 잔이 컵에 떨어지는 연출(`tradeApply`)이 끝난 뒤에 묻는다.
-        .requestsReview(when: isReviewDue && tradeApply == nil)
+        .requestsReview(when: isReviewDue && tradeApply == nil && pendingCupApply.isEmpty)
         .task(id: stampCue) {
             guard stampCue else { return }
             try? await Task.sleep(for: .seconds(0.5))
@@ -1472,6 +1520,9 @@ struct TodayView: View {
         .animation(.easeOut(duration: 0.25), value: isConsentPresented)
         .overlay { cupSkinGuideOverlay() }
         .animation(.easeOut(duration: 0.25), value: cupSkinGuideStep)
+        .task(id: pendingCupApplyCue) {
+            if pendingCupApplyCue { await replayPendingCupApply() }
+        }
         .task(id: cupSkinGuideCue) {
             if cupSkinGuideCue { await presentCupSkinGuide() }
         }
@@ -2293,6 +2344,7 @@ struct TodayView: View {
                 onSeen: { if !isScreenshot { markStampsSeen($0) } },
                 onEarlyBirdSeen: {
                     if !isScreenshot {
+                        queueEarlyBirdCups()
                         earlyBirdSeen = true
                         earlyBirdTaken = true
                     }
@@ -2304,18 +2356,20 @@ struct TodayView: View {
                         let stamped = StampMath.stamped(cellNumbers: stamps.compactMap(\.level))
                         markStampsSeen(stamped)
                         appliesEarlyBird = earlyBirdTaken || hasUnseenEarlyBird
-                        if hasUnseenEarlyBird { earlyBirdSeen = true }
+                        if hasUnseenEarlyBird {
+                            queueEarlyBirdCups()
+                            earlyBirdSeen = true
+                        }
                         if ReviewPrompt.isDue(stampedCells: stamped, asked: reviewAsked) { askForReview() }
                     }
-                    let roulette = rouletteTaken
                     earlyBirdTaken = false
-                    rouletteTaken = nil
                     screenshotStamps = nil
                     isStampCardPresented = false
-                    if appliesEarlyBird { applyEarlyBirdCups() }
-                    // 얼리버드 연출과 겹치면(같은 판에서 둘 다 받음) 룰렛 잔은 연출 없이 바꾼다.
-                    if let roulette {
-                        if appliesEarlyBird { applyCupSet(roulette) } else { applyRouletteCup(roulette) }
+                    // 얼리버드 잔부터 적용하고, 남은 잔(14일 룰렛)은 그 연출이 끝난 뒤 `pendingCupApplyCue`가 이어 보여 준다.
+                    if appliesEarlyBird {
+                        applyEarlyBirdCups()
+                    } else if !isScreenshot {
+                        applyNextPendingCup()
                     }
                 }
             )
@@ -2338,7 +2392,7 @@ struct TodayView: View {
     private var consentCue: Bool {
         guard ConsentPrompt.isDue(consent: UsageConsent(stored: consentAnswer), closedDay: consentDue),
               !isConsentPresented, !hasUnseenStamp, !isStampCardPresented, levelUp == nil, levelUpSide == nil,
-              giftWaitingSide == nil, opening == nil, reveal == nil, revealLead == nil, trade == nil, tradeApply == nil,
+              giftWaitingSide == nil, opening == nil, reveal == nil, revealLead == nil, trade == nil, tradeApply == nil, pendingCupApply.isEmpty,
               leavingOffer == nil, !trialPaywallPending, feeding == nil, gate == nil, weekKept == nil, !asksReminder,
               paywall == nil, !isProPaywallPresented, tutorial == nil, !tutorialPending, !isReviewDue,
               !cupSkinGuideDue, cupSkinGuideStep == nil, cupSkinGuideStage == 0, !widgetGuideDue, !isWidgetGuidePresented

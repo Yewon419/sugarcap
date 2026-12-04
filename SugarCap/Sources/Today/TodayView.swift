@@ -151,6 +151,8 @@ struct TodayView: View {
     @AppStorage(EarlyBird.seenKey) private var earlyBirdSeen = false
     /// 열린 스탬프판에서 얼리버드 잔을 받았다. 판이 닫히면 잔에 적용한다(`applyEarlyBirdCups`).
     @State private var earlyBirdTaken = false
+    /// 열린 스탬프판에서 14일 룰렛 잔을 처음 봤다. 판이 닫히면 잔에 적용한다(`applyRouletteCup`).
+    @State private var rouletteTaken: TradeItem?
     @AppStorage(ReviewPrompt.askedKey) private var reviewAsked = false
     @State private var isReviewDue = false
     /// 이용 기록 동의 카드(SPEC §9.10). 마감하면 `consentDue`가 켜지고, 답하면 `consentAnswer`가 생겨 다시 안 뜬다.
@@ -1105,6 +1107,29 @@ struct TodayView: View {
             applyCupSet(shown)
         } else {
             tradeApply = TradeApply(item: shown, startedAt: Date())
+        }
+    }
+
+    /// 본 칸 수를 올린다. 14칸을 처음 본 순간(받기·받기 뒤 닫기) 룰렛 잔을 적어 두고 판이 닫히면 적용한다(대표님 2026-12-04).
+    private func markStampsSeen(_ count: Int) {
+        let before = stampSeen
+        stampSeen = max(stampSeen, count)
+        guard before < StampMath.cells, stampSeen >= StampMath.cells,
+              let final = stamps.first(where: { $0.level == StampMath.cells }),
+              let setID = GiftContent.wonSets(in: [final]).first,
+              let item = TradeCatalog.item(setID)
+        else { return }
+        rouletteTaken = item
+    }
+
+    /// 14일 룰렛 잔을 그 면으로 넘겨 교환처럼 방울이 잔에 떨어지며 바꾼다(`TradeApplyOverlay`). 동작 줄이기면 연출 없이 바꾼다.
+    private func applyRouletteCup(_ item: TradeItem) {
+        pickedSide = item.side
+        if reduceMotion {
+            tradesAccepted += 1
+            applyCupSet(item)
+        } else {
+            tradeApply = TradeApply(item: item, startedAt: Date())
         }
     }
 
@@ -2265,7 +2290,7 @@ struct TodayView: View {
                 isEarlyBird: EarlyBird.known() == true,
                 // 스크린샷은 7칸을 이미 본 판이면 무대도 본 것으로 둔다.
                 earlyBirdSeen: isScreenshot ? screenshotStampSeen >= StampMath.earlyBirdCell : earlyBirdSeen,
-                onSeen: { if !isScreenshot { stampSeen = max(stampSeen, $0) } },
+                onSeen: { if !isScreenshot { markStampsSeen($0) } },
                 onEarlyBirdSeen: {
                     if !isScreenshot {
                         earlyBirdSeen = true
@@ -2277,15 +2302,21 @@ struct TodayView: View {
                     var appliesEarlyBird = false
                     if !isScreenshot {
                         let stamped = StampMath.stamped(cellNumbers: stamps.compactMap(\.level))
-                        stampSeen = max(stampSeen, stamped)
+                        markStampsSeen(stamped)
                         appliesEarlyBird = earlyBirdTaken || hasUnseenEarlyBird
                         if hasUnseenEarlyBird { earlyBirdSeen = true }
                         if ReviewPrompt.isDue(stampedCells: stamped, asked: reviewAsked) { askForReview() }
                     }
+                    let roulette = rouletteTaken
                     earlyBirdTaken = false
+                    rouletteTaken = nil
                     screenshotStamps = nil
                     isStampCardPresented = false
                     if appliesEarlyBird { applyEarlyBirdCups() }
+                    // 얼리버드 연출과 겹치면(같은 판에서 둘 다 받음) 룰렛 잔은 연출 없이 바꾼다.
+                    if let roulette {
+                        if appliesEarlyBird { applyCupSet(roulette) } else { applyRouletteCup(roulette) }
+                    }
                 }
             )
             .transition(.opacity.combined(with: .scale(scale: 0.97)))

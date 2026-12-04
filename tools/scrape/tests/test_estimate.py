@@ -257,6 +257,17 @@ def test_gap_sizes_scale_by_ml_inside_the_cups_ml() -> None:
     assert _caffeine_of(filled, "c") == [90, 120, 105]
 
 
+def test_gap_size_follows_its_own_published_sizes_first() -> None:
+    refs = (_sized("a", "카페모카", (300, 10, 90)), _sized("b", "카페모카", (400, 12, 120)))
+    mocha = _sized(
+        "c", "카페모카", (None, 28, 75), (354, 43, 75), (473, 58, 150), (591, None, None)
+    )
+    filled = _gaps(*refs, mocha)
+    venti = next(d for d in filled.drinks if d.brand_id == "c").servings[3]
+    assert (venti.sugar_g, venti.caffeine_mg) == (72.1, 156.3)
+    assert venti.estimated_sides == ("sugar", "caffeine")
+
+
 def test_gap_sizes_without_ml_scale_by_sugar_up_to_the_largest_cup() -> None:
     refs = (_drink("a", "카페모카", 30, 100), _drink("b", "카페모카", 30, 120))
     filled = _gaps(*refs, _sized("c", "카페모카", (None, 20, None), (None, 40, None)))

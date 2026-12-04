@@ -60,6 +60,7 @@ struct TrendsView: View {
     /// 하루 기준 단계만 따로 띄우는 중인지(`TrendLimitCoach`).
     @State private var coachOnlyLimit = false
     @AppStorage(TrendLimitCoach.seenKey) private var limitCoachSeen = false
+    @AppStorage(TrendReveal.pendingKey) private var revealPending = ""
     @Query private var affinities: [Affinity]
     @Query private var gifts: [GiftEvent]
     @Query private var trades: [TradeOffer]
@@ -765,6 +766,7 @@ struct TrendsView: View {
     private func advanceCoach() {
         guard let coachStep else { return }
         if coachSteps[min(coachStep, coachSteps.count - 1)].spot == .limit { limitCoachSeen = true }
+        if coachStep + 1 >= coachSteps.count && !coachOnlyLimit { revealPending = "" }
         withAnimation(.easeOut(duration: 0.25)) {
             self.coachStep = coachStep + 1 < coachSteps.count ? coachStep + 1 : nil
         }

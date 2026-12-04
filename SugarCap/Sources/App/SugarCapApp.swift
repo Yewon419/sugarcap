@@ -34,6 +34,10 @@ struct SugarCapApp: App {
         let country = stored?.menuCountry ?? MenuCountry.resolve(storedCode: nil, region: Locale.current.region)
         _catalog = State(initialValue: LoadedCatalog(country: country))
 
+        // 컵 스킨 안내가 설정·보관함 단계에서 앱이 꺼졌으면 단계가 남아 체험 권유·위젯 안내·이용 기록 동의를 막는다.
+        // 시작할 때는 설정 시트가 없으니 0으로 되돌린다(대표님 2026-12-04).
+        UserDefaults.standard.set(0, forKey: CupSkinGuide.stageKey)
+
         // 고른 잔이 가진 잔이 아니면 기본 잔으로 그린다(§4.10). 거래 행을 못 읽으면 선택을 건드리지 않는다.
         CupSetChoice.moveToSharedStore(bundleID: Bundle.main.bundleIdentifier ?? "com.sugarcap.app")
         do {

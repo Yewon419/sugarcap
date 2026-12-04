@@ -272,4 +272,17 @@ final class TradeTests: XCTestCase {
             "잔액이 음수면 멈춘다"
         )
     }
+
+    func testPendingCupApplyKeepsOrderWithoutDuplicates() {
+        var raw = ""
+        raw = PendingCupApply.adding("glass-soda", to: raw)
+        raw = PendingCupApply.adding("glass-beans", to: raw)
+        raw = PendingCupApply.adding("glass-soda", to: raw)
+        XCTAssertEqual(PendingCupApply.ids(raw), ["glass-soda", "glass-beans"], "넣은 순서대로, 같은 잔은 한 번")
+        raw = PendingCupApply.removing("glass-soda", from: raw)
+        XCTAssertEqual(PendingCupApply.ids(raw), ["glass-beans"])
+        raw = PendingCupApply.removing("glass-beans", from: raw)
+        XCTAssertEqual(raw, "", "다 빼면 빈 문자열(대기열 없음)")
+        XCTAssertEqual(PendingCupApply.ids(""), [])
+    }
 }

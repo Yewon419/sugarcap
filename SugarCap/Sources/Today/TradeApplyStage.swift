@@ -7,6 +7,27 @@ struct TradeApply: Identifiable {
     let startedAt: Date
 }
 
+/// 아직 잔에 적용하지 못한 컵 스킨(거래·얼리버드·14일 룰렛, 대표님 2026-12-04 "다 보기 전에 끝나면 다시 보여 줘").
+/// "본 것"·"바꿈"을 저장하기 전에 넣고, 적용 연출의 방울이 잔에 닿을 때 뺀다. 그 사이 앱이 꺼지면 다음 실행에 같은 연출로 다시 보여 준다.
+/// UserDefaults 문자열 하나에 쉼표로 이어 둔다(`@AppStorage`가 배열을 못 담는다). 잔 id에는 쉼표가 없다.
+enum PendingCupApply {
+    static let key = "pendingCupApply"
+
+    static func ids(_ raw: String) -> [String] {
+        raw.split(separator: ",").map(String.init)
+    }
+
+    /// 이미 있으면 그대로 둔다.
+    static func adding(_ id: String, to raw: String) -> String {
+        let list = ids(raw)
+        return list.contains(id) ? raw : (list + [id]).joined(separator: ",")
+    }
+
+    static func removing(_ id: String, from raw: String) -> String {
+        ids(raw).filter { $0 != id }.joined(separator: ",")
+    }
+}
+
 /// 교환 적용 연출(대표님 2026-11-06 "교환으로 적용되는 특별한 애니메이션"). 거래 무대가 닫히면 그 잔의 방울이 위에서
 /// 잔 속으로 떨어지고, 닿는 순간 또렷한 동심원 두 겹이 퍼지며 잔이 새 세트로 바뀌고 폭죽이 터진다.
 /// 에어브러시 없이 단색 면·선만. 동작 줄이기면 연출 없이 잔만 바꾼다(`TodayView.acceptTrade`).

@@ -107,7 +107,7 @@ struct StampCardView: View {
             Color.black.opacity(0.5)
                 .ignoresSafeArea()
                 .contentShape(Rectangle())
-                .onTapGesture { if !isPlaying { onClose() } }
+                .onTapGesture { if !blocksClose { onClose() } }
                 .accessibilityHidden(true)
             deckView
                 .padding(.horizontal, 24)
@@ -308,6 +308,10 @@ struct StampCardView: View {
         .accessibilityIdentifier(isFront ? "stamp-card" : "stamp-card-back")
     }
 
+    /// 찍는 연출·무대가 돌거나 14칸 결과(룰렛·병뚜껑 3개)를 아직 안 받았다. 그동안 X·바깥 탭으로 닫지 못한다.
+    private var blocksClose: Bool { isPlaying || finale != nil }
+
+    /// 14칸 결과가 떠 있는 동안은 X를 아예 없앤다. 받기를 눌러야 닫을 수 있다(대표님 2026-12-04, 룰렛을 안 돌리고 닫으면 잔만 받던 구멍).
     private var closeButton: some View {
         Button(action: onClose) {
             Image(systemName: "xmark")
@@ -317,9 +321,10 @@ struct StampCardView: View {
                 .background(Color.wall, in: Circle())
                 .tapTarget()
         }
-        .disabled(isPlaying)
-        .opacity(isPlaying ? 0.3 : 1)
-        .animation(.easeOut(duration: 0.2), value: isPlaying)
+        .disabled(blocksClose)
+        .opacity(finale != nil ? 0 : isPlaying ? 0.3 : 1)
+        .accessibilityHidden(finale != nil)
+        .animation(.easeOut(duration: 0.2), value: blocksClose)
         .accessibilityLabel("닫기")
         .accessibilityIdentifier("stamp-close")
         .padding(.top, 9)

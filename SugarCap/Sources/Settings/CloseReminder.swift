@@ -9,8 +9,10 @@ import UserNotifications
 @MainActor
 enum CloseReminder {
     static let enabledKey = "closeReminderEnabled"
-    /// 첫 마감 뒤 한 번만 묻는다. 답과 상관없이 물었으면 참.
+    /// 첫 마감 뒤 한 번만 묻는다. 답과 상관없이 답을 받았으면 참(2026-12-04부터 띄울 때가 아니라 답할 때 켠다).
     static let askedKey = "closeReminderAsked"
+    /// 첫 마감 뒤 물을 차례인데 아직 답을 못 받았다. 답하면 지우고 `askedKey`를 켠다. 답 전에 앱이 꺼지면 다음 실행에 다시 묻는다.
+    static let pendingKey = "closeReminderPending"
 
     /// 마지막으로 오늘 마감(먹이기)을 한 날(`DayKey.rawValue`). 그날 밤 10시 알림을 다시 예약하지 않는다.
     private static let fedDayKey = "reminderFedDay"

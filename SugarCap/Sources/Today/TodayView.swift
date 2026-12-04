@@ -446,7 +446,8 @@ struct TodayView: View {
                             rimLine: CupLevel.rimLineName(setID: shownSetID(cupSide), step: step),
                             topping: CupLevel.toppingName(setID: shownSetID(cupSide), step: step),
                             notice: notice,
-                            day: today,
+                            // 줄어든 컵·다시 찬 컵 안내 글이 숫자 위(머리기사 자리)에 오므로 그동안 머리기사를 뺀다.
+                            day: tutorial == .drop || tutorial == .refill ? nil : today,
                             topInset: Double(proxy.safeAreaInsets.top),
                             onFrame: { heroFrames[cupSide] = $0 }
                         ),

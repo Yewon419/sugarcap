@@ -36,8 +36,9 @@ mg, and a tea with nothing sweet in its name (`PLAIN_TEA_WORDS` without `SWEET_W
 g. A drink with several sizes takes the median per ml times the size's ml when the size and
 at least `MIN_REFERENCES` cups know their ml; a size without ml scales caffeine by the
 drink's own published sugar against its first size, and takes the plain median when that is
-unknown or 0; scaling stops at the largest cup. Only the blank side is filled and named in
-`estimated_sides`.
+unknown or 0; scaling stops at the largest cup. A size whose ml is known first takes the
+median per ml of the drink's own other published sizes (a Venti blank follows its Grande,
+not other drinks). Only the blank side is filled and named in `estimated_sides`.
 """
 
 from __future__ import annotations
@@ -335,6 +336,20 @@ def gap_estimate(name: str, pool: Sequence[Reference], foreign: Sequence[Referen
     )
 
 
+def _own_sizes(drink: Drink, serving: Serving, side: EstimatedSide) -> float | None:
+    """Median per ml of the drink's other published sizes times `serving`'s ml, if both known."""
+    if serving.volume_ml is None:
+        return None
+    rates = [
+        value / other.volume_ml
+        for other in drink.servings
+        if other.id != serving.id
+        and other.volume_ml
+        and (value := _published(other, side)) is not None
+    ]
+    return round(statistics.median(rates) * serving.volume_ml, 1) if rates else None
+
+
 def fill_gaps(
     catalog: Catalog,
     skip_brands: frozenset[str],
@@ -365,10 +380,16 @@ def fill_gaps(
             cups = cups or _gap_cups(drink.name, (pool, foreign))
             volume = serving.volume_ml if sized else None
             sides: list[EstimatedSide] = []
-            if sugar is None and (guess := gap_value(cups["sugar"], _sugar, volume)) is not None:
+            if sugar is None and (guess := _own_sizes(drink, serving, "sugar")) is not None:
                 sugar = guess
                 sides.append("sugar")
-            if (
+            elif sugar is None and (guess := gap_value(cups["sugar"], _sugar, volume)) is not None:
+                sugar = guess
+                sides.append("sugar")
+            if caffeine is None and (guess := _own_sizes(drink, serving, "caffeine")) is not None:
+                caffeine = guess
+                sides.append("caffeine")
+            elif (
                 caffeine is None
                 and (guess := gap_value(cups["caffeine"], _caffeine, volume)) is not None
             ):

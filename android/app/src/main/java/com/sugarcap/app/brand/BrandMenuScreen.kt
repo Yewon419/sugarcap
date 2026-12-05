@@ -94,7 +94,8 @@ fun BrandMenuScreen(
     onManualEntry: () -> Unit,
 ) {
     var query by rememberSaveable { mutableStateOf(menuQuery) }
-    var category by rememberSaveable { mutableStateOf(ALL_CATEGORY) }
+    // null = 전체. 문구로 저장하면 언어를 바꿔 다시 그릴 때 "전체"가 어느 분류와도 안 맞는다.
+    var category by rememberSaveable { mutableStateOf<String?>(null) }
     var panelDrink by remember { mutableStateOf<Drink?>(null) }
     // 첫 기록 안내에서 밝힐 맨 위 음료 줄(창 좌표).
     var firstDrinkFrame by remember { mutableStateOf(Rect.Zero) }
@@ -108,7 +109,7 @@ fun BrandMenuScreen(
     fun results(): List<Drink> {
         val parsed = DrinkQuery(query)
         val found = catalog.drinks(brand.id, parsed)
-        val inCategory = if (category == ALL_CATEGORY) found else found.filter { it.category == category }
+        val inCategory = if (category == null) found else found.filter { it.category == category }
         // 검색 중에는 이름 순위를 그대로 둔다.
         return if (parsed.isEmpty) CupSide.leading(inCategory, recordCup, tracked) else inCategory
     }
@@ -166,7 +167,7 @@ fun BrandMenuScreen(
                         }
                     }
                 } else {
-                    item { Chips(listOf(ALL_CATEGORY) + catalog.categories(brand.id), category) { category = it } }
+                    item { Chips(listOf(ALL_CATEGORY) + catalog.categories(brand.id), category ?: ALL_CATEGORY) { category = it.takeUnless { it == ALL_CATEGORY } } }
                     menuList(results(), onManualEntry, onFirstFrame = { firstDrinkFrame = it }) { focus.clearFocus(); panelDrink = it }
                 }
             }

@@ -98,6 +98,8 @@
     <string name="locale_change_later">之後隨時可以在設定更改。</string>
     <string name="locale_caffeine_daily">每日咖啡因</string>
     <string name="locale_brands_more">%1$s 等</string>
+    <string name="locale_open_settings">打開設定</string>
+    <string name="locale_keep_language">維持不變</string>
     <string name="onboarding_start">開始</string>
     <string name="onboarding_next_chapter">下一章</string>
     <string name="onboarding_film_description">SugarCap 介紹影片。記錄每天的糖和咖啡因，照自己定的量少喝一點。</string>
@@ -265,6 +267,9 @@
     <string name="notification_permission_hint">請到手機設定 &gt; 應用程式 &gt; SugarCap &gt; 通知 允許通知。</string>
     <string name="locale_next_country">下一個國家</string>
     <string name="locale_previous_country">上一個國家</string>
+    <string name="locale_language_title">語言請到\n手機設定更改</string>
+    <string name="locale_language_path">設定 › 應用程式 › SugarCap › 語言</string>
+    <string name="locale_language_follows_phone">SugarCap 會跟著手機的語言。</string>
     <string name="settings_expanded">已展開</string>
     <string name="settings_collapsed">已收合</string>
     <string name="today_view_day_log">查看今天的記錄</string>

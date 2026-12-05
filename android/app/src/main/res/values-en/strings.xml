@@ -99,6 +99,8 @@
     <string name="locale_change_later">You can change this anytime in Settings.</string>
     <string name="locale_caffeine_daily">Daily caffeine</string>
     <string name="locale_brands_more">%1$s and more</string>
+    <string name="locale_open_settings">Open Settings</string>
+    <string name="locale_keep_language">Keep this</string>
     <string name="onboarding_start">Start</string>
     <string name="onboarding_next_chapter">Next chapter</string>
     <string name="onboarding_film_description">SugarCap intro video. Log your daily sugar and caffeine, and drink less, just as you planned.</string>
@@ -267,6 +269,9 @@
     <string name="notification_permission_hint">Allow notifications in phone Settings &gt; Apps &gt; SugarCap &gt; Notifications.</string>
     <string name="locale_next_country">Next country</string>
     <string name="locale_previous_country">Previous country</string>
+    <string name="locale_language_title">Change the language\nin your phone\'s Settings</string>
+    <string name="locale_language_path">Settings › Apps › SugarCap › Language</string>
+    <string name="locale_language_follows_phone">SugarCap follows your phone\'s language.</string>
     <string name="settings_expanded">Expanded</string>
     <string name="settings_collapsed">Collapsed</string>
     <string name="today_view_day_log">See today\'s log</string>

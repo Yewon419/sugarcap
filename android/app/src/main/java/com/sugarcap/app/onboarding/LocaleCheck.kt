@@ -1,5 +1,12 @@
 package com.sugarcap.app.onboarding
 
+import android.content.ActivityNotFoundException
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
+import android.os.Build
+import android.provider.Settings
+import android.util.Log
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -14,7 +21,9 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
@@ -41,6 +50,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -69,11 +79,14 @@ import androidx.compose.ui.unit.sp
 import com.sugarcap.app.R
 import com.sugarcap.app.design.AppColors
 import com.sugarcap.app.design.AppFont
+import com.sugarcap.app.design.AppText
 import com.sugarcap.app.design.Kicker
 import com.sugarcap.app.design.pressScale
+import com.sugarcap.app.design.tapTarget
 import com.sugarcap.app.model.MenuCountry
 import com.sugarcap.app.shared.L10n
 import com.sugarcap.app.today.Amount
+import com.sugarcap.app.today.AppSheet
 import kotlinx.coroutines.delay
 import kotlin.math.abs
 import kotlin.math.ceil
@@ -85,11 +98,14 @@ import kotlin.math.sin
  * 첫 실행 맨 앞 단계(iOS Onboarding/LocaleCheck.swift, 대표님 2026-11-06): 영상을 틀기 전에 메뉴 국가를 고른다.
  * 오른쪽에 같은 크기 국기 방울과 음료 방울이 한 줄로 끝없이 흐르고, 국기를 누르면 그 나라가 된다.
  * 왼쪽에 고른 나라의 코드·카페인 하루 기준·브랜드, 아래에 둥근 다음 버튼. 고르는 즉시 저장된다([onCountry]).
- * iOS의 언어 단추는 문구 번역(A2e)과 같이 붙인다.
+ * 언어는 앱 안에서 바꾸지 않는다(iOS와 같음, 대표님 결정). 언어 단추는 휴대전화 설정으로 안내하는 시트를 띄우고,
+ * 거기서 바꾸면 화면이 새 언어로 다시 그려진다.
  */
 @Composable
 internal fun LocaleCheck(country: MenuCountry, isMoving: Boolean, onCountry: (MenuCountry) -> Unit, onNext: () -> Unit) {
     val density = LocalDensity.current
+    val context = LocalContext.current
+    var isAskingLanguage by remember { mutableStateOf(false) }
     // 왼쪽 글 폭이 방울 열에 막혀 있어 아주 큰 글자에서는 제목이 열을 넘는다. 이 화면만 글자 상한을 둔다(iOS xxLarge).
     CompositionLocalProvider(LocalDensity provides Density(density.density, minOf(density.fontScale, MAX_FONT_SCALE))) {
         BoxWithConstraints(Modifier.fillMaxSize().background(AppColors.wall)) {
@@ -111,7 +127,8 @@ internal fun LocaleCheck(country: MenuCountry, isMoving: Boolean, onCountry: (Me
                     .width(leftWidth)
                     .fillMaxHeight(),
             ) {
-                Column(Modifier.padding(top = 18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                LanguageButton { isAskingLanguage = true }
+                Column(Modifier.padding(top = 14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Kicker(stringResource(R.string.common_menu_country))
                     Text(stringResource(R.string.locale_where), style = AppFont.style(30.sp, FontWeight.ExtraBold, (-0.6).sp).copy(lineHeight = 39.sp))
                 }
@@ -137,6 +154,15 @@ internal fun LocaleCheck(country: MenuCountry, isMoving: Boolean, onCountry: (Me
                 }
             }
         }
+    }
+    if (isAskingLanguage) {
+        LanguageSheet(
+            onOpen = {
+                isAskingLanguage = false
+                openLanguageSettings(context)
+            },
+            onDismiss = { isAskingLanguage = false },
+        )
     }
 }
 
@@ -188,6 +214,86 @@ private fun CountryPick(country: MenuCountry, onCountry: (MenuCountry) -> Unit) 
             Modifier.padding(top = 12.dp),
             style = AppFont.style(12.sp, FontWeight.Normal, color = AppColors.secondaryLabel).copy(lineHeight = 17.sp),
         )
+    }
+}
+
+/** 지금 앱이 쓰는 언어를 그 언어로 적는다. 읽지 못하는 언어로 떠도 자기 언어 이름은 알아본다. */
+private val languageName: String
+    get() = when (L10n.locale.language) {
+        "ko" -> "한국어"
+        "zh" -> "繁體中文"
+        else -> "English"
+    }
+
+@Composable
+private fun LanguageButton(onClick: () -> Unit) {
+    Row(
+        Modifier
+            .padding(top = 4.dp)
+            .tapTarget()
+            .pressScale(onClick)
+            .semantics(mergeDescendants = true) { role = Role.Button },
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(5.dp),
+    ) {
+        Text(languageName, style = AppFont.style(14.sp, FontWeight.Bold, color = AppColors.ink))
+        Icon(painterResource(R.drawable.ic_chevron_right), contentDescription = null, Modifier.size(13.dp), tint = AppColors.ink)
+    }
+}
+
+/** 언어는 앱 안에서 바꾸지 않는다. 휴대전화 설정으로 보낸다(iOS `LanguageSheet`). */
+@Composable
+private fun LanguageSheet(onOpen: () -> Unit, onDismiss: () -> Unit) {
+    AppSheet(onDismiss = onDismiss, fullHeight = false) { close ->
+        Column(Modifier.padding(horizontal = 24.dp).padding(top = 4.dp, bottom = 16.dp)) {
+            Text(
+                stringResource(R.string.locale_language_title),
+                style = AppFont.style(22.sp, FontWeight.ExtraBold, (-0.4).sp, AppColors.ink).copy(lineHeight = 29.sp),
+            )
+            Text(
+                stringResource(if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) R.string.locale_language_path else R.string.locale_language_follows_phone),
+                Modifier.padding(top = 10.dp),
+                style = AppFont.style(14.sp, FontWeight.Normal, color = AppColors.secondaryLabel),
+            )
+            Box(
+                Modifier
+                    .padding(top = 22.dp)
+                    .fillMaxWidth()
+                    .heightIn(min = 56.dp)
+                    .pressScale({ close(onOpen) })
+                    .background(AppColors.ink, CircleShape)
+                    .semantics(mergeDescendants = true) { role = Role.Button },
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(stringResource(R.string.locale_open_settings), style = AppText.cta.copy(color = Color.White), maxLines = 1)
+            }
+            Box(
+                Modifier
+                    .padding(top = 4.dp)
+                    .fillMaxWidth()
+                    .tapTarget()
+                    .pressScale({ close {} })
+                    .semantics(mergeDescendants = true) { role = Role.Button },
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(stringResource(R.string.locale_keep_language), style = AppFont.style(14.sp, FontWeight.Medium, color = AppColors.ink.copy(alpha = 0.72f)))
+            }
+        }
+    }
+}
+
+/** Android 13부터는 이 앱의 언어 화면, 그 아래는 앱별 언어가 없어 휴대전화 언어 화면을 연다. */
+private fun openLanguageSettings(context: Context) {
+    val intent = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+        Intent(Settings.ACTION_APP_LOCALE_SETTINGS, Uri.fromParts("package", context.packageName, null))
+    } else {
+        Intent(Settings.ACTION_LOCALE_SETTINGS)
+    }
+    try {
+        context.startActivity(intent)
+    } catch (error: ActivityNotFoundException) {
+        Log.w(TAG, "앱 언어 설정 화면이 없어 휴대전화 언어 설정을 연다", error)
+        context.startActivity(Intent(Settings.ACTION_LOCALE_SETTINGS))
     }
 }
 
@@ -347,6 +453,7 @@ private fun Drop(item: DropItem, selected: MenuCountry, phase: Float, onPick: (M
     }
 }
 
+private const val TAG = "locale"
 private const val MAX_FONT_SCALE = 1.35f
 private val DIAMETER = 108.dp
 private val CENTER_INSET = 126.dp

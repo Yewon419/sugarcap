@@ -103,6 +103,8 @@
   "locale_change_later": "나중에 설정에서 언제든 바꿀 수 있어요.",
   "locale_caffeine_daily": "카페인 하루 기준",
   "locale_brands_more": "%@ 외",
+  "locale_open_settings": "설정 열기",
+  "locale_keep_language": "그대로 두기",
 
   "onboarding_start": "시작",
   "onboarding_next_chapter": "다음 장",

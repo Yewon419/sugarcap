@@ -58,7 +58,7 @@ internal fun CompanionIntroScreen(onFinish: () -> Unit) {
         Box(modifier)
         return
     }
-    val name = introVideoName(Locale.getDefault())
+    val name = introVideoName(L10n.locale)
     val player = remember {
         ExoPlayer.Builder(context).build().apply {
             setMediaItem(MediaItem.fromUri("asset:///$name"))

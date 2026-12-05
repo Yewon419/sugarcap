@@ -98,6 +98,8 @@
     <string name="locale_change_later">나중에 설정에서 언제든 바꿀 수 있어요.</string>
     <string name="locale_caffeine_daily">카페인 하루 기준</string>
     <string name="locale_brands_more">%1$s 외</string>
+    <string name="locale_open_settings">설정 열기</string>
+    <string name="locale_keep_language">그대로 두기</string>
     <string name="onboarding_start">시작</string>
     <string name="onboarding_next_chapter">다음 장</string>
     <string name="onboarding_film_description">슈가캡 소개 영상. 하루 당과 카페인을 기록하고, 정한 만큼 덜 마셔 봐요.</string>
@@ -265,6 +267,9 @@
     <string name="notification_permission_hint">휴대전화 설정 &gt; 애플리케이션 &gt; 슈가캡 &gt; 알림에서 알림을 허용해 주세요.</string>
     <string name="locale_next_country">다음 나라</string>
     <string name="locale_previous_country">이전 나라</string>
+    <string name="locale_language_title">언어는\n휴대전화 설정에서 바꿔요</string>
+    <string name="locale_language_path">설정 › 애플리케이션 › 슈가캡 › 언어</string>
+    <string name="locale_language_follows_phone">휴대전화 언어를 바꾸면 슈가캡도 따라가요.</string>
     <string name="settings_expanded">펼침</string>
     <string name="settings_collapsed">접힘</string>
     <string name="today_view_day_log">오늘 기록 보기</string>

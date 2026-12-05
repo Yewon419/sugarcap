@@ -207,7 +207,14 @@ object CloseReminder {
     /** 전용 알림음(iOS와 같은 0.7초 얼음 소리). 채널 소리는 처음 만들 때 굳는다. */
     fun ensureChannel(context: Context) {
         val manager = context.getSystemService(NotificationManager::class.java)
-        if (manager.getNotificationChannel(CHANNEL_ID) != null) return
+        val existing = manager.getNotificationChannel(CHANNEL_ID)
+        if (existing != null) {
+            // 채널은 처음 만들 때 이름이 굳는다. 앱 언어를 바꾸면 이름·설명만 다시 넣는다(소리·중요도는 사용자 설정이 남는다).
+            existing.name = context.getString(R.string.reminder_channel_name)
+            existing.description = context.getString(R.string.reminder_channel_description)
+            manager.createNotificationChannel(existing)
+            return
+        }
         val channel = NotificationChannel(CHANNEL_ID, context.getString(R.string.reminder_channel_name), NotificationManager.IMPORTANCE_DEFAULT)
         channel.description = context.getString(R.string.reminder_channel_description)
         val sound = Uri.Builder()

@@ -90,7 +90,6 @@ import com.sugarcap.app.settlement.Ease
 import com.sugarcap.app.settlement.Motion
 import com.sugarcap.app.shared.L10n
 import com.sugarcap.app.today.CupSide
-import java.util.Locale
 import kotlin.math.max
 import kotlin.math.roundToInt
 
@@ -232,7 +231,7 @@ private fun Reel(onDone: () -> Unit, onClose: (() -> Unit)?) {
             }
         }
     }
-    val name = OnboardingFilm.videoName(Locale.getDefault())
+    val name = OnboardingFilm.videoName(L10n.locale)
     val player = remember {
         ExoPlayer.Builder(context).build().apply {
             setMediaItem(MediaItem.fromUri("asset:///$name"))

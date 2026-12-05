@@ -115,7 +115,10 @@ struct ServingPanel: View {
         }
         .overlay {
             if tutorial == .record {
-                CoachMark(hole: addFrame.insetBy(dx: -6, dy: -6), text: String(localized: "추가를 탭하면 기록돼요"), textTop: noteBottom + 24) {
+                CoachMark(
+                    hole: addFrame.insetBy(dx: -6, dy: -6), text: String(localized: "추가를 탭하면 기록돼요"),
+                    meaning: String(localized: "추가하면 이 음료의 당만큼 컵에서 빠져요"), textTop: noteBottom + 24
+                ) {
                     onAdd(selection)
                 }
             }

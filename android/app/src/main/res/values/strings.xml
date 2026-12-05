@@ -140,6 +140,8 @@
     <string name="settings_manual">사용설명서</string>
     <string name="settings_nickname_footer">%1$d자까지예요. 비워 두면 원래 이름(%2$s)으로 돌아가요.</string>
     <string name="settings_version">슈가캡 %1$s · 메뉴 데이터 %2$s</string>
+    <string name="settings_privacy">개인정보</string>
+    <string name="settings_privacy_policy">개인정보처리방침</string>
     <string name="settings_source_cvs">편의점 음료: 식품의약품안전처 식품영양성분 데이터베이스</string>
     <string name="companion_intro_description">로슈와 카인 소개. 남긴 당은 로슈가, 남긴 카페인은 카인이 먹어요. 많이 남길수록 더 가까워져요.</string>
     <string name="feeding_close_yesterday">어제 마감</string>
@@ -276,5 +278,6 @@
     <string name="today_view_side_cup">%1$s 컵 보기</string>
     <string name="reminder_channel_name">하루 알림</string>
     <string name="reminder_channel_description">기록·마감·먹이기 알림</string>
+    <string name="privacy_policy_url">https://sugarcap.vercel.app/privacy/</string>
     <string name="app_language">ko-KR</string>
 </resources>

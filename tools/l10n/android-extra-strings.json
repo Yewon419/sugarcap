@@ -12,5 +12,6 @@
   "today_view_day_log": {"ko": "오늘 기록 보기", "en": "See today's log", "zh-Hant": "查看今天的記錄"},
   "today_view_side_cup": {"ko": "%@ 컵 보기", "en": "Show the %@ cup", "zh-Hant": "查看%@杯"},
   "reminder_channel_name": {"ko": "하루 알림", "en": "Daily reminders", "zh-Hant": "每日提醒"},
-  "reminder_channel_description": {"ko": "기록·마감·먹이기 알림", "en": "Logging, closing, and feeding reminders", "zh-Hant": "記錄、結算與餵食提醒"}
+  "reminder_channel_description": {"ko": "기록·마감·먹이기 알림", "en": "Logging, closing, and feeding reminders", "zh-Hant": "記錄、結算與餵食提醒"},
+  "privacy_policy_url": {"ko": "https://sugarcap.vercel.app/privacy/", "en": "https://sugarcap.vercel.app/en/privacy/", "zh-Hant": "https://sugarcap.vercel.app/zh-Hant/privacy/"}
 }

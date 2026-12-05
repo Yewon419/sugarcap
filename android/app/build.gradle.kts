@@ -54,6 +54,11 @@ abstract class BundleIosResources : DefaultTask() {
     @get:PathSensitive(PathSensitivity.RELATIVE)
     abstract val imageSets: ConfigurableFileCollection
 
+    /** 앱 아이콘 원본(1024 PNG, `AppIcon.appiconset`). 런처 적응형 아이콘의 앞 그림(`app_icon`)이 된다. */
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.NAME_ONLY)
+    abstract val appIcon: RegularFileProperty
+
     @get:OutputDirectory
     abstract val outputDir: DirectoryProperty
 
@@ -66,6 +71,7 @@ abstract class BundleIosResources : DefaultTask() {
         fonts.forEach { it.copyTo(fontDir.resolve(resourceName(it.name))) }
         // 사진은 937×1666 한 장이라 밀도별로 나누지 않는다.
         val drawableDir = out.resolve("drawable-nodpi").apply { mkdirs() }
+        appIcon.get().asFile.copyTo(drawableDir.resolve("app_icon.png"))
         imageSets.forEach { set ->
             val images = set.listFiles { file -> file.extension == "png" || file.extension == "jpg" }.orEmpty()
             require(images.size == 1) { "${set.name}: 그림이 ${images.size}개(1개여야 함)" }
@@ -77,6 +83,7 @@ abstract class BundleIosResources : DefaultTask() {
 
 val bundleIosResources = tasks.register<BundleIosResources>("bundleIosResources") {
     fonts.from(appFonts.map { iosResources.resolve("Fonts/$it") })
+    appIcon.set(iosResources.resolve("Assets.xcassets/AppIcon.appiconset/icon-1024.png"))
     imageSets.from(
         cupSets.flatMap { set ->
             cupKinds.flatMap { kind -> cupSteps.map { iosResources.resolve("Assets.xcassets/$kind-$set-$it.imageset") } }

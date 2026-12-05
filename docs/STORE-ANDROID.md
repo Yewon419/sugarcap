@@ -13,10 +13,10 @@ Play 규정은 2026-12-05 Play Console 고객센터에서 확인했다. 출처�
 | 권한 | `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED`만. **`INTERNET` 없음** | `android/app/src/main/AndroidManifest.xml` |
 | 네트워크 | 쓰지 않는다. 카탈로그는 APK에 들어 있고 원격 갱신·이용 기록 전송(iOS의 TelemetryDeck)이 없다 | 같은 파일, 소스에 HTTP 호출 없음 |
 | 저장 | 기기 안 Room DB. `allowBackup="true"`라 사용자가 켠 Android 백업에는 포함된다 | Manifest |
-| 알림 | 기록 알림(오전 8:30·오후 2시)·마감 알림(밤 10시). 첫 마감 뒤 한 번 묻고 설정에서 끈다. 정확한 알람 권한은 쓰지 않는다(`setAndAllowWhileIdle`) | `reminder/CloseReminder.kt` |
+| 알림 | 기록 알림(오전 8:30·오후 2시)·마감 알림(밤 8시)·먹이기 알림(밤 10시). 첫 마감 뒤 한 번 묻고 설정에서 끈다. 정확한 알람 권한은 쓰지 않는다(`setAndAllowWhileIdle`) | `reminder/CloseReminder.kt` |
 | 카탈로그 | 한국: 카페 16곳 2,057종 + 편의점 17,243종 + 기본 메뉴 15종(추정치). 미국: Starbucks 167·Dutch Bros 300(+기본 11). 대만: cama café 100·可不可熟成紅茶 43(+기본 8) | `data/catalog*.json` 2026-12-05 집계 |
 | 하루 기준 기본값 | 당 50 g(WHO), 카페인 400 mg(한국·미국), 대만 300 mg | `model/AppSettings.kt` |
-| 개인정보처리방침 링크 | **앱 안에 없다** (§6 참고) | 소스 검색 |
+| 개인정보처리방침 링크 | 설정 > 개인정보 > 개인정보처리방침. 화면 언어의 방침 주소를 브라우저로 연다 | `settings/SettingsScreen.kt` |
 
 ## 1. 기본 정보
 
@@ -162,7 +162,7 @@ iOS 설명과 다른 점:
 
 | 신고 | 답 | 근거 |
 |---|---|---|
-| 개인정보처리방침 | https://sugarcap.vercel.app/privacy/ (영어 `/en/privacy/`, 번체 `/zh-Hant/privacy/`). §6 문제 해결 뒤 제출 | answer/10144311 |
+| 개인정보처리방침 | https://sugarcap.vercel.app/privacy/ (영어 `/en/privacy/`, 번체 `/zh-Hant/privacy/`). §6-2 배포 뒤 제출 | answer/10144311 |
 | 광고 | 광고 없음 | |
 | 앱 액세스 | 모든 기능이 제한 없이 이용 가능(로그인 없음) | answer/9859455 |
 | 콘텐츠 등급 | §7 | answer/9898843 |
@@ -174,12 +174,12 @@ iOS 설명과 다른 점:
 | 계정 삭제 | 해당 없음(계정 생성 없음) | answer/13327111 |
 | 포그라운드 서비스·정확한 알람 | 해당 없음(권한 없음) | |
 
-## 6. 개인정보처리방침 문제 (A3-4 전에 해결 필요)
+## 6. 개인정보처리방침 문제 (A3-4 전에 해결 필요, 2는 배포 대기)
 
 Play는 방침 링크를 **스토어 등록정보와 앱 안 둘 다**에 요구한다(https://support.google.com/googleplay/android-developer/answer/9859455).
 
-1. **앱 안 링크가 없다.** Android 설정 화면에 방침 링크를 넣어야 한다(코드 변경, A3-2 범위 밖).
-2. **지금 방침은 iOS 기준이다.** TelemetryDeck 선택 동의(§2), 메뉴 파일 내려받기·App Store 버전 확인(§4), Apple 결제(§5)를 설명한다. Android 판은 셋 다 하지 않는다. 사실보다 많이 적은 쪽이라 거짓은 아니지만, "Android 앱은 인터넷을 쓰지 않고 2·4·5절이 해당하지 않는다"는 문단을 3개 언어판에 넣는 게 데이터 보안 답(수집 없음)과 맞다. `site/` 수정과 Vercel 배포가 필요하다.
+1. **앱 안 링크가 없다.** 해결: 설정에 "개인정보" 섹션과 방침 링크를 넣었다(언어별 주소는 `privacy_policy_url` 문자열).
+2. **지금 방침은 iOS 기준이다.** TelemetryDeck 선택 동의(§2), 메뉴 파일 내려받기·App Store 버전 확인(§4), Apple 결제(§5)를 설명한다. Android 판은 셋 다 하지 않는다. 사실보다 많이 적은 쪽이라 거짓은 아니지만, "Android 앱은 인터넷을 쓰지 않고 2·4·5절이 해당하지 않는다"는 문단을 3개 언어판에 넣는 게 데이터 보안 답(수집 없음)과 맞다. `site/` 3개 언어판에 8절 "Android 앱"을 넣었다(변경·문의는 9·10절로). **Vercel 배포 전이다.**
 
 ## 7. 콘텐츠 등급(IARC) 설문
 
@@ -209,11 +209,11 @@ Play는 방침 링크를 **스토어 등록정보와 앱 안 둘 다**에 요구
 ## 10. 제출 전 체크리스트
 
 - [ ] D-U-N-S 발급 → Play 조직 계정 가입(대표님)
-- [ ] 앱 안 개인정보처리방침 링크(§6-1)
-- [ ] 방침에 Android 문단 추가·배포(§6-2)
+- [x] 앱 안 개인정보처리방침 링크(§6-1)
+- [ ] 방침에 Android 문단 추가·배포(§6-2): 추가 완료, 배포 대기
 - [ ] 스크린샷·그래픽 이미지(A3-3)
 - [ ] 앱 아이콘 512×512
-- [ ] 런처 아이콘: Manifest에 `android:icon`이 없어 지금은 기본 안드로이드 아이콘으로 설치된다. iOS `AppIcon.appiconset`에서 적응형 아이콘을 만들어야 한다(코드·리소스 변경)
+- [x] 런처 아이콘: iOS `AppIcon.appiconset` 1024 원본으로 적응형 아이콘(`mipmap-anydpi/ic_launcher.xml`)을 만들고 Manifest `android:icon`에 걸었다
 - [ ] 등록정보 3개 언어 입력(§1~3)
 - [ ] 데이터 보안·앱 콘텐츠 신고(§4~8)
 - [ ] 내부 테스트 → 프로덕션

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 적응형 아이콘 판은 108dp이고 마스크 안쪽 72dp가 보인다. iOS 아이콘(전면 사진)을 84dp로 넣는다. 런처 마스크가 72dp보다 넓어 72dp면 회색 테가 보이고, 84dp여도 눈 끝(중심에서 약 30dp)은 보장 영역(지름 66dp) 안이다. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/app_icon"
+    android:inset="12dp" />

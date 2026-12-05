@@ -148,6 +148,8 @@
   "settings_manual": "사용설명서",
   "settings_nickname_footer": "%lld자까지예요. 비워 두면 원래 이름(%@)으로 돌아가요.",
   "settings_version": "슈가캡 %@ · 메뉴 데이터 %@",
+  "settings_privacy": "개인정보",
+  "settings_privacy_policy": "개인정보처리방침",
   "settings_source_cvs": "편의점 음료: 식품의약품안전처 식품영양성분 데이터베이스",
 
   "companion_intro_description": "로슈와 카인 소개. 남긴 당은 로슈가, 남긴 카페인은 카인이 먹어요. 많이 남길수록 더 가까워져요.",

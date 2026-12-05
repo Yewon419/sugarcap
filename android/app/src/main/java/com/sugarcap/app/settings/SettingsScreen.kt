@@ -1,6 +1,8 @@
 package com.sugarcap.app.settings
 
 import android.text.format.DateFormat
+import android.util.Log
+import androidx.annotation.DrawableRes
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -50,6 +52,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -79,10 +82,12 @@ import com.sugarcap.app.today.Amount
 import com.sugarcap.app.today.CupSide
 import java.time.format.DateTimeFormatter
 
+private const val TAG = "settings"
+
 /**
  * 설정(iOS Settings/SettingsView.swift, SPEC §4.4). 오늘 화면 오른쪽 위 버튼으로 밀려 들어온다.
  * 벽 색 위 흰 그룹 목록 하나: 기록할 것 → 하루 기준 → 메뉴 국가 → 버전·출처 각주.
- * 하루 경계·마감 시각은 iOS처럼 고정이라 줄이 없다(2026-11-03). 그 아래 알림, 별명(Lv7부터), 사용설명서, 앱 소개 다시 보기.
+ * 하루 경계·마감 시각은 iOS처럼 고정이라 줄이 없다(2026-11-03). 그 아래 알림, 별명(Lv7부터), 사용설명서, 앱 소개 다시 보기, 개인정보처리방침.
  */
 @Composable
 fun SettingsScreen(
@@ -161,6 +166,18 @@ fun SettingsScreen(
             }
             Section {
                 LinkRow(stringResource(R.string.app_replay_intro), "", onReplayOnboarding)
+            }
+            // 개인정보처리방침(Play는 앱 안 링크도 요구한다). 주소는 화면 언어의 문자열 리소스라 언어를 따라간다.
+            Section(header = stringResource(R.string.settings_privacy)) {
+                val uriHandler = LocalUriHandler.current
+                val policyUrl = stringResource(R.string.privacy_policy_url)
+                LinkRow(stringResource(R.string.settings_privacy_policy), "", R.drawable.ic_north_east) {
+                    try {
+                        uriHandler.openUri(policyUrl)
+                    } catch (error: IllegalArgumentException) {
+                        Log.w(TAG, "개인정보처리방침을 열 앱이 없음: $policyUrl", error)
+                    }
+                }
             }
             VersionNote(catalog)
         }
@@ -290,6 +307,12 @@ private fun SwitchRow(label: String, isOn: Boolean, enabled: Boolean, onChange: 
 
 @Composable
 private fun LinkRow(label: String, value: String, onClick: () -> Unit) {
+    LinkRow(label, value, R.drawable.ic_chevron_right, onClick)
+}
+
+/** 끝 아이콘을 고르는 줄. 바깥 링크는 [R.drawable.ic_north_east](iOS arrow.up.right). */
+@Composable
+private fun LinkRow(label: String, value: String, @DrawableRes trailingIcon: Int, onClick: () -> Unit) {
     Row(
         Modifier.fillMaxWidth().heightIn(min = 52.dp).rowPress(onClick).padding(horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -297,7 +320,7 @@ private fun LinkRow(label: String, value: String, onClick: () -> Unit) {
         Text(label, Modifier.weight(1f), style = rowText)
         Text(value, style = rowText.copy(color = AppColors.secondaryLabel, fontFeatureSettings = AppFont.TABULAR))
         Spacer(Modifier.width(6.dp))
-        Icon(painterResource(R.drawable.ic_chevron_right), contentDescription = null, Modifier.size(18.dp), tint = AppColors.tertiaryLabel)
+        Icon(painterResource(trailingIcon), contentDescription = null, Modifier.size(18.dp), tint = AppColors.tertiaryLabel)
     }
 }
 

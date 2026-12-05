@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 휴대전화 설정의 앱별 언어 목록(Android 13+). tools/l10n/android_strings.py의 LOCALES와 맞춘다. -->
+<locale-config xmlns:android="http://schemas.android.com/apk/res/android">
+    <locale android:name="ko" />
+    <locale android:name="en" />
+    <locale android:name="zh-Hant" />
+</locale-config>

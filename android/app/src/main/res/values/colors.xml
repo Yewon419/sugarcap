@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 런처 아이콘 바깥 여백. 아이콘 사진(각설탕) 가장자리 평균색. -->
+    <color name="ic_launcher_background">#E3E7EC</color>
+</resources>

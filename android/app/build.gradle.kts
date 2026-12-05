@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.plugin.compose")
@@ -116,6 +118,19 @@ val bundleVideos = tasks.register<BundleCatalogs>("bundleVideos") {
     catalogs.from(videoFiles)
 }
 
+// 업로드 키(Play App Signing)는 리포 밖에 둔다. Gradle 속성 `sugarcap.uploadProperties`(사용자 ~/.gradle/gradle.properties)가
+// storeFile·storePassword·keyAlias·keyPassword를 담은 파일을 가리킨다. storeFile은 그 파일 기준 상대 경로다.
+// 속성이 없으면 release는 서명 없이 만들어진다(CI 컴파일 확인용).
+val uploadKey: Properties? = providers.gradleProperty("sugarcap.uploadProperties").orNull
+    ?.let { path ->
+        val file = file(path)
+        require(file.isFile) { "sugarcap.uploadProperties: $path 파일이 없음" }
+        Properties().apply {
+            file.inputStream().use { load(it) }
+            setProperty("storeFile", file.parentFile.resolve(getProperty("storeFile")).absolutePath)
+        }
+    }
+
 android {
     namespace = "com.sugarcap.app"
     compileSdk = 37
@@ -128,6 +143,26 @@ android {
         versionCode = 1
         versionName = "0.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    signingConfigs {
+        if (uploadKey != null) {
+            create("upload") {
+                storeFile = file(uploadKey.getProperty("storeFile"))
+                storePassword = uploadKey.getProperty("storePassword")
+                keyAlias = uploadKey.getProperty("keyAlias")
+                keyPassword = uploadKey.getProperty("keyPassword")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            signingConfig = signingConfigs.findByName("upload")
+        }
     }
 
     compileOptions {

@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 대기 자세 조각은 idle-rig.json의 이름으로 getIdentifier해서 찾는다(IdleCharacterLayer). 리소스 축소가 지우지 않게 남긴다. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:keep="@drawable/idle_*" />

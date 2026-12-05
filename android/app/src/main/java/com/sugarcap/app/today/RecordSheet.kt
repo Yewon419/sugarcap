@@ -54,6 +54,7 @@ import com.sugarcap.app.brand.DrinkQuery
 import com.sugarcap.app.brand.MenuRow
 import com.sugarcap.app.brand.ServingPanel
 import com.sugarcap.app.brand.ServingSelection
+import com.sugarcap.app.brand.displaySize
 import com.sugarcap.app.brand.menuCount
 import com.sugarcap.app.brand.temperatureLabel
 import com.sugarcap.app.catalog.Brand
@@ -279,7 +280,7 @@ private fun LazyListScope.searchResults(
 
 /** 브랜드 · 온도 · 첫 사이즈. */
 private fun meta(catalog: CatalogIndex, drink: Drink): String =
-    listOfNotNull(catalog.brand(drink.brandId)?.name, drink.temperatureLabel, drink.servings.firstOrNull()?.sizeLabel)
+    listOfNotNull(catalog.brand(drink.brandId)?.name, drink.temperatureLabel, drink.servings.firstOrNull()?.let { displaySize(it.sizeLabel) })
         .filter { it.isNotEmpty() }
         .joinToString(" · ")
 

@@ -232,7 +232,7 @@ fun MenuRow(drink: Drink, meta: String, modifier: Modifier = Modifier, onClick: 
 
 /** 온도 · 첫 사이즈. */
 private fun meta(drink: Drink): String =
-    listOfNotNull(drink.temperatureLabel, drink.servings.firstOrNull()?.sizeLabel).filter { it.isNotEmpty() }.joinToString(" · ")
+    listOfNotNull(drink.temperatureLabel, drink.servings.firstOrNull()?.let { displaySize(it.sizeLabel) }).filter { it.isNotEmpty() }.joinToString(" · ")
 
 @Composable
 private fun Chips(names: List<String>, selected: String, onSelect: (String) -> Unit) {

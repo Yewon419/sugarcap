@@ -88,6 +88,9 @@ data class ServingSelection(
 /** 브랜드 메뉴 수. 천 단위 구분을 살린다. */
 fun menuCount(count: Int): String = L10n.text(R.string.serving_menu_count, NumberFormat.getIntegerInstance().format(count))
 
+/** 사이즈 선택이 없는 한국 카탈로그의 "기본"은 데이터 값이라, 화면에 찍을 때만 언어에 맞춘다(iOS `Serving.displaySize`). */
+fun displaySize(label: String): String = if (label == "기본") L10n.text(R.string.common_default) else label
+
 /** 목록 행의 온도 표기. `BOTH`는 브랜드가 온도를 구분하지 않았다는 뜻이라 비워 둔다. */
 val Drink.temperatureLabel: String?
     get() = when (temperature) {

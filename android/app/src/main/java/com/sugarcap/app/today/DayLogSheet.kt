@@ -48,6 +48,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.sugarcap.app.R
+import com.sugarcap.app.brand.displaySize
 import com.sugarcap.app.brand.liquid
 import com.sugarcap.app.brand.liquidFill
 import com.sugarcap.app.catalog.CatalogIndex
@@ -201,7 +202,7 @@ private fun EntryRow(
         entry.quantity > 1 -> "${entry.drinkName} ×${entry.quantity}"
         else -> entry.drinkName
     }
-    val size = listOfNotNull(entry.sizeLabel, entry.variantLabel).filter { it.isNotEmpty() }.joinToString(" ")
+    val size = listOfNotNull(displaySize(entry.sizeLabel), entry.variantLabel).filter { it.isNotEmpty() }.joinToString(" ")
     val meta = listOf(time.format(entry.loggedAt), entry.brandName, size).filter { it.isNotEmpty() }.joinToString(" · ")
     // 직접 입력 기록(servingId 없음)이나 카탈로그에서 빠진 메뉴는 기본색 원.
     val liquid = entry.servingId?.let(catalog::drink)?.liquid ?: liquidFill(null)

@@ -10,18 +10,18 @@ import android.util.Log
 import com.sugarcap.app.MainActivity
 import com.sugarcap.app.R
 
-/** 예약한 시각에 알림을 띄운다. 문구는 예약할 때 굳힌 값이다(iOS와 같음). 누르면 앱을 연다. */
+/** 예약한 시각에 알림을 띄운다. 문구는 이때 그 순간의 앱 언어로 만든다(iOS는 예약할 때 굳는다). 누르면 앱을 연다. */
 class ReminderReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action != CloseReminder.ACTION_FIRE) return
         val manager = context.getSystemService(NotificationManager::class.java)
         if (!manager.areNotificationsEnabled()) return
-        val title = intent.getStringExtra(CloseReminder.EXTRA_TITLE)
-        val body = intent.getStringExtra(CloseReminder.EXTRA_BODY)
-        if (title == null || body == null) {
-            Log.e(TAG, "문구 없는 알림: ${intent.data}")
+        val slot = intent.getStringExtra(CloseReminder.EXTRA_SLOT)?.let(ReminderSlot::of)
+        if (slot == null || !intent.hasExtra(CloseReminder.EXTRA_VARIANT)) {
+            Log.e(TAG, "알림 종류 없음: ${intent.data}")
             return
         }
+        val copy = CloseReminder.copy(context, slot, intent.getIntExtra(CloseReminder.EXTRA_VARIANT, 0))
         CloseReminder.ensureChannel(context)
         val open = PendingIntent.getActivity(
             context,
@@ -31,8 +31,8 @@ class ReminderReceiver : BroadcastReceiver() {
         )
         val notification = Notification.Builder(context, CloseReminder.CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_notification)
-            .setContentTitle(title)
-            .setContentText(body)
+            .setContentTitle(copy.title)
+            .setContentText(copy.body)
             .setContentIntent(open)
             .setAutoCancel(true)
             .build()

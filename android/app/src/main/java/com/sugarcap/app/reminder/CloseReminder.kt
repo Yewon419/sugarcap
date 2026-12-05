@@ -70,12 +70,19 @@ enum class ReminderSlot(val code: String, val hour: Int, val minute: Int) {
     }
 
     private fun line(title: Int, body: Int) = ReminderCopy(L10n.text(title), L10n.text(body))
+
+    companion object {
+        fun of(code: String): ReminderSlot? = entries.firstOrNull { it.code == code }
+    }
 }
 
 data class ReminderCopy(val title: String, val body: String)
 
-/** 예약할 알림 하나. [id]는 날짜·시각마다 하나라 다시 예약하거나 지울 때 이 값으로 찾는다. */
-data class ReminderAlarm(val id: String, val at: Instant, val copy: ReminderCopy)
+/**
+ * 예약할 알림 하나. [id]는 날짜·시각마다 하나라 다시 예약하거나 지울 때 이 값으로 찾는다.
+ * 문구는 울릴 때 [ReminderSlot.copy]([variant])로 만든다. 예약 뒤 앱 언어·별명을 바꿔도 울리는 순간의 값이 들어간다.
+ */
+data class ReminderAlarm(val id: String, val at: Instant, val slot: ReminderSlot, val variant: Int)
 
 /** 무엇을 언제 예약할지(시각의 순수 함수). */
 object ReminderPlan {
@@ -93,7 +100,7 @@ object ReminderPlan {
                 if (slot == ReminderSlot.NOT_FED && day.rawValue == fedDay) return@mapNotNull null
                 val at = date.atTime(LocalTime.of(slot.hour, slot.minute)).atZone(zone).toInstant()
                 if (!at.isAfter(now)) return@mapNotNull null
-                ReminderAlarm(id(day, slot), at, slot.copy(date.toEpochDay().toInt()))
+                ReminderAlarm(id(day, slot), at, slot, date.toEpochDay().toInt())
             }
         }
     }
@@ -121,8 +128,8 @@ object CloseReminder {
 
     const val CHANNEL_ID = "reminders"
     const val ACTION_FIRE = "com.sugarcap.app.REMINDER"
-    const val EXTRA_TITLE = "title"
-    const val EXTRA_BODY = "body"
+    const val EXTRA_SLOT = "slot"
+    const val EXTRA_VARIANT = "variant"
     private const val TAG = "SugarCapReminder"
 
     fun isEnabled(context: Context): Boolean = AppPreferences.of(context).getBoolean(ENABLED_KEY, false)
@@ -170,15 +177,12 @@ object CloseReminder {
         cancelScheduled(context)
         ensureChannel(context)
         val preferences = AppPreferences.of(context)
-        // 문구는 예약할 때 굳는다. 기기를 다시 켜고 처음 예약할 때도 별명·문구가 들어가게 먼저 읽는다.
-        L10n.install(ContextLookup(context))
-        Nickname.load(preferences, CupSide.entries.map { it.characterId })
         val alarms = ReminderPlan.alarms(now, ZoneId.systemDefault(), preferences.getString(FED_DAY_KEY, null))
         val manager = context.getSystemService(AlarmManager::class.java)
         for (alarm in alarms) {
             val intent = fireIntent(context, alarm.id)
-                .putExtra(EXTRA_TITLE, alarm.copy.title)
-                .putExtra(EXTRA_BODY, alarm.copy.body)
+                .putExtra(EXTRA_SLOT, alarm.slot.code)
+                .putExtra(EXTRA_VARIANT, alarm.variant)
             val pending = PendingIntent.getBroadcast(context, 0, intent, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
             manager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, alarm.at.toEpochMilli(), pending)
         }
@@ -203,6 +207,13 @@ object CloseReminder {
     /** 알람마다 data URI가 달라서 같은 receiver로 가도 PendingIntent가 따로 잡힌다(extras는 구분에 안 쓰인다). */
     private fun fireIntent(context: Context, id: String): Intent =
         Intent(context, ReminderReceiver::class.java).setAction(ACTION_FIRE).setData(Uri.parse("sugarcap://reminder/$id"))
+
+    /** 울리는 순간의 앱 언어·별명으로 문구를 만든다. 앱이 꺼져 있어도 receiver에서 불린다. */
+    fun copy(context: Context, slot: ReminderSlot, variant: Int): ReminderCopy {
+        L10n.install(ContextLookup(context))
+        Nickname.load(AppPreferences.of(context), CupSide.entries.map { it.characterId })
+        return slot.copy(variant)
+    }
 
     /** 전용 알림음(iOS와 같은 0.7초 얼음 소리). 채널 소리는 처음 만들 때 굳는다. */
     fun ensureChannel(context: Context) {

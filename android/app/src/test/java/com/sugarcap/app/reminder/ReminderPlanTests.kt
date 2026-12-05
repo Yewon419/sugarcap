@@ -6,6 +6,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.ZoneId
 
@@ -25,6 +26,8 @@ class ReminderPlanTests {
         assertEquals(at("2026-11-28T08:30"), alarms.first().at)
         assertEquals(at("2026-12-04T22:00"), alarms.last().at)
         assertEquals("reminder-2026-11-28-morning", alarms.first().id)
+        assertEquals(ReminderSlot.NOT_FED, alarms.last().slot)
+        assertEquals("문구 순번은 날짜", LocalDate.of(2026, 12, 4).toEpochDay().toInt(), alarms.last().variant)
     }
 
     @Test

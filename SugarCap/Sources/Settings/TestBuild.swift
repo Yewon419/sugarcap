@@ -39,6 +39,8 @@ enum SettingsTestAction {
     case feeding
     /// 첫 마감 한 묶음을 저장 없이: 로슈·카인 소개 → 튜토리얼 먹이기 → 두 면 "처음 만난 사이" 무대(2026-10-28 대표님).
     case companionIntro
+    /// 첫날 안내 한 묶음을 저장 없이: 음료 기록 안내 → "오늘 마감" 버튼 → 로슈·카인 소개 → 안내 먹이기 → 스탬프판(2026-12-02 대표님).
+    case firstDayGuide
     /// 어젯밤 정산 화면을 저장 없이 연다.
     case yesterdayGate
     /// 기준 지킨 주 축하 화면을 이번 주로 열고, 끝나면 캐릭터가 실제 선물 상자를 들고 있다(주 칸은 비워 진짜 주 선물과 안 겹친다).
@@ -53,6 +55,10 @@ enum SettingsTestAction {
     case drinkGuide
     /// 사용설명서 「하루 마감법」(모든 빌드, 첫 마감 뒤에만 보인다). 로슈·카인 소개와 안내 먹이기를 저장 없이 다시 보여 준다.
     case closeGuide
+    /// 사용설명서 「컵 스킨 바꾸는 법」(모든 빌드). 오늘 화면 설정 버튼부터 보관함 컵 스킨 칸까지 안내를 다시 보여 준다(`CupSkinGuide`).
+    case cupSkinGuide
+    /// 사용설명서 「위젯 다는 법」(모든 빌드). 위젯 다는 법 시트를 다시 연다(`WidgetGuide`).
+    case widgetGuide
     /// 기록·마감·선물·설정을 전부 지우고 온보딩부터(`DevData.reset`). 개발자 모드는 켜 둔다.
     case resetAll
     /// 지난 두 달 기록과 매일 밤 마감을 실제 규칙대로 채운다(`DevData.fill`).
@@ -73,6 +79,8 @@ enum StampRehearsal: CaseIterable {
     case roulette
     /// 14칸 병뚜껑 3개(잔을 다 가졌을 때).
     case caps
+    /// 14칸 다 찬 판이 뒤로 가고 2판 1칸(15칸)이 찍힌다.
+    case nextBoard
 
     var title: String {
         switch self {
@@ -80,6 +88,7 @@ enum StampRehearsal: CaseIterable {
         case .earlyBird: return String(localized: "얼리버드 선물")
         case .roulette: return String(localized: "14일 룰렛")
         case .caps: return String(localized: "14일 선물")
+        case .nextBoard: return String(localized: "다음 판")
         }
     }
 
@@ -89,6 +98,7 @@ enum StampRehearsal: CaseIterable {
         case .stamp: return 4
         case .earlyBird: return StampMath.earlyBirdCell
         case .roulette, .caps: return StampMath.cells
+        case .nextBoard: return StampMath.cells + 1
         }
     }
 }

@@ -10,6 +10,9 @@ line per `<br>`:
     【大杯】
     ...
 
+Newer items (seen 2026-11-29 under 季節限定) put the size and sugar on one line:
+"中杯：總糖量 56.1 g - 熱量 353.4 Kcal", then "每杯咖啡因總量133.9 mg".
+
 Caffeine is printed as a number ("咖啡因總量 135.5 mg"), a Taiwan band
 ("≦100", "101~200", "≥ 201"), or "無含咖啡因". Several drinks print one caffeine
 line after both cup rows; that line covers every size of the drink. Milk teas
@@ -43,8 +46,8 @@ FOOD_CATEGORY_MARK = "金蒔燒"
 SIZES = ("中杯", "大杯")
 
 _VOLUME_NOTE = re.compile(r"飲品容量：\s*大杯\s*(\d+)\s*ml\s*／\s*中杯\s*(\d+)\s*ml")
-_SIZE = re.compile(r"^【(中杯|大杯)】$")
-_SUGAR = re.compile(r"糖量\s*[：:]\s*(\d+(?:\.\d+)?)\s*g", re.IGNORECASE)
+_SIZE = re.compile(r"^【?(中杯|大杯)(?:】|\s*[：:])\s*(.*)$")
+_SUGAR = re.compile(r"糖量\s*[：:]?\s*(\d+(?:\.\d+)?)\s*g", re.IGNORECASE)
 _CAFFEINE_EXACT = re.compile(r"咖啡因總(?:含)?量\s*(\d+(?:\.\d+)?)\s*mg", re.IGNORECASE)
 _CAFFEINE_BAND = re.compile(r"咖啡因總(?:含)?量\s*(\d+)\s*[-~～]\s*(\d+)\s*mg", re.IGNORECASE)
 _CAFFEINE_AT_MOST = re.compile(r"咖啡因總(?:含)?量\s*[≦≤]\s*(\d+)\s*mg", re.IGNORECASE)
@@ -115,7 +118,9 @@ def parse_recipes(name: str, lines: list[str]) -> list[_Recipe]:
             if size in current.sizes:
                 raise ParseError(f"{current.name}: {size} printed twice")
             current.sizes.append(size)
-            continue
+            line = match.group(2)
+            if not line:
+                continue
         if line.startswith("#") or size is None:
             continue
         context = f"{current.name} {size}"

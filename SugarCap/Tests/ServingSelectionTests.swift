@@ -62,6 +62,45 @@ final class ServingSelectionTests: XCTestCase {
         XCTAssertFalse(selection.makeEntry(brandName: "브랜드", at: Date()).halfCup)
     }
 
+    /// 하루 기록 편집의 잔 수 바꾸기(2026-11-29). 저장된 총량을 한 잔 값으로 되돌려 다시 곱한다. 미공개는 nil 그대로.
+    func testSetCountRescalesTheStoredTotals() throws {
+        let drink = try firstDrink(in: catalog()) {
+            $0.servings[0].sugarG != nil && $0.servings[0].caffeineMg != nil
+                && $0.servings[0].caffeineVariants.isEmpty
+        }
+        let serving = drink.servings[0]
+        let sugar = try XCTUnwrap(serving.sugarG)
+        let caffeine = try XCTUnwrap(serving.caffeineMg)
+
+        var selection = ServingSelection(drink: drink)
+        selection.quantity = 2
+        let entry = selection.makeEntry(brandName: "브랜드", at: Date(timeIntervalSince1970: 0))
+
+        var count = entry.count
+        count.stepDown()
+        count.stepDown()
+        XCTAssertTrue(count.isHalf, "2에서 두 번 내리면 반 잔")
+        entry.setCount(count)
+        XCTAssertTrue(entry.halfCup)
+        XCTAssertEqual(entry.quantity, 1)
+        XCTAssertEqual(try XCTUnwrap(entry.sugarG), sugar / 2, accuracy: 1e-9)
+        XCTAssertEqual(try XCTUnwrap(entry.caffeineMg), caffeine / 2, accuracy: 1e-9)
+
+        entry.setCount(CupCount(quantity: 3))
+        XCTAssertFalse(entry.halfCup)
+        XCTAssertEqual(entry.quantity, 3)
+        XCTAssertEqual(try XCTUnwrap(entry.sugarG), sugar * 3, accuracy: 1e-9)
+        XCTAssertEqual(try XCTUnwrap(entry.caffeineMg), caffeine * 3, accuracy: 1e-9)
+
+        let manual = Entry(
+            servingID: nil, quantity: 1, loggedAt: Date(timeIntervalSince1970: 0), sugarG: 12, caffeineMg: nil,
+            drinkName: "직접", brandName: "", sizeLabel: ""
+        )
+        manual.setCount(CupCount(quantity: 2))
+        XCTAssertEqual(manual.sugarG, 24)
+        XCTAssertNil(manual.caffeineMg, "미공개는 곱해도 미공개")
+    }
+
     func testPrimarySideSplitsCaffeineDrinksFromSugarDrinks() {
         XCTAssertEqual(CupSide.primary(name: "", sugarG: 8, caffeineMg: 75), .caffeine, "우유 당이 있는 카페라떼")
         XCTAssertEqual(CupSide.primary(name: "", sugarG: 43, caffeineMg: 75), .caffeine, "카페인이 한 샷 이상이면 단 커피도 카페인")

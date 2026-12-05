@@ -115,9 +115,9 @@ extension RecordFlowUITests {
     /// 하루 기준 화면 → 추이 → 오늘로 두 번 뒤로 간다.
     @MainActor
     private func backToToday(_ app: XCUIApplication) {
-        app.navigationBars.buttons.element(boundBy: 0).tap()
+        app.tapNavigationBack()
         XCTAssertTrue(app.buttons["trend-limit"].waitForExistence(timeout: 5), "추이로 안 돌아옴")
-        app.navigationBars.buttons.element(boundBy: 0).tap()
+        app.tapNavigationBack()
     }
 
     /// 추이의 하루 기준 화면에서 당 기준을 바꾸면 오늘 화면 수치의 분모가 바로 바뀐다(§4.4).
@@ -193,7 +193,56 @@ extension RecordFlowUITests {
         summary.tap()
         let half = app.staticTexts.matching(NSPredicate(format: "label ENDSWITH %@", "×½")).firstMatch
         XCTAssertTrue(half.waitForExistence(timeout: 5), "하루 기록에 반 잔 줄이 없음")
+
+        // 편집 중 줄 스테퍼로 잔 수를 바꾼다(2026-11-29). 맨 위 줄이 방금 넣은 반 잔이다. ½ → 2로 올렸다가 ½로 되돌려 뒤 테스트의 기록은 그대로 둔다.
+        app.buttons["daylog-edit"].tap()
+        let rowPlus = app.buttons.matching(identifier: "quantity-plus").firstMatch
+        let rowMinus = app.buttons.matching(identifier: "quantity-minus").firstMatch
+        XCTAssertTrue(rowPlus.waitForExistence(timeout: 5), "편집 중 줄에 잔 수 스테퍼가 없음")
+        rowPlus.tap()
+        rowPlus.tap()
+        let two = app.staticTexts.matching(NSPredicate(format: "label ENDSWITH %@", "×2")).firstMatch
+        XCTAssertTrue(two.waitForExistence(timeout: 5), "스테퍼로 올려도 줄이 2잔으로 안 바뀜")
+        rowMinus.tap()
+        rowMinus.tap()
+        XCTAssertTrue(half.waitForExistence(timeout: 5), "스테퍼로 내려도 반 잔으로 안 돌아옴")
+        XCTAssertFalse(rowMinus.isEnabled, "편집 스테퍼가 반 잔 아래로 내려감")
+        app.buttons["daylog-edit"].tap()
+        XCTAssertFalse(rowPlus.waitForExistence(timeout: 2), "완료 뒤에도 스테퍼가 남음")
         app.buttons["daylog-close"].tap()
+    }
+
+    /// 즐겨찾기·최근 음료 `+`로 바로 기록한 뒤 토스트 스테퍼로 잔 수를 고친다(2026-11-29).
+    /// 앞선 테스트들이 남긴 기록으로 최근 음료 줄이 있다. 끝에 되돌리기로 그 잔을 지워 뒤 테스트의 기록은 그대로 둔다.
+    @MainActor
+    func testToastStepperChangesQuickAddedCups() throws {
+        continueAfterFailure = false
+        let app = XCUIApplication.withTestSkips()
+        // 토스트는 4초 뒤 저절로 닫혀 느린 CI가 스테퍼를 누르기 전에 사라진다. 되돌리기로 닫을 때까지 붙잡아 둔다.
+        app.launchArguments += ["-toastHold", "YES"]
+        app.launch()
+        completeOnboardingIfPresented(app)
+
+        let summary = app.descendants(matching: .any)["cup-summary"]
+        XCTAssertTrue(summary.waitForExistence(timeout: 15))
+        app.buttons["record-add"].tap()
+        let quickAdd = app.buttons.matching(identifier: "quick-add").firstMatch
+        XCTAssertTrue(quickAdd.waitForExistence(timeout: 5), "기록 시트에 즐겨찾기·최근 음료 줄이 없음")
+        quickAdd.tap()
+
+        let plus = app.buttons["quantity-plus"]
+        let minus = app.buttons["quantity-minus"]
+        let value = app.descendants(matching: .any)["quantity-value"]
+        XCTAssertTrue(plus.waitForExistence(timeout: 5), "토스트에 잔 수 스테퍼가 없음")
+        let oneCup = value.label
+        plus.tap()
+        XCTAssertNotEqual(value.label, oneCup, "토스트 스테퍼로 올려도 잔 수가 안 바뀜")
+        minus.tap()
+        minus.tap()
+        XCTAssertFalse(minus.isEnabled, "토스트 스테퍼가 반 잔 아래로 내려감")
+
+        app.buttons["toast-undo"].tap()
+        XCTAssertFalse(plus.waitForExistence(timeout: 2), "되돌리기 뒤에도 토스트가 남음")
     }
 
     /// 설정의 하루 기준 줄에서도 같은 화면이 열리고, 바꾸면 오늘 화면 분모가 바뀐다(대표님 2026-11-21 "설정탭에서 하루 기준 바꿀 수 있게").
@@ -217,7 +266,7 @@ extension RecordFlowUITests {
         let preset100 = app.buttons["limit-sugar-100"]
         XCTAssertTrue(preset100.waitForExistence(timeout: 5), "설정에서 하루 기준 화면이 안 열림")
         preset100.tap()
-        app.navigationBars.buttons.element(boundBy: 0).tap()
+        app.tapNavigationBack()
         XCTAssertTrue(row.waitForExistence(timeout: 5))
         XCTAssertTrue(row.label.contains("100 g"), "바꾼 기준이 설정 줄에 안 보임: \(row.label)")
         close.tap()
@@ -232,7 +281,7 @@ extension RecordFlowUITests {
         preset50.tap()
         expectation(for: NSPredicate(format: "isSelected == true"), evaluatedWith: preset50)
         waitForExpectations(timeout: 5)
-        app.navigationBars.buttons.element(boundBy: 0).tap()
+        app.tapNavigationBack()
         XCTAssertTrue(close.waitForExistence(timeout: 5))
         close.tap()
         XCTAssertTrue(summary.waitForExistence(timeout: 5))
@@ -321,6 +370,8 @@ extension RecordFlowUITests {
     func testReplayOnboardingFromSettings() throws {
         continueAfterFailure = false
         let app = XCUIApplication.withTestSkips()
+        // 영상이 끝나 당 단계로 저절로 넘어가면 누르려던 "다음 장"이 사라진다. 끝 장면에 멈춰 두고 눌러서 넘긴다.
+        app.launchArguments += ["-videoHold", "YES"]
         app.launch()
 
         completeOnboardingIfPresented(app)
@@ -353,6 +404,20 @@ extension RecordFlowUITests {
         finish.tap()
         XCTAssertTrue(replay.waitForExistence(timeout: 5), "완료 후 설정으로 돌아와야 한다")
         XCTAssertTrue(app.buttons["settings-close"].exists, "다시 보기는 온보딩 완료 상태를 건드리지 않는다(설정 시트가 그대로 남는다)")
+    }
+
+    /// 테스트 카드 「첫날 안내 바로 보기」는 첫날 흐름 그대로: 음료 기록 안내 → 오늘 마감 → 소개 → 안내 먹이기 → 스탬프판. 저장은 없다.
+    @MainActor
+    func testSettingsTestCardReplaysFirstDayGuide() throws {
+        continueAfterFailure = false
+        let app = XCUIApplication.withTestSkips()
+        app.launchArguments += ["-idleAt", "0", "-developerMode", "YES"]
+        app.launch()
+
+        completeOnboardingIfPresented(app)
+        app.buttons["open-settings"].tap()
+        Driver(app: app).tap(app.buttons["test-first-day"])
+        walkDrinkTutorial(app, firstRun: true, rehearsal: true)
     }
 
     /// 설정 사용설명서 「음료 기록법」은 설정을 닫고 첫 기록 안내를 처음부터 다시 보여 준다. 기록은 늘지 않는다.
@@ -413,7 +478,8 @@ extension RecordFlowUITests {
         continueAfterFailure = false
         let app = XCUIApplication.withTestSkips()
         // 무대는 4초 뒤 저절로 닫혀 느린 CI가 놓친다. 한 장면에 멈춰 두고 눌러서 닫는다(testSkipping…과 같은 이유).
-        app.launchArguments += ["-levelUpAt", "2.5", "-developerMode", "YES"]
+        // 소개 영상도 끝나면 먹이기로 저절로 넘어가 누르려던 건너뛰기가 사라진다. 끝 장면에 멈춰 둔다.
+        app.launchArguments += ["-levelUpAt", "2.5", "-developerMode", "YES", "-videoHold", "YES"]
         app.launch()
         completeOnboardingIfPresented(app)
 
@@ -480,7 +546,7 @@ extension RecordFlowUITests {
         app.swipeRight()
         XCTAssertTrue(app.buttons["trend-side-sugar"].waitForSelected(), "오른쪽으로 밀어도 당으로 안 돌아옴")
 
-        app.navigationBars.buttons.element(boundBy: 0).tap()
+        app.tapNavigationBack()
         XCTAssertTrue(app.descendants(matching: .any)["cup-summary"].waitForExistence(timeout: 5), "뒤로 가기로 오늘에 안 돌아옴")
     }
 
@@ -521,14 +587,14 @@ extension RecordFlowUITests {
         XCTAssertTrue(monthDay.waitForExistence(timeout: 5), "첫 추이 안내 뒤 월 보기로 안 바뀜")
         app.segmentedControls["trend-range"].buttons["주"].tap()
         XCTAssertTrue(monthDay.waitForNonExistence(timeout: 5), "월 보기에서 주 보기로 안 돌아옴")
-        app.navigationBars.buttons.element(boundBy: 0).tap()
+        app.tapNavigationBack()
         XCTAssertTrue(ui.element("cup-summary").waitForExistence(timeout: 5), "뒤로 가기로 오늘에 안 돌아옴")
         XCTAssertFalse(unlocked.exists, "추이에 다녀왔는데 어둠이 남아 있음")
 
         app.buttons["open-trends"].tap()
         XCTAssertTrue(ui.element("trend-range").waitForExistence(timeout: 5), "선물을 열었는데 추이가 다시 안 열림")
         XCTAssertFalse(next.waitForExistence(timeout: 6), "두 번째로 연 추이에 안내가 또 뜸")
-        app.navigationBars.buttons.element(boundBy: 0).tap()
+        app.tapNavigationBack()
         XCTAssertTrue(ui.element("cup-summary").waitForExistence(timeout: 5), "뒤로 가기로 오늘에 안 돌아옴")
     }
 
@@ -814,7 +880,13 @@ extension RecordFlowUITests {
         let app = XCUIApplication.withTestSkips()
         app.launch()
         completeOnboardingIfPresented(app)
+        // 오늘 화면이 자리 잡기 전에 누른 설정 탭이 그냥 사라졌다(2026-12-01 main 0bc6b3b 녹화, 잠금 사유 없음).
+        // 오늘 화면을 기다렸다 누르고, 설정이 안 열렸으면 한 번 더 누른다.
+        XCTAssertTrue(app.descendants(matching: .any)["cup-summary"].waitForExistence(timeout: 15), "오늘 화면이 안 뜸")
+        let settingsClose = app.buttons["settings-close"]
         app.buttons["open-settings"].tap()
+        if !settingsClose.waitForExistence(timeout: 5) { app.buttons["open-settings"].tap() }
+        XCTAssertTrue(settingsClose.waitForExistence(timeout: 5), "설정이 안 열림")
         let ui = Driver(app: app)
 
         let text = app.buttons["consent-text"]
@@ -925,7 +997,7 @@ extension RecordFlowUITests {
         XCTAssertTrue(header.isSelected, "즐겨찾기한 브랜드인데 별이 꺼져 있음")
         header.tap()
         wait(for: [expectation(for: NSPredicate(format: "isSelected == false"), evaluatedWith: header)], timeout: 5)
-        app.navigationBars.buttons.element(boundBy: 0).tap()
+        app.tapNavigationBack()
 
         XCTAssertTrue(add.waitForExistence(timeout: 10))
         add.tap()
@@ -1032,8 +1104,9 @@ extension RecordFlowUITests {
     /// 온보딩 직후 첫 기록 안내를 끝까지 누른다. 단계마다 그 단계 문구가 붙은 구멍 버튼(`coach-target`)이 떠야 한다.
     /// 컵 → 브랜드 → 맨 위 음료 → 추가 → (줄어든 컵) → 큰 숫자 → 편집 → 지우기 → 닫기.
     /// 첫날 안내(`firstRun`)는 끝에 빈 2주 스탬프판이 뜨고 X로 닫는다. 설정에서 다시 본 안내는 스탬프판이 없다.
+    /// 테스트 카드 「첫날 안내 바로 보기」(`rehearsal`)는 첫날과 같이 걷되, 앞 테스트가 남긴 도장·마감이 있어 판·마감 상태는 보지 않는다.
     @MainActor
-    func walkDrinkTutorial(_ app: XCUIApplication, firstRun: Bool) {
+    func walkDrinkTutorial(_ app: XCUIApplication, firstRun: Bool, rehearsal: Bool = false) {
         let summary = app.descendants(matching: .any)["cup-summary"]
         XCTAssertTrue(summary.waitForExistence(timeout: 15), "오늘 화면이 안 뜸")
         // 첫 단계가 뜰 때(컵 넘겨 보이기가 끝나 당 컵에 돌아온 뒤) 읽는다.
@@ -1061,17 +1134,41 @@ extension RecordFlowUITests {
                 XCTAssertEqual(XCTWaiter().wait(for: [dropped], timeout: 10), .completed, "연습 음료를 넣었는데 컵이 안 줄었음: \(summary.label)")
             }
         }
+        if firstRun {
+            // 첫날은 이어서 "오늘 마감" 버튼만 밝힌다(정오라 마감 시간 전이어도 뜬다).
+            let closeDay = app.buttons
+                .matching(NSPredicate(format: "identifier == %@ AND label == %@", "coach-target", "오늘 마감을 탭하세요"))
+                .firstMatch
+            XCTAssertTrue(closeDay.waitForExistence(timeout: 10), "첫날 기록 안내 뒤 오늘 마감 안내가 안 뜸")
+            closeDay.tap()
+        }
         XCTAssertTrue(app.buttons["coach-target"].waitForNonExistence(timeout: 5), "닫기 뒤에도 안내가 남아 있음")
         // 연습 음료는 저장하지 않는다. 지웠으니 컵은 안내 전 그대로.
         XCTAssertEqual(summary.label, before, "안내가 끝났는데 컵이 안내 전과 다름")
 
         let stampClose = app.buttons["stamp-close"]
         if firstRun {
+            // 오늘 마감 → 로슈·카인 소개 → 안내 먹이기(저장 없음) → 빈 스탬프판.
+            let introSkip = app.buttons["intro-skip"]
+            XCTAssertTrue(introSkip.waitForExistence(timeout: 10), "첫날 기록 안내 뒤 캐릭터 소개가 안 뜸")
+            introSkip.tap()
+            let feedingSkip = app.buttons["feeding-skip"]
+            XCTAssertTrue(feedingSkip.waitForExistence(timeout: 15), "소개 뒤 안내 먹이기로 안 이어짐")
+            feedingSkip.tap()
+            let done = app.buttons["feeding-done"]
+            XCTAssertTrue(done.waitForExistence(timeout: 5), "건너뛰기 뒤 요약이 안 뜸")
+            done.tap()
+            XCTAssertTrue(done.waitForNonExistence(timeout: 5), "완료를 눌러도 먹이기 화면이 안 닫힘")
             XCTAssertTrue(stampClose.waitForExistence(timeout: 5), "첫날 안내 끝에 스탬프판이 안 뜸")
-            let count = app.descendants(matching: .any)["stamp-count"]
-            XCTAssertEqual(count.label, "0 / 14", "첫날 스탬프판이 비어 있지 않음")
+            if !rehearsal {
+                let count = app.descendants(matching: .any)["stamp-count"]
+                XCTAssertEqual(count.label, "0 / 14", "첫날 스탬프판이 비어 있지 않음")
+            }
             stampClose.tap()
             XCTAssertTrue(stampClose.waitForNonExistence(timeout: 5), "X를 눌러도 스탬프판이 안 닫힘")
+            if !rehearsal {
+                XCTAssertFalse(app.staticTexts["마감함"].exists, "첫날 안내 먹이기가 오늘을 마감해 버림")
+            }
         } else {
             XCTAssertFalse(stampClose.waitForExistence(timeout: 2), "다시 본 안내 끝에 스탬프판이 뜸")
         }
@@ -1087,6 +1184,21 @@ private extension XCUIApplication {
         let app = XCUIApplication()
         app.launchArguments += ["-uiTestSkip", "YES", "-uiClockStart", String(clockStart)]
         return app
+    }
+
+    /// 뒤로 가기. 시스템 알림 배너(시뮬레이터 "Ready for Apple Intelligence")가 위 막대를 덮으면 배너가 눌려 설정 앱이 열렸다
+    /// (2026-12-01 main c9c08b2). 배너가 사라질 때까지 기다렸다 누르고, 그래도 앱이 밀려났으면 앞으로 불러 다시 누른다.
+    @MainActor
+    func tapNavigationBack() {
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let banner = springboard.descendants(matching: .any)
+            .matching(NSPredicate(format: "label CONTAINS %@", "Apple Intelligence")).firstMatch
+        if banner.exists { _ = banner.waitForNonExistence(timeout: 10) }
+        navigationBars.buttons.element(boundBy: 0).tap()
+        if XCUIApplication(bundleIdentifier: "com.apple.Preferences").wait(for: .runningForeground, timeout: 2) {
+            activate()
+            navigationBars.buttons.element(boundBy: 0).tap()
+        }
     }
 }
 
@@ -1248,8 +1360,127 @@ extension RecordFlowUITests {
         let latte = ui.element("inventory-cup-strawberry-latte")
         latte.tap()
         XCTAssertTrue(latte.waitForSelected(), "기본 잔으로 안 돌아감")
-        app.navigationBars.buttons.element(boundBy: 0).tap()
+        app.tapNavigationBack()
         app.buttons["settings-close"].tap()
         XCTAssertTrue(app.buttons["open-settings"].waitForExistence(timeout: 5), "설정이 안 닫힘")
+    }
+}
+
+extension RecordFlowUITests {
+    /// 첫 교환 직후 컵 스킨 안내(대표님 2026-11-28): 맺음말 → 설정 버튼 → 설정 보관함 줄 → 보관함 컵 스킨 칸을 실제 화면으로 따라간다.
+    /// 끝나면 사용설명서 「컵 스킨 바꾸는 법」으로 다시 본다(맺음말 없이 설정 버튼부터).
+    @MainActor
+    func testTradeCupSkinGuideWalksToCollection() throws {
+        continueAfterFailure = false
+        let app = XCUIApplication.withTestSkips()
+        app.launchArguments += ["-initialTab", "today", "-idleAt", "0", "-screenshotCupSkinGuide", "trade"]
+        app.launch()
+        completeOnboardingIfPresented(app)
+        let ui = Driver(app: app)
+        let next = app.buttons["cup-skin-coach-next"]
+        let message = ui.element("cup-skin-coach-message")
+
+        func expectMessage(_ text: String, _ failure: String) {
+            let shown = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label CONTAINS %@", text), object: message)
+            XCTAssertEqual(XCTWaiter().wait(for: [shown], timeout: 10), .completed, "\(failure): \(message.label)")
+        }
+
+        func walkFromSettingsButton() {
+            expectMessage("설정에서", "설정 버튼 단계가 안 뜸")
+            next.tap()
+            XCTAssertTrue(app.buttons["settings-close"].waitForExistence(timeout: 5), "안내에서 넘겼는데 설정이 안 열림")
+            expectMessage("보관함에", "설정 보관함 줄 단계가 안 뜸")
+            next.tap()
+            XCTAssertTrue(ui.element("inventory-cup-strawberry-latte").waitForExistence(timeout: 5), "안내에서 넘겼는데 보관함이 안 열림")
+            expectMessage("누르면", "보관함 컵 스킨 단계가 안 뜸")
+            next.tap()
+            XCTAssertTrue(next.waitForNonExistence(timeout: 5), "확인을 눌렀는데 안내가 남음")
+            app.tapNavigationBack()
+            app.buttons["settings-close"].tap()
+            XCTAssertTrue(app.buttons["open-settings"].waitForExistence(timeout: 5), "설정이 안 닫힘")
+        }
+
+        XCTAssertTrue(next.waitForExistence(timeout: 15), "교환 뒤 컵 스킨 안내가 안 뜸")
+        expectMessage("친구들과 교환", "첫 단계가 교환 맺음말이 아님")
+        next.tap()
+        walkFromSettingsButton()
+        // 한 번 본 뒤에는 오늘 화면에 다시 안 뜬다.
+        XCTAssertFalse(next.waitForExistence(timeout: 3), "다 본 안내가 다시 뜸")
+
+        app.buttons["open-settings"].tap()
+        let guide = app.buttons["사용설명서"]
+        ui.tap(guide.waitForExistence(timeout: 5) ? guide : app.staticTexts["사용설명서"])
+        let cupSkinGuide = app.buttons["guide-cup-skin"]
+        XCTAssertTrue(cupSkinGuide.waitForExistence(timeout: 5), "사용설명서를 펼쳐도 컵 스킨 바꾸는 법이 없음")
+        ui.tap(cupSkinGuide)
+        XCTAssertTrue(next.waitForExistence(timeout: 15), "사용설명서에서 눌렀는데 안내가 안 뜸")
+        walkFromSettingsButton()
+    }
+}
+
+extension RecordFlowUITests {
+    /// 하루 기준 단계 따로 한 번(`TrendLimitCoach`): 첫 등장 없이 추이를 열면 그 단계만 뜨고, 넘긴 뒤 다시 열면 안 뜬다.
+    @MainActor
+    func testTrendLimitCoachShowsOnceOnLaterVisit() throws {
+        continueAfterFailure = false
+        let app = XCUIApplication.withTestSkips()
+        app.launchArguments += ["-trendsUnlocked", "YES", "-trendLimitCoach", "reset"]
+        app.launch()
+        completeOnboardingIfPresented(app)
+
+        let next = app.buttons["trend-coach-next"]
+        let message = app.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", "하루 기준은 여기서")).firstMatch
+        app.buttons["open-trends"].tap()
+        XCTAssertTrue(next.waitForExistence(timeout: 10), "하루 기준 안내가 안 뜸")
+        XCTAssertTrue(message.exists, "하루 기준 단계가 아님")
+        XCTAssertTrue(app.staticTexts["1 / 1"].exists, "하루 기준 단계만 떠야 함")
+        next.tap()
+        XCTAssertTrue(next.waitForNonExistence(timeout: 5), "확인을 눌렀는데 안내가 남음")
+
+        app.tapNavigationBack()
+        XCTAssertTrue(app.buttons["open-trends"].waitForExistence(timeout: 5), "뒤로 가기로 오늘에 안 돌아옴")
+        app.terminate()
+
+        app.launchArguments = app.launchArguments.map { $0 == "reset" ? "on" : $0 }
+        app.launch()
+        app.buttons["open-trends"].tap()
+        XCTAssertTrue(app.descendants(matching: .any)["trend-range"].waitForExistence(timeout: 5), "추이가 안 열림")
+        XCTAssertFalse(next.waitForExistence(timeout: 3), "본 하루 기준 안내가 다시 뜸")
+        app.tapNavigationBack()
+        XCTAssertTrue(app.buttons["open-trends"].waitForExistence(timeout: 5), "뒤로 가기로 오늘에 안 돌아옴")
+    }
+}
+
+extension RecordFlowUITests {
+    /// 사용설명서 「위젯 다는 법」(`WidgetGuide`): 누르면 다는 순서 시트가 뜨고 확인으로 닫힌다.
+    /// 세 번째 마감 뒤 자동으로 뜨는 길은 CI 스크린샷 `widget-guide`(데모 기록 위)로 본다.
+    @MainActor
+    func testWidgetGuideOpensFromManual() throws {
+        continueAfterFailure = false
+        let app = XCUIApplication.withTestSkips()
+        app.launch()
+        completeOnboardingIfPresented(app)
+        let ui = Driver(app: app)
+
+        app.buttons["open-settings"].tap()
+        let guide = app.buttons["사용설명서"]
+        ui.tap(guide.waitForExistence(timeout: 5) ? guide : app.staticTexts["사용설명서"])
+        let widgetGuide = app.buttons["guide-widget"]
+        XCTAssertTrue(widgetGuide.waitForExistence(timeout: 5), "사용설명서를 펼쳐도 위젯 다는 법이 없음")
+        ui.tap(widgetGuide)
+
+        let next = app.buttons["widget-guide-next"]
+        XCTAssertTrue(next.waitForExistence(timeout: 10), "위젯 다는 법 시트가 안 뜸")
+        let counter = app.staticTexts["widget-guide-page"]
+        XCTAssertEqual(counter.label, "1 / 6", "첫 장이 위젯 종류가 아님")
+        for page in 2...6 {
+            next.tap()
+            let label = "\(page) / 6"
+            let moved = NSPredicate { _, _ in counter.label == label }
+            wait(for: [XCTNSPredicateExpectation(predicate: moved, object: nil)], timeout: 5)
+        }
+        next.tap()
+        XCTAssertTrue(next.waitForNonExistence(timeout: 5), "마지막 장 확인을 눌렀는데 시트가 남음")
+        XCTAssertTrue(app.buttons["open-settings"].waitForExistence(timeout: 5), "오늘 화면으로 안 돌아옴")
     }
 }

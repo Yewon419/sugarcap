@@ -139,7 +139,10 @@ struct BrandMenuView: View {
         // 첫 기록 안내: 맨 위 음료만 밝힌다. 뒤로 가기는 숨겨 안내 밖으로 못 나가게 한다.
         .overlay {
             if tutorial == .record, panelDrink == nil, let first = results().first {
-                CoachMark(hole: firstDrinkFrame, text: String(localized: "마신 음료를 탭하세요")) { panelDrink = first }
+                CoachMark(
+                    hole: firstDrinkFrame, text: String(localized: "마신 음료를 탭하세요"),
+                    meaning: String(localized: "메뉴마다 당·카페인이 들어 있어요")
+                ) { panelDrink = first }
             }
         }
         .navigationBarBackButtonHidden(tutorial != nil)
@@ -214,7 +217,8 @@ struct BrandMenuView: View {
                             sugarG: drink.servings.first?.sugarG,
                             caffeineMg: drink.servings.first.flatMap { $0.caffeineVariants.first?.caffeineMg ?? $0.caffeineMg },
                             caffeineRange: drink.servings.first?.caffeineRange,
-                            estimated: drink.servings.first?.isEstimated ?? false
+                            estimated: drink.servings.first?.isEstimated ?? false,
+                            estimatedOnly: drink.servings.first?.estimatedOnly
                         ),
                         liquid: drink.liquid
                     )

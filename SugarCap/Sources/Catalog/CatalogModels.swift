@@ -61,8 +61,21 @@ struct Serving: Decodable, Identifiable, Hashable {
     /// 참이면 당·카페인은 브랜드 게시값이 아니라 다른 카페 같은 메뉴로 낸 추정치다(schema 3, SPEC §2 예외).
     /// 게시값이면 키가 없어 nil이다.
     let estimated: Bool?
+    /// 게시하는 브랜드의 빈 칸만 추정으로 채웠을 때 채운 면("sugar"·"caffeine", SPEC §2.1 2026-12-01).
+    /// 통째 추정 브랜드와 게시값엔 키가 없어 nil이다. 옛 앱은 이 키를 모르고 `estimated`만 본다.
+    let estimatedSides: [String]?
 
     var isEstimated: Bool { estimated == true }
+
+    /// 한 면만 추정이면 그 면. 두 면 다 추정이거나 통째 추정이면 nil.
+    var estimatedOnly: CupSide? {
+        guard isEstimated, let estimatedSides, estimatedSides.count == 1 else { return nil }
+        return CupSide(rawValue: estimatedSides[0])
+    }
+
+    func isEstimated(_ side: CupSide) -> Bool {
+        isEstimated && (estimatedOnly ?? side) == side
+    }
 }
 
 struct CaffeineRange: Decodable, Hashable {

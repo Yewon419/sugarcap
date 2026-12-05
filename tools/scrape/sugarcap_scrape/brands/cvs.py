@@ -14,7 +14,8 @@ The DB publishes values per 100ml or 100g. The one conversion allowed here
 the same unit, which gives the whole bottle or can. Nothing else is estimated:
 rows without a usable 식품중량 are skipped, never guessed.
 
-The DB has no caffeine column, so `caffeine_mg` is always None ("미공개").
+The DB has no caffeine column. Packs whose maker published a caffeine number get it from
+`cvs_caffeine.py`; the rest stay None ("미공개").
 """
 
 from __future__ import annotations
@@ -26,6 +27,7 @@ from pathlib import Path
 
 from python_calamine import CalamineWorkbook
 
+from sugarcap_scrape.brands.cvs_caffeine import LABELS, pack_caffeine, read_labels, with_caffeine
 from sugarcap_scrape.ids import slugify
 from sugarcap_scrape.models import Brand, RawServing, Temperature
 from sugarcap_scrape.parse import ParseError, clean_text
@@ -194,4 +196,6 @@ def read_rows(path: Path) -> list[KfindRow]:
 
 
 def scrape(path: Path) -> list[RawServing]:
-    return parse_rows(read_rows(path), source=path.name)
+    return with_caffeine(
+        parse_rows(read_rows(path), source=path.name), pack_caffeine(read_labels(LABELS))
+    )

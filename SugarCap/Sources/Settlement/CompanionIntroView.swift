@@ -42,7 +42,7 @@ struct CompanionIntroView: View {
         .onReceive(
             NotificationCenter.default.publisher(for: AVPlayerItem.didPlayToEndTimeNotification).receive(on: DispatchQueue.main)
         ) { note in
-            guard frozenAt == nil, let item = note.object as? AVPlayerItem, item === player?.currentItem else { return }
+            guard frozenAt == nil, !FirstRunSkip.holdsVideoEnd, let item = note.object as? AVPlayerItem, item === player?.currentItem else { return }
             finish()
         }
         .accessibilityElement(children: .contain)

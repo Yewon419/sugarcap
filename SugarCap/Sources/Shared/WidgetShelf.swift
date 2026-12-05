@@ -18,6 +18,8 @@ struct ShelfDrink: Codable, Equatable, Identifiable {
     let liquidHex: String?
     /// 이용 기록(`entry_logged`)의 `brandID`.
     var brandID: String?
+    /// `Entry.estimatedOnly`. 옛 선반 데이터엔 없다.
+    var estimatedOnly: String? = nil
 
     var id: String { key }
 
@@ -31,6 +33,7 @@ struct ShelfDrink: Codable, Equatable, Identifiable {
             sugarG: sugarG,
             caffeineMg: caffeineMg,
             estimated: estimated,
+            estimatedOnly: estimatedOnly.flatMap(CupSide.init(rawValue:)),
             drinkName: name,
             brandName: brandName,
             sizeLabel: sizeLabel

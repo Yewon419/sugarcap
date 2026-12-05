@@ -10,4 +10,14 @@ enum FirstRunSkip {
         return false
         #endif
     }
+
+    /// UI 테스트(`-videoHold YES`): 온보딩 영상·캐릭터 소개가 끝나도 마지막 장면에 멈춰 둔다. 느린 CI에서 누르는 사이
+    /// 영상이 끝나 다음 화면으로 넘어가 버튼이 사라졌다(2026-12-01 main f5c92e9·c9c08b2). 누르면 그대로 넘어간다.
+    static var holdsVideoEnd: Bool {
+        #if DEBUG
+        return UserDefaults.standard.bool(forKey: "videoHold")
+        #else
+        return false
+        #endif
+    }
 }

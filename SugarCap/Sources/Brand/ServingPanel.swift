@@ -89,7 +89,7 @@ struct ServingPanel: View {
                     .padding(.vertical, 20)
 
                 HStack(spacing: 16) {
-                    QuantityStepper(selection: $selection)
+                    QuantityStepper(count: $selection.count)
                     Button {
                         onAdd(selection)
                     } label: {
@@ -115,7 +115,10 @@ struct ServingPanel: View {
         }
         .overlay {
             if tutorial == .record {
-                CoachMark(hole: addFrame.insetBy(dx: -6, dy: -6), text: String(localized: "추가를 탭하면 기록돼요"), textTop: noteBottom + 24) {
+                CoachMark(
+                    hole: addFrame.insetBy(dx: -6, dy: -6), text: String(localized: "추가를 탭하면 기록돼요"),
+                    meaning: String(localized: "추가하면 이 음료의 당만큼 컵에서 빠져요"), textTop: noteBottom + 24
+                ) {
                     onAdd(selection)
                 }
             }
@@ -148,7 +151,7 @@ struct ServingPanel: View {
             guard let amount else { return String(localized: "\(side.label) 미공개 메뉴라 컵은 그대로예요") }
             return afterOver > 0
                 ? String(localized: "하루 기준을 \(Amount.number(afterOver)) \(side.unit) 넘겨요")
-                : selection.serving.isEstimated
+                : selection.serving.isEstimated(side)
                     ? String(localized: "이 잔은 \(side.label) 추정 \(Amount.number(amount)) \(side.unit)")
                     : String(localized: "이 잔은 \(side.label) \(Amount.number(amount)) \(side.unit)")
         }()
@@ -181,7 +184,11 @@ struct ServingPanel: View {
                     Text("카페인은 구간(\(range.numbers) mg)으로 게시돼 \(Amount.number(bound)) mg으로 셌어요")
                 }
                 if trackedSides.contains(other) {
-                    Text("\(other.label)은 \(Amount.number(otherAfter)) \(other.unit) 남아요")
+                    if let otherAmount = selection.amount(other), selection.serving.isEstimated(other) {
+                        Text("\(other.label) 추정 \(Amount.number(otherAmount)) \(other.unit) · \(Amount.number(otherAfter)) \(other.unit) 남아요")
+                    } else {
+                        Text("\(other.label)은 \(Amount.number(otherAfter)) \(other.unit) 남아요")
+                    }
                 }
             }
             .font(AppFont.pretendard(12, .regular, relativeTo: .caption))
@@ -218,21 +225,22 @@ private struct ImpactCup: View {
 }
 
 /// − 수량 + . 1잔에서 한 칸 더 내리면 반 잔(½)이고, 그 아래로는 내려가지 않는다.
+/// 메뉴 패널과 하루 기록 편집이 같이 쓴다.
 struct QuantityStepper: View {
-    @Binding var selection: ServingSelection
+    @Binding var count: CupCount
 
     var body: some View {
         HStack(spacing: 14) {
             stepButton(
                 "minus", id: "quantity-minus",
-                label: selection.quantity == 1 ? String(localized: "반 잔으로") : String(localized: "한 잔 빼기"),
-                enabled: selection.canStepDown
-            ) { selection.stepDown() }
+                label: count.quantity == 1 ? String(localized: "반 잔으로") : String(localized: "한 잔 빼기"),
+                enabled: count.canStepDown
+            ) { count.stepDown() }
             Group {
-                if selection.isHalf {
+                if count.isHalf {
                     Text(verbatim: "½").accessibilityLabel(Text("반 잔"))
                 } else {
-                    Text("\(selection.quantity)").accessibilityLabel("\(selection.quantity)잔")
+                    Text("\(count.quantity)").accessibilityLabel("\(count.quantity)잔")
                 }
             }
             .font(AppFont.pretendard(17, .bold, relativeTo: .headline))
@@ -241,11 +249,11 @@ struct QuantityStepper: View {
             .accessibilityIdentifier("quantity-value")
             stepButton(
                 "plus", id: "quantity-plus",
-                label: selection.isHalf ? String(localized: "한 잔으로") : String(localized: "한 잔 더"),
-                enabled: selection.canStepUp
-            ) { selection.stepUp() }
+                label: count.isHalf ? String(localized: "한 잔으로") : String(localized: "한 잔 더"),
+                enabled: count.canStepUp
+            ) { count.stepUp() }
         }
-        .sensoryFeedback(.selection, trigger: selection.cups)
+        .sensoryFeedback(.selection, trigger: count.cups)
     }
 
     private func stepButton(

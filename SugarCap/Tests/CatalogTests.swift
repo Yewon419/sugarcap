@@ -72,13 +72,24 @@ final class CatalogTests: XCTestCase {
         }
     }
 
-    /// 추정치는 영양정보를 아예 공개하지 않는 브랜드와 기본 메뉴에만 있다(SPEC §2 예외). 게시값 브랜드에 섞이면 파이프라인 버그다.
+    /// 통째 추정은 영양정보를 아예 공개하지 않는 브랜드와 기본 메뉴에만 있다(SPEC §2 예외). 게시 브랜드의 추정은
+    /// 빈 칸 채우기뿐이라 채운 면이 적혀 있다(2026-12-01). 편의점은 어느 쪽도 아니다.
     func testEstimatesStayInBrandsThatPublishNothing() throws {
         let catalog = try loadCatalog()
-        let estimatedBrands = Set(
-            catalog.drinks.filter { $0.servings.contains(where: \.isEstimated) }.map(\.brandId)
+        let wholeBrands = Set(
+            catalog.drinks.filter { $0.servings.contains { $0.isEstimated && $0.estimatedSides == nil } }.map(\.brandId)
         )
-        XCTAssertEqual(estimatedBrands, ["basic", "bluebottle", "amasvin", "oozy"])
+        XCTAssertEqual(wholeBrands, ["basic", "bluebottle", "amasvin", "oozy"])
+        let gaps = catalog.drinks.filter { $0.servings.contains { $0.estimatedSides != nil } }
+        XCTAssertFalse(gaps.isEmpty)
+        XCTAssertTrue(Set(gaps.map(\.brandId)).isDisjoint(with: wholeBrands.union(["cvs"])))
+
+        let caffeineOnly = try XCTUnwrap(
+            catalog.drinks.flatMap(\.servings).first { $0.estimatedSides == ["caffeine"] }
+        )
+        XCTAssertEqual(caffeineOnly.estimatedOnly, .caffeine)
+        XCTAssertTrue(caffeineOnly.isEstimated(.caffeine))
+        XCTAssertFalse(caffeineOnly.isEstimated(.sugar))
 
         let latte = try XCTUnwrap(catalog.drinks.first { $0.brandId == "bluebottle" && $0.name == "카페라떼" })
         let cup = try XCTUnwrap(latte.servings.first)
@@ -535,6 +546,30 @@ final class USCatalogTests: XCTestCase {
     }
 }
 
+/// 그 밖의 지역 카탈로그(`data/catalog-global.json`, 2026-11-28). 영어 기본 메뉴 한 브랜드, 값은 전부 추정.
+final class GlobalCatalogTests: XCTestCase {
+    private func load() throws -> Catalog {
+        try CatalogStore.loadBundled(.global, from: Bundle(for: Self.self))
+    }
+
+    func testGlobalCatalogIsBasicOnly() throws {
+        let catalog = try load()
+
+        XCTAssertTrue(CatalogStore.supportedSchemaVersions.contains(catalog.schemaVersion), "schema_version \(catalog.schemaVersion)")
+        XCTAssertEqual(catalog.brands.map(\.id), ["global-basic"])
+        XCTAssertFalse(catalog.brands[0].hasSizeChoice)
+        let servings = catalog.drinks.flatMap(\.servings)
+        XCTAssertGreaterThanOrEqual(servings.count, 20)
+        XCTAssertTrue(servings.allSatisfy { $0.isEstimated && $0.sugarG != nil && $0.caffeineMg != nil })
+    }
+
+    func testEnglishSearchFindsLattes() throws {
+        let index = CatalogIndex(catalog: try load())
+        let first = try XCTUnwrap(index.search("latte").first, "latte 검색 결과가 없음")
+        XCTAssertTrue(first.name.lowercased().contains("latte"), "맨 위가 라떼가 아님: \(first.name)")
+    }
+}
+
 /// 대만 카탈로그(`data/catalog-tw.json`, schema 2). 카페인 구간(`caffeine_range`)을 읽는다.
 final class TWCatalogTests: XCTestCase {
     private func load() throws -> Catalog {
@@ -566,9 +601,56 @@ final class TWCatalogTests: XCTestCase {
 
     func testCountryCatalogsShareNoIdentifiers() throws {
         let tw = try load()
-        for other in [MenuCountry.kr, .us] {
+        for other in [MenuCountry.kr, .us, .global] {
             let ids = try Set(CatalogStore.loadBundled(other, from: Bundle(for: Self.self)).drinks.flatMap(\.servings).map(\.id))
             XCTAssertTrue(tw.drinks.flatMap(\.servings).allSatisfy { !ids.contains($0.id) }, other.rawValue)
+        }
+    }
+}
+
+/// 영국·아일랜드·캐나다·호주 카탈로그(2026-11-28). 맨 앞은 그 밖의 지역과 같은 영어 기본 메뉴, 뒤로 그 나라 브랜드.
+final class EnglishCountryCatalogTests: XCTestCase {
+    private let brands: [MenuCountry: [String]] = [
+        .gb: ["gb-basic", "gb-caffenero", "gb-pret", "gb-greggs", "gb-timhortons"],
+        .ie: ["ie-basic", "ie-insomnia"],
+        .ca: ["ca-basic", "ca-starbucks", "ca-boosterjuice"],
+        .au: ["au-basic", "au-starbucks", "au-zarraffas"],
+    ]
+
+    private func load(_ country: MenuCountry) throws -> Catalog {
+        try CatalogStore.loadBundled(country, from: Bundle(for: Self.self))
+    }
+
+    func testEachCatalogStartsWithBasicAndHasItsBrands() throws {
+        for (country, ids) in brands {
+            let catalog = try load(country)
+            XCTAssertTrue(CatalogStore.supportedSchemaVersions.contains(catalog.schemaVersion), country.rawValue)
+            XCTAssertEqual(catalog.brands.map(\.id), ids)
+            let index = CatalogIndex(catalog: catalog)
+            for brand in catalog.brands {
+                XCTAssertFalse(index.drinks(brandID: brand.id).isEmpty, "\(brand.id) 메뉴가 비었음")
+            }
+        }
+    }
+
+    func testBasicIsTheGlobalListUnderItsOwnBrand() throws {
+        let values = { (drinks: [Drink]) in
+            Dictionary(uniqueKeysWithValues: drinks.map { ($0.name, $0.servings.map { [$0.sugarG, $0.caffeineMg] }) })
+        }
+        let global = try values(load(.global).drinks)
+        for country in brands.keys {
+            let basic = try values(load(country).drinks.filter { $0.brandId == "\(country.rawValue)-basic" })
+            XCTAssertEqual(basic, global, country.rawValue)
+        }
+    }
+
+    func testCountryCatalogsShareNoIdentifiers() throws {
+        var seen: [String: MenuCountry] = [:]
+        for country in MenuCountry.allCases {
+            for serving in try load(country).drinks.flatMap(\.servings) {
+                XCTAssertNil(seen[serving.id], "\(serving.id): \(country.rawValue)와 \(seen[serving.id]?.rawValue ?? "")")
+                seen[serving.id] = country
+            }
         }
     }
 }
@@ -578,28 +660,50 @@ final class MenuCountryTests: XCTestCase {
         XCTAssertEqual(MenuCountry.resolve(storedCode: nil, region: .unitedStates), .us)
         XCTAssertEqual(MenuCountry.resolve(storedCode: nil, region: .taiwan), .tw)
         XCTAssertEqual(MenuCountry.resolve(storedCode: nil, region: .southKorea), .kr)
-        // 카탈로그가 없는 지역·지역 없음은 한국.
-        XCTAssertEqual(MenuCountry.resolve(storedCode: nil, region: .japan), .kr)
-        XCTAssertEqual(MenuCountry.resolve(storedCode: nil, region: nil), .kr)
+        XCTAssertEqual(MenuCountry.resolve(storedCode: nil, region: .unitedKingdom), .gb)
+        XCTAssertEqual(MenuCountry.resolve(storedCode: nil, region: .ireland), .ie)
+        XCTAssertEqual(MenuCountry.resolve(storedCode: nil, region: .canada), .ca)
+        XCTAssertEqual(MenuCountry.resolve(storedCode: nil, region: .australia), .au)
+        // 카탈로그가 없는 지역·지역 없음은 그 밖의 지역(2026-11-28 전 세계 출시, 전에는 한국).
+        XCTAssertEqual(MenuCountry.resolve(storedCode: nil, region: .japan), .global)
+        XCTAssertEqual(MenuCountry.resolve(storedCode: nil, region: .germany), .global)
+        XCTAssertEqual(MenuCountry.resolve(storedCode: nil, region: nil), .global)
     }
 
     func testStoredChoiceBeatsTheDeviceRegion() {
         XCTAssertEqual(MenuCountry.resolve(storedCode: "kr", region: .unitedStates), .kr)
         XCTAssertEqual(MenuCountry.resolve(storedCode: "us", region: .southKorea), .us)
         XCTAssertEqual(MenuCountry.resolve(storedCode: "tw", region: .unitedStates), .tw)
+        XCTAssertEqual(MenuCountry.resolve(storedCode: "global", region: .southKorea), .global)
+        XCTAssertEqual(MenuCountry.resolve(storedCode: "gb", region: .australia), .gb)
         // 모르는 값(다음 버전에서 내려온 나라 등)은 기기 지역으로 돌아간다.
         XCTAssertEqual(MenuCountry.resolve(storedCode: "jp", region: .southKorea), .kr)
+    }
+
+    func testOldGlobalChoiceMovesOnlyForTheNewCountries() {
+        XCTAssertEqual(MenuCountry.movedFromGlobal(storedCode: "global", region: .unitedKingdom), .gb)
+        XCTAssertEqual(MenuCountry.movedFromGlobal(storedCode: "global", region: .ireland), .ie)
+        XCTAssertEqual(MenuCountry.movedFromGlobal(storedCode: "global", region: .canada), .ca)
+        XCTAssertEqual(MenuCountry.movedFromGlobal(storedCode: "global", region: .australia), .au)
+        XCTAssertNil(MenuCountry.movedFromGlobal(storedCode: "global", region: .japan))
+        XCTAssertNil(MenuCountry.movedFromGlobal(storedCode: "global", region: .unitedStates), "global을 직접 고른 미국 사용자")
+        XCTAssertNil(MenuCountry.movedFromGlobal(storedCode: "us", region: .unitedKingdom), "다른 나라를 고른 사용자")
+        XCTAssertNil(MenuCountry.movedFromGlobal(storedCode: nil, region: .unitedKingdom))
     }
 
     func testCaffeineAdviceFollowsTheCountry() {
         XCTAssertEqual(MenuCountry.kr.caffeineAdviceMg, 400)
         XCTAssertEqual(MenuCountry.us.caffeineAdviceMg, 400)
         XCTAssertEqual(MenuCountry.tw.caffeineAdviceMg, 300)
+        XCTAssertEqual(MenuCountry.global.caffeineAdviceMg, 400)
+        for country in [MenuCountry.gb, .ie, .ca, .au] {
+            XCTAssertEqual(country.caffeineAdviceMg, 400, country.rawValue)
+        }
     }
 
     @MainActor
     func testFirstSettingsTakeTheRegionsCaffeineAdvice() throws {
-        for (region, expected) in [(Locale.Region.taiwan, 300.0), (.unitedStates, 400), (.southKorea, 400)] {
+        for (region, expected) in [(Locale.Region.taiwan, 300.0), (.unitedStates, 400), (.southKorea, 400), (.germany, 400)] {
             let container = try ModelContainer(
                 for: AppSettings.self, configurations: ModelConfiguration(isStoredInMemoryOnly: true)
             )

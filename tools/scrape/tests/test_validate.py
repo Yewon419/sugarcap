@@ -6,7 +6,17 @@ from pathlib import Path
 
 import pytest
 
-from sugarcap_scrape.brands import cvs, registry, tw_registry, us_registry
+from sugarcap_scrape.brands import (
+    au_registry,
+    ca_registry,
+    cvs,
+    gb_registry,
+    global_registry,
+    ie_registry,
+    registry,
+    tw_registry,
+    us_registry,
+)
 from sugarcap_scrape.build import SCHEMA_VERSION
 from sugarcap_scrape.ids import serving_id_parts
 from sugarcap_scrape.models import (
@@ -23,6 +33,12 @@ from sugarcap_scrape.validate import MIN_DRINKS_PER_BRAND, validate
 CATALOG_PATH = Path(__file__).resolve().parents[3] / "data" / "catalog.json"
 US_CATALOG_PATH = CATALOG_PATH.with_name("catalog-us.json")
 TW_CATALOG_PATH = CATALOG_PATH.with_name("catalog-tw.json")
+NEW_COUNTRY_CATALOGS = {
+    "ie": ie_registry,
+    "ca": ca_registry,
+    "gb": gb_registry,
+    "au": au_registry,
+}
 BRAND = Brand(id="theventi", name="더벤티", serving_note="라지 600ml", has_size_choice=False)
 
 
@@ -207,6 +223,26 @@ def test_the_committed_tw_catalog_is_valid() -> None:
     assert set(counts) == set(tw_registry())
 
 
+@pytest.mark.parametrize("country", sorted(NEW_COUNTRY_CATALOGS))
+def test_the_committed_new_country_catalogs_are_valid(country: str) -> None:
+    path = CATALOG_PATH.with_name(f"catalog-{country}.json")
+    catalog = Catalog.model_validate(json.loads(path.read_text(encoding="utf-8")))
+    assert validate(catalog) == []
+    assert catalog.schema_version == SCHEMA_VERSION
+    counts = Counter(drink.brand_id for drink in catalog.drinks)
+    assert set(counts) == set(NEW_COUNTRY_CATALOGS[country]())
+
+
 def test_every_registered_brand_has_a_minimum() -> None:
-    brand_ids = set(registry()) | set(us_registry()) | set(tw_registry()) | {cvs.BRAND.id}
+    brand_ids = (
+        set(registry())
+        | set(us_registry())
+        | set(tw_registry())
+        | set(ie_registry())
+        | set(ca_registry())
+        | set(gb_registry())
+        | set(au_registry())
+        | set(global_registry())
+        | {cvs.BRAND.id}
+    )
     assert brand_ids == set(MIN_DRINKS_PER_BRAND)

@@ -6,6 +6,7 @@
 
 - `糖(g)`: one `li` per size, `<span>L </span> <span>熱 15.56</span> <span>冰 12.68</span>`,
   `-` where that size and temperature is not sold
+  (`--` on iced-only drinks such as 高蛋白摩卡拿鐵, 2026-11-29)
 - `咖啡因總含量`: the drink's band ("201mg以上", "101~200mg", "100mg以下", "0"), or empty
 - `其他資訊`: free text that usually adds exact mg per size,
   "咖啡因總含量：M：207.8mg、L：311.7mg、XL：415.6mg", sometimes per temperature
@@ -53,7 +54,7 @@ _AT_MOST = re.compile(r"^(\d+)\s*mg以下$")
 _EXACT = re.compile(r"^(\d+(?:\.\d+)?)\s*mg$")
 _UNLABELED = re.compile(r"咖啡因(?:總含量)?\s*[：:]?\s*(\d+(?:\.\d+)?)\s*mg")
 _VOLUME = re.compile(r"容量\s*(\d+)\s*ml", re.IGNORECASE)
-_SUGAR_CELL = re.compile(r"^(熱|冰)\s*(-|\d+(?:\.\d+)?)$")
+_SUGAR_CELL = re.compile(r"^(熱|冰)\s*(-+|\d+(?:\.\d+)?)$")
 
 
 @dataclass(frozen=True)
@@ -106,7 +107,7 @@ def per_size_caffeine(text: str, context: str) -> dict[CupKey, Caffeine]:
 
 
 def sugar_cells(box: Tag, context: str) -> dict[CupKey, float]:
-    """Sugar per sold (size, temperature). `-` cells are combinations not sold."""
+    """Sugar per sold (size, temperature). `-` and `--` cells are combinations not sold."""
     cells: dict[CupKey, float] = {}
     for li in box.select("li"):
         spans = [clean_text(span.get_text(" ")) for span in li.select("span")]
@@ -117,7 +118,7 @@ def sugar_cells(box: Tag, context: str) -> dict[CupKey, float]:
             match = _SUGAR_CELL.match(cell)
             if match is None:
                 raise ParseError(f"sugar cell {cell!r} ({context})")
-            if match.group(2) != "-":
+            if not match.group(2).startswith("-"):
                 cells[(size, TEMPERATURES[match.group(1)])] = float(match.group(2))
     return cells
 

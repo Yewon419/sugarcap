@@ -17,6 +17,7 @@ struct TrendsView: View {
 
     @Query private var settingsRows: [AppSettings]
     @Query(sort: \Entry.loggedAt, order: .reverse) private var entries: [Entry]
+    @Query private var settlements: [DaySettlement]
     @Query private var goals: [ReductionGoal]
     @Environment(\.modelContext) private var context
     @Environment(ProStore.self) private var pro
@@ -56,6 +57,10 @@ struct TrendsView: View {
     /// 안내 몇 번째 단계인지. 없으면 안내 없음.
     @State private var coachStep: Int?
     @State private var coachFrames: [TrendCoachSpot: CGRect] = [:]
+    /// 하루 기준 단계만 따로 띄우는 중인지(`TrendLimitCoach`).
+    @State private var coachOnlyLimit = false
+    @AppStorage(TrendLimitCoach.seenKey) private var limitCoachSeen = false
+    @AppStorage(TrendReveal.pendingKey) private var revealPending = ""
     @Query private var affinities: [Affinity]
     @Query private var gifts: [GiftEvent]
     @Query private var trades: [TradeOffer]
@@ -116,6 +121,7 @@ struct TrendsView: View {
                 applyScreenshotArguments(today: today)
                 startReveal()
                 pickEntrance()
+                startLimitCoach()
             }
         }
         .toolbar {
@@ -136,6 +142,7 @@ struct TrendsView: View {
             }
         }
         .task(id: revealStart) { await runReveal() }
+        .task(id: coachOnlyLimit) { await runLimitCoach() }
         .task(id: roshuWalkAt) {
             // 다 걸어 들어오면 서 있는 그림으로 바꿔 끼운다(같은 자리·크기).
             guard let start = roshuWalkAt, walkFrozenAt == nil else { return }
@@ -162,6 +169,7 @@ struct TrendsView: View {
                 limits: limits,
                 catalog: catalog,
                 onDelete: delete,
+                onChangeCount: changeCount,
                 onAdd: onAdd
             )
         }
@@ -213,7 +221,7 @@ struct TrendsView: View {
         )
         let first = earliestDay(today: today)
         return MonthTrendsView(
-            entries: entries, boundaryHour: boundaryHour, limits: limits, today: today, side: side,
+            entries: entries, closedDays: closedDays, boundaryHour: boundaryHour, limits: limits, today: today, side: side,
             trackedSides: trackedSides, shown: shown, earliest: DayKey(year: first.year, month: first.month, day: 1),
             onPickDay: { day in
                 let start = day.weekStart()
@@ -250,9 +258,12 @@ struct TrendsView: View {
         #endif
     }
 
-    /// 첫 기록 날(기록이 없으면 오늘). 주·달을 그 앞으로는 못 넘긴다.
+    private var closedDays: Set<DayKey> { TrendTable.closedDays(settlements) }
+
+    /// 첫 기록 날과 첫 마감 날 중 이른 날(둘 다 없으면 오늘). 주·달을 그 앞으로는 못 넘긴다.
     private func earliestDay(today: DayKey) -> DayKey {
-        min(entries.last?.dayKey(boundaryHour: boundaryHour) ?? today, today)
+        let firstEntry = entries.last?.dayKey(boundaryHour: boundaryHour) ?? today
+        return min(firstEntry, closedDays.min() ?? today, today)
     }
 
     /// 넘기기 연출 없이 면을 바꾼다(월 달력). 주 보기로 돌아왔을 때 잔·캐릭터 층이 그 면에 있게 쪽 번호도 맞춘다.
@@ -269,8 +280,8 @@ struct TrendsView: View {
 
     private func makeTable(today: DayKey, side: CupSide) -> TrendTable {
         TrendTable.calendarWeek(
-            entries: entries, boundaryHour: boundaryHour, today: today, start: shownWeekStart(today: today), side: side,
-            limit: side.limit(limits)
+            entries: entries, closedDays: closedDays, boundaryHour: boundaryHour, today: today,
+            start: shownWeekStart(today: today), side: side, limit: side.limit(limits)
         )
     }
 
@@ -461,7 +472,8 @@ struct TrendsView: View {
     private func weekChange(_ cupSide: CupSide, today: DayKey) -> Double? {
         guard !isMonth, weekStart == nil else { return nil }
         return TrendTable.calendarWeekChange(
-            entries: entries, boundaryHour: boundaryHour, today: today, side: cupSide, limit: cupSide.limit(limits)
+            entries: entries, closedDays: closedDays, boundaryHour: boundaryHour, today: today, side: cupSide,
+            limit: cupSide.limit(limits)
         )
     }
 
@@ -736,12 +748,14 @@ struct TrendsView: View {
     /// 1 잔 → 2 넘기기(두 면을 켰을 때만) → 3 하루 기준 → 4 기간(월 통계).
     /// 하루 기준·월 통계 안내는 대표님 2026-11-21 "튜토리얼에서 하루기준 변경 가능하다고", "월 탭으로 넘어가서 이 달 통계 볼 수 있다는 안내도".
     private var coachSteps: [TrendCoachStep] {
+        let limitStep = TrendCoachStep(spot: .limit, message: String(localized: "하루 기준은 여기서 바꿀 수 있어요. 설정에서도 돼요"))
+        if coachOnlyLimit { return [limitStep] }
         var steps = [TrendCoachStep(spot: .todayCup, message: String(localized: "잔을 누르면 그날 마신 기록이 열려요"))]
         if trackedSides.count > 1 {
             let message = side == .sugar ? String(localized: "옆으로 넘기면 카페인 잔이에요") : String(localized: "옆으로 넘기면 당 잔이에요")
             steps.append(TrendCoachStep(spot: .cups, message: message))
         }
-        steps.append(TrendCoachStep(spot: .limit, message: String(localized: "하루 기준은 여기서 바꿀 수 있어요. 설정에서도 돼요")))
+        steps.append(limitStep)
         let range = pro.isPro
             ? String(localized: "월 보기로 바꾸면 이 달 통계를 볼 수 있어요")
             : String(localized: "월 보기로 바꾸면 이 달 통계를 볼 수 있어요 (Pro)")
@@ -751,9 +765,31 @@ struct TrendsView: View {
 
     private func advanceCoach() {
         guard let coachStep else { return }
+        if coachSteps[min(coachStep, coachSteps.count - 1)].spot == .limit { limitCoachSeen = true }
+        if coachStep + 1 >= coachSteps.count && !coachOnlyLimit { revealPending = "" }
         withAnimation(.easeOut(duration: 0.25)) {
             self.coachStep = coachStep + 1 < coachSteps.count ? coachStep + 1 : nil
         }
+    }
+
+    /// 첫 등장이 아닌 진입에서, 하루 기준 단계를 못 본 사람에게 그 단계만 한 번(`TrendLimitCoach`).
+    /// Debug는 스크린샷·UI 테스트가 추이를 바로 여는 일이 많아 `-trendLimitCoach on`일 때만 띄운다.
+    /// `-trendLimitCoach reset`은 본 기록을 지우고 띄운다(앞 테스트가 남긴 기록과 상관없이 스크린샷을 찍는다).
+    private func startLimitCoach() {
+        #if DEBUG
+        let mode = UserDefaults.standard.string(forKey: "trendLimitCoach")
+        guard mode == "on" || mode == "reset" else { return }
+        if mode == "reset" { limitCoachSeen = false }
+        #endif
+        guard revealSide == nil, !limitCoachSeen, !isMonth, coachStep == nil else { return }
+        coachOnlyLimit = true
+    }
+
+    private func runLimitCoach() async {
+        guard coachOnlyLimit else { return }
+        if !reduceMotion { try? await Task.sleep(for: .seconds(TrendLimitCoach.delay)) }
+        guard !Task.isCancelled, coachStep == nil, !isMonth else { return }
+        withAnimation(.easeOut(duration: 0.3)) { coachStep = 0 }
     }
 
     /// 지면 글자 한 줄. 첫 등장이면 위에서 차례로 내려온다.
@@ -962,6 +998,19 @@ struct TrendsView: View {
             Self.logger.error("기록 삭제 실패: \(String(describing: error), privacy: .public)")
             context.rollback()
             failureMessage = String(localized: "기록 삭제에 실패했어요. 다시 시도해 주세요.")
+        }
+    }
+
+    /// 하루 기록 시트 편집에서 바꾼 잔 수.
+    private func changeCount(_ entry: Entry, _ count: CupCount) {
+        entry.setCount(count)
+        do {
+            try context.save()
+            WidgetCenter.shared.reloadAllTimelines()
+        } catch {
+            Self.logger.error("기록 잔 수 저장 실패(\(entry.id.uuidString, privacy: .public)): \(String(describing: error), privacy: .public)")
+            context.rollback()
+            failureMessage = String(localized: "기록 수정에 실패했어요. 다시 시도해 주세요.")
         }
     }
 

@@ -14,6 +14,8 @@ enum TrendReveal {
     static let textStagger = 0.06
     static let textLength = 0.45
     static let coachAt = textStart + 0.9
+    /// 열쇠가 추이를 연 면(`CupSide.rawValue`). 첫 등장 안내 마지막 단계를 넘기면 비운다. 그 전에 앱이 꺼지면 다음 실행에 다시(2026-12-04).
+    static let pendingKey = "trendRevealPending"
 
     /// 잔 줄의 가로 밀림(pt). 화면 왼쪽 밖에서 들어와 살짝 지나쳤다 선다.
     static func cupShift(_ r: Double, index: Int, width: Double) -> Double {
@@ -65,6 +67,15 @@ enum TrendCoachSpot: Hashable {
 struct TrendCoachStep {
     let spot: TrendCoachSpot
     let message: String
+}
+
+/// 하루 기준 단계 따로 한 번(대표님 2026-11-28 "하루 분량 조절 가능하다는 것도 한번 알려줘야할듯").
+/// 하루 기준 단계는 2026-11-21에 들어가서, 그 전에 첫 등장을 본 사람은 못 봤다. 첫 등장 안내에서 그 단계를 넘기면 본 것으로 두고,
+/// 안 넘긴 채 추이를 다시 열면(주 보기일 때) 그 단계만 띄운다. 문구는 첫 등장과 같다.
+enum TrendLimitCoach {
+    static let seenKey = "trendLimitCoachSeen"
+    /// 화면이 자리 잡은 뒤 띄운다.
+    static let delay: Double = 0.6
 }
 
 /// 안내(추이 첫 등장 끝). 가리키는 자리만 또렷한 둥근 구멍으로 남기고 어둡게 한 뒤 말풍선을 띄운다(그라데이션 없음).

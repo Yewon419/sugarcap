@@ -94,7 +94,10 @@ struct RecordSheet: View {
         // 첫 기록 안내: 연습용 브랜드 칸만 밝힌다.
         .overlay {
             if tutorial == .record, let first = catalog.catalog.brands.first {
-                CoachMark(hole: firstBrandFrame, text: String(localized: "마신 음료의 브랜드를 탭하세요")) { onBrand(BrandRoute(brandID: first.id)) }
+                CoachMark(
+                    hole: firstBrandFrame, text: String(localized: "마신 음료의 브랜드를 탭하세요"),
+                    meaning: String(localized: "연습으로 음료 하나를 담아 볼게요. 저장되지 않아요")
+                ) { onBrand(BrandRoute(brandID: first.id)) }
             }
         }
         .onDisappear { reportFailedSearch(thenManual: false) }
@@ -367,7 +370,8 @@ struct RecordSheet: View {
                     sugarG: first?.sugarG,
                     caffeineMg: first.flatMap { $0.caffeineVariants.first?.caffeineMg ?? $0.caffeineMg },
                     caffeineRange: first?.caffeineRange,
-                    estimated: first?.isEstimated ?? false
+                    estimated: first?.isEstimated ?? false,
+                    estimatedOnly: first?.estimatedOnly
                 ),
                 liquid: drink.liquid
             )

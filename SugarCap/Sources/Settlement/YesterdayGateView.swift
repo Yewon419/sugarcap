@@ -1,7 +1,9 @@
+import OSLog
 import SwiftUI
 
 /// 어젯밤 마감을 못 한 날, 앱을 열면 가장 먼저 뜨는 전체 화면(2026-09-27 대표님: "아예 전체 화면에 띄우고 그거부터 처리하게").
-/// 닫기 버튼은 없다. 먹이거나("먹이러 가기"·"안 마셨어요"), 마셨다고 답해야("마셨어요") 오늘 화면으로 간다.
+/// 닫기 버튼은 없다. 먹여야("먹이러 가기"·"안 마셨어요") 오늘 화면으로 간다.
+/// "마셨어요"는 어제 몫으로 음료를 기록하는 시트를 열고, 기록하면 그 양을 뺀 먹이기로 넘어간다(대표님 2026-11-29).
 /// 먹이기는 이 화면 안에서 먹이기 화면으로 바뀐다. 먹이기를 도중에 닫으면 다시 이 화면이 뜬다.
 struct YesterdayGate: Identifiable, Equatable {
     enum Kind: Equatable {
@@ -29,11 +31,16 @@ struct YesterdayGateView: View {
     let onFeed: (FeedingRequest) throws -> [FeedResult]
     let onAddDrink: (Entry, FeedingRequest) throws -> FeedingRequest
     let weekSlots: (FeedingRequest) throws -> [GiftMath.WeekSlot]
-    let onDrank: () -> Void
 
     @State private var feeding: FeedingRequest?
+    @State private var isRecordPresented = false
+    /// 기록 시트가 다 닫힌 뒤에 먹이기로 넘긴다. 닫히는 중에 이 화면을 바꾸면 시트가 엉킨다.
+    @State private var pendingFeeding: FeedingRequest?
+    @State private var errorText: String?
     @State private var isSkipped = false
     @Environment(\.trackedSides) private var sides
+
+    private static let logger = Logger(subsystem: "com.sugarcap.app", category: "feeding")
 
     var body: some View {
         if let feeding {
@@ -120,10 +127,48 @@ struct YesterdayGateView: View {
         }
         .overlay(alignment: .bottom) {
             // 캐릭터·"기다렸어요" 말풍선은 뺐다(빌드 264 대표님).
-            actions
+            VStack(spacing: 8) {
+                if let errorText {
+                    Text(errorText)
+                        .font(AppFont.pretendard(13, .regular, relativeTo: .footnote))
+                        .foregroundStyle(.red)
+                }
+                actions
+            }
                 .padding(.horizontal, 24)
             .padding(.bottom, 8)
         }
+        .sheet(isPresented: $isRecordPresented, onDismiss: startPendingFeeding) {
+            FeedingRecordSheet(catalog: catalog, request: drankRequest, place: .feeding, onRecord: recordDrank)
+                .environment(\.recordCup, firstSide)
+                .preferredColorScheme(.light)
+        }
+    }
+
+    /// "마셨어요"로 여는 기록 시트의 바탕. 어제 기록이 없으니 가득 찬 컵에서 시작한다.
+    private var drankRequest: FeedingRequest {
+        FeedingRequest(
+            kind: .pastDay(gate.day), sugarLeftG: gate.limits.sugarG, caffeineLeftMg: gate.limits.caffeineMg,
+            limits: gate.limits, sugarOverG: 0, caffeineOverMg: 0
+        )
+    }
+
+    private func recordDrank(_ entry: Entry) {
+        do {
+            pendingFeeding = try onAddDrink(entry, drankRequest)
+            errorText = nil
+        } catch {
+            Self.logger.error("어제 음료 추가 실패(\(gate.day.rawValue, privacy: .public)): \(String(describing: error), privacy: .public)")
+            errorText = String(localized: "음료를 저장하지 못했어요. 다시 시도해 주세요.")
+        }
+    }
+
+    private func startPendingFeeding() {
+        guard let request = pendingFeeding else { return }
+        pendingFeeding = nil
+        var transaction = Transaction()
+        transaction.disablesAnimations = true
+        withTransaction(transaction) { feeding = request }
     }
 
     /// 설정 "기록할 것"에서 켠 면만 보인다. 배경 컵도 그 면.
@@ -184,7 +229,7 @@ struct YesterdayGateView: View {
                 }
                 .buttonStyle(PressScaleStyle())
                 .accessibilityIdentifier("gate-no-drink")
-                Button("마셨어요", action: onDrank)
+                Button("마셨어요") { isRecordPresented = true }
                     .font(AppFont.pretendard(15, .semibold, relativeTo: .subheadline))
                     .tapTarget()
                     .accessibilityIdentifier("gate-drank")

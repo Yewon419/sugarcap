@@ -5,15 +5,15 @@ name: iOS
 on:
   push:
     branches: [main]
-    # 앱이 data/catalog.json을 그대로 번들한다. 카탈로그만 바뀐 푸시도 앱 테스트를 돌린다(2026-10-01).
+    # 앱이 data/catalog*.json(한국·미국·대만)을 그대로 번들한다. 카탈로그만 바뀐 푸시도 앱 테스트를 돌린다(2026-10-01).
     paths:
       - "SugarCap/**"
-      - "data/catalog.json"
+      - "data/catalog*.json"
       - ".github/workflows/testflight.yml"
   pull_request:
     paths:
       - "SugarCap/**"
-      - "data/catalog.json"
+      - "data/catalog*.json"
   workflow_dispatch:
     inputs:
       upload:
@@ -36,7 +36,8 @@ jobs:
     # 80분도 스토어 단계까지 마친 뒤 55초 넘겨 취소됐다(2026-10-13, 81분). 스토어 스크린샷은 `store-screenshots.yml`로 뺐다.
     # 80분도 새 음료 4종 스크린샷을 더하자 스크린샷 단계에서 잘렸다(2026-10-29).
     # 100분도 느린 러너(스크린샷 64분 → 75분 넘게)에서 스크린샷 단계 끝에 잘렸다(2026-11-05, 101분).
-    timeout-minutes: 130
+    # 130분도 느린 러너(스크린샷 91분)에서 스크린샷 업로드 중에 잘렸다(2026-11-26, 130분).
+    timeout-minutes: 160
     steps:
       - uses: actions/checkout@v4
 
@@ -177,8 +178,8 @@ jobs:
           shoot slide-30 light large -screenshotCupSlide 0.3
           shoot slide-50 light large -screenshotCupSlide 0.5
           shoot slide-70 light large -screenshotCupSlide 0.7
-          # 첫 기록 안내(DrinkTutorial) 단계별 덮개: 컵 → 브랜드 → 맨 위 음료 → 추가 → 큰 숫자 → 편집 → 닫기.
-          for step in cup brand drink number edit close; do
+          # 첫 기록 안내(DrinkTutorial) 단계별 덮개: 컵 → 브랜드 → 맨 위 음료 → 추가 → 줄어든 컵 → 큰 숫자 → 편집 → 닫기 → 다시 찬 컵 → 오늘 마감(첫날).
+          for step in cup brand drink drop number edit close refill closeday; do
             shoot "tutorial-$step" light large -screenshotTutorial "$step"
           done
           shoot tutorial-add light large -screenshotTutorial drink -screenshotBrandPanel YES
@@ -193,6 +194,9 @@ jobs:
           shoot stamp-roulette-pop light large -screenshotStamps 14 -screenshotStampSeen 13 -screenshotStampRollAt 5.6
           shoot stamp-caps light large -screenshotStamps 14 -screenshotStampSeen 13 -screenshotStampFinal caps
           shoot stamp-full light large -screenshotStamps 14
+          shoot stamp-board2 light large -screenshotStamps 15 -screenshotStampSeen 14
+          shoot stamp-board3 light large -screenshotStamps 29
+          shoot stamp-board3-dark dark large -screenshotStamps 29
           shoot stamp-mid-dark dark large -screenshotStamps 6
           shoot stamp-mid-type-ax-xl light accessibility-extra-large -screenshotStamps 6
           # 얼리버드 선물(7칸): 받기 전 옅은 방울 → 7칸을 찍은 뒤 무대(멈춘 자리) → 받은 뒤 판 → 보관함의 유리 잔.
@@ -219,6 +223,18 @@ jobs:
           shoot widget-large-more light large -screenshotWidget large-more
           shoot widget-large-glass light large -screenshotWidget large -cupSet.sugar glass-soda -cupSet.caffeine glass-beans
           shoot inventory light large -initialTab settings -screenshotInventory YES -screenshotCaps 12 -screenshotInventoryItems strawberry,coffee-bean,sugar-cube,cinnamon-stick
+          # 컵 스킨 바꾸는 법(대표님 2026-11-28): 첫 교환 맺음말 → 설정 버튼 구멍 → 설정 보관함 줄 → 보관함 컵 스킨 칸.
+          shoot coach-cupskin-trade light large -initialTab today -idleAt 0 -screenshotCupSkinGuide trade
+          shoot coach-cupskin-button light large -initialTab today -idleAt 0 -screenshotCupSkinGuide button
+          shoot coach-cupskin-settings light large -initialTab settings -cupSkinGuideStage 2 -cupSkinGuideCount 4
+          shoot coach-cupskin-inventory light large -initialTab settings -screenshotInventory YES -screenshotCaps 3 -cupSkinGuideStage 3 -cupSkinGuideCount 4
+          shoot widget-guide light large -seedDemo YES -initialTab today -idleAt 0 -widgetGuide reset
+          shoot widget-guide-2 light large -seedDemo YES -initialTab today -idleAt 0 -widgetGuide reset -widgetGuidePage 2
+          shoot widget-guide-3 light large -seedDemo YES -initialTab today -idleAt 0 -widgetGuide reset -widgetGuidePage 3
+          shoot widget-guide-4 light large -seedDemo YES -initialTab today -idleAt 0 -widgetGuide reset -widgetGuidePage 4
+          shoot widget-guide-5 light large -seedDemo YES -initialTab today -idleAt 0 -widgetGuide reset -widgetGuidePage 5
+          shoot widget-guide-6 light large -seedDemo YES -initialTab today -idleAt 0 -widgetGuide reset -widgetGuidePage 6
+          shoot widget-guide-2-type-ax-xl light accessibility-extra-large -seedDemo YES -initialTab today -idleAt 0 -widgetGuide reset -widgetGuidePage 2
           # 첫 실행 언어·메뉴 국가 확인 → 온보딩 영상(한 시각에 멈춰, 21.9 = 빼꼼) + 하루 기준 두 단계(2 = 당, 3 = 카페인).
           shoot onboarding-locale light large -onboardingCompleted NO
           shoot onboarding-locale-type-ax-xl light accessibility-extra-large -onboardingCompleted NO
@@ -257,6 +273,7 @@ jobs:
           shoot trends-coach-3 light large -initialTab trends -trendReveal sugar -trendRevealAt 5 -trendCoachStep 3
           shoot trends-coach-4 light large -initialTab trends -trendReveal sugar -trendRevealAt 5 -trendCoachStep 4
           shoot trends-coach-ax-xl light accessibility-extra-large -initialTab trends -trendReveal sugar -trendRevealAt 5
+          shoot trends-coach-limit light large -initialTab trends -trendLimitCoach reset
           shoot trends-reveal-kain light large -initialTab trends -trendReveal caffeine -trendRevealAt 1.65
           # 하루 기준 화면(추이에서 push). 줄이는 중 화면은 맨 끝에서 찍는다.
           shoot limit-sugar light large -initialTab trends -trendLimit sugar
@@ -287,6 +304,11 @@ jobs:
           shoot brand-mega light large -seedDemo YES -screenshotBrand mega
           shoot brand-cvs-juice light large -seedDemo YES -screenshotBrand cvs -screenshotBrandQuery "주스"
           shoot brand-panel light large -seedDemo YES -screenshotBrand starbucks -screenshotBrandQuery "딸기" -screenshotBrandPanel YES
+          # 게시 브랜드의 빈 칸 추정(2026-12-01): 추정한 면에만 "추정". 작은 줄만 추정(투썸 고구마)·큰 숫자가 추정(파바 디카페인 빅).
+          shoot brand-gap-small light large -seedDemo YES -screenshotBrand twosome -screenshotBrandQuery "고구마"
+          shoot brand-gap-small-panel light large -seedDemo YES -screenshotBrand twosome -screenshotBrandQuery "꿀 고구마" -screenshotBrandPanel YES
+          shoot brand-gap-primary light large -seedDemo YES -screenshotBrand parisbaguette -screenshotBrandQuery "디카페인"
+          shoot brand-gap-primary-panel light large -seedDemo YES -screenshotBrand parisbaguette -screenshotBrandQuery "디카페인 빅" -screenshotBrandPanel YES
           # 반 잔(2026-11-22 베타 요청): 스테퍼 ½, 미리보기가 절반.
           shoot brand-panel-half light large -seedDemo YES -screenshotBrand starbucks -screenshotBrandQuery "딸기" -screenshotBrandPanel YES -screenshotHalfCup YES
           shoot brand-panel-half-type-ax-xl light accessibility-extra-large -seedDemo YES -screenshotBrand starbucks -screenshotBrandQuery "딸기" -screenshotBrandPanel YES -screenshotHalfCup YES
@@ -537,6 +559,7 @@ jobs:
           shoot_en trends large -seedDemo YES -initialTab trends
           shoot_en trends-month large -seedDemo YES -mockProOwned YES -initialTab trends -trendRange month
           shoot_en trends-coach-1 large -initialTab trends -trendReveal sugar -trendRevealAt 5
+          shoot_en trends-coach-limit large -initialTab trends -trendLimitCoach reset
           shoot_en limit-sugar large -initialTab trends -trendLimit sugar
           shoot_en limit-caffeine large -initialTab trends -trendLimit caffeine
           shoot_en paywall large -mockPro YES -screenshotPaywall YES
@@ -545,6 +568,11 @@ jobs:
           shoot_en trade-card-einspanner large -screenshotTrade card -screenshotTradeItem einspanner -giftRevealAt 3
           shoot_en gift-cap large -mockPro YES -screenshotGift weekKept -screenshotGiftCard YES -screenshotGiftContent cap -giftRevealAt 3
           shoot_en trade-card large -screenshotTrade card -giftRevealAt 3
+          shoot_en coach-cupskin-trade large -initialTab today -idleAt 0 -screenshotCupSkinGuide trade
+          shoot_en coach-cupskin-inventory large -initialTab settings -screenshotInventory YES -screenshotCaps 3 -cupSkinGuideStage 3 -cupSkinGuideCount 4
+          shoot_en widget-guide large -seedDemo YES -initialTab today -idleAt 0 -widgetGuide reset
+          shoot_en widget-guide-2 large -seedDemo YES -initialTab today -idleAt 0 -widgetGuide reset -widgetGuidePage 2
+          shoot_en widget-guide-6 large -seedDemo YES -initialTab today -idleAt 0 -widgetGuide reset -widgetGuidePage 6
           shoot_en stamp-mid large -screenshotStamps 6
           shoot_en stamp-roulette large -screenshotStamps 14 -screenshotStampSeen 13 -screenshotStampInstant YES
           shoot_en stamp-early-stage large -screenshotStamps 7 -screenshotStampSeen 6 -earlyBird YES -screenshotStampInstant YES
@@ -572,6 +600,38 @@ jobs:
           for at in 0.4 2.2 3.6 5.2 6.6 8.0; do
             shoot_en "intro-$at" large -screenshotFeeding YES -screenshotIntroAt "$at"
           done
+          # 그 밖의 지역(2026-11-28 전 세계 출시): 영국 지역, 영어 기본 메뉴만 있는 카탈로그.
+          shoot_global() {
+            local name="$1" size="$2"
+            shift 2
+            xcrun simctl ui "$SIM_UDID" content_size "$size"
+            xcrun simctl launch "$SIM_UDID" com.sugarcap.app -companionIntroSeen YES -AppleLanguages "(en)" -AppleLocale en_GB -screenshotMenuCountry global "$@"
+            sleep "$SHOT_WAIT"
+            xcrun simctl io "$SIM_UDID" screenshot "$OUT/global-$name.png"
+            xcrun simctl terminate "$SIM_UDID" com.sugarcap.app
+          }
+          shoot_global onboarding-locale large -onboardingCompleted NO
+          shoot_global onboarding-locale-type-ax-xl accessibility-extra-large -onboardingCompleted NO
+          shoot_global light large -seedDemo YES
+          shoot_global record large -seedDemo YES -screenshotRecord YES
+          shoot_global brand-panel large -seedDemo YES -screenshotBrand global-basic -screenshotBrandQuery "Latte" -screenshotBrandPanel YES
+          shoot_global settings large -initialTab settings
+          # 영국·호주(2026-11-28): 영어 기본 메뉴 + 그 나라 브랜드. 아일랜드·캐나다는 같은 화면이라 찍지 않는다.
+          shoot_country() {
+            local country="$1" locale="$2" name="$3" size="$4"
+            shift 4
+            xcrun simctl ui "$SIM_UDID" content_size "$size"
+            xcrun simctl launch "$SIM_UDID" com.sugarcap.app -companionIntroSeen YES -AppleLanguages "(en)" -AppleLocale "$locale" -screenshotMenuCountry "$country" "$@"
+            sleep "$SHOT_WAIT"
+            xcrun simctl io "$SIM_UDID" screenshot "$OUT/$country-$name.png"
+            xcrun simctl terminate "$SIM_UDID" com.sugarcap.app
+          }
+          shoot_country gb en_GB onboarding-locale large -onboardingCompleted NO
+          shoot_country gb en_GB record large -seedDemo YES -screenshotRecord YES
+          shoot_country gb en_GB brand-panel large -seedDemo YES -screenshotBrand gb-pret -screenshotBrandQuery "Latte" -screenshotBrandPanel YES
+          shoot_country au en_AU onboarding-locale large -onboardingCompleted NO
+          shoot_country au en_AU brand-panel large -seedDemo YES -screenshotBrand au-zarraffas -screenshotBrandQuery "Latte" -screenshotBrandPanel YES
+          shoot_country au en_AU settings large -initialTab settings
           # 대만판(SPEC §9.9 ④). 번체 문장 넘침과 대만 메뉴(카페인 구간 표기)를 본다.
           shoot_zh() {
             local name="$1" size="$2"
@@ -664,6 +724,28 @@ jobs:
           name: localizations
           path: ${{ runner.temp }}/localizations
           retention-days: 14
+
+  # 테스트를 통과한 main 커밋으로 `catalog-live`를 옮긴다. 출시된 앱은 이 브랜치의 data/*.json만 받는다(SPEC §2.3).
+  # 카탈로그가 안 바뀐 커밋이어도 옮긴다. raw ETag가 파일 내용 기준이라 앱은 304만 받는다(2026-11-26 실측).
+  # force=false라 앞선 실행이 늦게 끝나도 브랜치가 뒤로 가지 않는다.
+  promote-catalog:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: catalog-live 옮기기
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          if gh api "repos/$REPO/git/ref/heads/catalog-live" --silent; then
+            gh api -X PATCH "repos/$REPO/git/refs/heads/catalog-live" -f sha="$SHA" -F force=false
+          else
+            gh api -X POST "repos/$REPO/git/refs" -f ref=refs/heads/catalog-live -f sha="$SHA"
+          fi
 
   # TestFlight 업로드. Actions 탭에서 수동 실행한다.
   testflight:

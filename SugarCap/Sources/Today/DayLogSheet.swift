@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// 하루 기록 시트(2026-09-26 HTML 프로토타입 확정). 오늘 화면 큰 숫자를 누르면 열리고, 추이에서 날짜를 눌러도 같은 시트다.
-/// 합계 둘(당·카페인, 하루 기준 대비) → 기록 줄. "편집"을 누르면 줄 앞에 지우기 버튼이 나온다.
+/// 합계 둘(당·카페인, 하루 기준 대비) → 기록 줄. "편집"을 누르면 줄 앞에 지우기 버튼, 줄 오른쪽에 잔 수 스테퍼가 나온다.
 /// 기록 시트에서 오늘 기록 목록을 뺀 대신 여기서 보고 지운다.
 struct DayLogSheet: View {
     let day: DayKey
@@ -12,6 +12,8 @@ struct DayLogSheet: View {
     /// 기록 줄 썸네일 색을 찾는 데만 쓴다.
     let catalog: CatalogIndex
     let onDelete: ([Entry]) -> Void
+    /// 편집 중 줄 오른쪽 스테퍼로 잔 수를 바꾼다(대표님 2026-11-29). 당·카페인은 잔 수에 맞춰 다시 곱한다(`Entry.setCount`).
+    let onChangeCount: (Entry, CupCount) -> Void
     /// 지난날에 음료를 더한다(빌드 215 대표님 "여기서 기록 수정 가능하게"). nil이면 추가 버튼이 없다(오늘은 컵을 누른다).
     var onAdd: ((Entry) -> Void)?
 
@@ -104,13 +106,22 @@ struct DayLogSheet: View {
     private var coach: some View {
         switch tutorial {
         case .log where !isEditing:
-            CoachMark(hole: editFrame, text: String(localized: "편집을 탭하세요"), textTop: listEndY + 16) { isEditing = true }
+            CoachMark(
+                hole: editFrame, text: String(localized: "편집을 탭하세요"),
+                meaning: String(localized: "잘못 넣은 기록은 여기서 고치거나 지워요"), textTop: listEndY + 16
+            ) { isEditing = true }
         case .log:
             if let first = entries.first {
-                CoachMark(hole: deleteFrame, radius: 22, text: String(localized: "빨간 동그라미를 탭하면 지워져요")) { onDelete([first]) }
+                CoachMark(
+                    hole: deleteFrame, radius: 22, text: String(localized: "빨간 동그라미를 탭하면 지워져요"),
+                    meaning: String(localized: "연습 기록이라 지워도 괜찮아요")
+                ) { onDelete([first]) }
             }
         case .close:
-            CoachMark(hole: closeFrame, text: String(localized: "닫기를 탭하세요"), textTop: listEndY + 16) { dismiss() }
+            CoachMark(
+                hole: closeFrame, text: String(localized: "닫기를 탭하세요"),
+                meaning: String(localized: "음료 기록 연습은 여기까지예요"), textTop: listEndY + 16
+            ) { dismiss() }
         default:
             EmptyView()
         }
@@ -175,12 +186,14 @@ struct DayLogSheet: View {
             .joined(separator: " · ")
         // 직접 입력 기록(servingID 없음)이나 카탈로그에서 빠진 메뉴는 기본색 원.
         let liquid = entry.servingID.flatMap(catalog.drink(servingID:))?.liquid ?? LiquidBadge.fallback
-        return DrinkLine(
-            title: name, meta: meta, figure: DrinkFigure(
-                name: entry.drinkName, sugarG: entry.sugarG, caffeineMg: entry.caffeineMg, estimated: entry.estimated
-            ),
-            liquid: liquid
-        ) {
+        // 편집 중엔 수치 자리에 스테퍼가 선다. 둘 다 두면 작은 화면에서 이름이 몇 글자만 남는다. 바뀐 양은 위 합계로 본다.
+        let figure: DrinkFigure? = isEditing
+            ? nil
+            : DrinkFigure(
+                name: entry.drinkName, sugarG: entry.sugarG, caffeineMg: entry.caffeineMg,
+                estimated: entry.estimated, estimatedOnly: entry.estimatedOnlySide
+            )
+        return DrinkLine(title: name, meta: meta, figure: figure, liquid: liquid) {
             if isEditing {
                 Button {
                     onDelete([entry])
@@ -202,7 +215,10 @@ struct DayLogSheet: View {
                 .accessibilityIdentifier("delete-entry")
             }
         } trailing: {
-            EmptyView()
+            if isEditing {
+                QuantityStepper(count: Binding(get: { entry.count }, set: { onChangeCount(entry, $0) }))
+                    .transition(.opacity)
+            }
         }
         // 묶음 요소로 만들어야 식별자가 줄 하나에만 붙는다(안 묶으면 줄 안 글자마다 붙어 UI 테스트가 5배로 셌다).
         .accessibilityElement(children: .contain)

@@ -66,6 +66,14 @@ def test_bom_and_trailing_space_in_name_are_tolerated() -> None:
     assert rows[0].source_url.endswith("product_cd=1")
 
 
+def test_bottled_products_are_one_bottle_cup() -> None:
+    bottle = _item("시그니처 더 블랙 콜드 브루", content="즐겨보세요 (전용 보틀 /500ml)")
+    rows = parse_category_json(
+        _payload(bottle, _item("콜드 브루", content="부드러운 맛")), ESPRESSO
+    )
+    assert [(r.size_label, r.volume_ml) for r in rows] == [("보틀", 500), ("Tall", 355)]
+
+
 def test_payload_without_list_raises() -> None:
     with pytest.raises(ParseError, match="no 'list' array"):
         parse_category_json('{"rows": []}', ESPRESSO)

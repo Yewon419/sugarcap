@@ -47,6 +47,7 @@ struct TodayView: View {
     /// 이번 실행에서 실제로 먹였는지. 먹이기 화면이 닫히면 첫 마감 뒤 알림을 한 번 묻는 데 쓴다.
     @State private var didFeed = false
     @State private var asksReminder = false
+    @AppStorage(CloseReminder.pendingKey) private var reminderPending = false
     /// "어젯밤 이후 마신 만큼 빠졌어요"를 보여 준 날. 그날엔 다시 띄우지 않는다.
     @AppStorage("dismissedShrankNoticeDay") private var dismissedShrankDay = ""
     /// 보관함에서 잔을 바꾸면 컵을 다시 그린다(§4.10). 값은 `CupSide.cupSetID`가 읽는다.
@@ -88,11 +89,24 @@ struct TodayView: View {
     @State private var levelUpFrames: [CupSide: CGRect] = [:]
     /// 테스트 카드 "캐릭터 소개 바로 보기"가 먹이기 리허설을 열었으면 켠다. 닫히면 첫 만남 무대를 이어 띄운다.
     @State private var rehearsesFirstMeeting = false
+    /// 첫날 기록 안내 뒤 이어 붙인 마감 안내(저장 없음)가 닫히면 빈 스탬프판을 띄운다.
+    @State private var stampAfterCloseGuide = false
+    /// 첫날 마감 안내(소개 → 안내 먹이기 → 빈 스탬프판)를 시작했고 스탬프판을 아직 안 닫았다. 앱이 꺼지면 다음 실행에 다시(2026-12-04).
+    @AppStorage("closeGuidePending") private var closeGuidePending = false
+    /// 테스트 카드 「첫날 안내 바로 보기」: 음료 기록 안내 끝에 첫날처럼 "오늘 마감" 단계로 잇는다. 저장 값(`tutorialPending`)은 안 건드린다.
+    @State private var rehearsesFirstDay = false
+    /// "오늘 마감" 버튼 자리(화면 좌표). 첫날 마감 안내가 이 자리만 밝힌다.
+    @State private var closeButtonFrame: CGRect = .zero
     /// 저장하지 않은 첫 만남(Lv1) 무대들. 실제 첫 만남과 같은 길(`nextLevelUp`)로 한 면씩 뜨고, 닫으면 빠진다.
     @State private var rehearsalMeetings: [GiftEvent] = []
     /// 방금 먹이기로 기준 지킨 주 선물이 생겼으면 채운다. 먹이기 화면이 닫히면 축하 화면으로 넘긴다(§4.9 2026-10-12).
     @State private var pendingWeekKept: WeekKeptCelebration?
     @State private var weekKept: WeekKeptCelebration?
+    /// 축하를 끝까지 못 본 마감 날(`DayKey.rawValue`). 축하가 끝나면 비운다. 앱이 꺼지면 다음 실행에 다시(2026-12-04).
+    @AppStorage("weekKeptPending") private var weekKeptPending = ""
+    @AppStorage(TrendReveal.pendingKey) private var trendRevealPending = ""
+    /// 이번 실행에서 추이를 한 번 열었다. 첫 등장 도중 직접 나왔으면 같은 실행에서는 다시 밀어 넣지 않는다(다음 실행에 다시).
+    @State private var trendsOpenedThisRun = false
     /// 거래 제안(§4.10). 제안 순서대로.
     @Query(sort: \TradeOffer.offeredAt) private var trades: [TradeOffer]
     /// 열려 있는 거래 무대.
@@ -105,6 +119,28 @@ struct TodayView: View {
     @State private var tradeApply: TradeApply?
     /// 첫 거래를 바꿨고 체험 권유 페이월을 아직 안 띄웠다. 앱을 닫았다 열어도 남는다.
     @AppStorage("trialPaywallPending") private var trialPaywallPending = false
+    /// 컵 스킨 바꾸는 법 안내(`CupSkinGuide`). 본 적 있는지, 지금 어느 화면 차례인지, 전체 단계 수.
+    @AppStorage(CupSkinGuide.seenKey) private var cupSkinGuideSeen = false
+    @AppStorage(CupSkinGuide.stageKey) private var cupSkinGuideStage = 0
+    @AppStorage(CupSkinGuide.countKey) private var cupSkinGuideCount = 3
+    /// 오늘 화면에 떠 있는 안내 단계(0부터). nil이면 안 떠 있다.
+    @State private var cupSkinGuideStep: Int?
+    /// 저장된 거래를 바꾼 뒤 아직 안내를 못 봤다. 안내 맨 앞에 "앞으로도 병뚜껑을 모아…"를 붙인다.
+    /// 적용 연출 중에 앱이 꺼져도 다음 실행 안내에 붙도록 저장한다(대표님 2026-12-04).
+    @AppStorage("cupSkinGuideAfterTrade") private var cupSkinGuideAfterTrade = false
+    /// 사용설명서 「컵 스킨 바꾸는 법」으로 다시 보기.
+    @State private var cupSkinGuideReplay = false
+    /// Debug `-screenshotCupSkinGuide trade`를 이번 실행에 이미 넣었는지.
+    @State private var didPresentScreenshotCupSkinGuide = false
+    @State private var settingsButtonFrame: CGRect = .zero
+    /// 위젯 다는 법 안내(`WidgetGuide`). 본 적 있는지(이미 위젯을 단 사람도 참), 시트가 떠 있는지.
+    @AppStorage(WidgetGuide.seenKey) private var widgetGuideSeen = false
+    @AppStorage(WidgetGuide.armedKey) private var widgetGuideArmed = false
+    @State private var isWidgetGuidePresented = false
+    /// 이번 실행에 놓인 위젯 조회가 실패했다. 다음 실행에 다시 본다(그동안 뒤 연출을 막지 않는다).
+    @State private var widgetGuideCheckFailed = false
+    /// Debug `-widgetGuide reset`을 이번 실행에 이미 넣었는지.
+    @State private var didResetScreenshotWidgetGuide = false
     /// CI 스크린샷·UI 테스트(Debug `-screenshotTrade`)와 테스트 카드 "거래 제안 바로 보기"의 제안. 저장소에 넣지 않는다.
     @State private var screenshotOffer: TradeOffer?
     /// CI 스크린샷(`-screenshotTrade apply`) 전용. 방울이 닿은 뒤 컷에서 보일 잔. 저장된 잔 세트는 바꾸지 않는다.
@@ -113,6 +149,13 @@ struct TodayView: View {
     @State private var tutorial: DrinkTutorial.Step?
     /// 안내 중 "추가"한 연습 음료. 저장소에 넣지 않고 오늘 합계·하루 기록에만 얹는다. 지우면 비운다.
     @State private var tutorialEntry: Entry?
+    /// 연습 음료를 넣기 전·후 남은 양. 컵이 줄고(`.drop`) 다시 차는(`.refill`) 연출이 쓴다.
+    @State private var tutorialShift: DrinkTutorial.Shift?
+    /// 그 연출 동안 `tutorialShift.side` 컵에 보이는 사진 단계·큰 숫자. nil이면 실제 합계대로.
+    @State private var tutorialShownStep: Int?
+    @State private var tutorialShownRemaining: Double?
+    /// 컵이 줄 때 큰 숫자 옆에 떠오르는 빠진 양("−20 g").
+    @State private var tutorialDelta: String?
     @AppStorage(DrinkTutorial.pendingKey) private var tutorialPending = false
     /// 로슈·카인 소개(첫 마감)를 봤는지. 보기 전에는 대기 캐릭터·구경꾼을 숨긴다.
     @AppStorage(CompanionIntro.seenKey) private var companionIntroSeen = false
@@ -125,6 +168,8 @@ struct TodayView: View {
     @AppStorage(EarlyBird.seenKey) private var earlyBirdSeen = false
     /// 열린 스탬프판에서 얼리버드 잔을 받았다. 판이 닫히면 잔에 적용한다(`applyEarlyBirdCups`).
     @State private var earlyBirdTaken = false
+    /// 아직 잔에 적용하지 못한 컵 스킨(`PendingCupApply`). 앱이 중간에 꺼져도 남아 다음 실행에 적용 연출로 다시 보여 준다.
+    @AppStorage(PendingCupApply.key) private var pendingCupApply = ""
     @AppStorage(ReviewPrompt.askedKey) private var reviewAsked = false
     @State private var isReviewDue = false
     /// 이용 기록 동의 카드(SPEC §9.10). 마감하면 `consentDue`가 켜지고, 답하면 `consentAnswer`가 생겨 다시 안 뜬다.
@@ -203,15 +248,20 @@ struct TodayView: View {
                 }
             }
             .navigationDestination(isPresented: $isTrendsPresented) {
-                TrendsView(catalog: catalog, reveal: trendsReveal)
+                // 첫 등장을 끝까지 못 봤으면 버튼으로 열어도 첫 등장으로 연다.
+                TrendsView(catalog: catalog, reveal: trendsReveal ?? CupSide(rawValue: trendRevealPending))
                     .navigationTitle("")
                     .navigationBarTitleDisplayMode(.inline)
             }
             .onChange(of: isTrendsPresented) { _, shown in
-                if !shown { trendsReveal = nil }
+                if shown { trendsOpenedThisRun = true } else { trendsReveal = nil }
             }
         }
-        .sheet(isPresented: $isSettingsPresented, onDismiss: runPendingTestAction) {
+        // 설정을 닫으면 컵 스킨 안내도 끝난다(보관함까지 안 갔어도 다시 띄우지 않는다).
+        .sheet(isPresented: $isSettingsPresented, onDismiss: {
+            cupSkinGuideStage = 0
+            runPendingTestAction()
+        }) {
             SettingsView(catalog: catalog.catalog) { action in
                 pendingTestAction = action
                 isSettingsPresented = false
@@ -219,12 +269,17 @@ struct TodayView: View {
         }
         .overlay(alignment: .bottom) {
             if let undoToast {
-                UndoToastView(toast: undoToast) { undo(undoToast) }
+                UndoToastView(toast: undoToast, onChangeCount: { changeToastCount(undoToast, to: $0) }) { undo(undoToast) }
                     .padding(.bottom, 110)
                     .transition(.move(edge: .bottom).combined(with: .opacity))
-                    .task(id: undoToast.id) {
+                    // 잔 수를 고칠 때마다 4초를 다시 센다.
+                    .task(id: undoToast) {
+                        #if DEBUG
+                        // UI 테스트(`-toastHold YES`): 느린 CI에서 누르는 사이 4초가 지나 토스트가 닫혔다(2026-12-01 main f5c92e9).
+                        if UserDefaults.standard.bool(forKey: "toastHold") { return }
+                        #endif
                         try? await Task.sleep(for: .seconds(4))
-                        if self.undoToast?.id == undoToast.id { self.undoToast = nil }
+                        if self.undoToast == undoToast { self.undoToast = nil }
                     }
             }
         }
@@ -277,7 +332,8 @@ struct TodayView: View {
                 entries: todaysEntries(now: now),
                 limits: limits,
                 catalog: catalog,
-                onDelete: deleteFromLog
+                onDelete: deleteFromLog,
+                onChangeCount: changeCountFromLog
             )
         }
         .fullScreenCover(item: $feeding, onDismiss: afterFeedingClosed) { presentation in
@@ -295,14 +351,20 @@ struct TodayView: View {
             WeekKeptCelebrationView(celebration: celebration) {
                 // 끝나면 선물을 든 캐릭터 쪽 오늘 화면.
                 pickedSide = celebration.carrier
+                weekKeptPending = ""
                 weekKept = nil
             }
         }
         .sheet(item: $paywall) { feature in
             PaywallView(feature: feature, origin: PaywallOrigin(feature))
         }
-        .sheet(isPresented: $isProPaywallPresented) {
+        .sheet(isPresented: $isProPaywallPresented, onDismiss: {
+            if proPaywallOrigin == .trialAfterTrade { trialPaywallPending = false }
+        }) {
             PaywallView(feature: nil, origin: proPaywallOrigin)
+        }
+        .sheet(isPresented: $isWidgetGuidePresented, onDismiss: { widgetGuideSeen = true }) {
+            WidgetGuideSheet(cups: widgetGuideCups, shelf: widgetGuideShelf)
         }
         .alert(
             failureMessage ?? "",
@@ -315,6 +377,7 @@ struct TodayView: View {
         }
         .alert("밤 10시에 마감을 알려 줄까요?", isPresented: $asksReminder) {
             Button("알려 줘요") {
+                answerReminder()
                 Task {
                     let granted = await CloseReminder.enable()
                     UsageReporter.shared?.log(
@@ -323,6 +386,7 @@ struct TodayView: View {
             }
             .accessibilityIdentifier("reminder-yes")
             Button("괜찮아요", role: .cancel) {
+                answerReminder()
                 UsageReporter.shared?.log(UsageEvents.reminderAnswered(place: .prompt, result: .notNow))
             }
             .accessibilityIdentifier("reminder-no")
@@ -375,14 +439,16 @@ struct TodayView: View {
                         stage: staged.map { stage in
                             LevelUpStageLayer(stage: stage, onFrame: { levelUpFrames[cupSide] = $0 })
                         },
-                        // 컵 누르기·줄어든 컵 안내 글이 잔 위 숫자 자리에 오므로 그 두 단계 동안 숫자를 숨긴다(대표님 2026-11-05).
-                        hero: tutorial == .cup || tutorial == .drop ? nil : CupHero(
-                            side: cupSide, remaining: cupSide.remaining(totals), limit: cupSide.limit(limits),
+                        // 컵 누르기 안내 글이 잔 위 숫자 자리에 오므로 그동안 숫자를 숨긴다(대표님 2026-11-05).
+                        // 줄어든 컵·다시 찬 컵은 숫자가 세어 내려가는 걸 보여 주므로 숫자를 두고 글을 그 위로 올린다(2026-12-04).
+                        hero: tutorial == .cup ? nil : CupHero(
+                            side: cupSide, remaining: heroRemaining(cupSide, totals: totals), limit: cupSide.limit(limits),
                             overflow: cupSide.overflow(totals), widest: widestNumber(totals),
                             rimLine: CupLevel.rimLineName(setID: shownSetID(cupSide), step: step),
                             topping: CupLevel.toppingName(setID: shownSetID(cupSide), step: step),
                             notice: notice,
-                            day: today,
+                            // 줄어든 컵·다시 찬 컵 안내 글이 숫자 위(머리기사 자리)에 오므로 그동안 머리기사를 뺀다.
+                            day: tutorial == .drop || tutorial == .refill ? nil : today,
                             topInset: Double(proxy.safeAreaInsets.top),
                             onFrame: { heroFrames[cupSide] = $0 }
                         ),
@@ -515,7 +581,7 @@ struct TodayView: View {
     /// 첫 마감 알림 질문도 기다린다. 무대 위에 떠서 무대를 못 누르게 막았다(2026-10-27 CI).
     private var levelUpCue: UUID? {
         guard levelUp == nil, opening == nil, reveal == nil, revealLead == nil, trade == nil, feeding == nil, gate == nil,
-              paywall == nil, !asksReminder, tutorial == nil, !isStampCardPresented, !hasUnseenStamp,
+              paywall == nil, !asksReminder, !reminderPending, tutorial == nil, !isStampCardPresented, !hasUnseenStamp,
               isOnScreen, !isSliding, !isSettingsPresented, !isTrendsPresented, !isRecordSheetPresented,
               !isDayLogPresented, !isManualEntryPresented, path.isEmpty
         else { return nil }
@@ -634,6 +700,7 @@ struct TodayView: View {
             try? await Task.sleep(for: .seconds(GiftOpeningTimeline.unlock))
         }
         guard !Task.isCancelled, opening?.id == current.id else { return }
+        trendRevealPending = current.side.rawValue
         saveOpened(current.gift)
         opening?.isUnlocked = true
     }
@@ -641,7 +708,10 @@ struct TodayView: View {
     /// 밝아진 추이 버튼을 눌렀을 때. 연출을 걷고 추이를 연다.
     private func finishOpening() {
         guard let opening else { return }
-        if !opening.gift.isOpened { saveOpened(opening.gift) }
+        if !opening.gift.isOpened {
+            trendRevealPending = opening.side.rawValue
+            saveOpened(opening.gift)
+        }
         self.opening = nil
         trendsReveal = opening.side
         isTrendsPresented = true
@@ -850,24 +920,178 @@ struct TodayView: View {
     }
 
     /// 첫 거래를 바꾼 뒤 띄울 체험 권유 페이월(SPEC §6, 대표님 2026-10-31). 오늘 화면이 다른 연출·시트 없이 자리 잡았을 때만.
+    /// 컵 스킨 안내가 먼저다(대표님 2026-11-28 "체험 페이월은 안내 끝난 뒤").
     private var trialPaywallCue: Bool {
-        guard trialPaywallPending, trade == nil, tradeApply == nil, leavingOffer == nil, levelUp == nil, opening == nil, reveal == nil,
+        guard trialPaywallPending, !cupSkinGuideDue, cupSkinGuideStep == nil, cupSkinGuideStage == 0, trade == nil, tradeApply == nil, pendingCupApply.isEmpty, leavingOffer == nil, levelUp == nil, opening == nil, reveal == nil,
               feeding == nil, gate == nil, paywall == nil, !isProPaywallPresented, weekKept == nil, tutorial == nil,
-              !isStampCardPresented, !hasUnseenStamp
+              !isStampCardPresented, !hasUnseenStamp, !isWidgetGuidePresented
         else { return false }
         return isOnScreen && !isSliding && !isSettingsPresented && !isTrendsPresented && !isRecordSheetPresented
             && !isDayLogPresented && !isManualEntryPresented && path.isEmpty
     }
 
     /// 새 잔이 바뀌는 걸 본 뒤에 한 번 띄운다. 그 사이 Pro가 됐으면 띄우지 않는다.
+    /// 본 것은 페이월을 닫을 때 저장한다(띄운 채 앱이 꺼지면 다음 실행에 다시, 대표님 2026-12-04).
     private func presentTrialPaywall() async {
         try? await Task.sleep(for: .seconds(1.6))
         guard !Task.isCancelled, trialPaywallCue else { return }
-        trialPaywallPending = false
-        if !pro.isPro {
-            proPaywallOrigin = .trialAfterTrade
-            isProPaywallPresented = true
+        guard !pro.isPro else {
+            trialPaywallPending = false
+            return
         }
+        proPaywallOrigin = .trialAfterTrade
+        isProPaywallPresented = true
+    }
+
+    // MARK: - 컵 스킨 바꾸는 법(CupSkinGuide)
+
+    /// 거래·스탬프로 받은 컵 스킨이 하나라도 있다(기본 잔 말고).
+    private var ownsCupSkin: Bool {
+        !TradeMath.ownedSets(trades: trades.map(\.record)).union(GiftContent.wonSets(in: gifts)).isEmpty
+    }
+
+    /// 띄울 차례다. 처음 가졌을 때 한 번, 또는 사용설명서로 다시 볼 때.
+    private var cupSkinGuideDue: Bool {
+        cupSkinGuideReplay || (!cupSkinGuideSeen && ownsCupSkin)
+    }
+
+    /// 오늘 화면이 다른 연출·시트 없이 자리 잡았을 때만(체험 권유 페이월과 같은 조건).
+    private var cupSkinGuideCue: Bool {
+        guard cupSkinGuideDue, cupSkinGuideStep == nil, trade == nil, tradeApply == nil, pendingCupApply.isEmpty, leavingOffer == nil, levelUp == nil,
+              levelUpSide == nil, opening == nil, reveal == nil, revealLead == nil, feeding == nil, gate == nil, paywall == nil,
+              !isProPaywallPresented, weekKept == nil, tutorial == nil, !tutorialPending, !isStampCardPresented,
+              !hasUnseenStamp, !asksReminder, !reminderPending, !isConsentPresented
+        else { return false }
+        return isOnScreen && !isSliding && !isSettingsPresented && !isTrendsPresented && !isRecordSheetPresented
+            && !isDayLogPresented && !isManualEntryPresented && path.isEmpty
+    }
+
+    /// 오늘 화면 단계: 첫 교환 직후면 맺음말, 그다음 설정 버튼.
+    private var cupSkinGuideTodaySteps: [LocalizedStringKey] {
+        var steps: [LocalizedStringKey] = []
+        if cupSkinGuideAfterTrade { steps.append("앞으로도 병뚜껑을 모아 친구들과 교환해요!") }
+        steps.append("컵 스킨은 설정에서 바꿀 수 있어요")
+        return steps
+    }
+
+    private func presentCupSkinGuide() async {
+        try? await Task.sleep(for: .seconds(0.8))
+        guard !Task.isCancelled, cupSkinGuideCue else { return }
+        cupSkinGuideStep = 0
+    }
+
+    /// 맺음말은 구멍 없이 가운데, 설정 버튼 단계는 버튼에 구멍. 마지막(설정 버튼)에서 누르면 본 것으로 두고 설정을 연다.
+    @ViewBuilder
+    private func cupSkinGuideOverlay() -> some View {
+        if let step = cupSkinGuideStep {
+            let steps = cupSkinGuideTodaySteps
+            let index = min(step, steps.count - 1)
+            let pointsAtSettings = index == steps.count - 1
+            CoachSpotlight(
+                title: CupSkinGuide.title, index: index, count: steps.count + 2, message: steps[index],
+                hole: pointsAtSettings && settingsButtonFrame != .zero ? settingsButtonFrame : nil,
+                onNext: { advanceCupSkinGuide(steps: steps.count) }
+            )
+            .transition(.opacity)
+        }
+    }
+
+    private func advanceCupSkinGuide(steps: Int) {
+        guard let step = cupSkinGuideStep else { return }
+        if step + 1 < steps {
+            cupSkinGuideStep = step + 1
+            return
+        }
+        cupSkinGuideCount = steps + 2
+        cupSkinGuideSeen = true
+        cupSkinGuideReplay = false
+        cupSkinGuideAfterTrade = false
+        cupSkinGuideStep = nil
+        cupSkinGuideStage = CupSkinGuide.settingsStage
+        isSettingsPresented = true
+    }
+
+    /// CI 스크린샷·UI 테스트 전용(Debug `-screenshotCupSkinGuide trade|button`): `trade`는 첫 교환을 막 마친 것처럼
+    /// 맺음말부터, `button`은 사용설명서로 다시 본 것처럼 설정 버튼 단계부터 띄운다.
+    private func presentScreenshotCupSkinGuideIfRequested() {
+        #if DEBUG
+        guard !didPresentScreenshotCupSkinGuide,
+              let raw = UserDefaults.standard.string(forKey: "screenshotCupSkinGuide"), raw == "trade" || raw == "button"
+        else { return }
+        didPresentScreenshotCupSkinGuide = true
+        cupSkinGuideAfterTrade = raw == "trade"
+        cupSkinGuideReplay = true
+        #endif
+    }
+
+    // MARK: - 위젯 다는 법(WidgetGuide)
+
+    /// 이 버전을 깐 뒤 첫 실제 마감 뒤(저장 없는 마감 안내는 안 셈), 아직 안 봤을 때. Debug는 스크린샷·UI 테스트가 마감을 많이 남겨 `-widgetGuide on|reset`일 때만.
+    private var widgetGuideDue: Bool {
+        #if DEBUG
+        let mode = UserDefaults.standard.string(forKey: "widgetGuide")
+        guard mode == "on" || mode == "reset" else { return false }
+        #endif
+        return !widgetGuideSeen && !widgetGuideCheckFailed && widgetGuideArmed
+    }
+
+    /// 첫 마감 연출(첫 만남 무대·선물 상자·알림 질문·스탬프판)과 컵 스킨 안내·체험 권유 페이월이 다 끝나고 오늘 화면이 비었을 때.
+    private var widgetGuideCue: Bool {
+        guard widgetGuideDue, !isWidgetGuidePresented, !cupSkinGuideDue, cupSkinGuideStep == nil, cupSkinGuideStage == 0,
+              !trialPaywallPending, trade == nil, tradeApply == nil, pendingCupApply.isEmpty, leavingOffer == nil, levelUp == nil, levelUpSide == nil,
+              opening == nil, reveal == nil, revealLead == nil, feeding == nil, gate == nil, paywall == nil,
+              !isProPaywallPresented, weekKept == nil, tutorial == nil, !tutorialPending, !isStampCardPresented,
+              !hasUnseenStamp, !asksReminder, !reminderPending, !isConsentPresented,
+              !trackedSides.contains(where: { carriedGift(for: $0) != nil })
+        else { return false }
+        return isOnScreen && !isSliding && !isSettingsPresented && !isTrendsPresented && !isRecordSheetPresented
+            && !isDayLogPresented && !isManualEntryPresented && path.isEmpty
+    }
+
+    /// 놓인 위젯이 없을 때만 띄운다. 있으면 본 것으로 두고 다시 묻지 않는다. 조회가 실패하면 다음 기회에 다시 본다.
+    private func presentWidgetGuide() async {
+        try? await Task.sleep(for: .seconds(0.8))
+        guard !Task.isCancelled, widgetGuideCue else { return }
+        let installed: Int
+        do {
+            installed = try await WidgetGuide.installedCount()
+        } catch {
+            WidgetGuide.logFailure(error)
+            widgetGuideCheckFailed = true
+            return
+        }
+        guard !Task.isCancelled, widgetGuideCue else { return }
+        // 시트로 보여 주면 닫을 때 본 것으로 둔다(띄운 채 앱이 꺼지면 다음 실행에 다시, 대표님 2026-12-04).
+        if installed == 0 {
+            isWidgetGuidePresented = true
+        } else {
+            widgetGuideSeen = true
+        }
+    }
+
+    /// 위젯 미리보기 잔: 기록하는 면의 지금 잔 스킨·남은 양.
+    private var widgetGuideCups: [WidgetCupModel] {
+        let totals = todayTotals(now: AppClock.now)
+        return trackedSides.map { cupSide in
+            WidgetCupModel(
+                side: cupSide, setID: cupSide.cupSetID, remaining: cupSide.remaining(totals), limit: cupSide.limit(limits)
+            )
+        }
+    }
+
+    /// 위젯 미리보기 선반(Large): 위젯 선반과 같은 음료.
+    private var widgetGuideShelf: [ShelfDrink] {
+        WidgetShelf.pick(shelfCandidates) { QuickDrink(key: $0, catalog: catalog).map(ShelfDrink.init) }
+    }
+
+    /// CI 스크린샷·UI 테스트 전용(Debug `-widgetGuide reset`): 이번 실행에 한 번, 본 기록을 지운다.
+    private func resetScreenshotWidgetGuideIfRequested() {
+        #if DEBUG
+        guard !didResetScreenshotWidgetGuide, UserDefaults.standard.string(forKey: "widgetGuide") == "reset" else { return }
+        didResetScreenshotWidgetGuide = true
+        widgetGuideSeen = false
+        widgetGuideArmed = true
+        #endif
     }
 
     /// 바꾸기. 저장한 뒤 무대를 닫고 그 면의 잔을 새 잔으로 바꾼다(`CupView`가 크로스페이드). 캐릭터는 대기 자세로 돌아온다.
@@ -894,30 +1118,95 @@ struct TodayView: View {
                 return
             }
             if wasFirstTrade, !pro.isPro { trialPaywallPending = true }
+            cupSkinGuideAfterTrade = true
+            pendingCupApply = PendingCupApply.adding(item.id, to: pendingCupApply)
         } else {
             offer.accepted = true
         }
         trade = nil
         if reduceMotion {
             tradesAccepted += 1
-            applyCupSet(item)
+            applyPendingCup(item)
         } else {
             tradeApply = TradeApply(item: item, startedAt: Date())
         }
     }
 
-    /// 얼리버드 잔(당 = 유리 과일 소다, 카페인 = 유리 원두)을 잔에 적용한다(대표님 2026-11-18 "교환시 테마 획득 연출처럼").
+    /// 얼리버드 잔(당 = 유리 과일 소다, 카페인 = 유리 원두)을 적용 대기열에 넣는다. "본 것"을 저장하기 전에 부른다.
+    private func queueEarlyBirdCups() {
+        for perk in TradeCatalog.perks where trackedSides.contains(perk.side) {
+            pendingCupApply = PendingCupApply.adding(perk.id, to: pendingCupApply)
+        }
+    }
+
+    /// 얼리버드 잔을 잔에 적용한다(대표님 2026-11-18 "교환시 테마 획득 연출처럼").
     /// 보이는 면은 교환처럼 방울이 잔에 떨어지며 바뀌고(`TradeApplyOverlay`), 다른 면은 바로 바꾼다. 동작 줄이기면 연출 없이 바꾼다.
     private func applyEarlyBirdCups() {
         let perks = TradeCatalog.perks.filter { trackedSides.contains($0.side) }
         guard let shown = perks.first(where: { $0.side == side }) ?? perks.first else { return }
-        for perk in perks where perk.id != shown.id { applyCupSet(perk) }
+        for perk in perks where perk.id != shown.id { applyPendingCup(perk) }
         if reduceMotion {
             tradesAccepted += 1
-            applyCupSet(shown)
+            applyPendingCup(shown)
         } else {
             tradeApply = TradeApply(item: shown, startedAt: Date())
         }
+    }
+
+    /// 본 칸 수를 올린다. 14칸을 처음 본 순간(받기) 룰렛 잔을 적용 대기열에 넣고 판이 닫히면 적용한다(대표님 2026-12-04).
+    /// 대기열에 먼저 넣고 본 칸을 저장한다(그 사이 앱이 꺼져도 잔이 빠지지 않게).
+    private func markStampsSeen(_ count: Int) {
+        let crossesFinal = stampSeen < StampMath.cells && count >= StampMath.cells
+        if crossesFinal,
+           let final = stamps.first(where: { $0.level == StampMath.cells }),
+           let setID = GiftContent.wonSets(in: [final]).first,
+           let item = TradeCatalog.item(setID), trackedSides.contains(item.side) {
+            pendingCupApply = PendingCupApply.adding(item.id, to: pendingCupApply)
+        }
+        stampSeen = max(stampSeen, count)
+    }
+
+    /// 대기열의 다음 잔을 적용한다. 보이는 면 잔이 있으면 그것부터, 아니면 그 잔의 면으로 넘긴 뒤 교환처럼 방울이 떨어지며 바뀐다.
+    /// 모르는 잔·꺼 둔 면의 잔은 연출 없이 빼거나 바로 적용한다. 동작 줄이기면 남은 잔을 연출 없이 다 바꾼다.
+    private func applyNextPendingCup() {
+        var items: [TradeItem] = []
+        for id in PendingCupApply.ids(pendingCupApply) {
+            guard let item = TradeCatalog.item(id) else {
+                Self.logger.error("모르는 적용 대기 잔: \(id, privacy: .public)")
+                pendingCupApply = PendingCupApply.removing(id, from: pendingCupApply)
+                continue
+            }
+            guard trackedSides.contains(item.side) else {
+                applyPendingCup(item)
+                continue
+            }
+            items.append(item)
+        }
+        guard let next = items.first(where: { $0.side == side }) ?? items.first else { return }
+        if reduceMotion {
+            for item in items { applyPendingCup(item) }
+            tradesAccepted += 1
+            return
+        }
+        pickedSide = next.side
+        tradeApply = TradeApply(item: next, startedAt: Date())
+    }
+
+    /// 적용 못 한 잔이 남았고 오늘 화면이 다른 연출·시트 없이 자리 잡았다(앱이 적용 연출 중에 꺼졌다가 다시 켜진 경우 등).
+    private var pendingCupApplyCue: Bool {
+        guard !pendingCupApply.isEmpty, tradeApply == nil, trade == nil, leavingOffer == nil, levelUp == nil,
+              levelUpSide == nil, opening == nil, reveal == nil, revealLead == nil, feeding == nil, gate == nil,
+              paywall == nil, !isProPaywallPresented, weekKept == nil, tutorial == nil, !tutorialPending,
+              !isStampCardPresented, !hasUnseenStamp, !asksReminder, !reminderPending, !isConsentPresented, cupSkinGuideStep == nil
+        else { return false }
+        return isOnScreen && !isSliding && !isSettingsPresented && !isTrendsPresented && !isRecordSheetPresented
+            && !isDayLogPresented && !isManualEntryPresented && path.isEmpty
+    }
+
+    private func replayPendingCupApply() async {
+        try? await Task.sleep(for: .seconds(0.8))
+        guard !Task.isCancelled, pendingCupApplyCue else { return }
+        applyNextPendingCup()
     }
 
     private func shownSetID(_ cupSide: CupSide) -> String {
@@ -933,6 +1222,12 @@ struct TodayView: View {
         WidgetCenter.shared.reloadAllTimelines()
     }
 
+    /// 잔을 바꾸고 적용 대기열에서 뺀다.
+    private func applyPendingCup(_ item: TradeItem) {
+        applyCupSet(item)
+        pendingCupApply = PendingCupApply.removing(item.id, from: pendingCupApply)
+    }
+
     /// 방울이 잔에 닿는 순간 잔을 바꾸고 햅틱을 울린다. 연출이 끝나면 지운다. 작업이 취소돼도 잔은 바꾸고 지운다
     /// (안 지우면 `locksForEvent`가 오늘 화면을 계속 막는다).
     /// CI 스크린샷(`-tradeApplyAt`)은 그 시각에 멈춰 두고, 닿은 뒤 시각이면 잔만 바꿔 둔다(저장된 잔 세트는 건드리지 않는다).
@@ -944,7 +1239,7 @@ struct TodayView: View {
         try? await Task.sleep(for: .seconds(TradeApplyTimeline.contact))
         guard tradeApply?.id == apply.id else { return }
         tradesAccepted += 1
-        applyCupSet(apply.item)
+        applyPendingCup(apply.item)
         try? await Task.sleep(for: .seconds(TradeApplyTimeline.duration - TradeApplyTimeline.contact))
         if tradeApply?.id == apply.id { tradeApply = nil }
     }
@@ -1110,7 +1405,14 @@ struct TodayView: View {
             return UserDefaults.standard.integer(forKey: "idleStep")
         }
         #endif
+        if let tutorialShownStep, tutorialShift?.side == cupSide { return tutorialShownStep }
         return CupLevel.step(remaining: cupSide.remaining(totals), limit: cupSide.limit(limits))
+    }
+
+    /// 큰 숫자. 안내의 컵 줄기·다시 차기 동안은 세어 가는 값.
+    private func heroRemaining(_ cupSide: CupSide, totals: DayTotals) -> Double {
+        if let tutorialShownRemaining, tutorialShift?.side == cupSide { return tutorialShownRemaining }
+        return cupSide.remaining(totals)
     }
 
     /// 보이스오버의 위아래 쓸기로 컵을 오갈 때.
@@ -1145,6 +1447,19 @@ struct TodayView: View {
         undoToast = nil
         guard let entry = entries.first(where: { $0.id == toast.entryID }) else { return }
         delete([entry])
+    }
+
+    /// 방금 기록한 한 잔의 잔 수를 토스트에서 고친다. 이미 지워졌으면 토스트를 닫는다.
+    private func changeToastCount(_ toast: UndoToast, to count: CupCount) {
+        guard let entry = entries.first(where: { $0.id == toast.entryID }) else {
+            undoToast = nil
+            return
+        }
+        entry.setCount(count)
+        persist(String(localized: "기록 수정"))
+        var updated = toast
+        updated.count = entry.count
+        undoToast = updated
     }
 
     /// 오늘 화면(2026-09-24 디자인). 컵 장면이 화면을 꽉 채우고 수치·조작부가 그 위에 얹힌다.
@@ -1197,6 +1512,8 @@ struct TodayView: View {
             presentScreenshotLevelUpIfRequested()
             presentScreenshotWeekKeptIfRequested(today: today)
             presentScreenshotTradeIfRequested()
+            presentScreenshotCupSkinGuideIfRequested()
+            resetScreenshotWidgetGuideIfRequested()
         }
     }
 
@@ -1233,7 +1550,7 @@ struct TodayView: View {
         .overlay { stampCardOverlay() }
         .animation(.easeOut(duration: 0.25), value: isStampCardPresented)
         // 얼리버드 잔이 컵에 떨어지는 연출(`tradeApply`)이 끝난 뒤에 묻는다.
-        .requestsReview(when: isReviewDue && tradeApply == nil)
+        .requestsReview(when: isReviewDue && tradeApply == nil && pendingCupApply.isEmpty)
         .task(id: stampCue) {
             guard stampCue else { return }
             try? await Task.sleep(for: .seconds(0.5))
@@ -1242,6 +1559,29 @@ struct TodayView: View {
         }
         .overlay { consentOverlay() }
         .animation(.easeOut(duration: 0.25), value: isConsentPresented)
+        .overlay { cupSkinGuideOverlay() }
+        .animation(.easeOut(duration: 0.25), value: cupSkinGuideStep)
+        .task(id: pendingCupApplyCue) {
+            if pendingCupApplyCue { await replayPendingCupApply() }
+        }
+        .task(id: reminderReplayCue) {
+            if reminderReplayCue { await replayReminderQuestion() }
+        }
+        .task(id: weekKeptReplayCue) {
+            if weekKeptReplayCue { replayWeekKept() }
+        }
+        .task(id: closeGuideReplayCue) {
+            if closeGuideReplayCue { await replayCloseGuide() }
+        }
+        .task(id: trendRevealReplayCue) {
+            if trendRevealReplayCue { await replayTrendReveal() }
+        }
+        .task(id: cupSkinGuideCue) {
+            if cupSkinGuideCue { await presentCupSkinGuide() }
+        }
+        .task(id: widgetGuideCue) {
+            if widgetGuideCue { await presentWidgetGuide() }
+        }
         .task(id: consentCue) {
             guard consentCue else { return }
             try? await Task.sleep(for: .seconds(0.8))
@@ -1311,12 +1651,13 @@ struct TodayView: View {
                 catalog: catalog,
                 onFeed: { request in try isGateRehearsal ? [] : feed(request) },
                 onAddDrink: { entry, request in
-                    try isGateRehearsal ? Self.rehearse(entry, on: request) : addDrink(entry, to: request)
+                    if isGateRehearsal { return Self.rehearse(entry, on: request) }
+                    let updated = try addDrink(entry, to: request)
+                    // 어제 기록이 생겼으니 먹이기를 도중에 닫으면 "안 마셨나요?" 대신 어젯밤 마감으로 돌아온다.
+                    prompt = .feedYesterday(gate.day)
+                    return updated
                 },
-                weekSlots: { request in try isGateRehearsal ? [] : weekSlots(for: request) },
-                onDrank: {
-                    if isGateRehearsal { self.gate = nil } else { dismissPastDay(gate.day) }
-                }
+                weekSlots: { request in try isGateRehearsal ? [] : weekSlots(for: request) }
             )
         }
     }
@@ -1378,6 +1719,7 @@ struct TodayView: View {
                 .accessibilityLabel("추이")
                 .accessibilityIdentifier("open-trends")
             Button { isSettingsPresented = true } label: { cornerCircle(NavGlyphView(glyph: .settings)) }
+                .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { settingsButtonFrame = $0 }
                 .accessibilityLabel("설정")
                 .accessibilityIdentifier("open-settings")
                 .accessibilityValue(lockReasons)
@@ -1483,7 +1825,7 @@ struct TodayView: View {
     /// 마감 가능 시각 이후에만 연다(이른 마감 방지). 마감한 뒤에도 기록은 계속 된다.
     @ViewBuilder
     private func closeControl(now: Date, today: DayKey, totals: DayTotals) -> some View {
-        let isClosed = settlements.first { $0.day == today.rawValue }?.isClosed == true
+        let isClosed = tutorial != .closeDay && settlements.first { $0.day == today.rawValue }?.isClosed == true
         if isClosed {
             Label("마감함", systemImage: "moon.stars")
                 .font(.system(.footnote, weight: .medium))
@@ -1491,7 +1833,7 @@ struct TodayView: View {
                 .padding(.horizontal, 14)
                 .padding(.vertical, 9)
                 .background(.ultraThinMaterial, in: Capsule())
-        } else if CloseWindow.isOpen(at: now, closeFromHour: closeFromHour, boundaryHour: boundaryHour) {
+        } else if tutorial == .closeDay || CloseWindow.isOpen(at: now, closeFromHour: closeFromHour, boundaryHour: boundaryHour) {
             Button {
                 openFeeding(FeedingRequest(
                     kind: .closeToday,
@@ -1513,6 +1855,7 @@ struct TodayView: View {
             }
             .buttonStyle(.plain)
             .disabled(locksControls)
+            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { closeButtonFrame = $0 }
             .accessibilityIdentifier("close-today")
         }
     }
@@ -1655,6 +1998,7 @@ struct TodayView: View {
             let row = try SettlementStore.row(for: today, in: context)
             SettlementStore.close(row, totals: try storedTotals(for: today), now: now)
             CloseReminder.markFed(today)
+            widgetGuideArmed = true
             results = []
             if try GiftStore.grantWeekKept(closed: today, sides: trackedSides, isPro: pro.isPro, now: now, in: context) {
                 keptWeek = today
@@ -1686,7 +2030,10 @@ struct TodayView: View {
         }
         didFeed = true
         consentDue = true
-        if let keptWeek { pendingWeekKept = try weekKeptCelebration(closed: keptWeek) }
+        if let keptWeek {
+            weekKeptPending = keptWeek.rawValue
+            pendingWeekKept = try weekKeptCelebration(closed: keptWeek)
+        }
         return results
     }
 
@@ -1700,6 +2047,11 @@ struct TodayView: View {
 
     /// 먹이기(오늘·어젯밤) 화면이 닫힌 뒤. 기준 지킨 주를 방금 채웠으면 축하부터, 아니면 첫 마감 알림 질문.
     private func afterFeedingClosed() {
+        if stampAfterCloseGuide {
+            stampAfterCloseGuide = false
+            isStampCardPresented = true
+            return
+        }
         if rehearsesFirstMeeting {
             rehearsesFirstMeeting = false
             rehearsalMeetings = trackedSides.map { GiftEvent(kind: .levelUp, side: $0, level: 1, createdAt: AppClock.now) }
@@ -1719,8 +2071,95 @@ struct TodayView: View {
         didFeed = false
         let defaults = UserDefaults.standard
         guard !defaults.bool(forKey: CloseReminder.askedKey), !defaults.bool(forKey: CloseReminder.enabledKey) else { return }
-        defaults.set(true, forKey: CloseReminder.askedKey)
+        reminderPending = true
         asksReminder = true
+    }
+
+    /// 마감 알림 질문에 답했다. 그때 물은 것으로 저장한다(대표님 2026-12-04, 띄운 채 앱이 꺼지면 다음 실행에 다시).
+    private func answerReminder() {
+        UserDefaults.standard.set(true, forKey: CloseReminder.askedKey)
+        reminderPending = false
+    }
+
+    /// 답 못 받은 마감 알림 질문이 남았고 오늘 화면이 다른 연출·시트 없이 자리 잡았다(질문을 띄운 채 앱이 꺼진 경우).
+    private var reminderReplayCue: Bool {
+        // 다른 연출 cue가 `reminderPending`을 기다리므로 여기서는 이미 떠 있는 것만 기다린다(서로 기다리면 둘 다 멈춘다).
+        guard reminderPending, !asksReminder, feeding == nil, gate == nil, weekKept == nil, levelUp == nil,
+              opening == nil, reveal == nil, revealLead == nil, trade == nil, tradeApply == nil, paywall == nil,
+              !isProPaywallPresented, tutorial == nil, !tutorialPending, !isStampCardPresented, !isConsentPresented,
+              cupSkinGuideStep == nil, !isWidgetGuidePresented
+        else { return false }
+        return isOnScreen && !isSliding && !isSettingsPresented && !isTrendsPresented && !isRecordSheetPresented
+            && !isDayLogPresented && !isManualEntryPresented && path.isEmpty
+    }
+
+    private func replayReminderQuestion() async {
+        try? await Task.sleep(for: .seconds(0.8))
+        guard !Task.isCancelled, reminderReplayCue else { return }
+        // 이미 답했거나 그 사이 설정에서 켰으면 묻지 않는다.
+        let defaults = UserDefaults.standard
+        guard !defaults.bool(forKey: CloseReminder.askedKey), !defaults.bool(forKey: CloseReminder.enabledKey) else {
+            answerReminder()
+            return
+        }
+        asksReminder = true
+    }
+
+    /// 끝까지 못 본 주 축하가 남았고 오늘 화면이 자리 잡았다(축하 중에 앱이 꺼진 경우).
+    /// 처음처럼 마감 뒤 다른 연출보다 먼저 뜨도록 기다리지 않고 띄운다(다른 cue는 0.6~0.8초 뒤 `weekKept`를 다시 본다).
+    private var weekKeptReplayCue: Bool {
+        guard !weekKeptPending.isEmpty, weekKept == nil, pendingWeekKept == nil, feeding == nil, gate == nil else { return false }
+        return isOnScreen && !isSliding && !isSettingsPresented && !isTrendsPresented && !isRecordSheetPresented
+            && !isDayLogPresented && !isManualEntryPresented && path.isEmpty
+    }
+
+    private func replayWeekKept() {
+        let raw = weekKeptPending
+        guard let closed = DayKey(rawValue: raw) else {
+            Self.logger.error("주 축하 대기 값을 읽지 못해 지움: \(raw, privacy: .public)")
+            weekKeptPending = ""
+            return
+        }
+        do {
+            weekKept = try weekKeptCelebration(closed: closed)
+        } catch {
+            Self.logger.error("주 축하를 다시 띄우지 못함: \(String(describing: error), privacy: .public)")
+        }
+    }
+
+    /// 첫날 마감 안내를 시작했는데 빈 스탬프판을 닫기 전에 앱이 꺼졌다. 소개 → 안내 먹이기 → 빈 스탬프판을 처음부터 다시.
+    private var closeGuideReplayCue: Bool {
+        guard closeGuidePending, !stampAfterCloseGuide, tutorial == nil, !tutorialPending, feeding == nil, gate == nil,
+              weekKept == nil, !isStampCardPresented, opening == nil, reveal == nil, revealLead == nil, levelUp == nil,
+              trade == nil, tradeApply == nil, paywall == nil, !isProPaywallPresented, !asksReminder
+        else { return false }
+        return isOnScreen && !isSliding && !isSettingsPresented && !isTrendsPresented && !isRecordSheetPresented
+            && !isDayLogPresented && !isManualEntryPresented && path.isEmpty
+    }
+
+    private func replayCloseGuide() async {
+        try? await Task.sleep(for: .seconds(0.8))
+        guard !Task.isCancelled, closeGuideReplayCue else { return }
+        startCloseGuide()
+    }
+
+    /// 열쇠로 추이를 열었는데 첫 등장 안내를 끝까지 못 봤다. 오늘 화면이 비었을 때 추이를 첫 등장으로 다시 연다.
+    private var trendRevealReplayCue: Bool {
+        guard !trendsOpenedThisRun, CupSide(rawValue: trendRevealPending) != nil, opening == nil, reveal == nil, revealLead == nil,
+              levelUp == nil, trade == nil, tradeApply == nil, feeding == nil, gate == nil, weekKept == nil,
+              !asksReminder, !reminderPending, paywall == nil, !isProPaywallPresented, tutorial == nil, !tutorialPending,
+              !closeGuidePending, !isStampCardPresented, !isConsentPresented, cupSkinGuideStep == nil,
+              !isWidgetGuidePresented, !trackedSides.contains(where: { carriedGift(for: $0) != nil })
+        else { return false }
+        return isOnScreen && !isSliding && !isSettingsPresented && !isTrendsPresented && !isRecordSheetPresented
+            && !isDayLogPresented && !isManualEntryPresented && path.isEmpty
+    }
+
+    private func replayTrendReveal() async {
+        try? await Task.sleep(for: .seconds(0.8))
+        guard !Task.isCancelled, trendRevealReplayCue, let side = CupSide(rawValue: trendRevealPending) else { return }
+        trendsReveal = side
+        isTrendsPresented = true
     }
 
     /// 정산 화면에서 음료를 더 기록하고(§4.7), 그날 남은 양으로 요청을 다시 만든다.
@@ -1749,20 +2188,6 @@ struct TodayView: View {
             .filter { $0.dayKey(boundaryHour: boundaryHour) == day }
             .map(\.consumption)
         return DayMath.totals(consumptions, limits: limits)
-    }
-
-    private func dismissPastDay(_ day: DayKey) {
-        do {
-            try SettlementStore.dismissPastDay(day, now: AppClock.now, in: context)
-            try context.save()
-            UsageReporter.shared?.log(UsageEvents.dayClosed(.drank))
-            consentDue = true
-            prompt = nil
-            gate = nil
-        } catch {
-            Self.logger.error("어제 닫기 실패(\(day.rawValue, privacy: .public)): \(String(describing: error), privacy: .public)")
-            failureMessage = String(localized: "저장하지 못했어요. 다시 시도해 주세요.")
-        }
     }
 
     /// 설정 테스트 카드(TestFlight·Debug)에서 고른 일. 설정 시트가 다 닫힌 뒤에 부른다.
@@ -1834,23 +2259,23 @@ struct TodayView: View {
             screenshotOffer = TradeOffer(itemID: item.id, side: item.side, price: TradeMath.firstPrice, offeredAt: now)
             pickedSide = item.side
         case .drinkGuide:
+            rehearsesFirstDay = false
             startTutorial()
+        case .firstDayGuide:
+            rehearsesFirstDay = true
+            startTutorial()
+        case .cupSkinGuide:
+            cupSkinGuideAfterTrade = false
+            cupSkinGuideReplay = true
+        case .widgetGuide:
+            isWidgetGuidePresented = true
         case .closeGuide:
-            // 첫 마감 때 본 그대로: 로슈·카인 소개 → 안내 먹이기. 저장하지 않고 "처음 만난 사이" 무대도 없다.
-            let todayTotals = todayTotals(now: now)
-            let request = FeedingRequest(
-                kind: .closeToday, sugarLeftG: todayTotals.leftSugarG, caffeineLeftMg: todayTotals.leftCaffeineMg,
-                limits: limits, sugarOverG: todayTotals.overSugarG, caffeineOverMg: todayTotals.overCaffeineMg
-            )
-            var transaction = Transaction()
-            transaction.disablesAnimations = true
-            withTransaction(transaction) {
-                feeding = FeedingPresentation(request: request, opening: .companionIntro, snapshot: nil, isRehearsal: true)
-            }
+            presentCloseGuide(now: now)
         case .firstRun:
             // 루트가 완료 플래그를 지켜보다 온보딩으로 바꾼다. 기록·정산·호감도는 그대로다.
             UserDefaults.standard.removeObject(forKey: CompanionIntro.seenKey)
             UserDefaults.standard.removeObject(forKey: CloseReminder.askedKey)
+            UserDefaults.standard.removeObject(forKey: CloseReminder.pendingKey)
             UserDefaults.standard.set(false, forKey: OnboardingView.completedKey)
         case .resetAll:
             do {
@@ -1968,10 +2393,10 @@ struct TodayView: View {
             consentStartsExpanded = raw == "full"
             isConsentPresented = true
         }
-        // 2주 스탬프판(`-screenshotStamps <찍은 칸 수>`). 14칸은 `-screenshotStampFinal caps|<잔 id>`(기본 청포도),
+        // 2주 스탬프판(`-screenshotStamps <찍은 칸 수>`, 15부터 다음 판). 14칸은 `-screenshotStampFinal caps|<잔 id>`(기본 청포도),
         // 찍는 연출은 `-screenshotStampSeen <본 칸 수>`(기본 = 찍은 칸 수, 연출 없음).
         if defaults.object(forKey: "screenshotStamps") != nil {
-            let count = min(max(defaults.integer(forKey: "screenshotStamps"), 0), StampMath.cells)
+            let count = min(max(defaults.integer(forKey: "screenshotStamps"), 0), StampMath.cells * 3)
             screenshotStamps = Self.rehearsalStampRows(
                 count: count, final: defaults.string(forKey: "screenshotStampFinal") ?? "grape",
                 // 얼리버드(`-earlyBird YES`)면 7칸에 유리 공예 잔 두 행.
@@ -1984,7 +2409,8 @@ struct TodayView: View {
         if let brandID = defaults.string(forKey: "screenshotBrand") {
             path = [BrandRoute(brandID: brandID)]
         }
-        // 첫 기록 안내 한 단계(`-screenshotTutorial cup|brand|drink|number|edit|close`). 패널은 `-screenshotBrandPanel YES`를 같이 준다.
+        // 첫 기록 안내 한 단계(`-screenshotTutorial cup|brand|drink|drop|number|edit|close|refill|closeday`). 패널은 `-screenshotBrandPanel YES`를 같이 준다.
+        // 줄어든 컵·다시 찬 컵은 연출이 끝난 모습에 멈춘다(`runTimedTutorialStep`이 이 인자면 움직이지 않는다).
         if let raw = defaults.string(forKey: "screenshotTutorial") {
             let practice = DrinkTutorial.catalog
             if let drink = practice.catalog.drinks.first, let brand = practice.brand(id: drink.brandId),
@@ -1998,6 +2424,13 @@ struct TodayView: View {
             case "number": tutorial = .number
             case "edit": tutorial = .log; isDayLogPresented = true
             case "close": tutorial = .close; isDayLogPresented = true
+            case "closeday": tutorial = .closeDay
+            case "drop", "refill":
+                let full = CupSide.sugar.remaining(todayTotals(now: AppClock.now))
+                let drunk = max(full - 20, 0)
+                tutorialShift = DrinkTutorial.Shift(side: .sugar, full: full, drunk: drunk, limit: CupSide.sugar.limit(limits))
+                holdTutorialCup(at: raw == "drop" ? drunk : full)
+                tutorial = raw == "drop" ? .drop : .refill
             default: tutorial = .cup
             }
         }
@@ -2008,7 +2441,7 @@ struct TodayView: View {
 
     /// 마감 뒤 새로 찍은 칸이 있고 오늘 화면이 다른 연출·시트 없이 자리 잡았을 때. 첫 마감 알림 질문·주 축하가 먼저다.
     private var stampCue: Bool {
-        guard hasUnseenStamp, !isStampCardPresented, feeding == nil, gate == nil, weekKept == nil, !asksReminder,
+        guard hasUnseenStamp, !isStampCardPresented, feeding == nil, gate == nil, weekKept == nil, !asksReminder, !reminderPending,
               levelUp == nil, opening == nil, reveal == nil, trade == nil, paywall == nil, !isProPaywallPresented,
               tutorial == nil
         else { return false }
@@ -2017,14 +2450,26 @@ struct TodayView: View {
     }
 
     /// 저장소 밖 스탬프 행(CI 스크린샷, 테스트 카드 「스탬프 보상 바로 보기」). `earlyBird`면 7칸에 유리 공예 잔 두 행.
+    /// 14칸을 넘기면 다음 판으로 이어 만든다. 판마다 14칸은 `final`(병뚜껑 3개 `caps` 또는 잔 id).
     private static func rehearsalStampRows(count: Int, final: String, earlyBird: Bool) -> [GiftEvent] {
         let now = Date()
-        let layout = StampMath.layout(seed: 7)
         var rows: [GiftEvent] = []
-        for cell in 1 ..< min(count + 1, StampMath.cells) {
-            let side: CupSide = cell.isMultiple(of: 2) ? .caffeine : .sugar
-            let payload = layout[cell - 1] == .cap ? GiftContent.cap : GiftContent.heart
-            rows.append(GiftEvent(kind: .stamp, side: side, level: cell, payload: payload, createdAt: now, openedAt: now))
+        for cell in stride(from: 1, through: count, by: 1) {
+            let local = StampMath.cellInBoard(cell)
+            if local < StampMath.cells {
+                let side: CupSide = cell.isMultiple(of: 2) ? .caffeine : .sugar
+                let prize = StampMath.layout(seed: 7, board: StampMath.board(of: cell))[local - 1]
+                let payload = prize == .cap ? GiftContent.cap : GiftContent.heart
+                rows.append(GiftEvent(kind: .stamp, side: side, level: cell, payload: payload, createdAt: now, openedAt: now))
+            } else if final == "caps" {
+                for index in 0 ..< StampMath.finalCaps {
+                    let side: CupSide = index.isMultiple(of: 2) ? .sugar : .caffeine
+                    rows.append(GiftEvent(kind: .stamp, side: side, level: cell, payload: GiftContent.cap, createdAt: now, openedAt: now))
+                }
+            } else {
+                let side = TradeCatalog.item(final)?.side ?? .sugar
+                rows.append(GiftEvent(kind: .stamp, side: side, level: cell, payload: GiftContent.set(final), createdAt: now, openedAt: now))
+            }
         }
         if count >= StampMath.earlyBirdCell, earlyBird {
             for perk in TradeCatalog.perks {
@@ -2033,16 +2478,6 @@ struct TodayView: View {
                     createdAt: now, openedAt: now
                 ))
             }
-        }
-        guard count == StampMath.cells else { return rows }
-        if final == "caps" {
-            for index in 0 ..< StampMath.finalCaps {
-                let side: CupSide = index.isMultiple(of: 2) ? .sugar : .caffeine
-                rows.append(GiftEvent(kind: .stamp, side: side, level: count, payload: GiftContent.cap, createdAt: now, openedAt: now))
-            }
-        } else {
-            let side = TradeCatalog.item(final)?.side ?? .sugar
-            rows.append(GiftEvent(kind: .stamp, side: side, level: count, payload: GiftContent.set(final), createdAt: now, openedAt: now))
         }
         return rows
     }
@@ -2058,9 +2493,10 @@ struct TodayView: View {
                 isEarlyBird: EarlyBird.known() == true,
                 // 스크린샷은 7칸을 이미 본 판이면 무대도 본 것으로 둔다.
                 earlyBirdSeen: isScreenshot ? screenshotStampSeen >= StampMath.earlyBirdCell : earlyBirdSeen,
-                onSeen: { if !isScreenshot { stampSeen = max(stampSeen, $0) } },
+                onSeen: { if !isScreenshot { markStampsSeen($0) } },
                 onEarlyBirdSeen: {
                     if !isScreenshot {
+                        queueEarlyBirdCups()
                         earlyBirdSeen = true
                         earlyBirdTaken = true
                     }
@@ -2070,15 +2506,24 @@ struct TodayView: View {
                     var appliesEarlyBird = false
                     if !isScreenshot {
                         let stamped = StampMath.stamped(cellNumbers: stamps.compactMap(\.level))
-                        stampSeen = max(stampSeen, stamped)
+                        markStampsSeen(stamped)
                         appliesEarlyBird = earlyBirdTaken || hasUnseenEarlyBird
-                        if hasUnseenEarlyBird { earlyBirdSeen = true }
+                        if hasUnseenEarlyBird {
+                            queueEarlyBirdCups()
+                            earlyBirdSeen = true
+                        }
                         if ReviewPrompt.isDue(stampedCells: stamped, asked: reviewAsked) { askForReview() }
                     }
                     earlyBirdTaken = false
                     screenshotStamps = nil
+                    closeGuidePending = false
                     isStampCardPresented = false
-                    if appliesEarlyBird { applyEarlyBirdCups() }
+                    // 얼리버드 잔부터 적용하고, 남은 잔(14일 룰렛)은 그 연출이 끝난 뒤 `pendingCupApplyCue`가 이어 보여 준다.
+                    if appliesEarlyBird {
+                        applyEarlyBirdCups()
+                    } else if !isScreenshot {
+                        applyNextPendingCup()
+                    }
                 }
             )
             .transition(.opacity.combined(with: .scale(scale: 0.97)))
@@ -2100,9 +2545,10 @@ struct TodayView: View {
     private var consentCue: Bool {
         guard ConsentPrompt.isDue(consent: UsageConsent(stored: consentAnswer), closedDay: consentDue),
               !isConsentPresented, !hasUnseenStamp, !isStampCardPresented, levelUp == nil, levelUpSide == nil,
-              giftWaitingSide == nil, opening == nil, reveal == nil, revealLead == nil, trade == nil, tradeApply == nil,
-              leavingOffer == nil, !trialPaywallPending, feeding == nil, gate == nil, weekKept == nil, !asksReminder,
-              paywall == nil, !isProPaywallPresented, tutorial == nil, !tutorialPending, !isReviewDue
+              giftWaitingSide == nil, opening == nil, reveal == nil, revealLead == nil, trade == nil, tradeApply == nil, pendingCupApply.isEmpty,
+              leavingOffer == nil, !trialPaywallPending, feeding == nil, gate == nil, weekKept == nil, !asksReminder, !reminderPending,
+              paywall == nil, !isProPaywallPresented, tutorial == nil, !tutorialPending, !isReviewDue,
+              !cupSkinGuideDue, cupSkinGuideStep == nil, cupSkinGuideStage == 0, !widgetGuideDue, !isWidgetGuidePresented
         else { return false }
         return isOnScreen && !isSliding && !isSettingsPresented && !isTrendsPresented && !isRecordSheetPresented
             && !isDayLogPresented && !isManualEntryPresented && path.isEmpty
@@ -2124,6 +2570,8 @@ struct TodayView: View {
 
     private func startTutorial() {
         tutorialEntry = nil
+        tutorialShift = nil
+        releaseTutorialCup()
         path = []
         tutorial = .slide
     }
@@ -2145,15 +2593,92 @@ struct TodayView: View {
             guard !Task.isCancelled, tutorial == .slide else { return }
             tutorial = .cup
         case .drop:
-            try? await Task.sleep(for: .seconds(2.2))
+            if Self.freezesTutorialForScreenshot { return }
+            await playTutorialCup(drinking: true)
+            releaseTutorialCup()
             guard !Task.isCancelled, tutorial == .drop else { return }
             tutorial = .number
+        case .refill:
+            if Self.freezesTutorialForScreenshot { return }
+            await playTutorialCup(drinking: false)
+            releaseTutorialCup()
+            tutorialShift = nil
+            guard !Task.isCancelled, tutorial == .refill else { return }
+            tutorial = tutorialPending || rehearsesFirstDay ? .closeDay : nil
         default:
             return
         }
     }
 
+    /// 컵이 줄거나(연습 음료를 넣은 뒤) 다시 차는(지운 뒤) 연출. 덮개가 내려앉은 뒤 사진을 한 단계씩 넘기며 큰 숫자를 세어 간다
+    /// (대표님 2026-12-04 "컵 양이 쑥쑥 줄어든다든지"). 끝난 값은 실제 합계와 같다.
+    private func playTutorialCup(drinking: Bool) async {
+        guard let shift = tutorialShift, shift.full != shift.drunk else { return }
+        let from: Double = drinking ? shift.full : shift.drunk
+        let to: Double = drinking ? shift.drunk : shift.full
+        let fromStep = CupLevel.step(remaining: from, limit: shift.limit)
+        let path = DrinkTutorial.stepPath(from: fromStep, to: CupLevel.step(remaining: to, limit: shift.limit))
+        holdTutorialCup(at: from)
+        // `CoachReveal`(0.6초 쉼 + 0.35초)이 끝난 뒤 움직인다.
+        try? await Task.sleep(for: .seconds(1.0))
+        guard !Task.isCancelled else { return }
+        if drinking {
+            tutorialDelta = "\u{2212}\(Amount.number(from - to)) \(shift.side.unit)"
+        }
+        let tick: Double = 0.05
+        let duration: Double = max(Double(path.count) * 0.45, 0.9)
+        let ticks = Int((duration / tick).rounded())
+        var nextStep = 0
+        for index in 1...ticks {
+            let k: Double = Double(index) / Double(ticks)
+            let eased: Double = 1 - (1 - k) * (1 - k)
+            tutorialShownRemaining = index == ticks ? to : (from + (to - from) * eased).rounded()
+            // 사진은 같은 간격으로 한 장씩(0초, 0.45초, …). 넘길 때마다 컵 사진이 크로스페이드한다.
+            let due: Double = Double(nextStep) * Double(ticks) / Double(max(path.count, 1))
+            if nextStep < path.count, Double(index - 1) >= due {
+                tutorialShownStep = path[nextStep]
+                nextStep += 1
+            }
+            try? await Task.sleep(for: .seconds(tick))
+            guard !Task.isCancelled else { return }
+        }
+        try? await Task.sleep(for: .seconds(drinking ? 1.3 : 0.8))
+    }
+
+    /// 안내 연출 동안 컵을 `remaining` 값에 붙잡아 둔다(애니메이션 없이).
+    private func holdTutorialCup(at remaining: Double) {
+        guard let shift = tutorialShift else { return }
+        var transaction = Transaction()
+        transaction.disablesAnimations = true
+        withTransaction(transaction) {
+            tutorialShownRemaining = remaining
+            tutorialShownStep = CupLevel.step(remaining: remaining, limit: shift.limit)
+        }
+    }
+
+    /// Debug 스크린샷(`-screenshotTutorial drop|refill`)은 연출 없이 멈춘 모습을 찍는다.
+    private static var freezesTutorialForScreenshot: Bool {
+        #if DEBUG
+        return UserDefaults.standard.string(forKey: "screenshotTutorial") != nil
+        #else
+        return false
+        #endif
+    }
+
+    private func releaseTutorialCup() {
+        tutorialShownStep = nil
+        tutorialShownRemaining = nil
+        tutorialDelta = nil
+    }
+
     private func addTutorialEntry(_ entry: Entry) {
+        let now = AppClock.now
+        let entries = todaysEntries(now: now)
+        let full = DayMath.totals(entries.map(\.consumption), limits: limits)
+        let drunk = DayMath.totals((entries + [entry]).map(\.consumption), limits: limits)
+        tutorialShift = DrinkTutorial.Shift(side: side, full: side.remaining(full), drunk: side.remaining(drunk), limit: side.limit(limits))
+        // 시트가 내려가는 동안 컵은 넣기 전 그대로다. 줄어드는 건 `.drop`에서 보여 준다.
+        holdTutorialCup(at: side.remaining(full))
         tutorialEntry = entry
         path = []
         tutorial = .drop
@@ -2162,6 +2687,8 @@ struct TodayView: View {
     /// 하루 기록 시트의 지우기. 연습 음료면 저장소를 건드리지 않고 비운다.
     private func deleteFromLog(_ targets: [Entry]) {
         if let tutorialEntry, targets.contains(where: { $0 === tutorialEntry }) {
+            // 시트 뒤 컵은 줄어든 그대로 두었다가, 시트를 닫으면 다시 차는 걸 보여 준다(`.refill`).
+            if let tutorialShift { holdTutorialCup(at: tutorialShift.drunk) }
             self.tutorialEntry = nil
             if tutorial == .log { tutorial = .close }
             return
@@ -2169,15 +2696,51 @@ struct TodayView: View {
         delete(targets)
     }
 
-    /// 하루 기록 시트가 닫히면 안내가 끝난다. 첫날 안내(온보딩 직후)면 이어서 빈 스탬프판을 보여 준다.
-    /// 설정 「음료 기록법」으로 다시 본 안내는 스탬프판 없이 끝난다.
+    /// 하루 기록 시트의 잔 수 바꾸기. 연습 음료는 저장소에 없으니 값만 바꾼다.
+    private func changeCountFromLog(_ entry: Entry, _ count: CupCount) {
+        entry.setCount(count)
+        if let tutorialEntry, entry === tutorialEntry { return }
+        persist(String(localized: "기록 수정"))
+    }
+
+    /// 하루 기록 시트가 닫히면 지운 만큼 컵이 다시 차는 걸 보여 주고(`.refill`) 음료 기록 안내가 끝난다.
+    /// 첫날 안내(온보딩 직후)면 "오늘 마감" 버튼 단계로 이어 간다. 설정 「음료 기록법」으로 다시 본 안내는 그대로 끝난다.
     private func finishTutorial() {
         guard tutorial == .log || tutorial == .close else { return }
-        let isFirstRun = tutorialPending
-        tutorial = nil
+        if let tutorialShift, tutorialShift.full != tutorialShift.drunk {
+            holdTutorialCup(at: tutorialShift.drunk)
+            tutorialEntry = nil
+            tutorial = .refill
+            return
+        }
         tutorialEntry = nil
+        tutorialShift = nil
+        releaseTutorialCup()
+        tutorial = tutorialPending || rehearsesFirstDay ? .closeDay : nil
+    }
+
+    /// 첫날 "오늘 마감"을 누르면 안내를 끝내고 로슈·카인 소개 → 안내 먹이기(저장 없음) → 빈 스탬프판.
+    private func startCloseGuide() {
+        tutorial = nil
         tutorialPending = false
-        if isFirstRun { isStampCardPresented = true }
+        rehearsesFirstDay = false
+        stampAfterCloseGuide = true
+        closeGuidePending = true
+        presentCloseGuide(now: AppClock.now)
+    }
+
+    /// 로슈·카인 소개 → 안내 먹이기. 저장하지 않고 "처음 만난 사이" 무대도 없다(첫 실제 마감 때 뜬다).
+    private func presentCloseGuide(now: Date) {
+        let todayTotals = todayTotals(now: now)
+        let request = FeedingRequest(
+            kind: .closeToday, sugarLeftG: todayTotals.leftSugarG, caffeineLeftMg: todayTotals.leftCaffeineMg,
+            limits: limits, sugarOverG: todayTotals.overSugarG, caffeineOverMg: todayTotals.overCaffeineMg
+        )
+        var transaction = Transaction()
+        transaction.disablesAnimations = true
+        withTransaction(transaction) {
+            feeding = FeedingPresentation(request: request, opening: .companionIntro, snapshot: nil, isRehearsal: true)
+        }
     }
 
     @ViewBuilder
@@ -2190,34 +2753,78 @@ struct TodayView: View {
                 .onTapGesture {}
                 .ignoresSafeArea()
                 .accessibilityHidden(true)
-        case .cup, .drop:
+        case .cup:
             GeometryReader { proxy in
                 let screen = proxy.frame(in: .global)
                 let cup = CoachDim.cupRect(screen: screen.size, side: side, step: cupStep(side, totals: totals))
                     .offsetBy(dx: screen.minX, dy: screen.minY)
-                if tutorial == .cup {
-                    CoachMark(hole: cup, radius: 28, text: String(localized: "음료를 기록하려면 컵을 탭하세요")) {
-                        cupTaps += 1
-                        tutorial = .record
-                        isRecordSheetPresented = true
-                    }
-                } else {
-                    CoachMark(hole: cup, radius: 28, text: String(localized: "마신 만큼 컵이 줄었어요"), onTap: nil)
+                CoachMark(
+                    hole: cup, radius: 28, text: String(localized: "음료를 기록하려면 컵을 탭하세요"),
+                    meaning: side == .sugar
+                        ? String(localized: "컵에 남은 양이 오늘 더 마셔도 되는 당이에요")
+                        : String(localized: "컵에 남은 양이 오늘 더 마셔도 되는 카페인이에요")
+                ) {
+                    cupTaps += 1
+                    tutorial = .record
+                    isRecordSheetPresented = true
                 }
             }
             .ignoresSafeArea()
+        case .drop, .refill:
+            cupShiftCoach(totals: totals)
         case .number:
             CoachMark(
                 hole: heroFrames[side].map { $0.insetBy(dx: -12, dy: -8) } ?? .zero,
-                text: String(localized: "음료 기록을 수정하려면 여기를 탭하세요")
+                text: String(localized: "음료 기록을 수정하려면 여기를 탭하세요"),
+                meaning: side == .sugar
+                    ? String(localized: "오늘 남은 당이에요. 누르면 오늘 마신 목록이 나와요")
+                    : String(localized: "오늘 남은 카페인이에요. 누르면 오늘 마신 목록이 나와요")
             ) {
                 cupTaps += 1
                 tutorial = .log
                 isDayLogPresented = true
             }
+        case .closeDay:
+            CoachMark(
+                hole: closeButtonFrame == .zero ? .zero : closeButtonFrame.insetBy(dx: -6, dy: -6),
+                radius: closeButtonFrame.height / 2 + 6,
+                text: String(localized: "오늘 마감을 탭하세요"),
+                meaning: String(
+                    localized: "하루를 끝낼 때 눌러요. 남은 당과 카페인을 \(CupSide.sugar.characterName)·\(CupSide.caffeine.characterName)에게 먹이고 스탬프를 받아요"
+                ),
+                onTap: startCloseGuide
+            )
         case .record, .log, .close, nil:
             EmptyView()
         }
+    }
+
+    /// 줄어든 컵·다시 찬 컵. 잔과 큰 숫자를 같이 밝혀 숫자가 세어 가는 걸 보이고, 글은 그 위에 둔다. 구멍은 연출 내내 넣기 전 잔 자리.
+    private func cupShiftCoach(totals: DayTotals) -> some View {
+        GeometryReader { proxy in
+            let screen = proxy.frame(in: .global)
+            let step = tutorialShift.map { CupLevel.step(remaining: $0.full, limit: $0.limit) } ?? cupStep(side, totals: totals)
+            let cup = CoachDim.cupRect(screen: screen.size, side: side, step: step)
+                .offsetBy(dx: screen.minX, dy: screen.minY)
+            let hero = heroFrames[side]
+            let hole = hero.map { cup.union($0.insetBy(dx: -12, dy: -8)) } ?? cup
+            ZStack(alignment: .topLeading) {
+                if tutorial == .refill {
+                    CoachMark(hole: hole, radius: 28, text: String(localized: "지운 만큼 다시 채워졌어요"), onTap: nil)
+                } else {
+                    CoachMark(
+                        hole: hole, radius: 28, text: String(localized: "마신 만큼 컵이 줄었어요"),
+                        meaning: String(localized: "남은 양이 0이 되면 오늘 기준을 다 쓴 거예요"), onTap: nil
+                    )
+                }
+                if let delta = tutorialDelta, let hero {
+                    let local = hero.offsetBy(dx: -screen.minX, dy: -screen.minY)
+                    let x: CGFloat = side == .sugar ? local.maxX + 44 : local.minX - 44
+                    CoachDeltaFloat(text: delta, color: CupHero.color(side), anchor: CGPoint(x: x, y: local.maxY - local.height * 0.3))
+                }
+            }
+        }
+        .ignoresSafeArea()
     }
 
     private func record(_ entry: Entry) {

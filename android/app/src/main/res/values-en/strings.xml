@@ -70,6 +70,8 @@
     <string name="serving_left_after">%1$s left after this</string>
     <string name="serving_caffeine_range">Caffeine is published as a range (%1$s mg), counted as %2$s mg</string>
     <string name="serving_other_left">%1$s left: %2$s %3$s</string>
+    <string name="serving_other_estimate_left">%1$s est. %2$s %3$s · %4$s %5$s left</string>
+    <string name="drink_figure_other_estimate">%1$s est. %2$s</string>
     <string name="serving_to_half">Make it half</string>
     <string name="serving_minus_one">One less</string>
     <string name="serving_half">Half a drink</string>

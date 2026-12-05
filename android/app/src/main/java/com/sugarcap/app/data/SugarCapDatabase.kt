@@ -13,11 +13,12 @@ import com.sugarcap.app.model.DaySettlement
 import com.sugarcap.app.model.Entry
 
 // 2: 정산 행·호감도 표 추가(A2c). 새 표만 생겨 자동 마이그레이션으로 된다.
+// 3: 기록에 한 면 추정(`estimatedOnly`) 열. null 허용 열 추가라 자동 마이그레이션으로 된다.
 @Database(
     entities = [Entry::class, AppSettings::class, DaySettlement::class, Affinity::class],
-    version = 2,
+    version = 3,
     exportSchema = true,
-    autoMigrations = [AutoMigration(from = 1, to = 2)],
+    autoMigrations = [AutoMigration(from = 1, to = 2), AutoMigration(from = 2, to = 3)],
 )
 @ColumnTypeConverters(InstantConverters::class)
 abstract class SugarCapDatabase : RoomDatabase() {

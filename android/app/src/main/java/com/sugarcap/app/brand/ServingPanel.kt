@@ -222,7 +222,7 @@ private fun Impact(selection: ServingSelection, todayTotals: DayTotals, limits: 
     val note = when {
         amount == null -> stringResource(R.string.serving_undisclosed, side.label)
         afterOver > 0 -> stringResource(R.string.serving_goes_over, Amount.number(afterOver), side.unit)
-        selection.serving.isEstimated -> stringResource(R.string.serving_this_cup_estimate, side.label, Amount.number(amount), side.unit)
+        selection.serving.isEstimated(side) -> stringResource(R.string.serving_this_cup_estimate, side.label, Amount.number(amount), side.unit)
         else -> stringResource(R.string.serving_this_cup, side.label, Amount.number(amount), side.unit)
     }
     val small = AppFont.style(12.sp, FontWeight.Normal, color = AppColors.secondaryLabel).copy(textAlign = TextAlign.Center)
@@ -260,7 +260,16 @@ private fun Impact(selection: ServingSelection, todayTotals: DayTotals, limits: 
                 Text(keepUnit(stringResource(R.string.serving_caffeine_range, range.numbers, Amount.number(bound))), style = small)
             }
             if (other in tracked) {
-                Text(keepUnit(stringResource(R.string.serving_other_left, other.label, Amount.number(otherAfter), other.unit)), style = small)
+                val otherAmount = selection.amount(other)
+                val line = if (otherAmount != null && selection.serving.isEstimated(other)) {
+                    stringResource(
+                        R.string.serving_other_estimate_left,
+                        other.label, Amount.number(otherAmount), other.unit, Amount.number(otherAfter), other.unit,
+                    )
+                } else {
+                    stringResource(R.string.serving_other_left, other.label, Amount.number(otherAfter), other.unit)
+                }
+                Text(keepUnit(line), style = small)
             }
         }
         ImpactCup(side, CupLevel.step(remaining = afterLeft, limit = limit))

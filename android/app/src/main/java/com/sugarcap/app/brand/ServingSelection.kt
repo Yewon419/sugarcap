@@ -75,6 +75,7 @@ data class ServingSelection(
         sugarG = sugarG,
         caffeineMg = caffeineMg,
         estimated = serving.isEstimated,
+        estimatedOnly = serving.estimatedOnly?.code,
         drinkName = drink.name,
         brandName = brandName,
         sizeLabel = serving.sizeLabel,

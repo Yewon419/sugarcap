@@ -2,6 +2,7 @@ package com.sugarcap.app.catalog
 
 import com.sugarcap.app.brand.liquidRgb
 import com.sugarcap.app.model.MenuCountry
+import com.sugarcap.app.today.CupSide
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -70,8 +71,20 @@ class CatalogTests {
     @Test
     fun estimatesStayInBrandsThatPublishNothing() {
         val catalog = loadCatalog()
-        val estimatedBrands = catalog.drinks.filter { drink -> drink.servings.any { it.isEstimated } }.map { it.brandId }.toSet()
-        assertEquals(setOf("basic", "bluebottle", "amasvin", "oozy"), estimatedBrands)
+        val wholeBrands = catalog.drinks
+            .filter { drink -> drink.servings.any { it.isEstimated && it.estimatedSides == null } }
+            .map { it.brandId }
+            .toSet()
+        assertEquals(setOf("basic", "bluebottle", "amasvin", "oozy"), wholeBrands)
+        // 게시 브랜드의 빈 칸 추정(한 면 또는 두 면)은 통째 추정 브랜드·편의점에 없다.
+        val gaps = catalog.drinks.filter { drink -> drink.servings.any { it.estimatedSides != null } }
+        assertFalse(gaps.isEmpty())
+        assertTrue(gaps.map { it.brandId }.toSet().intersect(wholeBrands + "cvs").isEmpty())
+
+        val caffeineOnly = catalog.drinks.flatMap { it.servings }.first { it.estimatedSides == listOf("caffeine") }
+        assertEquals(CupSide.CAFFEINE, caffeineOnly.estimatedOnly)
+        assertTrue(caffeineOnly.isEstimated(CupSide.CAFFEINE))
+        assertFalse(caffeineOnly.isEstimated(CupSide.SUGAR))
 
         val latte = catalog.drinks.first { it.brandId == "bluebottle" && it.name == "카페라떼" }
         val cup = latte.servings.first()

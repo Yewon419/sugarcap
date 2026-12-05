@@ -131,6 +131,8 @@ fun DrinkFigure(
     alignment: Alignment.Horizontal,
     caffeineRange: CaffeineRange? = null,
     estimated: Boolean = false,
+    /** 한 면만 추정(게시 브랜드의 빈 칸, `Serving.estimatedOnly`). null이면 [estimated]가 두 면 다다. */
+    estimatedOnly: CupSide? = null,
 ) {
     val tracked = LocalTrackedSides.current
     val primary = CupSide.shown(LocalRecordCup.current, CupSide.primary(name, sugarG, caffeineMg), tracked)
@@ -141,7 +143,7 @@ fun DrinkFigure(
         val value = amount(primary)
         if (value != null) {
             Row(verticalAlignment = Alignment.Bottom) {
-                if (estimated) {
+                if (estimated && (estimatedOnly ?: primary) == primary) {
                     Text(
                         stringResource(R.string.common_estimate),
                         Modifier.padding(end = 4.dp).alignByBaseline(),
@@ -167,8 +169,13 @@ fun DrinkFigure(
         if (other in tracked) {
             val otherValue = amount(other)
             val small = if (otherValue == null) Amount.UNDISCLOSED else "${number(other, otherValue)} ${other.unit}"
+            // 작은 면만 추정인 잔(게시 브랜드의 빈 칸)은 그 줄에 "추정"을 적는다. 통째 추정은 큰 숫자 앞 하나로 충분하다.
             Text(
-                "${other.label} $small",
+                if (estimatedOnly == other && otherValue != null) {
+                    stringResource(R.string.drink_figure_other_estimate, other.label, small)
+                } else {
+                    "${other.label} $small"
+                },
                 style = AppFont.style(12.sp, FontWeight.Normal, color = AppColors.secondaryLabel).copy(fontFeatureSettings = AppFont.TABULAR),
             )
         }

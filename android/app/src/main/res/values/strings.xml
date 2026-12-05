@@ -70,6 +70,8 @@
     <string name="serving_left_after">마시면 남는 %1$s</string>
     <string name="serving_caffeine_range">카페인은 구간(%1$s mg)으로 게시돼 %2$s mg으로 셌어요</string>
     <string name="serving_other_left">%1$s은 %2$s %3$s 남아요</string>
+    <string name="serving_other_estimate_left">%1$s 추정 %2$s %3$s · %4$s %5$s 남아요</string>
+    <string name="drink_figure_other_estimate">%1$s 추정 %2$s</string>
     <string name="serving_to_half">반 잔으로</string>
     <string name="serving_minus_one">한 잔 빼기</string>
     <string name="serving_half">반 잔</string>

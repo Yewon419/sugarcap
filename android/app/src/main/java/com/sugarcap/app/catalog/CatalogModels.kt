@@ -1,6 +1,7 @@
 package com.sugarcap.app.catalog
 
 import com.sugarcap.app.today.Amount
+import com.sugarcap.app.today.CupSide
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import java.time.OffsetDateTime
@@ -68,8 +69,16 @@ data class Serving(
     @SerialName("caffeine_range") val caffeineRange: CaffeineRange? = null,
     /** 참이면 당·카페인은 게시값이 아니라 추정치다(schema 3, SPEC §2 예외). */
     val estimated: Boolean? = null,
+    /** 게시하는 브랜드의 빈 칸만 추정으로 채웠을 때 채운 면("sugar"·"caffeine", SPEC §2.1). 통째 추정·게시값엔 키가 없다. */
+    @SerialName("estimated_sides") val estimatedSides: List<String>? = null,
 ) {
     val isEstimated: Boolean get() = estimated == true
+
+    /** 한 면만 추정이면 그 면. 두 면 다 추정이거나 통째 추정이면 null. */
+    val estimatedOnly: CupSide?
+        get() = if (isEstimated && estimatedSides?.size == 1) CupSide.entries.firstOrNull { it.code == estimatedSides[0] } else null
+
+    fun isEstimated(side: CupSide): Boolean = isEstimated && (estimatedOnly ?: side) == side
 }
 
 @Serializable

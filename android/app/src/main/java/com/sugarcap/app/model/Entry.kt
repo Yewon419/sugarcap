@@ -5,6 +5,7 @@ import androidx.room3.Index
 import androidx.room3.PrimaryKey
 import com.sugarcap.app.day.Consumption
 import com.sugarcap.app.day.DayKey
+import com.sugarcap.app.today.CupSide
 import java.time.Instant
 import java.time.ZoneId
 import java.util.UUID
@@ -29,12 +30,16 @@ data class Entry(
     val caffeineMg: Double?,
     /** 비공개 브랜드의 추정치로 기록했는지(`Serving.isEstimated`). */
     val estimated: Boolean = false,
+    /** 한 면만 추정이면 그 면의 `CupSide.code`(`Serving.estimatedOnly`). null은 추정이 없거나 두 면 다 추정. */
+    val estimatedOnly: String? = null,
     /** 표시용 스냅샷. 카탈로그를 다시 조회하지 않고도 기록 리스트를 그릴 수 있어야 한다. */
     val drinkName: String,
     val brandName: String,
     val sizeLabel: String,
 ) {
     val consumption: Consumption get() = Consumption(sugarG = sugarG, caffeineMg = caffeineMg)
+
+    val estimatedOnlySide: CupSide? get() = estimatedOnly?.let { code -> CupSide.entries.firstOrNull { it.code == code } }
 
     fun dayKey(boundaryHour: Int, zone: ZoneId): DayKey = DayKey.at(loggedAt, boundaryHour, zone)
 }

@@ -2,12 +2,14 @@ import OSLog
 import SwiftUI
 import WidgetKit
 
-/// 위젯 다는 법 안내(대표님 2026-11-28 "위젯 안내도 만들어주고", "세 번째 마감 뒤로", 2026-12-01 "첫 마감 이후로").
-/// 첫 실제 마감 뒤 연출(첫 만남 무대·선물 상자·알림 질문·스탬프판)이 다 끝나 오늘 화면이 비었을 때, 홈 화면에 슈가캡 위젯이 하나도 없으면 한 번 시트로 띄운다.
+/// 위젯 다는 법 안내(대표님 2026-11-28 "위젯 안내도 만들어주고", "세 번째 마감 뒤로", 2026-12-01 "첫 마감 이후로",
+/// 2026-12-05 "업데이트 이후 첫 마감시에"). 이 버전을 깐 뒤 처음 실제로 마감한 날, 그 연출(첫 만남 무대·선물 상자·알림 질문·스탬프판)이
+/// 다 끝나 오늘 화면이 비었을 때, 홈 화면에 슈가캡 위젯이 하나도 없으면 한 번 시트로 띄운다. 업데이트 전 마감은 세지 않는다.
 /// 이미 위젯을 단 사람은 띄우지 않고 본 것으로 둔다. 사용설명서 「위젯 다는 법」으로 다시 본다.
 enum WidgetGuide {
     static let seenKey = "widgetGuideSeen"
-    static let closesNeeded = 1
+    /// 이 버전에서 실제 마감을 한 번 했다(저장 없는 마감 안내는 마감을 저장하지 않아 안 켜진다).
+    static let armedKey = "widgetGuideArmed"
     private static let logger = Logger(subsystem: "com.sugarcap.app", category: "widget-guide")
 
     /// 홈 화면·잠금 화면에 놓인 슈가캡 위젯 수.

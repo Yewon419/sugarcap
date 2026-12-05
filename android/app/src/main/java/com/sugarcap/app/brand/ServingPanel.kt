@@ -48,6 +48,7 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
@@ -232,6 +233,7 @@ private fun Impact(selection: ServingSelection, todayTotals: DayTotals, limits: 
         Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Kicker(stringResource(R.string.serving_left_after, side.label))
             // iOS lineLimit(1) + minimumScaleFactor(0.6). 화살표·단위는 em이라 큰 숫자와 같이 줄어든다.
+            // 최소는 iOS 0.6(21.6sp) 대신 아래 설명 글씨(12sp)다. 320dp·글자 1.5배에서 가운데 칸이 약 107dp라 0.6이면 잘린다.
             val figures = buildAnnotatedString {
                 append(Amount.number(beforeLeft))
                 withStyle(SpanStyle(fontSize = (22f / 36f).em, fontWeight = FontWeight.Medium, color = AppColors.secondaryLabel, letterSpacing = 0.em)) {
@@ -247,21 +249,26 @@ private fun Impact(selection: ServingSelection, todayTotals: DayTotals, limits: 
                 style = big,
                 maxLines = 1,
                 softWrap = false,
-                autoSize = TextAutoSize.StepBased(minFontSize = (36 * 0.6).sp, maxFontSize = 36.sp),
+                // 줄인 크기가 칸 폭에 딱 맞으면 끝 글자(mg의 g) 잉크가 칸 경계에서 1~2px 잘린다. 오른쪽 컵까지 12dp 틈이 있어 넘겨 그린다.
+                overflow = TextOverflow.Visible,
+                autoSize = TextAutoSize.StepBased(minFontSize = 12.sp, maxFontSize = 36.sp),
             )
-            Text(note, style = small)
+            Text(keepUnit(note), style = small)
             val range = selection.serving.caffeineRange
             val bound = selection.serving.caffeineMg
             if (range != null && bound != null && CupSide.CAFFEINE in tracked) {
-                Text(stringResource(R.string.serving_caffeine_range, range.numbers, Amount.number(bound)), style = small)
+                Text(keepUnit(stringResource(R.string.serving_caffeine_range, range.numbers, Amount.number(bound))), style = small)
             }
             if (other in tracked) {
-                Text(stringResource(R.string.serving_other_left, other.label, Amount.number(otherAfter), other.unit), style = small)
+                Text(keepUnit(stringResource(R.string.serving_other_left, other.label, Amount.number(otherAfter), other.unit)), style = small)
             }
         }
         ImpactCup(side, CupLevel.step(remaining = afterLeft, limit = limit))
     }
 }
+
+/** 좁은 칸에서 "20 g"가 숫자와 단위로 갈려 줄바꿈되지 않게 사이 공백을 줄바꿈 없는 공백으로 바꾼다. 문구 원본(xcstrings)은 iOS와 함께 쓰므로 여기서만 바꾼다. */
+private fun keepUnit(text: String): String = text.replace(Regex("(\\d) (?=m?g(?![A-Za-z]))"), "$1 ")
 
 /** 컵 한 장(패널 좌우). 오늘 화면과 같은 사진을 작게, 바닥 기준으로 자른다. */
 @Composable

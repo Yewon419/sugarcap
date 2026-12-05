@@ -31,6 +31,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.wrapContentWidth
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
@@ -120,37 +122,41 @@ internal fun LocaleCheck(country: MenuCountry, isMoving: Boolean, onCountry: (Me
                     .width(DIAMETER + 16.dp)
                     .fillMaxHeight(),
             )
-            Column(
+            // 좁은 화면·큰 글자(320dp, 영어·번체)에서는 왼쪽 글이 화면보다 길어진다. 넘칠 때만 스크롤되고,
+            // 최소 높이를 화면 높이로 둬서 평소에는 weight 여백이 그대로 위아래를 나눈다.
+            BoxWithConstraints(
                 Modifier
                     .windowInsetsPadding(WindowInsets.safeDrawing)
                     .padding(start = 24.dp, bottom = 8.dp)
                     .width(leftWidth)
                     .fillMaxHeight(),
             ) {
-                LanguageButton { isAskingLanguage = true }
-                Column(Modifier.padding(top = 14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Kicker(stringResource(R.string.common_menu_country))
-                    Text(stringResource(R.string.locale_where), style = AppFont.style(30.sp, FontWeight.ExtraBold, (-0.6).sp).copy(lineHeight = 39.sp))
-                }
-                Spacer(Modifier.height(24.dp))
-                Spacer(Modifier.weight(1f))
-                CountryPick(country, onCountry)
-                Spacer(Modifier.height(24.dp))
-                Spacer(Modifier.weight(1f))
-                Text(stringResource(R.string.locale_change_later), style = AppFont.style(12.sp, FontWeight.Normal, color = AppColors.secondaryLabel))
-                Box(
-                    Modifier
-                        .padding(top = 18.dp)
-                        .size(64.dp)
-                        .pressScale(onNext)
-                        .background(AppColors.ink, CircleShape)
-                        .semantics {
-                            contentDescription = L10n.text(R.string.common_next)
-                            role = Role.Button
-                        },
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Icon(painterResource(R.drawable.ic_arrow_forward), contentDescription = null, Modifier.size(26.dp), tint = AppColors.wall)
+                Column(Modifier.verticalScroll(rememberScrollState()).heightIn(min = maxHeight)) {
+                    LanguageButton { isAskingLanguage = true }
+                    Column(Modifier.padding(top = 14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Kicker(stringResource(R.string.common_menu_country))
+                        Text(stringResource(R.string.locale_where), style = AppFont.style(30.sp, FontWeight.ExtraBold, (-0.6).sp).copy(lineHeight = 39.sp))
+                    }
+                    Spacer(Modifier.height(24.dp))
+                    Spacer(Modifier.weight(1f))
+                    CountryPick(country, onCountry)
+                    Spacer(Modifier.height(24.dp))
+                    Spacer(Modifier.weight(1f))
+                    Text(stringResource(R.string.locale_change_later), style = AppFont.style(12.sp, FontWeight.Normal, color = AppColors.secondaryLabel))
+                    Box(
+                        Modifier
+                            .padding(top = 18.dp)
+                            .size(64.dp)
+                            .pressScale(onNext)
+                            .background(AppColors.ink, CircleShape)
+                            .semantics {
+                                contentDescription = L10n.text(R.string.common_next)
+                                role = Role.Button
+                            },
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(painterResource(R.drawable.ic_arrow_forward), contentDescription = null, Modifier.size(26.dp), tint = AppColors.wall)
+                    }
                 }
             }
         }

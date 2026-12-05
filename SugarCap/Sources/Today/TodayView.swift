@@ -135,6 +135,7 @@ struct TodayView: View {
     @State private var settingsButtonFrame: CGRect = .zero
     /// 위젯 다는 법 안내(`WidgetGuide`). 본 적 있는지(이미 위젯을 단 사람도 참), 시트가 떠 있는지.
     @AppStorage(WidgetGuide.seenKey) private var widgetGuideSeen = false
+    @AppStorage(WidgetGuide.armedKey) private var widgetGuideArmed = false
     @State private var isWidgetGuidePresented = false
     /// 이번 실행에 놓인 위젯 조회가 실패했다. 다음 실행에 다시 본다(그동안 뒤 연출을 막지 않는다).
     @State private var widgetGuideCheckFailed = false
@@ -1025,14 +1026,13 @@ struct TodayView: View {
 
     // MARK: - 위젯 다는 법(WidgetGuide)
 
-    /// 첫 실제 마감 뒤(저장 없는 마감 안내는 안 셈), 아직 안 봤을 때. Debug는 스크린샷·UI 테스트가 마감을 많이 남겨 `-widgetGuide on|reset`일 때만.
+    /// 이 버전을 깐 뒤 첫 실제 마감 뒤(저장 없는 마감 안내는 안 셈), 아직 안 봤을 때. Debug는 스크린샷·UI 테스트가 마감을 많이 남겨 `-widgetGuide on|reset`일 때만.
     private var widgetGuideDue: Bool {
         #if DEBUG
         let mode = UserDefaults.standard.string(forKey: "widgetGuide")
         guard mode == "on" || mode == "reset" else { return false }
         #endif
-        return !widgetGuideSeen && !widgetGuideCheckFailed
-            && settlements.filter(\.isClosed).count >= WidgetGuide.closesNeeded
+        return !widgetGuideSeen && !widgetGuideCheckFailed && widgetGuideArmed
     }
 
     /// 첫 마감 연출(첫 만남 무대·선물 상자·알림 질문·스탬프판)과 컵 스킨 안내·체험 권유 페이월이 다 끝나고 오늘 화면이 비었을 때.
@@ -1090,6 +1090,7 @@ struct TodayView: View {
         guard !didResetScreenshotWidgetGuide, UserDefaults.standard.string(forKey: "widgetGuide") == "reset" else { return }
         didResetScreenshotWidgetGuide = true
         widgetGuideSeen = false
+        widgetGuideArmed = true
         #endif
     }
 
@@ -1997,6 +1998,7 @@ struct TodayView: View {
             let row = try SettlementStore.row(for: today, in: context)
             SettlementStore.close(row, totals: try storedTotals(for: today), now: now)
             CloseReminder.markFed(today)
+            widgetGuideArmed = true
             results = []
             if try GiftStore.grantWeekKept(closed: today, sides: trackedSides, isPro: pro.isPro, now: now, in: context) {
                 keptWeek = today

@@ -60,7 +60,7 @@ jobs:
       # UI 테스트가 남긴 데이터가 없는 새 설치라, 언어마다 다시 깔고 그 언어·나라로 데모 기록을 채운 뒤 찍는다
       # (iOS 워크플로의 en-/zh- 스크린샷과 달리 데모 음료 이름도 그 나라 것으로 나온다).
       # 온보딩은 저장된 값이 없으니 `-onboardingCompleted YES`를 매번 넘기고, 온보딩 화면만 NO를 직접 준다.
-      - name: 스크린샷 (영어·대만)
+      - name: 스크린샷 (영어·대만·영국·호주)
         working-directory: SugarCap
         run: |
           APP=build/Build/Products/Debug-iphonesimulator/SugarCap.app
@@ -235,8 +235,25 @@ jobs:
           run_locale en us-starbucks "Strawberry" "Mochi" "Sir Cookie Bean"
           LOCALE_ARGS=(-AppleLanguages "(zh-Hant)" -AppleLocale zh_TW -screenshotMenuCountry tw)
           run_locale zh tw-kebuke "熟成紅茶" "麻糬" "咖啡因小精靈餅乾"
+
+          # 영국·호주 메뉴 화면(Product Hunt 갤러리용, 대표님 2026-12-05). 영어 화면은 위 en과 같아 메뉴가 다른 화면만 찍는다.
+          # $1 = 폴더, $2·$3 = 브랜드 id 두 개, $4 = 카페인 쪽 검색어.
+          run_region() {
+            local d="$1" brand="$2" brand2="$3" query="$4"
+            mkdir -p "$OUT/$d"
+            fresh
+            shot "$d" today large
+            shot "$d" brand large -screenshotBrand "$brand"
+            shot "$d" brand2 large -screenshotBrand "$brand2"
+            shot "$d" brand-caffeine large -screenshotSide caffeine -screenshotBrand "$brand" -screenshotBrandQuery "$query"
+            shot "$d" brand-panel-caffeine large -screenshotSide caffeine -screenshotBrand "$brand" -screenshotBrandQuery "$query" -screenshotBrandPanel YES
+          }
+          LOCALE_ARGS=(-AppleLanguages "(en-GB)" -AppleLocale en_GB -screenshotMenuCountry gb)
+          run_region gb gb-caffenero gb-pret "Flat White"
+          LOCALE_ARGS=(-AppleLanguages "(en-AU)" -AppleLocale en_AU -screenshotMenuCountry au)
+          run_region au au-zarraffas au-starbucks "Flat White"
           xcrun simctl uninstall "$SIM_UDID" com.sugarcap.app
-          ls -la "$OUT/en" "$OUT/zh"
+          ls -la "$OUT/en" "$OUT/zh" "$OUT/gb" "$OUT/au"
 
       - uses: actions/upload-artifact@v4
         if: always()

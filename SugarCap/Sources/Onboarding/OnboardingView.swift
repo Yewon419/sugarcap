@@ -111,10 +111,11 @@ struct OnboardingView: View {
     }
 
     /// App Store 나라는 비동기로 읽힌다. 읽히기 전에는 기기 지역으로 보이다가 바뀐다(위치 권한 없음).
-    /// CI 스크린샷(`-onboardingCompleted NO`로 띄운다)은 시뮬레이터 스토어 나라에 흔들리지 않게 읽지 않는다.
+    /// CI 스크린샷(`-onboardingCompleted NO`로 띄운다)과 UI 테스트(`-uiTestSkip YES`)는 읽지 않는다. 시뮬레이터 스토어 나라가
+    /// 테스트 스킴 지역(KR, project.yml)과 달라 한국 브랜드가 사라졌다(2026-12-07 PR #59). 기기 지역을 따르던 예전 동작 그대로다.
     private func loadStorefront() async {
         #if DEBUG
-        if UserDefaults.standard.object(forKey: Self.completedKey) != nil { return }
+        if UserDefaults.standard.object(forKey: Self.completedKey) != nil || FirstRunSkip.isAllowed { return }
         #endif
         let alpha3 = await RegionTable.storefrontAlpha3()
         storefrontRegion = alpha3.flatMap { RegionTable.bundled.region(alpha3: $0) }

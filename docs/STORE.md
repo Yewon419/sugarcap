@@ -43,7 +43,7 @@
 하루 기준만큼 채워진 컵에서 시작해 마실 때마다 컵이 줄어듭니다. 그날 남은 허용량을 한눈에 확인할 수 있습니다.
 
 ■ 메뉴 선택만으로 기록
-스타벅스, 메가MGC커피, 컴포즈커피, 빽다방, 이디야커피, 투썸플레이스 등 카페 16곳 메뉴 2,000여 개와 편의점 음료 1만 7천여 개가 들어 있습니다. 모든 수치는 각 브랜드가 공개한 공식 영양 정보를 따릅니다. 메뉴에 없는 음료는 직접 입력할 수 있습니다.
+스타벅스, 메가MGC커피, 컴포즈커피, 빽다방, 이디야커피, 투썸플레이스 등 카페 16곳 메뉴 2,000여 개와 편의점 음료 1만 7천여 개가 들어 있습니다. 수치는 각 브랜드가 공개한 공식 영양 정보를 따르고, 공개되지 않은 값은 비슷한 메뉴로 추정해 "추정"이라고 표시합니다. 메뉴에 없는 음료는 직접 입력할 수 있습니다.
 
 ■ 컵 곁의 두 친구
 하루를 마감하면 그날 남긴 당과 카페인을 친구들에게 줄 수 있습니다. 음료를 많이 남겨줄수록 가까워질 수 있습니다.
@@ -104,7 +104,7 @@
   ```
   계정과 서버가 없는 로컬 기록 앱입니다. 모든 기능은 로그인 없이 바로 쓸 수 있습니다.
   카페 메뉴의 당·카페인 수치는 각 브랜드가 공식 홈페이지에 공개한 값을 그대로 옮긴 것이며,
-  브랜드가 공개하지 않은 값은 "미공개"로 표시합니다.
+  브랜드가 공개하지 않은 값은 비슷한 메뉴로 추정해 "추정"이라고 표시합니다.
   앱 내 구입은 없습니다. 모든 기능이 무료로 열려 있습니다.
   ```
 
@@ -177,7 +177,7 @@ The less you drink, the more they eat, and the closer you become. No scolding on
 ■ 460+ cafe drinks
 Starbucks and Dutch Bros, by cup size.
 Pick a brand and a drink, and the sugar and caffeine go straight in.
-We only use values the brand publishes. Anything a brand doesn't publish stays "Not published". We never make numbers up.
+Values follow each brand's published nutrition info. Anything a brand doesn't publish is estimated from similar drinks and marked "est."
 Sizes published only in fluid ounces are shown in milliliters.
 For drinks that aren't on the menu, use manual entry.
 
@@ -207,7 +207,7 @@ Privacy Policy: https://sugarcap.vercel.app/en/privacy/
 심사 메모(영어):
 ```
 SugarCap is a local logging app with no account and no server. Every feature works without signing in.
-Sugar and caffeine values for cafe drinks are copied from what each brand publishes on its official website or nutrition guide. Values a brand does not publish are shown as "Not published".
+Sugar and caffeine values for cafe drinks are copied from what each brand publishes on its official website or nutrition guide. Values a brand does not publish are estimated from similar drinks and marked "est."
 In-app purchase is SugarCap Pro only (yearly subscription or lifetime). Logging and closing the day are fully available without it.
 The menu follows the device region (United States: Starbucks and Dutch Bros; elsewhere: Korean cafes) and can be changed in Settings > Menu country.
 ```
@@ -256,7 +256,7 @@ SugarCap 是幫你減少糖和咖啡因的飲料記錄 App。
 ■ 140 多款連鎖飲料
 cama café 與可不可熟成紅茶，依杯型分開。
 選品牌和飲料，糖和咖啡因就直接記上。
-我們只使用品牌公開的數值。品牌沒公開的，就顯示「未公開」，絕不自己編數字。
+數值依照各品牌公開的營養資訊。品牌沒公開的，以相近飲料估算，並標示「估計」。
 cama café 公開的是全糖時的最高值；咖啡因只以區間（≤100、101–200、≥201 mg）公開的飲料，會顯示區間，並以區間上限計算。
 菜單上沒有的飲料，可以手動輸入。
 
@@ -286,7 +286,7 @@ cama café 公開的是全糖時的最高值；咖啡因只以區間（≤100、
 심사 메모는 영어판(§11) 문장에 대만 줄을 더해 바꿔 넣는다:
 ```
 SugarCap is a local logging app with no account and no server. Every feature works without signing in.
-Sugar and caffeine values for cafe drinks are copied from what each brand publishes on its official website or nutrition guide. Values a brand does not publish are shown as "Not published".
+Sugar and caffeine values for cafe drinks are copied from what each brand publishes on its official website or nutrition guide. Values a brand does not publish are estimated from similar drinks and marked "est."
 In Taiwan, chains may publish caffeine as a range (<=100, 101-200, >=201 mg) under the local labeling rule. The app shows the range and counts its upper bound.
 In-app purchase is SugarCap Pro only (yearly subscription or lifetime). Logging and closing the day are fully available without it.
 The menu follows the device region (United States: Starbucks and Dutch Bros; Taiwan: cama café and KEBUKE; elsewhere: Korean cafes) and can be changed in Settings > Menu country.

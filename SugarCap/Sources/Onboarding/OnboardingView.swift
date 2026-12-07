@@ -33,6 +33,7 @@ struct OnboardingView: View {
     @State private var caffeine: Double?
     /// 영상을 "건너뛰기"로 넘겼는지(이용 기록 §9.10).
     @State private var reelSkipped = false
+    @State private var storefrontRegion: MenuRegion?
 
     init(brands: [Brand], onStart: @escaping () -> Void, onClose: (() -> Void)? = nil) {
         self.brands = brands
@@ -65,8 +66,9 @@ struct OnboardingView: View {
         ZStack {
             switch scene {
             case .locale:
-                LocaleCheck(country: shownCountry, onCountry: setCountry, onNext: finishLocale)
+                LocaleCheck(region: shownRegion, storefrontRegion: storefrontRegion, onRegion: { setRegion($0) }, onNext: finishLocale)
                     .transition(.opacity)
+                    .task { await loadStorefront() }
             case .reel:
                 reel
                     .transition(.opacity)
@@ -94,30 +96,53 @@ struct OnboardingView: View {
 
     // MARK: 언어·메뉴 국가
 
-    private var shownCountry: MenuCountry {
-        settingsRows.first?.menuCountry ?? MenuCountry.resolve(storedCode: nil, region: Locale.current.region)
+    /// 고른 나라. 저장값이 없으면 App Store 나라, 그것도 없으면 기기 지역. 예전 `global` 저장값·판매 지역 밖은 nil.
+    /// CI 스크린샷은 `-screenshotMenuCountry`로 고정한다(`AppSettings.menuCountry`와 같은 값).
+    private var shownRegion: MenuRegion? {
+        #if DEBUG
+        if let forced = UserDefaults.standard.string(forKey: "screenshotMenuCountry") {
+            return RegionTable.bundled.region(code: forced)
+        }
+        #endif
+        if let code = settingsRows.first?.menuCountryCode {
+            return RegionTable.bundled.region(code: code)
+        }
+        return storefrontRegion ?? RegionTable.bundled.initialRegion(storefrontAlpha3: nil, deviceRegion: Locale.current.region)
+    }
+
+    /// App Store 나라는 비동기로 읽힌다. 읽히기 전에는 기기 지역으로 보이다가 바뀐다(위치 권한 없음).
+    /// CI 스크린샷(`-onboardingCompleted NO`로 띄운다)은 시뮬레이터 스토어 나라에 흔들리지 않게 읽지 않는다.
+    private func loadStorefront() async {
+        #if DEBUG
+        if UserDefaults.standard.object(forKey: Self.completedKey) != nil { return }
+        #endif
+        let alpha3 = await RegionTable.storefrontAlpha3()
+        storefrontRegion = alpha3.flatMap { RegionTable.bundled.region(alpha3: $0) }
     }
 
     /// 고르는 즉시 저장한다. 루트가 이 값을 보고 카탈로그를 갈아 끼우고(SPEC §9.9),
     /// 카페인 하루 기준은 그 나라 권고량으로 맞춘다(대표님 2026-11-06, 줄이기 목표가 맡은 쪽은 그대로).
-    private func setCountry(_ country: MenuCountry) {
+    /// 저장값은 나라 코드(`jp` 등)이고 카탈로그는 `MenuCountry.resolve`가 정한다. nil이면 `global`.
+    private func setRegion(_ region: MenuRegion?) {
+        let code = region?.code ?? MenuCountry.global.rawValue
+        let catalog = region?.catalog ?? .global
         do {
             let settings = try AppSettings.current(in: context)
-            settings.menuCountryCode = country.rawValue
+            settings.menuCountryCode = code
             if !isManaged(.caffeine) {
-                settings.caffeineLimitMg = country.caffeineAdviceMg
+                settings.caffeineLimitMg = catalog.caffeineAdviceMg
                 caffeine = nil
             }
             try context.save()
         } catch {
-            Self.logger.error("메뉴 국가 저장 실패(\(country.rawValue, privacy: .public)): \(String(describing: error), privacy: .public)")
+            Self.logger.error("메뉴 국가 저장 실패(\(code, privacy: .public)): \(String(describing: error), privacy: .public)")
             context.rollback()
         }
     }
 
     /// 손대지 않고 넘어가도 보이던 나라로 굳힌다(설정과 같은 규칙: 한 번 고르면 기기 지역을 더 따르지 않는다).
     private func finishLocale() {
-        setCountry(shownCountry)
+        setRegion(shownRegion)
         withAnimation(.easeOut(duration: 0.3)) { scene = reduceMotion ? .sugar : .reel }
     }
 

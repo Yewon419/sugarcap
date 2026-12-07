@@ -88,12 +88,16 @@ struct RegionTable: Sendable {
             if region.continent == origin.continent { return 2 }
             return 3
         }
-        return list
-            .map { (region: $0, rank: rank($0), name: $0.name(in: locale)) }
-            .sorted { lhs, rhs in
-                lhs.rank != rhs.rank ? lhs.rank < rhs.rank : lhs.name.compare(rhs.name, locale: locale) == .orderedAscending
+        let keyed: [(region: MenuRegion, rank: Int, name: String)] = list.map { region in
+            (region: region, rank: rank(region), name: region.name(in: locale))
+        }
+        let sorted = keyed.sorted { lhs, rhs in
+            if lhs.rank != rhs.rank {
+                return lhs.rank < rhs.rank
             }
-            .map(\.region)
+            return lhs.name.compare(rhs.name, locale: locale) == .orderedAscending
+        }
+        return sorted.map { $0.region }
     }
 
     /// 그 언어 이름, 영어 이름, 두 글자 코드로 찾는다. 대소문자·악센트는 가리지 않는다.

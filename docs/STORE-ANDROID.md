@@ -14,7 +14,8 @@ Play 규정은 2026-12-05 Play Console 고객센터에서 확인했다. 출처�
 | 네트워크 | 쓰지 않는다. 카탈로그는 APK에 들어 있고 원격 갱신·이용 기록 전송(iOS의 TelemetryDeck)이 없다 | 같은 파일, 소스에 HTTP 호출 없음 |
 | 저장 | 기기 안 Room DB. `allowBackup="true"`라 사용자가 켠 Android 백업에는 포함된다 | Manifest |
 | 알림 | 기록 알림(오전 8:30·오후 2시)·마감 알림(밤 8시)·먹이기 알림(밤 10시). 첫 마감 뒤 한 번 묻고 설정에서 끈다. 정확한 알람 권한은 쓰지 않는다(`setAndAllowWhileIdle`) | `reminder/CloseReminder.kt` |
-| 카탈로그 | 한국: 카페 16곳 2,057종 + 편의점 17,243종 + 기본 메뉴 15종(추정치). 미국: Starbucks 167·Dutch Bros 300(+기본 11). 대만: cama café 100·可不可熟成紅茶 43(+기본 8) | `data/catalog*.json` 2026-12-05 집계 |
+| 카탈로그 | 한국: 카페 16곳 2,057종 + 편의점 17,243종 + 기본 메뉴 34종(추정치). 미국: Starbucks 167·Dutch Bros 300(+기본 21). 대만: cama café 113·可不可熟成紅茶 41(+기본 11) | `data/catalog*.json` 2026-12-06 집계 |
+| 추정치 | 영양 정보를 공개하지 않는 아마스빈·블루보틀·우지커피와 기본 메뉴는 추정치다. 공개하는 브랜드의 빈 칸도 추정으로 채운다(한국 9곳 255잔, 미국 Starbucks 4잔, 대만 cama 1잔). 앱은 추정한 면에만 "추정"을 붙이고, 근거가 없는 칸은 "미공개"로 남는다 | SPEC §2.1, `catalog/CatalogModels.kt` |
 | 하루 기준 기본값 | 당 50 g(WHO), 카페인 400 mg(한국·미국), 대만 300 mg | `model/AppSettings.kt` |
 | 개인정보처리방침 링크 | 설정 > 개인정보 > 개인정보처리방침. 화면 언어의 방침 주소를 브라우저로 연다 | `settings/SettingsScreen.kt` |
 
@@ -56,7 +57,7 @@ A cup of sugar and caffeine that shrinks with every drink you log.
 하루 기준만큼 채워진 컵에서 시작해 마실 때마다 컵이 줄어듭니다. 그날 남은 허용량을 한눈에 확인할 수 있습니다.
 
 ■ 메뉴 선택만으로 기록
-스타벅스, 메가MGC커피, 컴포즈커피, 빽다방, 이디야커피, 투썸플레이스 등 카페 16곳 메뉴 2,000여 개와 편의점 음료 1만 7천여 개가 들어 있습니다. 브랜드 메뉴의 수치는 각 브랜드가 공개한 공식 영양 정보를 따르며, 공개하지 않은 값은 "미공개"로 표시합니다. 메뉴에 없는 음료는 직접 입력할 수 있습니다.
+스타벅스, 메가MGC커피, 컴포즈커피, 빽다방, 이디야커피, 투썸플레이스 등 카페 16곳 메뉴 2,000여 개와 편의점 음료 1만 7천여 개가 들어 있습니다. 수치는 각 브랜드가 공개한 공식 영양 정보를 따르고, 공개되지 않은 값은 비슷한 메뉴로 추정해 "추정"이라고 표시합니다. 메뉴에 없는 음료는 직접 입력할 수 있습니다.
 
 ■ 남긴 만큼 친구들에게
 하루를 마감하면 남긴 당은 로슈가, 남긴 카페인은 카인이 먹습니다. 많이 남겨줄수록 두 친구와 가까워집니다. 많이 마신 날에도 혼내지 않습니다.
@@ -89,7 +90,7 @@ The less you drink, the more they eat, and the closer you become. No scolding on
 ■ 460+ cafe drinks
 Starbucks and Dutch Bros, by cup size.
 Pick a brand and a drink, and the sugar and caffeine go straight in.
-Brand drinks use only the values the brand publishes. Anything a brand doesn't publish stays "Not published".
+Values follow each brand's published nutrition info. Anything a brand doesn't publish is estimated from similar drinks and marked "est."
 Sizes published only in fluid ounces are shown in milliliters.
 For drinks that aren't on the menu, use manual entry.
 The menu follows your device region and can be changed in Settings.
@@ -122,7 +123,7 @@ SugarCap 是幫你減少糖和咖啡因的飲料記錄 App。
 ■ 140 多款連鎖飲料
 cama café 與可不可熟成紅茶，依杯型分開。
 選品牌和飲料，糖和咖啡因就直接記上。
-品牌飲料只使用品牌公開的數值。品牌沒公開的，就顯示「未公開」。
+數值依照各品牌公開的營養資訊。品牌沒公開的，以相近飲料估算，並標示「估計」。
 cama café 公開的是全糖時的最高值；咖啡因只以區間（≤100、101–200、≥201 mg）公開的飲料，會顯示區間，並以區間上限計算。
 菜單上沒有的飲料，可以手動輸入。
 菜單依裝置地區顯示，也可以在設定中更改。
@@ -141,7 +142,7 @@ App 中的數值僅供參考，並非醫療建議。
 
 iOS 설명과 다른 점:
 - 추이·위젯·Pro·하루 시작 시각 변경 문단을 뺐다(Android 1차 범위 밖).
-- iOS의 "모든 수치는 공식 영양 정보"·"We never make numbers up"은 "브랜드 메뉴의 수치"로 좁혔다. 기본 메뉴(한국 15·미국 11·대만 8종)는 추정치라서다(`serving_note`).
+- iOS의 "모든 수치는 공식 영양 정보"·"We never make numbers up"은 "공개되지 않은 값은 추정해 표시"로 바꿨다. 기본 메뉴(한국 34·미국 21·대만 11종)와 미공개 브랜드는 추정치이고, 공개 브랜드의 빈 칸도 추정으로 채우기 때문이다(§0 추정치, 2026-12-06 대표님 "짧게"). 앱의 표시 글자는 한국어 "추정"·영어 "est."·번체 "估計"다.
 - 알림 문단과 "인터넷을 쓰지 않음"을 넣었다. iOS는 메뉴 파일 내려받기·선택 동의 전송이 있어 이 문장을 쓸 수 없다.
 - 끝에 "의학적 조언이 아님"을 넣었다(건강 앱 신고·심사 대비, iOS 방침 §7과 같은 문장).
 

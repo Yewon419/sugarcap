@@ -2,19 +2,31 @@ import SwiftUI
 import UIKit
 
 /// 첫 실행 맨 앞 단계(대표님 2026-11-06): 영상을 틀기 전에 메뉴 국가를 고르고 앱 언어를 확인한다.
-/// 모양은 `design/proto/locale-check.html` v3(대표님 확정): 오른쪽에 같은 크기 국기 방울과 먹이기 방울이 한 줄로 끝없이 흐르고,
-/// 국기를 누르면 그 나라가 된다. 왼쪽에 고른 나라의 코드·카페인 하루 기준·브랜드, 아래에 둥근 다음 버튼.
+/// 모양은 `design/proto/locale-map.html` v5(대표님 2026-12-07 확정): 가운데 세계지도에서 대륙을 누르면 그 대륙 나라 목록
+/// (가까운 나라부터)으로 넘어가고, 「‹ 대륙」으로 돌아온다. 돋보기는 이름 검색 시트. 아래 줄은 지금 고른 나라와 다음 버튼이라
+/// App Store 나라 그대로 쓸 사람은 화살표 한 번이면 된다. 나라는 App Store 판매 지역 174곳(`RegionTable`).
 /// 언어는 iOS가 정한다. 언어 단추는 iOS 설정으로 안내하는 시트를 띄우고, 거기서 바꾸면 iOS가 앱을 다시 띄워
 /// 온보딩 전이라 이 화면으로 돌아온다(앱 안에서 바꾸지 않는다, 대표님 결정).
-/// 메뉴 국가는 고르는 즉시 저장되고 카페인 하루 기준도 그 나라 권고량을 따른다(`OnboardingView.setCountry`).
+/// 메뉴 국가는 고르는 즉시 저장되고 카페인 하루 기준도 그 나라 권고량을 따른다(`OnboardingView.setRegion`).
 struct LocaleCheck: View {
-    let country: MenuCountry
-    let onCountry: (MenuCountry) -> Void
+    /// 지금 고른 나라. 판매 지역 밖이거나 예전 `global` 저장값이면 nil이고 "그 밖의 지역"으로 보인다.
+    let region: MenuRegion?
+    /// App Store 나라. 목록과 아래 줄에 「App Store 나라」로 표시한다.
+    let storefrontRegion: MenuRegion?
+    let onRegion: (MenuRegion) -> Void
     let onNext: () -> Void
 
     @Environment(\.openURL) private var openURL
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.locale) private var locale
     @State private var isAskingLanguage = false
+    @State private var isSearching = false
+    /// nil이면 지도, 아니면 그 대륙 나라 목록.
+    @State private var continent: Continent?
+    /// 목록을 열 때 정한 순서. 고를 때마다 다시 세우면 고른 나라가 맨 위로 튀어 오른다.
+    @State private var listOrder: [MenuRegion] = []
+
+    private let table = RegionTable.bundled
 
     /// 지금 앱이 쓰는 언어를 그 언어로 적는다. 읽지 못하는 언어로 떠도 자기 언어 이름은 알아본다.
     static var languageName: String {
@@ -26,50 +38,46 @@ struct LocaleCheck: View {
     }
 
     var body: some View {
-        GeometryReader { proxy in
-            // 방울 열 가운데는 오른쪽 끝에서 126pt(402pt 화면 시안 기준). 왼쪽 글은 열과 8pt 띄운다.
-            let leftWidth = min(172, proxy.size.width - DropColumn.centerInset - DropColumn.diameter / 2 - 24 - 8)
-            ZStack(alignment: .topLeading) {
-                DropColumn(selected: country, isMoving: !reduceMotion, onPick: onCountry)
-                    .frame(width: DropColumn.diameter + 16)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .trailing)
-                    .padding(.trailing, DropColumn.centerInset - DropColumn.diameter / 2 - 8)
-                    .ignoresSafeArea()
-                    .accessibilityHidden(true)
-
-                VStack(alignment: .leading, spacing: 0) {
-                    languageButton
-                    VStack(alignment: .leading, spacing: 10) {
-                        Text("메뉴 국가").kicker()
-                        Text("어디에서\n마셔요?")
-                            .font(AppFont.pretendard(30, .extraBold, relativeTo: .largeTitle))
-                            .tracking(AppFont.displayTracking(for: 30))
-                            .lineSpacing(3)
-                            .minimumScaleFactor(0.7)
-                    }
-                    .padding(.top, 14)
-                    Spacer(minLength: 24)
-                    pick
-                    Spacer(minLength: 24)
-                    Text("나중에 설정에서 언제든 바꿀 수 있어요.")
-                        .font(AppFont.pretendard(12, .regular, relativeTo: .caption))
-                        .foregroundStyle(.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                    nextButton
-                        .padding(.top, 18)
-                }
-                .frame(width: leftWidth, alignment: .leading)
-                .frame(maxHeight: .infinity, alignment: .top)
-                .padding(.leading, 24)
-                .padding(.bottom, 8)
+        VStack(alignment: .leading, spacing: 0) {
+            Group {
+                if continent == nil { languageButton } else { backButton }
             }
+            .padding(.leading, -12)
+            header
+                .padding(.top, 14)
+            ZStack {
+                if let continent {
+                    countryList(continent)
+                        .transition(stepTransition(forward: true))
+                } else {
+                    mapStep
+                        .transition(stepTransition(forward: false))
+                }
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            summary
+                .padding(.top, 12)
+            Text("나중에 설정에서 언제든 바꿀 수 있어요.")
+                .font(AppFont.pretendard(12, .regular, relativeTo: .caption))
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.top, 14)
         }
-        // 왼쪽 글 폭이 방울 열에 막혀 있어 아주 큰 글자에서는 제목이 열을 넘는다. 이 화면만 글자 상한을 둔다.
+        .foregroundStyle(Color.ink)
+        .padding(.horizontal, 24)
+        .padding(.bottom, 8)
+        // 지도·아래 줄이 고정 폭이라 아주 큰 글자에서는 제목이 넘친다. 이 화면만 글자 상한을 둔다.
         .dynamicTypeSize(...DynamicTypeSize.xxLarge)
+        .sensoryFeedback(.selection, trigger: region)
         .sheet(isPresented: $isAskingLanguage) {
             LanguageSheet(onOpen: openAppSettings, onCancel: { isAskingLanguage = false })
         }
+        .sheet(isPresented: $isSearching) {
+            RegionSearchSheet(selected: region, storefront: storefrontRegion, locale: locale, onPick: pickFromSearch)
+        }
     }
+
+    // MARK: 위
 
     private var languageButton: some View {
         Button {
@@ -82,52 +90,139 @@ struct LocaleCheck: View {
                     .font(.system(size: 11, weight: .semibold))
             }
             .foregroundStyle(Color.ink)
+            .padding(.horizontal, 12)
             .tapTarget()
         }
         .padding(.top, 4)
         .accessibilityIdentifier("locale-language")
     }
 
-    /// 고른 나라. VoiceOver에서는 방울 열 대신 여기서 위아래로 쓸어 나라를 바꾼다.
-    private var pick: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            OutlineText(text: country.code, font: AppFont.numeralFixed(64), color: .ink, lineWidth: 2.5)
-            Text(country.name)
-                .font(AppFont.pretendard(17, .bold, relativeTo: .headline))
-                .padding(.top, 10)
-            Text("카페인 하루 기준")
-                .font(AppFont.pretendard(11, .semibold, relativeTo: .caption2))
-                .tracking(1.3)
-                .foregroundStyle(.secondary)
-                .padding(.top, 18)
-            HStack(alignment: .firstTextBaseline, spacing: 3) {
-                Text(Amount.number(country.caffeineAdviceMg))
-                    .font(AppFont.numeral(26, relativeTo: .title2))
-                Text(verbatim: "mg")
-                    .font(AppFont.numeral(13, relativeTo: .footnote))
+    private var backButton: some View {
+        Button {
+            withAnimation(stepAnimation) { continent = nil }
+        } label: {
+            HStack(spacing: 5) {
+                Image(systemName: "chevron.left")
+                    .font(.system(size: 11, weight: .semibold))
+                Text("대륙")
+                    .font(AppFont.pretendard(14, .bold, relativeTo: .footnote))
             }
-            .padding(.top, 6)
-            Text(Self.brands(for: country))
-                .font(AppFont.pretendard(12, .regular, relativeTo: .caption))
-                .foregroundStyle(.secondary)
-                .lineSpacing(2)
-                .fixedSize(horizontal: false, vertical: true)
-                .padding(.top, 12)
+            .foregroundStyle(Color.ink)
+            .padding(.horizontal, 12)
+            .tapTarget()
         }
-        .foregroundStyle(Color.ink)
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(String(localized: "메뉴 국가"))
-        .accessibilityValue(country.name)
-        .accessibilityAdjustableAction { direction in
-            let all = MenuCountry.allCases
-            guard let index = all.firstIndex(of: country) else { return }
-            switch direction {
-            case .increment: onCountry(all[(index + 1) % all.count])
-            case .decrement: onCountry(all[(index + all.count - 1) % all.count])
-            @unknown default: break
+        .padding(.top, 4)
+        .accessibilityIdentifier("locale-back")
+    }
+
+    private var header: some View {
+        HStack(alignment: .top, spacing: 8) {
+            VStack(alignment: .leading, spacing: 10) {
+                Text(continent?.name ?? String(localized: "메뉴 국가")).kicker()
+                Text(continent == nil ? String(localized: "지금 있는 대륙은\n어디예요?") : String(localized: "어느 나라예요?"))
+                    .font(AppFont.pretendard(30, .extraBold, relativeTo: .largeTitle))
+                    .tracking(AppFont.displayTracking(for: 30))
+                    .lineSpacing(3)
+                    .minimumScaleFactor(0.7)
+                    .fixedSize(horizontal: false, vertical: true)
             }
+            Spacer(minLength: 0)
+            Button {
+                isSearching = true
+            } label: {
+                Image(systemName: "magnifyingglass")
+                    .font(.system(size: 19, weight: .semibold))
+                    .foregroundStyle(Color.ink)
+                    .tapTarget()
+            }
+            .padding(.trailing, -10)
+            .accessibilityLabel(String(localized: "나라 찾기"))
+            .accessibilityIdentifier("locale-search")
         }
-        .accessibilityIdentifier("locale-country")
+    }
+
+    // MARK: 지도 · 목록
+
+    private var mapStep: some View {
+        VStack(spacing: 18) {
+            Spacer(minLength: 12)
+            WorldMap(selected: region?.continent, onPick: open)
+                .padding(.horizontal, -12)
+            Text("지도에서 대륙을 눌러 주세요")
+                .font(AppFont.pretendard(13, .medium, relativeTo: .footnote))
+                .foregroundStyle(.secondary)
+            Spacer(minLength: 12)
+        }
+    }
+
+    private func countryList(_ continent: Continent) -> some View {
+        ScrollView {
+            LazyVStack(spacing: 0) {
+                ForEach(listOrder) { item in
+                    RegionRow(region: item, isOn: item == region, note: note(for: item, always: false), locale: locale) {
+                        onRegion(item)
+                    }
+                }
+            }
+            .padding(.vertical, 6)
+        }
+        .scrollIndicators(.hidden)
+        .padding(.horizontal, -24)
+        .padding(.top, 14)
+        .accessibilityIdentifier("locale-list-\(continent.rawValue)")
+    }
+
+    private func open(_ picked: Continent) {
+        listOrder = table.ordered(table.regions(in: picked), origin: region ?? storefrontRegion, locale: locale)
+        withAnimation(stepAnimation) { continent = picked }
+    }
+
+    private func pickFromSearch(_ picked: MenuRegion) {
+        onRegion(picked)
+        listOrder = table.ordered(table.regions(in: picked.continent), origin: picked, locale: locale)
+        continent = picked.continent
+    }
+
+    private var stepAnimation: Animation { .easeOut(duration: 0.25) }
+
+    private func stepTransition(forward: Bool) -> AnyTransition {
+        guard !reduceMotion else { return .opacity }
+        return .asymmetric(
+            insertion: .move(edge: forward ? .trailing : .leading),
+            removal: .move(edge: forward ? .leading : .trailing)
+        )
+        .combined(with: .opacity)
+    }
+
+    // MARK: 아래 줄
+
+    private var summary: some View {
+        HStack(spacing: 14) {
+            HStack(spacing: 14) {
+                Image(region?.flagAsset ?? "flag-global")
+                    .resizable()
+                    .scaledToFill()
+                    .frame(width: 44, height: 44)
+                    .clipShape(Circle())
+                    .overlay(Circle().strokeBorder(Color.ink.opacity(0.12), lineWidth: 1))
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(region?.name(in: locale) ?? MenuCountry.global.name)
+                        .font(AppFont.pretendard(19, .extraBold, relativeTo: .title3))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+                    Text(region.flatMap { note(for: $0, always: true) } ?? Self.brands(for: .global))
+                        .font(AppFont.pretendard(12, .regular, relativeTo: .caption))
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                }
+            }
+            .accessibilityElement(children: .combine)
+            .accessibilityLabel(String(localized: "메뉴 국가"))
+            .accessibilityValue(region?.name(in: locale) ?? MenuCountry.global.name)
+            .accessibilityIdentifier("locale-country")
+            Spacer(minLength: 8)
+            nextButton
+        }
     }
 
     private var nextButton: some View {
@@ -143,9 +238,17 @@ struct LocaleCheck: View {
         .accessibilityIdentifier("onboarding-locale-next")
     }
 
+    /// 「App Store 나라」 표시와 그 나라 카탈로그 브랜드. 목록에서는 카탈로그 없는 나라에 붙이지 않는다(`always`가 false).
+    private func note(for item: MenuRegion, always: Bool) -> String? {
+        var parts: [String] = []
+        if item == storefrontRegion { parts.append(String(localized: "App Store 나라")) }
+        if item.catalog != .global || always { parts.append(Self.brands(for: item.catalog)) }
+        return parts.isEmpty ? nil : parts.joined(separator: " · ")
+    }
+
     /// 그 나라 카탈로그의 앞쪽 브랜드(`data/catalog*.json` 표기 그대로). 한국은 17곳이라 셋만 적고 나머지는 "외".
-    /// 그 밖의 지역은 브랜드 없이 기본 메뉴만 있다.
-    private static func brands(for country: MenuCountry) -> String {
+    /// 카탈로그 없는 나라는 브랜드 없이 기본 메뉴만 있다.
+    static func brands(for country: MenuCountry) -> String {
         switch country {
         case .kr: String(localized: "\("스타벅스 · 메가MGC커피 · 컴포즈커피") 외")
         case .us: "Starbucks · Dutch Bros"
@@ -165,126 +268,120 @@ struct LocaleCheck: View {
     }
 }
 
-/// 국기 방울과 먹이기 방울(`drop-*`)이 같은 크기로 한 줄에 서서 끝없이 위로 흐른다. 끌면 따라오고,
-/// 놓으면 손가락 속도 그대로 관성으로 가다가 원래 흐르던 속도로 돌아온다(대표님 2026-11-06 "뚝 멈추면 애플 문법 아님").
-/// 칸 번호로 위치를 바로 계산해서 감아 돌릴 필요가 없다(위로든 아래로든 끝이 없다).
-private struct DropColumn: View {
-    let selected: MenuCountry
-    let isMoving: Bool
-    let onPick: (MenuCountry) -> Void
-
-    static let diameter: CGFloat = 108
-    static let centerInset: CGFloat = 126
-    private static let step: CGFloat = 130
-    private static let speed: CGFloat = 22
-    /// 감속 시간상수. UIScrollView 기본 감속(1ms마다 0.998배)과 같다: −1/ln(0.998) ≈ 0.5초.
-    private static let decay: Double = 0.5
-    private static let maxFling: CGFloat = 5000
-
-    private enum Item {
-        case flag(MenuCountry)
-        case drink(String)
-    }
-
-    private static let items: [Item] = [
-        .flag(.kr), .drink("drop-matcha"), .flag(.us), .drink("drop-mango"), .flag(.tw), .drink("drop-grape"), .flag(.gb), .drink("drop-einspanner"),
-        .flag(.ie), .drink("drop-choco-frappe"), .flag(.ca), .drink("drop-glass-soda"), .flag(.au), .drink("drop-glass-beans"),
-        .flag(.global), .drink("drop-cafe-latte"),
-    ]
-
-    @State private var anchorOffset: CGFloat = 30
-    @State private var anchorTime = Date()
-    /// 기준 시각의 속도(pt/s, 위로 흐르는 쪽이 +). 놓을 때 손가락 속도, 평소에는 흐르는 속도.
-    @State private var anchorVelocity: CGFloat = DropColumn.speed
-    @State private var dragBase: CGFloat?
-    @State private var dragOffset: CGFloat?
-    /// 동작 줄이기에서는 흐르지 않지만, 던진 관성은 스크롤처럼 끝까지 보여 준다.
-    @State private var isFlinging = false
-
-    private var drift: CGFloat { isMoving ? Self.speed : 0 }
+/// 나라 한 줄: 원형 국기, 이름, (있으면) 브랜드, 고른 나라엔 체크. 누르면 바탕만 옅게 깔린다(목록 줄은 줄이지 않는다).
+struct RegionRow: View {
+    let region: MenuRegion
+    let isOn: Bool
+    let note: String?
+    let locale: Locale
+    let action: () -> Void
 
     var body: some View {
-        TimelineView(.animation(paused: !isMoving && !isFlinging)) { timeline in
-            let now = timeline.date
-            let offset = currentOffset(at: now)
-            let t = isMoving ? now.timeIntervalSinceReferenceDate : 0
-            GeometryReader { proxy in
-                let first = Int((offset / Self.step).rounded(.down)) - 1
-                let count = Int((proxy.size.height / Self.step).rounded(.up)) + 2
-                ZStack(alignment: .top) {
-                    ForEach(first..<(first + count), id: \.self) { slot in
-                        drop(Self.items[((slot % Self.items.count) + Self.items.count) % Self.items.count], slot: slot, time: t)
-                            .offset(y: CGFloat(slot) * Self.step - offset)
+        Button(action: action) {
+            HStack(spacing: 14) {
+                Image(region.flagAsset)
+                    .resizable()
+                    .scaledToFill()
+                    .frame(width: 32, height: 32)
+                    .clipShape(Circle())
+                    .overlay(Circle().strokeBorder(Color.ink.opacity(0.12), lineWidth: 1))
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(region.name(in: locale))
+                        .font(AppFont.pretendard(16, isOn ? .bold : .medium, relativeTo: .body))
+                    if let note {
+                        Text(note)
+                            .font(AppFont.pretendard(12, .regular, relativeTo: .caption))
+                            .foregroundStyle(.secondary)
+                            .lineLimit(1)
                     }
                 }
-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+                Spacer(minLength: 8)
+                Image(systemName: "checkmark")
+                    .font(.system(size: 15, weight: .semibold))
+                    .opacity(isOn ? 1 : 0)
             }
+            .foregroundStyle(Color.ink)
+            .padding(.horizontal, 24)
+            .frame(minHeight: 56)
+            .contentShape(Rectangle())
         }
-        .contentShape(Rectangle())
-        .sensoryFeedback(.selection, trigger: selected)
-        .gesture(
-            DragGesture(minimumDistance: 8)
-                .onChanged { drag in
-                    let base = dragBase ?? currentOffset(at: Date())
-                    dragBase = base
-                    dragOffset = base - drag.translation.height
-                }
-                .onEnded { drag in
-                    anchorOffset = dragOffset ?? anchorOffset
-                    anchorTime = Date()
-                    // 손가락이 위로 가면(velocity.height < 0) 열도 위로 흐르는 쪽(+)이다.
-                    anchorVelocity = min(Self.maxFling, max(-Self.maxFling, -drag.velocity.height))
-                    dragBase = nil
-                    dragOffset = nil
-                    isFlinging = true
-                }
-        )
-        .task(id: anchorTime) {
-            guard isFlinging else { return }
-            try? await Task.sleep(for: .seconds(Self.decay * 6))
-            isFlinging = false
-        }
+        .buttonStyle(RowHighlightStyle())
+        .accessibilityAddTraits(isOn ? .isSelected : [])
+        .accessibilityIdentifier("locale-region-\(region.code)")
     }
+}
 
-    /// 속도가 손가락 속도에서 흐르는 속도로 지수로 줄어든다: v(t) = drift + (v₀ − drift)·e^(−t/τ). 위치는 그 적분.
-    private func currentOffset(at now: Date) -> CGFloat {
-        if let dragOffset { return dragOffset }
-        let dt = max(0, now.timeIntervalSince(anchorTime))
-        let settle = CGFloat(Self.decay * (1 - exp(-dt / Self.decay)))
-        return anchorOffset + drift * CGFloat(dt) + (anchorVelocity - drift) * settle
+private struct RowHighlightStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .background(Color.ink.opacity(configuration.isPressed ? 0.06 : 0))
     }
+}
 
-    /// 국기 방울은 모양이 살짝 출렁이고(가로세로가 엇갈려 늘었다 줄었다), 먹이기 방울은 원래 공 그림이라 위아래로만 뜬다.
-    @ViewBuilder
-    private func drop(_ item: Item, slot: Int, time: TimeInterval) -> some View {
-        let period = 12 + Double(slot.magnitude % 4) * 2
-        let phase = sin(time * 2 * .pi / period + Double(slot) * 1.3)
-        switch item {
-        case let .flag(country):
-            Image("flag-\(country.rawValue)")
-                .resizable()
-                .scaledToFill()
-                .frame(width: Self.diameter, height: Self.diameter)
-                .clipShape(Circle())
-                .overlay(Circle().strokeBorder(Color.ink.opacity(0.12), lineWidth: 1.5))
-                .scaleEffect(x: 1 + 0.018 * phase, y: 1 - 0.018 * phase)
-                .overlay {
-                    if country == selected {
-                        // 방울과 3pt 띄운 3pt 먹색 테두리.
-                        Circle().stroke(Color.ink, lineWidth: 3).padding(-4.5)
+/// 이름으로 찾기. 검색어가 없으면 「가까운 나라」(App Store 나라에 가까운 다섯) 다음 대륙별 이름순.
+/// 찾는 말은 그 언어 이름, 영어 이름, 두 글자 코드(`RegionTable.search`).
+struct RegionSearchSheet: View {
+    let selected: MenuRegion?
+    let storefront: MenuRegion?
+    let locale: Locale
+    let onPick: (MenuRegion) -> Void
+
+    @Environment(\.dismiss) private var dismiss
+    @State private var query = ""
+
+    private let table = RegionTable.bundled
+
+    var body: some View {
+        NavigationStack {
+            List {
+                if query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                    Section(String(localized: "가까운 나라")) {
+                        ForEach(table.ordered(table.regions, origin: storefront ?? selected, locale: locale).prefix(5)) { row($0) }
+                    }
+                    ForEach(continentOrder, id: \.self) { continent in
+                        Section(continent.name) {
+                            ForEach(table.ordered(table.regions(in: continent), origin: nil, locale: locale)) { row($0) }
+                        }
+                    }
+                } else {
+                    let hits = table.ordered(table.search(query, locale: locale), origin: selected ?? storefront, locale: locale)
+                    if hits.isEmpty {
+                        ContentUnavailableView.search(text: query)
+                            .listRowBackground(Color.clear)
+                    } else {
+                        ForEach(hits) { row($0) }
                     }
                 }
-                .offset(y: -2.5 * phase)
-                .contentShape(Circle())
-                .onTapGesture { onPick(country) }
-        case let .drink(asset):
-            Image(asset)
-                .resizable()
-                .scaledToFit()
-                .frame(width: Self.diameter, height: Self.diameter)
-                .offset(y: -2.5 * phase)
-                .allowsHitTesting(false)
+            }
+            .listStyle(.plain)
+            .scrollContentBackground(.hidden)
+            .background(Color.wall)
+            .navigationTitle(String(localized: "나라 찾기"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button(String(localized: "완료")) { dismiss() }
+                        .accessibilityIdentifier("locale-search-done")
+                }
+            }
+            .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: Text("나라 이름 검색"))
         }
+        .presentationDetents([.large])
+        .presentationBackground(Color.wall)
+    }
+
+    private var continentOrder: [Continent] {
+        guard let first = (selected ?? storefront)?.continent else { return Continent.allCases }
+        return [first] + Continent.allCases.filter { $0 != first }
+    }
+
+    private func row(_ item: MenuRegion) -> some View {
+        RegionRow(region: item, isOn: item == selected, note: nil, locale: locale) {
+            onPick(item)
+            dismiss()
+        }
+        .listRowInsets(EdgeInsets())
+        .listRowBackground(Color.wall)
     }
 }
 

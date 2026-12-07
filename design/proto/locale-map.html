@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>첫 실행 메뉴 국가 시안 v5 세계지도 (2026-12-07)</title>
+<!-- 대표님 2026-12-07: "방울 연출을 아예 빼고 화면 중앙에 세계지도와 그 위에 글씨로 당신이 있는 대륙은 어디인가요?".
+     1단계: 가운데 세계지도, 대륙을 누르면 2단계 그 대륙 나라 목록(가까운 나라부터). 아래 요약 줄은 두 단계 공통, 화살표로 바로 시작.
+     처음 고른 나라 = App Store 나라(StoreKit Storefront.current). 그 대륙은 지도에서 먹색.
+     대륙 묶음은 CLDR(iOS Locale.Region.continent와 같은 데이터), 아메리카는 하나로. 그래서 러시아 전체가 유럽 색이다.
+     지도는 Natural Earth 1:110m(퍼블릭 도메인)을 Miller 투영으로 뽑아 데포르메한 world-blob.svg(국경 없음·해안 단순화·작은 섬 제외, 북위 84.5~남위 56). 대표님 확정 2026-12-07. 국기는 circle-flags(MIT). -->
+<style>
+  @font-face { font-family: P; font-weight: 400; src: url(../../SugarCap/Resources/Fonts/Pretendard-Regular.otf); }
+  @font-face { font-family: P; font-weight: 500; src: url(../../SugarCap/Resources/Fonts/Pretendard-Medium.otf); }
+  @font-face { font-family: P; font-weight: 600; src: url(../../SugarCap/Resources/Fonts/Pretendard-SemiBold.otf); }
+  @font-face { font-family: P; font-weight: 700; src: url(../../SugarCap/Resources/Fonts/Pretendard-Bold.otf); }
+  @font-face { font-family: P; font-weight: 800; src: url(../../SugarCap/Resources/Fonts/Pretendard-ExtraBold.otf); }
+  :root { --ink: #18181b; --sub: rgba(60,60,67,.6); --wall: #f4f4f5; --line: rgba(24,24,27,.12); --land: #d4d4d8; --ease: cubic-bezier(.23,1,.32,1); }
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: P, -apple-system, sans-serif; background: #d9dbe0; padding: 32px; color: var(--ink); }
+  header h1 { font-size: 20px; margin-bottom: 6px; }
+  header p { font-size: 13px; color: #555; margin-bottom: 14px; max-width: 900px; line-height: 1.5; }
+  .controls { display: flex; gap: 18px; align-items: center; font-size: 13px; margin-bottom: 20px; }
+  .controls select { font: inherit; padding: 4px 6px; }
+  .grid { display: grid; grid-template-columns: repeat(2, 402px); gap: 32px; align-items: start; }
+
+  .phone { width: 402px; height: 874px; background: var(--wall); border-radius: 48px; overflow: hidden; position: relative; user-select: none; }
+  .topbtn { position: absolute; top: 58px; z-index: 3; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px;
+            border-radius: 22px; font: 600 14px P; color: rgba(24,24,27,.72); cursor: pointer; transition: opacity .2s; }
+  .topbtn b { font-weight: 700; color: var(--ink); }
+  .topbtn svg { width: 7px; height: 12px; }
+  .lang-link { left: 10px; }
+  .back { left: 10px; opacity: 0; pointer-events: none; color: var(--ink); font-weight: 700; }
+  .findbtn { right: 14px; width: 44px; padding: 0; justify-content: center; color: var(--ink); }
+  .findbtn svg { width: 19px; height: 19px; }
+  .phone.in-list .lang-link { opacity: 0; pointer-events: none; }
+  .phone.in-list .back { opacity: 1; pointer-events: auto; }
+
+  .head { position: absolute; left: 24px; right: 24px; top: 122px; }
+  .kicker { font: 600 11px P; letter-spacing: 1.3px; height: 14px; }
+  .title { font: 800 30px/1.3 P; letter-spacing: -0.02em; margin-top: 10px; white-space: pre-line; }
+
+  .pane { position: absolute; left: 0; right: 0; top: 0; bottom: 0; transition: transform .3s var(--ease), opacity .22s var(--ease); }
+  .pmap { pointer-events: none; }
+  .plist { transform: translateX(24%); opacity: 0; pointer-events: none; }
+  .phone.in-list .pmap { transform: translateX(-24%); opacity: 0; }
+  .phone.in-list .plist { transform: none; opacity: 1; pointer-events: auto; }
+
+  /* 1단계: 세계지도 */
+  .map { position: absolute; left: 12px; right: 12px; top: 350px; pointer-events: auto; }
+  .map svg { width: 100%; display: block; overflow: visible; }
+  .map g { cursor: pointer; }
+  .map g > * { fill: var(--land); transition: fill .15s, stroke .15s; }
+  .map g > path { stroke: var(--land); stroke-width: 2.6; stroke-linejoin: round; }
+  .map g:hover > * { fill: #a1a1aa; stroke: #a1a1aa; }
+  .map g.on > * { fill: var(--ink); stroke: var(--ink); }
+  .map text { font: 700 12px P; text-anchor: middle; dominant-baseline: middle; fill: var(--ink); paint-order: stroke; stroke: var(--wall); stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
+  .map text.on { fill: #fff; stroke: var(--ink); }
+  .hint { position: absolute; left: 24px; right: 24px; top: 570px; text-align: center; font: 500 13px P; color: var(--sub); }
+
+  /* 2단계: 대륙 안 나라 목록 */
+  .list { position: absolute; left: 0; right: 0; top: 220px; bottom: 150px; overflow-y: auto; padding: 6px 0 20px;
+          -webkit-mask-image: linear-gradient(transparent, #000 14px, #000 calc(100% - 24px), transparent); }
+  .row { display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 0 24px; cursor: pointer; }
+  .row:active { background: rgba(24,24,27,.06); }
+  .row img { width: 32px; height: 32px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--line); flex: none; }
+  .row .rt { flex: 1; min-width: 0; }
+  .row .rn { font: 500 16px P; }
+  .row .rm { font: 400 12px P; color: var(--sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+  .row.on .rn { font-weight: 700; }
+  .row .chk { width: 18px; color: var(--ink); visibility: hidden; flex: none; }
+  .row.on .chk { visibility: visible; }
+  .sec { font: 600 11px P; letter-spacing: 1.3px; color: var(--sub); padding: 18px 24px 6px; }
+  .empty { padding: 40px 24px; font: 400 14px/1.5 P; color: var(--sub); }
+
+  /* 공통 아래 줄: 지금 고른 나라 + 시작 */
+  .sum { position: absolute; left: 24px; right: 24px; bottom: 66px; display: flex; align-items: center; gap: 14px; z-index: 2; }
+  .sum img { width: 44px; height: 44px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--line); flex: none; }
+  .sum .st { flex: 1; min-width: 0; }
+  .sum .sn { font: 800 19px P; letter-spacing: -0.01em; }
+  .sum .sm { font: 400 12px P; color: var(--sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 3px; }
+  .next { width: 64px; height: 64px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; flex: none; cursor: pointer; }
+  .next svg { width: 22px; height: 22px; }
+  .foot { position: absolute; left: 24px; right: 24px; bottom: 30px; font: 400 12px P; color: var(--sub); }
+
+  /* 검색 시트 */
+  .scrim { position: absolute; inset: 0; background: rgba(0,0,0,.32); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 5; }
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; top: 56px; background: var(--wall); border-radius: 38px 38px 0 0; z-index: 6;
+           transform: translateY(100%); transition: transform .32s var(--ease); display: flex; flex-direction: column; }
+  .phone.searching .scrim { opacity: 1; pointer-events: auto; }
+  .phone.searching .sheet { transform: none; }
+  .sheet .grab { width: 36px; height: 5px; border-radius: 3px; background: rgba(60,60,67,.3); margin: 8px auto 0; }
+  .sheet .shead { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px 10px; }
+  .sheet .shead b { font: 800 20px P; letter-spacing: -0.02em; }
+  .sheet .shead span { font: 600 15px P; cursor: pointer; padding: 8px 4px; }
+  .sheet .field { margin: 0 16px 6px; height: 40px; border-radius: 12px; background: rgba(118,118,128,.12); display: flex; align-items: center; gap: 8px; padding: 0 12px; }
+  .sheet .field svg { width: 15px; height: 15px; color: var(--sub); flex: none; }
+  .sheet .field input { border: 0; background: transparent; font: 400 16px P; flex: 1; outline: none; color: var(--ink); }
+  .sheet .slist { overflow-y: auto; flex: 1; padding: 0 0 30px; }
+  .sheet .row { padding: 0 20px; min-height: 52px; }
+  .sheet .row img { width: 30px; height: 30px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>첫 실행 메뉴 국가 시안 v5 · 세계지도</h1>
+  <p>가운데 세계지도에서 대륙을 누르면 그 대륙 나라 목록(가까운 나라부터)으로 넘어간다. 왼쪽 위 「‹ 대륙」으로 지도에 돌아간다.
+     처음 고른 나라는 App Store 나라이고 그 대륙이 먹색. 아래 줄의 화살표로 바로 시작할 수 있다. 오른쪽 위 돋보기는 검색 시트.</p>
+  <div class="controls">
+    <label>App Store 나라 <select id="store"></select></label>
+    <span style="color:#777">왼쪽 폰 한국어, 오른쪽 폰 English</span>
+  </div>
+</header>
+<div class="grid">
+  <div class="phone" data-lang="ko"></div>
+  <div class="phone" data-lang="en"></div>
+</div>
+<script>
+// [코드, CLDR 하위 지역, 대륙]. App Store 판매 지역 174곳(2026-12-07 ASC 조회, 중국 본토 제외).
+const REGIONS = [["af","034","asia"],["ao","017","africa"],["ai","029","americas"],["al","039","europe"],["ae","145","asia"],["ar","005","americas"],["am","145","asia"],["ag","029","americas"],["au","053","oceania"],["at","155","europe"],["az","145","asia"],["be","155","europe"],["bj","011","africa"],["bf","011","africa"],["bg","151","europe"],["bh","145","asia"],["bs","029","americas"],["ba","039","europe"],["by","151","europe"],["bz","013","americas"],["bm","021","americas"],["bo","005","americas"],["br","005","americas"],["bb","029","americas"],["bn","035","asia"],["bt","034","asia"],["bw","018","africa"],["ca","021","americas"],["ch","155","europe"],["cl","005","americas"],["ci","011","africa"],["cm","017","africa"],["cd","017","africa"],["cg","017","africa"],["co","005","americas"],["cv","011","africa"],["cr","013","americas"],["ky","029","americas"],["cy","145","asia"],["cz","151","europe"],["de","155","europe"],["dm","029","americas"],["dk","154","europe"],["do","029","americas"],["dz","015","africa"],["ec","005","americas"],["eg","015","africa"],["es","039","europe"],["ee","154","europe"],["fi","154","europe"],["fj","054","oceania"],["fr","155","europe"],["fm","057","oceania"],["ga","017","africa"],["gb","154","europe"],["ge","145","asia"],["gh","011","africa"],["gm","011","africa"],["gw","011","africa"],["gr","039","europe"],["gd","029","americas"],["gt","013","americas"],["gy","005","americas"],["hk","030","asia"],["hn","013","americas"],["hr","039","europe"],["hu","151","europe"],["id","035","asia"],["in","034","asia"],["ie","154","europe"],["iq","145","asia"],["is","154","europe"],["il","145","asia"],["it","039","europe"],["jm","029","americas"],["jo","145","asia"],["jp","030","asia"],["kz","143","asia"],["ke","014","africa"],["kg","143","asia"],["kh","035","asia"],["kn","029","americas"],["kr","030","asia"],["kw","145","asia"],["la","035","asia"],["lb","145","asia"],["lr","011","africa"],["ly","015","africa"],["lc","029","americas"],["lk","034","asia"],["lt","154","europe"],["lu","155","europe"],["lv","154","europe"],["mo","030","asia"],["ma","015","africa"],["md","151","europe"],["mg","014","africa"],["mv","034","asia"],["mx","013","americas"],["mk","039","europe"],["ml","011","africa"],["mt","039","europe"],["mm","035","asia"],["me","039","europe"],["mn","030","asia"],["mz","014","africa"],["mr","011","africa"],["ms","029","americas"],["mu","014","africa"],["mw","014","africa"],["my","035","asia"],["na","018","africa"],["ne","011","africa"],["ng","011","africa"],["ni","013","americas"],["nl","155","europe"],["no","154","europe"],["np","034","asia"],["nr","057","oceania"],["nz","053","oceania"],["om","145","asia"],["pk","034","asia"],["pa","013","americas"],["pe","005","americas"],["ph","035","asia"],["pw","057","oceania"],["pg","054","oceania"],["pl","151","europe"],["pt","039","europe"],["py","005","americas"],["qa","145","asia"],["ro","151","europe"],["ru","151","europe"],["rw","014","africa"],["sa","145","asia"],["sn","011","africa"],["sg","035","asia"],["sb","054","oceania"],["sl","011","africa"],["sv","013","americas"],["rs","039","europe"],["st","017","africa"],["sr","005","americas"],["sk","151","europe"],["si","039","europe"],["se","154","europe"],["sz","018","africa"],["sc","014","africa"],["tc","029","americas"],["td","017","africa"],["th","035","asia"],["tj","143","asia"],["tm","143","asia"],["to","061","oceania"],["tt","029","americas"],["tn","015","africa"],["tr","145","asia"],["tw","030","asia"],["tz","014","africa"],["ug","014","africa"],["ua","151","europe"],["uy","005","americas"],["us","021","americas"],["uz","143","asia"],["vc","029","americas"],["ve","005","americas"],["vg","029","americas"],["vn","035","asia"],["vu","054","oceania"],["ye","145","asia"],["za","018","africa"],["zm","014","africa"],["zw","014","africa"],["xk","039","europe"]];
+const CONTS = ['asia', 'europe', 'americas', 'africa', 'oceania'];
+const CATALOG = {
+  kr: { ko: '스타벅스 · 메가MGC커피 · 컴포즈커피 외', en: 'Starbucks · Mega MGC · Compose and more' },
+  us: { ko: 'Starbucks · Dutch Bros', en: 'Starbucks · Dutch Bros' },
+  tw: { ko: 'cama café · 可不可熟成紅茶', en: 'cama café · 可不可熟成紅茶' },
+  gb: { ko: 'Caffè Nero · Pret · Greggs · Tim Hortons', en: 'Caffè Nero · Pret · Greggs · Tim Hortons' },
+  ie: { ko: 'Insomnia', en: 'Insomnia' },
+  ca: { ko: 'Starbucks · Booster Juice', en: 'Starbucks · Booster Juice' },
+  au: { ko: 'Starbucks · Zarraffa\'s Coffee', en: 'Starbucks · Zarraffa\'s Coffee' },
+};
+const T = {
+  ko: { kicker: '메뉴 국가', mapTitle: '지금 있는 대륙은\n어디예요?', hint: '지도에서 대륙을 눌러 주세요', listTitle: '어느 나라예요?',
+        foot: '나중에 설정에서 언제든 바꿀 수 있어요.', back: '대륙', basic: '기본 메뉴', store: 'App Store 나라', count: n => `${n}개 나라`,
+        sheet: '나라 찾기', done: '완료', search: '나라 이름 검색', suggested: '추천', none: q => `‘${q}’에 맞는 나라가 없어요.`,
+        cont: { asia: '아시아', europe: '유럽', americas: '아메리카', africa: '아프리카', oceania: '오세아니아' } },
+  en: { kicker: 'Menu country', mapTitle: 'Which continent\nare you on?', hint: 'Tap a continent on the map', listTitle: 'Which country?',
+        foot: 'You can change this anytime in Settings.', back: 'Continents', basic: 'Basic menu', store: 'App Store country', count: n => `${n} countries`,
+        sheet: 'Find a country', done: 'Done', search: 'Search countries', suggested: 'Suggested', none: q => `No country matches “${q}”.`,
+        cont: { asia: 'Asia', europe: 'Europe', americas: 'Americas', africa: 'Africa', oceania: 'Oceania' } },
+};
+const LANG_NAME = { ko: '한국어', en: 'English' };
+const FLAG = c => `circle-flags/${c}.svg`;
+const byCode = Object.fromEntries(REGIONS.map(([c, s, k]) => [c, { c, sub: s, cont: k }]));
+const CHK = '<svg class="chk" viewBox="0 0 18 18"><path d="M3 9.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const LENS = '<svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="5.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 11l3.6 3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+
+// 추천 순서: 기준 나라 → 같은 하위 지역 → 같은 대륙 → 나머지. 같은 묶음 안은 그 언어 이름순.
+function ordered(codes, origin, names, collator) {
+  const o = byCode[origin];
+  const rank = c => c === origin ? 0 : (o && byCode[c].sub === o.sub) ? 1 : (o && byCode[c].cont === o.cont) ? 2 : 3;
+  return [...codes].sort((a, b) => rank(a) - rank(b) || collator.compare(names(a), names(b)));
+}
+
+function build(phone, store, worldSvg) {
+  const lang = phone.dataset.lang, t = T[lang];
+  const dn = new Intl.DisplayNames([lang], { type: 'region' }), enDn = new Intl.DisplayNames(['en'], { type: 'region' });
+  const names = c => dn.of(c.toUpperCase());
+  const collator = new Intl.Collator(lang);
+  const home = byCode[store] ? store : 'us';
+  let country = home, mode = null;
+  const desc = c => (c === home ? t.store + ' · ' : '') + (CATALOG[c] ? CATALOG[c][lang] : t.basic);
+
+  phone.innerHTML = `
+    <div class="topbtn lang-link"><b>${LANG_NAME[lang]}</b><svg viewBox="0 0 7 12"><path d="M1 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="topbtn back"><svg viewBox="0 0 7 12"><path d="M6 1L1 6l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>${t.back}</div>
+    <div class="topbtn findbtn" title="${t.sheet}">${LENS}</div>
+    <div class="head"><div class="kicker"></div><div class="title"></div></div>
+    <div class="pane pmap"><div class="map">${worldSvg}</div><div class="hint">${t.hint}</div></div>
+    <div class="pane plist"><div class="list"></div></div>
+    <div class="sum"><img alt=""><div class="st"><div class="sn"></div><div class="sm"></div></div><div class="next"><svg viewBox="0 0 22 22"><path d="M4 11h13M12 5l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+    <div class="foot">${t.foot}</div>
+    <div class="scrim"></div>
+    <div class="sheet"><div class="grab"></div><div class="shead"><b>${t.sheet}</b><span data-done>${t.done}</span></div>
+      <div class="field">${LENS}<input placeholder="${t.search}"></div><div class="slist"></div></div>`;
+
+  const q = s => phone.querySelector(s);
+  const list = q('.list'), slist = q('.slist'), input = q('input');
+  q('.map').querySelectorAll('text').forEach(el => { el.textContent = t.cont[el.dataset.label]; });
+
+  const row = c => `<div class="row${c === country ? ' on' : ''}" data-c="${c}"><img src="${FLAG(c)}" alt=""><div class="rt"><div class="rn">${names(c)}</div>${
+    CATALOG[c] || c === home ? `<div class="rm">${desc(c)}</div>` : ''}</div>${CHK}</div>`;
+
+  function render() {
+    phone.classList.toggle('in-list', !!mode);
+    q('.kicker').textContent = mode ? `${t.cont[mode].toUpperCase()} · ${t.count(REGIONS.filter(r => r[2] === mode).length)}` : t.kicker.toUpperCase();
+    q('.title').textContent = mode ? t.listTitle : t.mapTitle;
+    const oc = byCode[country].cont;
+    q('.map').querySelectorAll('[data-cont],[data-label]').forEach(el => el.classList.toggle('on', (el.dataset.cont || el.dataset.label) === oc));
+    q('.sum img').src = FLAG(country);
+    q('.sn').textContent = names(country);
+    q('.sm').textContent = desc(country);
+  }
+  function openList(k) {
+    mode = k;
+    list.innerHTML = ordered(REGIONS.filter(r => r[2] === k).map(r => r[0]), country, names, collator).map(row).join('');
+    list.scrollTop = 0;
+    render();
+  }
+  function select(c) {
+    country = c;
+    list.querySelectorAll('.row').forEach(r => r.classList.toggle('on', r.dataset.c === c));
+    render();
+  }
+
+  q('.map').querySelectorAll('g[data-cont]').forEach(g => g.onclick = () => openList(g.dataset.cont));
+  list.onclick = e => { const r = e.target.closest('.row'); if (r) select(r.dataset.c); };
+  q('.back').onclick = () => { mode = null; render(); };
+
+  function renderSheet() {
+    const s = input.value.trim().toLowerCase();
+    const match = c => names(c).toLowerCase().includes(s) || enDn.of(c.toUpperCase()).toLowerCase().includes(s) || c === s;
+    let html = '';
+    if (s) {
+      const hits = ordered(REGIONS.map(r => r[0]).filter(match), country, names, collator);
+      html = hits.length ? hits.map(row).join('') : `<div class="empty">${t.none(input.value.trim())}</div>`;
+    } else {
+      html = `<div class="sec">${t.suggested.toUpperCase()}</div>` + ordered(REGIONS.map(r => r[0]), home, names, collator).slice(0, 5).map(row).join('');
+      const oc = byCode[country].cont;
+      for (const k of [oc, ...CONTS.filter(c => c !== oc)]) {
+        const cs = REGIONS.filter(r => r[2] === k).map(r => r[0]).sort((a, b) => collator.compare(names(a), names(b)));
+        html += `<div class="sec">${t.cont[k].toUpperCase()}</div>` + cs.map(row).join('');
+      }
+    }
+    slist.innerHTML = html;
+  }
+  slist.onclick = e => {
+    const r = e.target.closest('.row'); if (!r) return;
+    country = r.dataset.c; phone.classList.remove('searching'); openList(byCode[country].cont);
+  };
+  q('.findbtn').onclick = () => { input.value = ''; renderSheet(); slist.scrollTop = 0; phone.classList.add('searching'); };
+  q('.scrim').onclick = q('[data-done]').onclick = () => phone.classList.remove('searching');
+  input.addEventListener('input', renderSheet);
+
+  render();
+}
+
+const storeSel = document.getElementById('store');
+const STORE_OPTS = ['kr', 'us', 'jp', 'de', 'gb', 'br', 'eg', 'au', 'tw', 'ae'];
+const dnKo = new Intl.DisplayNames(['ko'], { type: 'region' });
+storeSel.innerHTML = STORE_OPTS.map(c => `<option value="${c}">${dnKo.of(c.toUpperCase())} (${c.toUpperCase()})</option>`).join('');
+fetch('continents/world-blob.svg', { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error(`world-blob.svg ${r.status}`); return r.text(); }).then(svg => {
+  const all = () => document.querySelectorAll('.phone').forEach(p => build(p, storeSel.value, svg));
+  storeSel.onchange = all;
+  all();
+});
+</script>
+</body>
+</html>

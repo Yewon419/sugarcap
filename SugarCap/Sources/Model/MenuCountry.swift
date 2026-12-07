@@ -73,9 +73,10 @@ enum MenuCountry: String, CaseIterable, Sendable {
     }
 
     /// 사용자가 고른 적이 없으면 기기 지역을 따른다. 카탈로그가 없는 지역(지역 없음 포함)은 `global`이다.
+    /// 저장값은 고른 나라 코드(`MenuRegion.code`, 2026-12-07부터 174곳)라 카탈로그 없는 나라(예: `jp`)는 `global`이다.
     static func resolve(storedCode: String?, region: Locale.Region?) -> MenuCountry {
-        if let storedCode, let stored = MenuCountry(rawValue: storedCode) {
-            return stored
+        if let storedCode {
+            return MenuCountry(rawValue: storedCode) ?? .global
         }
         switch region {
         case .unitedStates: return .us

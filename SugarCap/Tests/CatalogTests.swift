@@ -1,5 +1,6 @@
 import SwiftData
 import SwiftUI
+import UIKit
 import XCTest
 
 @testable import SugarCap
@@ -676,8 +677,61 @@ final class MenuCountryTests: XCTestCase {
         XCTAssertEqual(MenuCountry.resolve(storedCode: "tw", region: .unitedStates), .tw)
         XCTAssertEqual(MenuCountry.resolve(storedCode: "global", region: .southKorea), .global)
         XCTAssertEqual(MenuCountry.resolve(storedCode: "gb", region: .australia), .gb)
-        // 모르는 값(다음 버전에서 내려온 나라 등)은 기기 지역으로 돌아간다.
-        XCTAssertEqual(MenuCountry.resolve(storedCode: "jp", region: .southKorea), .kr)
+        // 카탈로그 없는 나라를 고른 사용자(2026-12-07부터 174곳)는 기기 지역이 카탈로그 나라여도 기본 메뉴다.
+        XCTAssertEqual(MenuCountry.resolve(storedCode: "jp", region: .southKorea), .global)
+        XCTAssertEqual(MenuCountry.resolve(storedCode: "de", region: .unitedStates), .global)
+    }
+}
+
+final class RegionTableTests: XCTestCase {
+    private let table = RegionTable.bundled
+
+    func testTableIsTheAppStoreTerritories() {
+        XCTAssertEqual(table.regions.count, 174)
+        XCTAssertEqual(Set(table.regions.map(\.code)).count, 174)
+        XCTAssertNil(table.region(code: "cn"), "중국 본토는 판매하지 않는다")
+        XCTAssertEqual(table.region(alpha3: "JPN")?.code, "jp")
+        XCTAssertEqual(table.region(code: "RU")?.continent, .europe)
+        XCTAssertEqual(table.regions(in: .oceania).count, 10)
+    }
+
+    func testEveryRegionHasAFlag() {
+        for region in table.regions {
+            XCTAssertNotNil(UIImage(named: region.flagAsset), region.code)
+        }
+    }
+
+    func testCatalogCountriesKeepTheirCatalog() {
+        for country in MenuCountry.allCases where country != .global {
+            XCTAssertEqual(table.region(code: country.rawValue)?.catalog, country)
+        }
+        XCTAssertEqual(table.region(code: "jp")?.catalog, .global)
+    }
+
+    func testNearCountriesComeFirst() throws {
+        let japan = try XCTUnwrap(table.region(code: "jp"))
+        let locale = Locale(identifier: "en")
+        let ordered = table.ordered(table.regions(in: .asia), origin: japan, locale: locale)
+        XCTAssertEqual(ordered.first, japan)
+        XCTAssertEqual(Set(ordered.prefix(6).map(\.code)), ["jp", "kr", "tw", "hk", "mo", "mn"])
+        let names = ordered.dropFirst(6).map { $0.name(in: locale) }
+        XCTAssertEqual(names, names.sorted { $0.compare($1, locale: locale) == .orderedAscending })
+    }
+
+    func testSearchMatchesLocalEnglishAndCode() {
+        let korean = Locale(identifier: "ko")
+        XCTAssertEqual(table.search("일본", locale: korean).map(\.code), ["jp"])
+        XCTAssertTrue(table.search("japan", locale: korean).map(\.code).contains("jp"))
+        XCTAssertTrue(table.search("JP", locale: korean).map(\.code).contains("jp"))
+        XCTAssertTrue(table.search("cote", locale: Locale(identifier: "en")).map(\.code).contains("ci"), "악센트 무시")
+        XCTAssertTrue(table.search("  ", locale: korean).isEmpty)
+    }
+
+    func testStorefrontBeatsTheDeviceRegion() {
+        XCTAssertEqual(table.initialRegion(storefrontAlpha3: "DEU", deviceRegion: .southKorea)?.code, "de")
+        XCTAssertEqual(table.initialRegion(storefrontAlpha3: nil, deviceRegion: .southKorea)?.code, "kr")
+        XCTAssertEqual(table.initialRegion(storefrontAlpha3: "CHN", deviceRegion: .japan)?.code, "jp")
+        XCTAssertNil(table.initialRegion(storefrontAlpha3: nil, deviceRegion: nil))
     }
 
     func testOldGlobalChoiceMovesOnlyForTheNewCountries() {

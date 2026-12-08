@@ -10,7 +10,7 @@ Play 규정은 2026-12-05 Play Console 고객센터에서 확인했다. 출처�
 
 | 항목 | 값 | 근거 |
 |---|---|---|
-| 권한 | `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED`만. **`INTERNET` 없음** | `android/app/src/main/AndroidManifest.xml` |
+| 권한 | 앱이 선언: `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED`. 라이브러리가 병합: `ACCESS_NETWORK_STATE`·`WAKE_LOCK`(`androidx.media3:media3-exoplayer`, 온보딩 영상 재생), `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`(`androidx.core`, 앱 내부 전용). 넷 다 설치 때 묻지 않는 일반 권한이고 Play 상세 페이지 권한 목록에는 보인다. **`INTERNET` 없음** | `android/app/src/main/AndroidManifest.xml`, 릴리스 빌드 `manifest-merger-release-report.txt`(2026-12-08) |
 | 네트워크 | 쓰지 않는다. 카탈로그는 APK에 들어 있고 원격 갱신·이용 기록 전송(iOS의 TelemetryDeck)이 없다 | 같은 파일, 소스에 HTTP 호출 없음 |
 | 저장 | 기기 안 Room DB. `allowBackup="true"`라 사용자가 켠 Android 백업에는 포함된다 | Manifest |
 | 알림 | 기록 알림(오전 8:30·오후 2시)·마감 알림(밤 8시)·먹이기 알림(밤 10시). 첫 마감 뒤 한 번 묻고 설정에서 끈다. 정확한 알람 권한은 쓰지 않는다(`setAndAllowWhileIdle`) | `reminder/CloseReminder.kt` |
@@ -31,7 +31,7 @@ Play 규정은 2026-12-05 Play Console 고객센터에서 확인했다. 출처�
 - 카테고리: 건강/운동. 태그는 Console 목록에서 고른다.
 - 가격: 무료. 인앱 상품·광고 없음.
 - 기본 언어: 한국어(ko-KR). 영어(en-US)·번체 중국어(zh-TW)를 번역으로 추가한다.
-- 연락처 이메일: windgarden05@gmail.com(iOS 방침과 같은 주소). 조직 계정은 이메일·전화가 공개된다. 전화 공개 여부는 대표님 결정 대기(SPEC §9.11).
+- 연락처 이메일: windgarden05@gmail.com(iOS 방침과 같은 주소). 조직 계정은 이메일·전화가 공개된다. 공개 개발자 전화는 조직 계정 필수 항목이라 숨길 수 없다("Google displays your legal name, D-U-N-S number, legal address, developer email address, and developer phone number", answer/13628312, 2026-12-08 확인). 검증용 조직 전화·내부 연락 전화는 공개되지 않고 공개 번호와 달라도 된다. 공개 번호로 쓸 번호는 대표님 결정 대기(SPEC §9.11).
 - 웹사이트: https://sugarcap.vercel.app/
 
 ## 2. 간단한 설명 (80자)

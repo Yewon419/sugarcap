@@ -429,3 +429,141 @@ final class ConsentPromptTests: XCTestCase {
         }
     }
 }
+
+/// 주간 변화율(SPEC §9.10 10). 2026-10-05·12·19·26이 월요일이다.
+final class WeeklyChangeTests: XCTestCase {
+    private var calendar: Calendar {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "Asia/Seoul") ?? .gmt
+        return calendar
+    }
+
+    private func day(_ month: Int, _ day: Int) -> DayKey {
+        DayKey(year: 2026, month: month, day: day)
+    }
+
+    private func entry(_ day: Int, month: Int = 10, sugar: Double?, caffeine: Double?) -> Entry {
+        let date = calendar.date(from: DateComponents(year: 2026, month: month, day: day, hour: 10)) ?? Date()
+        return Entry(
+            servingID: nil, quantity: 1, loggedAt: date, sugarG: sugar, caffeineMg: caffeine, drinkName: "테스트",
+            brandName: "", sizeLabel: "")
+    }
+
+    /// 10/5 주: 기록 2일 + 0잔 마감 1일 = 3일(기준 주). 10/12 주: 2일(건너뜀). 10/19 주: 3일. 오늘(10/27)이 든 주는 안 끝났다.
+    private var entries: [Entry] {
+        [
+            entry(5, sugar: 40, caffeine: 100), entry(6, sugar: 40, caffeine: 100),
+            entry(12, sugar: 90, caffeine: 300), entry(13, sugar: 90, caffeine: 300),
+            entry(19, sugar: 20, caffeine: 80), entry(20, sugar: 20, caffeine: 80), entry(21, sugar: 20, caffeine: nil),
+            entry(21, sugar: nil, caffeine: 80),
+            entry(27, sugar: 500, caffeine: 900),
+        ]
+    }
+
+    func testChangeAgainstFirstWeekWithThreeRecordedDays() {
+        let plan = WeeklyChange.plan(
+            entries: entries, closedDays: [day(10, 7)], sides: [.sugar, .caffeine], today: day(10, 27), watermark: nil,
+            boundaryHour: 4, calendar: calendar)
+
+        // 기준 평균: 당 80/3 ≈ 26.7 g, 카페인 200/3 ≈ 66.7 mg. 10/19 주 평균: 당 20 g(−25%), 카페인 80 mg(+20%).
+        XCTAssertEqual(
+            plan.changes,
+            [
+                WeeklyChange.Change(
+                    side: .sugar, week: day(10, 19), weekIndex: 2, changePct: -25, baselineBand: 25, recordedDays: 3),
+                WeeklyChange.Change(
+                    side: .caffeine, week: day(10, 19), weekIndex: 2, changePct: 20, baselineBand: 0, recordedDays: 3),
+            ])
+        XCTAssertEqual(plan.watermark, day(10, 19))
+        XCTAssertEqual(
+            plan.changes[0].parameters,
+            ["side": "sugar", "weekIndex": "2", "changePct": "-25", "baselineBand": "25", "recordedDays": "3"])
+    }
+
+    func testWithoutClosedDayThereIsNoBaselineUntilALaterWeek() {
+        let plan = WeeklyChange.plan(
+            entries: entries, closedDays: [], sides: [.sugar], today: day(10, 27), watermark: nil, boundaryHour: 4,
+            calendar: calendar)
+        XCTAssertEqual(plan.changes, [])
+    }
+
+    func testWatermarkSkipsSentWeeksAndNextWeekCountsFromBaseline() {
+        let sent = WeeklyChange.plan(
+            entries: entries, closedDays: [day(10, 7)], sides: [.sugar], today: day(10, 27), watermark: day(10, 19),
+            boundaryHour: 4, calendar: calendar)
+        XCTAssertEqual(sent.changes, [])
+        XCTAssertEqual(sent.watermark, day(10, 19))
+
+        let later = entries + [entry(26, sugar: 0, caffeine: 0), entry(28, sugar: 13, caffeine: 0)]
+        let next = WeeklyChange.plan(
+            entries: later, closedDays: [day(10, 7), day(10, 29)], sides: [.sugar], today: day(11, 2),
+            watermark: day(10, 19), boundaryHour: 4, calendar: calendar)
+        // 10/26 주: 26·27·28·29일 = 4일, 당 (0 + 500 + 13 + 0) / 4 = 128.25 g → +381% → 380.
+        XCTAssertEqual(
+            next.changes,
+            [WeeklyChange.Change(side: .sugar, week: day(10, 26), weekIndex: 3, changePct: 380, baselineBand: 25, recordedDays: 4)])
+        XCTAssertEqual(next.watermark, day(10, 26))
+    }
+
+    func testSideWithZeroBaselineIsNotSent() {
+        let sugarOnly = [5, 6, 7, 12, 13, 14].map { entry($0, sugar: 30, caffeine: 0) }
+        let plan = WeeklyChange.plan(
+            entries: sugarOnly, closedDays: [], sides: [.sugar, .caffeine], today: day(10, 20), watermark: nil,
+            boundaryHour: 4, calendar: calendar)
+        XCTAssertEqual(plan.changes.map(\.side), [.sugar])
+        XCTAssertEqual(plan.changes.map(\.changePct), [0])
+    }
+
+    @MainActor
+    func testReporterWaitsForRevisedConsentThenBackfillsOnce() throws {
+        let suiteName = "weekly-change-tests-\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suiteName))
+        let queue = UsageQueue(
+            fileURL: FileManager.default.temporaryDirectory
+                .appendingPathComponent(suiteName, isDirectory: true).appendingPathComponent("queue.json"))
+        defer {
+            defaults.removePersistentDomain(forName: suiteName)
+            try? queue.delete()
+        }
+        let reporter = UsageReporter(defaults: defaults, queue: queue, config: nil)
+        func run() throws {
+            try reporter.recordWeeklyChanges(
+                entries: entries, closedDays: [day(10, 7)], sides: [.sugar, .caffeine], today: day(10, 27),
+                boundaryHour: 4, calendar: calendar)
+        }
+
+        // 개정 전 판 동의: 아무것도 만들지 않고 워터마크도 놓지 않는다.
+        UsageConsent.store(granted: true, in: defaults)
+        XCTAssertFalse(UsageConsent.grantedCurrentRevision(in: defaults))
+        try run()
+        XCTAssertEqual(try queue.load(), [])
+        XCTAssertNil(defaults.string(forKey: WeeklyChange.watermarkKey))
+
+        // 개정판에 동의하면 지난 기록을 소급하고, 다시 돌아도 같은 주를 또 보내지 않는다.
+        defaults.set(UsageConsent.currentRevision, forKey: UsageConsent.revisionKey)
+        XCTAssertTrue(UsageConsent.grantedCurrentRevision(in: defaults))
+        try run()
+        try run()
+        let queued = try queue.load()
+        XCTAssertEqual(queued.map(\.type), ["weekly_change", "weekly_change"])
+        XCTAssertTrue(queued.allSatisfy { $0.scope == .anonymousWeek && $0.sessionID == nil })
+        XCTAssertEqual(queued.map { $0.parameters["side"] }, ["sugar", "caffeine"])
+        XCTAssertEqual(defaults.string(forKey: WeeklyChange.watermarkKey), "2026-10-19")
+
+        UsageConsent.store(granted: false, in: defaults)
+        XCTAssertFalse(UsageConsent.grantedCurrentRevision(in: defaults))
+    }
+
+    func testWeeklySignalTimeFallsToMondayWithoutInstallUser() {
+        let tuesday = Date(timeIntervalSince1970: 1_762_264_800)  // 2025-11-04 14:00 UTC
+        let event = UsageEvent(
+            id: UUID(), type: "weekly_change", scope: .anonymousWeek, parameters: ["side": "sugar"], createdAt: tuesday,
+            sessionID: nil)
+        let signals = IngestSignal.make(
+            events: [event, event], appID: "app", installUser: "install-hash", isTestMode: true, technical: [:])
+
+        XCTAssertEqual(signals.map(\.receivedAt), ["2025-11-03T00:00:00+0000", "2025-11-03T00:00:00+0000"])
+        XCTAssertNotEqual(signals[0].clientUser, signals[1].clientUser)
+        XCTAssertFalse(signals.contains { $0.clientUser == "install-hash" || $0.sessionID != nil })
+    }
+}

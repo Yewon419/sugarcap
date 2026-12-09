@@ -3,9 +3,11 @@ import Foundation
 /// 기기 안 대기열에 쌓는 이벤트 한 건(SPEC §9.10). 보낼 때 `IngestSignal`로 바뀐다.
 struct UsageEvent: Codable, Equatable, Sendable {
     /// 퍼널 이벤트는 설치 ID(해시)와 실행 단위 세션으로 잇는다. 음료 통계는 아무것도 붙이지 않는다.
+    /// `anonymousWeek`(주간 변화율)는 `anonymous`와 같되 시각을 주 단위로 내린다.
     enum Scope: String, Codable, Sendable {
         case install
         case anonymous
+        case anonymousWeek
     }
 
     let id: UUID

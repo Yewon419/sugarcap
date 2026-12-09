@@ -1953,7 +1953,7 @@ struct TodayView: View {
         }
     }
 
-    /// 음료 통계 하루 묶음(SPEC §9.10). 동의 전에는 기기 안에만 쌓인다. 실패해도 정산 화면은 그대로 둔다.
+    /// 음료 통계 하루 묶음과 주간 변화율(SPEC §9.10). 동의 전에는 기기 안에만 쌓인다. 실패해도 정산 화면은 그대로 둔다.
     private func recordDayBundles(today: DayKey) {
         guard let reporter = UsageReporter.shared, let settings = settingsRows.first else { return }
         do {
@@ -1967,6 +1967,9 @@ struct TodayView: View {
                 settings: DayBundle.Settings(
                     menuCountry: settings.menuCountry, sides: trackedSides, limits: limits, boundaryHour: boundaryHour),
                 calendar: .current)
+            try reporter.recordWeeklyChanges(
+                entries: entries, closedDays: Set(records.filter(\.isClosed).map(\.day)), sides: trackedSides,
+                today: today, boundaryHour: boundaryHour, calendar: .current)
         } catch {
             Self.logger.error("하루 묶음 기록 실패: \(String(describing: error), privacy: .public)")
         }

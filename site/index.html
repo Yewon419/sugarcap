@@ -105,22 +105,15 @@
 
   /* 수치의 출처: 브랜드 이름이 흐르는 띠. */
   .sources { padding: 96px 0 72px; }
-  .sources .inner, .promise, .support { max-width: 64rem; margin: 0 auto; padding: 0 24px; }
+  .sources .inner, .support { max-width: 64rem; margin: 0 auto; padding: 0 24px; }
   .eyebrow { color: var(--accent); font-weight: 700; font-size: 14px; margin: 0 0 10px; }
-  .sources h2, .promise h2 { font-weight: 800; font-size: clamp(28px, 6.6vw, 52px); line-height: 1.18; letter-spacing: -.02em; margin: 0; }
+  .sources h2 { font-weight: 800; font-size: clamp(28px, 6.6vw, 52px); line-height: 1.18; letter-spacing: -.02em; margin: 0; }
   .sources p.note { color: var(--muted); max-width: 34em; margin: 16px 0 0; }
   .band { margin-top: 44px; overflow: hidden; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
   .band ul { display: flex; width: max-content; margin: 0; padding: 18px 0; list-style: none; animation: band 36s linear infinite; }
   .band li { font-weight: 800; font-size: clamp(22px, 5vw, 34px); letter-spacing: -.01em; padding: 0 28px; white-space: nowrap; }
   .band li::after { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin-left: 56px; vertical-align: middle; }
   @keyframes band { to { transform: translateX(-50%); } }
-
-  /* 약속 */
-  .promise { padding-top: 48px; padding-bottom: 112px; }
-  .promise h2 .mask > span { transition: transform .8s var(--ease-out); }
-  .promise h2 .mask:nth-child(2) > span { transition-delay: .08s; }
-  .promise.in h2 .mask > span { transform: none; }
-  .promise p { color: #34363C; font-size: 17px; max-width: 30em; margin: 20px 0 0; }
 
   /* 지원 */
   .support { padding-bottom: 72px; display: grid; gap: 28px; }
@@ -138,7 +131,6 @@
     .lines span { transition: none; }
     .cup video { display: none; }
     .band ul { animation: none; flex-wrap: wrap; width: auto; }
-    .promise h2 .mask > span { transform: none; transition: none; }
   }
 </style>
 </head>
@@ -200,12 +192,6 @@
       <li>스타벅스</li><li>메가MGC커피</li><li>컴포즈커피</li><li>이디야커피</li><li>빽다방</li><li>투썸플레이스</li><li>할리스</li><li>더벤티</li>
     </ul>
   </div>
-</section>
-
-<section class="promise" id="promise" aria-labelledby="promiseTitle">
-  <p class="eyebrow">개인정보</p>
-  <h2 id="promiseTitle"><span class="mask"><span>계정도, 서버도</span></span><span class="mask"><span>없어요.</span></span></h2>
-  <p>기록은 이 기기에만 남아요. 외부로 보내지 않고, 개발자도 볼 수 없어요. 분석 도구나 광고도 넣지 않았어요.</p>
 </section>
 
 <main class="support">
@@ -483,14 +469,6 @@
   }, { passive: true });
   addEventListener("resize", render);
   render();
-})();
-
-// 약속 문구: 화면에 들어오면 줄 단위로 올라온다.
-(() => {
-  const el = document.getElementById("promise");
-  new IntersectionObserver((entries, obs) => {
-    if (entries.some((e) => e.isIntersecting)) { el.classList.add("in"); obs.disconnect(); }
-  }, { threshold: .4 }).observe(el);
 })();
 </script>
 </body>

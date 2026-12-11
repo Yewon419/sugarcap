@@ -106,7 +106,8 @@ struct ConsentCard: View {
                     Text("동의 내용이 바뀌었습니다")
                         .font(AppFont.pretendard(15, .bold, relativeTo: .subheadline))
                         .foregroundStyle(Color.ink)
-                    Text("줄이기 효과를 재는 주간 당·카페인 변화율(제2조 제4호, 제3조 제2호)이 더해졌습니다.")
+                    // 조항 번호 안에 U+2060(단어 연결)을 넣어 "제3 / 조"처럼 숫자 옆에서 줄이 바뀌지 않게 한다.
+                    Text("줄이기 효과를 재는 주간 당·카페인 변화율(제\u{2060}2\u{2060}조 제\u{2060}4\u{2060}호, 제\u{2060}3\u{2060}조 제\u{2060}2\u{2060}호)이 더해졌습니다.")
                         .font(AppFont.pretendard(13, .regular, relativeTo: .footnote))
                         .foregroundStyle(ConsentSummary.sub)
                         .lineSpacing(3)

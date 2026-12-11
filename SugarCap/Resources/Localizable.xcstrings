@@ -9264,18 +9264,18 @@
         }
       }
     },
-    "줄이기 효과를 재는 주간 당·카페인 변화율(제2조 제4호, 제3조 제2호)이 더해졌습니다." : {
+    "줄이기 효과를 재는 주간 당·카페인 변화율(제⁠2⁠조 제⁠4⁠호, 제⁠3⁠조 제⁠2⁠호)이 더해졌습니다." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Weekly change in sugar and caffeine, used to measure how much users cut back (Article 2 item 4, Article 3 item 2), has been added."
+            "value" : "Weekly change in sugar and caffeine, used to measure how much users cut back (Article 2 item 4, Article 3 item 2), has been added."
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "新增用於衡量減量成效的每週糖與咖啡因變化率（第 2 條第 4 款、第 3 條第 2 款）。"
+            "value" : "新增用於衡量減量成效的每週糖與咖啡因變化率（第 2 條第 4 款、第 3 條第 2 款）。"
           }
         }
       }

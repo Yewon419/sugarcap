@@ -223,8 +223,6 @@ fun MenuRow(drink: Drink, meta: String, modifier: Modifier = Modifier, onClick: 
                 caffeineMg = first?.let { it.caffeineVariants.firstOrNull()?.caffeineMg ?: it.caffeineMg },
                 alignment = alignment,
                 caffeineRange = first?.caffeineRange,
-                estimated = first?.isEstimated == true,
-                estimatedOnly = first?.estimatedOnly,
             )
         },
         liquid = drink.liquid,

@@ -31,7 +31,7 @@ Play 규정은 2026-12-05 Play Console 고객센터에서 확인했다. 출처�
 - 카테고리: 건강/운동. 태그는 Console 목록에서 고른다.
 - 가격: 무료. 인앱 상품·광고 없음.
 - 기본 언어: 한국어(ko-KR). 영어(en-US)·번체 중국어(zh-TW)를 번역으로 추가한다.
-- 연락처 이메일: windgarden05@gmail.com(iOS 방침과 같은 주소). 조직 계정은 이메일·전화가 공개된다. 공개 개발자 전화는 조직 계정 필수 항목이라 숨길 수 없다("Google displays your legal name, D-U-N-S number, legal address, developer email address, and developer phone number", answer/13628312, 2026-12-08 확인). 검증용 조직 전화·내부 연락 전화는 공개되지 않고 공개 번호와 달라도 된다. 공개 번호로 쓸 번호는 대표님 결정 대기(SPEC §9.11).
+- 연락처 이메일: windgarden05@gmail.com(iOS 방침과 같은 주소). 조직 계정은 이메일·전화가 공개된다. 공개 개발자 전화는 조직 계정 필수 항목이라 숨길 수 없다("Google displays your legal name, D-U-N-S number, legal address, developer email address, and developer phone number", answer/13628312, 2026-12-08 확인). 검증용 조직 전화·내부 연락 전화는 공개되지 않고 공개 번호와 달라도 된다. 공개 번호는 2026-12-11 대표님이 정했다. 리포가 공개라 번호는 여기 적지 않고 Play Console에만 입력한다(SPEC §9.11).
 - 웹사이트: https://sugarcap.vercel.app/
 
 ## 2. 간단한 설명 (80자)

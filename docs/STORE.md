@@ -79,7 +79,7 @@
 | 추적(App Tracking Transparency) | 하지 않음 → `NSUserTrackingUsageDescription` 불필요 |
 
 근거:
-- 건강: 음료 기록(메뉴·잔 수·요일·시간대)이 Apple의 "기타 사용자 제공 건강 데이터"에 드는지 문서가 단정하지 않아 보수적으로 신고한다(SPEC §9.10).
+- 건강: 음료 기록(메뉴·잔 수·요일·시간대)이 Apple의 "기타 사용자 제공 건강 데이터"에 드는지 문서가 단정하지 않아 보수적으로 신고한다(SPEC §9.10). 주간 당·카페인 변화율(`weekly_change`, 동의서 개정판)도 같은 칸에 든다. 식별값 없이 보내 "연결 안 됨"은 그대로라 문항 답은 바뀌지 않는다.
 - 제품 상호작용: 온보딩 완료·기록 경로·마감·페이월 결과 같은 퍼널 이벤트.
 - 검색 기록: 결과가 0개였던 검색어(`search_failed`, 20자까지, 전화번호·이메일로 보이는 글은 거름). Apple 정의 "Information about searches performed in the app"(App Privacy Details, Browsing History 아래 Search History, 2026-11-25 확인)에 그대로 든다.
 - 기기 ID: 설치 때 만든 무작위 값을 해시해 보낸다. TelemetryDeck 안내(https://telemetrydeck.com/docs/articles/apple-app-privacy, 2024-02-27 수정)가 사용자 식별값을 따로 넣지 않는 기본 설정을 "식별자 > 기기 ID · 연결 안 됨 · 추적 안 함 · 분석"으로 답하라고 한다.

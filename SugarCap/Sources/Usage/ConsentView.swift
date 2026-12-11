@@ -7,11 +7,28 @@ import SwiftUI
 enum ConsentPrompt {
     /// 이 버전에서 하루를 마감한 적이 있다. 마감할 때 켠다.
     static let dueKey = "usageConsentDue"
+    /// 개정판(주간 변화율)이 든 버전에서 하루를 마감한 적이 있다. 개정 전 판 동의자는 이 마감 뒤에 한 번 다시 묻는다.
+    static let revisionDueKey = "usageConsentRevisionDue"
 
     private static let logger = Logger(subsystem: "com.sugarcap.app", category: "usage")
 
     static func isDue(consent: UsageConsent, closedDay: Bool) -> Bool {
         consent == .undecided && closedDay
+    }
+
+    /// 개정 전 판에 동의했고 아직 개정판을 묻지 않았다(대표님 2026-12-08 "다시 묻기").
+    static func isRevisionDue(consent: UsageConsent, askedRevision: Int, closedDay: Bool) -> Bool {
+        consent == .granted && askedRevision < UsageConsent.currentRevision && closedDay
+    }
+
+    /// 재동의 답. 동의면 개정판 동의로 저장하고, 거절이면 개정 전 범위는 그대로 두고 다시 묻지 않는다(대표님 2026-12-09).
+    @MainActor
+    static func answerRevision(granted: Bool) async {
+        guard granted else {
+            UsageConsent.keepEarlierRevision(in: .standard)
+            return
+        }
+        await answer(granted: true)
     }
 
     /// 동의면 쌓아 둔 기록을 보내고, 거절이면 대기열을 지운다. 대기열을 못 연 실행이면 답만 저장한다.
@@ -36,13 +53,16 @@ enum ConsentPrompt {
 /// 오늘 화면 가운데 뜨는 동의 카드(`design/proto/consent.html`, 대표님 2026-11-19 확정).
 /// 닫기(X)·바깥 탭이 없다. 두 버튼은 같은 크기·같은 무게로 둔다.
 struct ConsentCard: View {
+    /// 개정 전 판 동의자에게 다시 묻는 카드. 제목 위에 바뀐 내용을 한 줄로 알린다(동의서 1절).
+    let revised: Bool
     let onAnswer: (Bool) -> Void
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var typeSize
     @State private var isExpanded: Bool
 
-    init(expanded: Bool, onAnswer: @escaping (Bool) -> Void) {
+    init(expanded: Bool, revised: Bool, onAnswer: @escaping (Bool) -> Void) {
+        self.revised = revised
         self.onAnswer = onAnswer
         _isExpanded = State(initialValue: expanded)
     }
@@ -81,6 +101,22 @@ struct ConsentCard: View {
 
     private var document: some View {
         VStack(alignment: .leading, spacing: 0) {
+            if revised {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("동의 내용이 바뀌었습니다")
+                        .font(AppFont.pretendard(15, .bold, relativeTo: .subheadline))
+                        .foregroundStyle(Color.ink)
+                    // 조항 번호 안에 U+2060(단어 연결)을 넣어 "제3 / 조"처럼 숫자 옆에서 줄이 바뀌지 않게 한다.
+                    Text("줄이기 효과를 재는 주간 당·카페인 변화율(제\u{2060}2\u{2060}조 제\u{2060}4\u{2060}호, 제\u{2060}3\u{2060}조 제\u{2060}2\u{2060}호)이 더해졌습니다.")
+                        .font(AppFont.pretendard(13, .regular, relativeTo: .footnote))
+                        .foregroundStyle(ConsentSummary.sub)
+                        .lineSpacing(3)
+                }
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.bottom, 18)
+                .accessibilityElement(children: .combine)
+                .accessibilityIdentifier("consent-revised")
+            }
             ConsentSummary()
             Button {
                 withAnimation(reduceMotion ? nil : .easeOut(duration: 0.3)) { isExpanded.toggle() }
@@ -181,8 +217,8 @@ struct ConsentSummary: View {
     static let sub = Color(red: 60 / 255, green: 60 / 255, blue: 67 / 255).opacity(0.6)
 
     private static let rows: [(LocalizedStringResource, LocalizedStringResource)] = [
-        ("수집·이용 목적", "앱 기능 개선, 음료 메뉴 데이터 보완, 이용 통계 분석"),
-        ("수집 항목", "앱 이용 기록(결과가 없던 검색어 포함), 음료 기록(메뉴·잔 수·요일·시간대), 무작위 생성 식별값, 앱 버전·운영체제 버전·언어·지역 설정"),
+        ("수집·이용 목적", "앱 기능 개선, 음료 메뉴 데이터 보완, 이용 통계 분석, 줄이기 효과 측정"),
+        ("수집 항목", "앱 이용 기록(결과가 없던 검색어 포함), 음료 기록(메뉴·잔 수·요일·시간대, 주간 당·카페인 변화율), 무작위 생성 식별값, 앱 버전·운영체제 버전·언어·지역 설정"),
         ("보유·이용 기간", "수집일로부터 2년, 기간이 끝나면 지체 없이 파기"),
         ("동의 거부 권리", "동의하지 않을 수 있으며, 동의하지 않아도 앱의 모든 기능을 똑같이 이용할 수 있습니다."),
     ]
@@ -242,11 +278,12 @@ struct ConsentLaw: View {
         "앱 기능과 화면의 이용 흐름 분석 및 개선",
         "앱에 없는 음료 메뉴 파악과 메뉴 데이터 보완",
         "음료 종류·요일·시간대별 이용 통계 작성",
+        "앱 사용 기간에 따른 당·카페인 섭취 변화 통계 작성(줄이기 효과 측정)",
     ]
 
     private static let items: [(LocalizedStringResource, LocalizedStringResource)] = [
         ("앱 이용 기록:", "처음 사용 안내 완료 여부, 음료 기록 방법(검색·브랜드 메뉴·즐겨찾기·최근 기록·직접 입력의 구분), 하루 마감 진행 여부, 구독 안내 화면의 표시와 선택 결과, 줄이기 목표·마감 알림·위젯 사용 여부, 결과가 없던 검색어(20자까지, 전화번호·이메일로 보이는 글은 보내지 않음)"),
-        ("음료 기록:", "앱 메뉴 데이터의 음료 식별값, 잔 수, 기록한 요일과 시간대(정각 단위), 메뉴 국가, 하루 기준량의 범위, 하루 기준량 안에서 마쳤는지 여부, 직접 입력한 음료의 잔 수, 기록 항목(당·카페인) 설정"),
+        ("음료 기록:", "앱 메뉴 데이터의 음료 식별값, 잔 수, 기록한 요일과 시간대(정각 단위), 메뉴 국가, 하루 기준량의 범위, 하루 기준량 안에서 마쳤는지 여부, 직접 입력한 음료의 잔 수, 기록 항목(당·카페인) 설정, 주간 변화율(기기에서 계산한 주별 하루 평균 당·카페인이 처음 기준으로 삼은 주보다 몇 % 달라졌는지를 5% 단위로 나타낸 값, 기준 주부터 몇 주째인지, 그 주에 기록한 날 수, 기준 주 하루 평균의 범위)"),
         ("무작위 생성 식별값:", "앱 설치 시 무작위로 만든 값과 앱을 실행할 때마다 새로 만드는 값으로, 이용 흐름을 잇는 데만 씁니다. 기기에서 변환(해시)한 뒤 보내며, 기기 고유번호나 광고 식별자가 아닙니다. 음료 기록(제2호)에는 이 값을 붙이지 않습니다."),
         ("기술 정보:", "앱 버전, 운영체제 버전, 언어·지역 설정"),
     ]
@@ -277,7 +314,7 @@ struct ConsentLaw: View {
     @ViewBuilder
     private var purposeArticles: some View {
         heading("제1조 (목적)")
-        paragraph("슈가캡(이하 \"앱\")의 운영자는 앱 기능을 개선하고 음료 메뉴 데이터를 보완하기 위하여, 이용자의 동의를 받아 아래와 같이 이용 기록을 수집·이용합니다. 이 동의는 선택 사항입니다.")
+        paragraph("슈가캡(이하 \"앱\")의 운영자는 앱 기능을 개선하고 음료 메뉴 데이터를 보완하며 줄이기 효과를 측정하기 위하여, 이용자의 동의를 받아 아래와 같이 이용 기록을 수집·이용합니다. 이 동의는 선택 사항입니다.")
 
         heading("제2조 (수집·이용 목적)")
         ForEach(Self.purposes.indices, id: \.self) { index in
@@ -347,6 +384,9 @@ struct ConsentLaw: View {
 
         heading("부칙")
         paragraph("이 동의서는 2026년 11월 19일부터 적용합니다.")
+        // 시행일 = 이 개정이 든 앱 버전 출시일(대표님 2026-12-09). 출시일이 정해지면 ko·en·zh-Hant 문구의 날짜를 같이 고친다.
+        paragraph("개정: 제1조, 제2조 제4호, 제3조 제2호(주간 변화율)를 더한 이 동의서는 2026년 12월 18일부터 적용합니다. 그 전에 동의한 이용자에게는 다시 동의를 받은 뒤에만 주간 변화율을 수집하며, 다시 동의하지 않아도 종전 동의 범위의 수집은 계속됩니다.")
+            .padding(.top, 6)
     }
 
     private func heading(_ title: LocalizedStringKey) -> some View {

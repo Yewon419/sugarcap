@@ -175,9 +175,14 @@ struct TodayView: View {
     /// 이용 기록 동의 카드(SPEC §9.10). 마감하면 `consentDue`가 켜지고, 답하면 `consentAnswer`가 생겨 다시 안 뜬다.
     @AppStorage(ConsentPrompt.dueKey) private var consentDue = false
     @AppStorage(UsageConsent.key) private var consentAnswer: Bool?
+    /// 개정판 재동의(SPEC §9.10 10). 개정판이 든 버전에서 마감하면 `consentRevisionDue`가 켜진다.
+    @AppStorage(ConsentPrompt.revisionDueKey) private var consentRevisionDue = false
+    @AppStorage(UsageConsent.askedRevisionKey) private var consentAskedRevision = 0
     @State private var isConsentPresented = false
     /// CI 스크린샷(Debug `-screenshotConsent full`)이면 전문을 펼친 채로 연다.
     @State private var consentStartsExpanded = false
+    /// 개정 전 판 동의자에게 다시 묻는 카드(`-screenshotConsent revised`).
+    @State private var consentIsRevision = false
 
     @Environment(ProStore.self) private var pro
     @Environment(UpdateStore.self) private var update
@@ -1587,6 +1592,7 @@ struct TodayView: View {
             try? await Task.sleep(for: .seconds(0.8))
             guard !Task.isCancelled, consentCue else { return }
             consentStartsExpanded = false
+            consentIsRevision = UsageConsent(stored: consentAnswer) == .granted
             isConsentPresented = true
         }
     }
@@ -1953,7 +1959,7 @@ struct TodayView: View {
         }
     }
 
-    /// 음료 통계 하루 묶음(SPEC §9.10). 동의 전에는 기기 안에만 쌓인다. 실패해도 정산 화면은 그대로 둔다.
+    /// 음료 통계 하루 묶음과 주간 변화율(SPEC §9.10). 동의 전에는 기기 안에만 쌓인다. 실패해도 정산 화면은 그대로 둔다.
     private func recordDayBundles(today: DayKey) {
         guard let reporter = UsageReporter.shared, let settings = settingsRows.first else { return }
         do {
@@ -1967,6 +1973,9 @@ struct TodayView: View {
                 settings: DayBundle.Settings(
                     menuCountry: settings.menuCountry, sides: trackedSides, limits: limits, boundaryHour: boundaryHour),
                 calendar: .current)
+            try reporter.recordWeeklyChanges(
+                entries: entries, closedDays: Set(records.filter(\.isClosed).map(\.day)), sides: trackedSides,
+                today: today, boundaryHour: boundaryHour, calendar: .current)
         } catch {
             Self.logger.error("하루 묶음 기록 실패: \(String(describing: error), privacy: .public)")
         }
@@ -2030,6 +2039,7 @@ struct TodayView: View {
         }
         didFeed = true
         consentDue = true
+        consentRevisionDue = true
         if let keptWeek {
             weekKeptPending = keptWeek.rawValue
             pendingWeekKept = try weekKeptCelebration(closed: keptWeek)
@@ -2391,6 +2401,7 @@ struct TodayView: View {
         // 이용 기록 동의 카드(`-screenshotConsent summary|full`). 버튼을 누르면 실제로 답이 저장된다.
         if let raw = defaults.string(forKey: "screenshotConsent") {
             consentStartsExpanded = raw == "full"
+            consentIsRevision = raw == "revised"
             isConsentPresented = true
         }
         // 2주 스탬프판(`-screenshotStamps <찍은 칸 수>`, 15부터 다음 판). 14칸은 `-screenshotStampFinal caps|<잔 id>`(기본 청포도),
@@ -2543,7 +2554,9 @@ struct TodayView: View {
     /// 마감 뒤 연출(알림 질문·스탬프·단계 상승·선물 상자·주 축하·체험 권유)이 다 끝나고 오늘 화면이 비었을 때 한 번.
     /// 이번 실행에 별점 창을 불렀으면 겹치지 않게 다음 실행으로 미룬다(`consentDue`는 남아 있다).
     private var consentCue: Bool {
-        guard ConsentPrompt.isDue(consent: UsageConsent(stored: consentAnswer), closedDay: consentDue),
+        let consent = UsageConsent(stored: consentAnswer)
+        guard ConsentPrompt.isDue(consent: consent, closedDay: consentDue)
+                || ConsentPrompt.isRevisionDue(consent: consent, askedRevision: consentAskedRevision, closedDay: consentRevisionDue),
               !isConsentPresented, !hasUnseenStamp, !isStampCardPresented, levelUp == nil, levelUpSide == nil,
               giftWaitingSide == nil, opening == nil, reveal == nil, revealLead == nil, trade == nil, tradeApply == nil, pendingCupApply.isEmpty,
               leavingOffer == nil, !trialPaywallPending, feeding == nil, gate == nil, weekKept == nil, !asksReminder, !reminderPending,
@@ -2557,10 +2570,15 @@ struct TodayView: View {
     @ViewBuilder
     private func consentOverlay() -> some View {
         if isConsentPresented {
-            ConsentCard(expanded: consentStartsExpanded) { granted in
-                consentAnswer = granted
+            ConsentCard(expanded: consentStartsExpanded, revised: consentIsRevision) { granted in
                 isConsentPresented = false
-                Task { await ConsentPrompt.answer(granted: granted) }
+                if consentIsRevision {
+                    consentAskedRevision = UsageConsent.currentRevision
+                    Task { await ConsentPrompt.answerRevision(granted: granted) }
+                } else {
+                    consentAnswer = granted
+                    Task { await ConsentPrompt.answer(granted: granted) }
+                }
             }
             .transition(.opacity.combined(with: .scale(scale: 0.97)))
         }

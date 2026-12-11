@@ -428,6 +428,37 @@ final class ConsentPromptTests: XCTestCase {
             XCTAssertEqual(UsageConsent(stored: defaults.object(forKey: UsageConsent.key) as? Bool), expected)
         }
     }
+
+    /// 개정판 재동의(SPEC §9.10 10): 개정 전 판 동의자만, 개정판이 든 버전에서 마감한 뒤 한 번.
+    func testRevisionIsAskedOnceOnlyOfEarlierGrants() {
+        let current = UsageConsent.currentRevision
+        XCTAssertTrue(ConsentPrompt.isRevisionDue(consent: .granted, askedRevision: 0, closedDay: true))
+        XCTAssertFalse(ConsentPrompt.isRevisionDue(consent: .granted, askedRevision: 0, closedDay: false))
+        XCTAssertFalse(ConsentPrompt.isRevisionDue(consent: .granted, askedRevision: current, closedDay: true))
+        XCTAssertFalse(ConsentPrompt.isRevisionDue(consent: .declined, askedRevision: 0, closedDay: true))
+        XCTAssertFalse(ConsentPrompt.isRevisionDue(consent: .undecided, askedRevision: 0, closedDay: true))
+    }
+
+    /// 재동의 거절은 개정 전 동의를 그대로 두고(퍼널·하루 묶음은 계속) 주간 변화율만 막는다(대표님 2026-12-09).
+    func testDecliningRevisionKeepsEarlierConsent() throws {
+        let suiteName = "consent-revision-tests-\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suiteName))
+        defer { defaults.removePersistentDomain(forName: suiteName) }
+
+        defaults.set(true, forKey: UsageConsent.key)
+        UsageConsent.keepEarlierRevision(in: defaults)
+        XCTAssertEqual(UsageConsent.load(from: defaults), .granted)
+        XCTAssertFalse(UsageConsent.grantedCurrentRevision(in: defaults))
+        XCTAssertFalse(
+            ConsentPrompt.isRevisionDue(
+                consent: .granted, askedRevision: defaults.integer(forKey: UsageConsent.askedRevisionKey), closedDay: true))
+
+        // 나중에 설정에서 껐다 켜면 지금 판 문구에 동의한 것이다.
+        UsageConsent.store(granted: false, in: defaults)
+        XCTAssertFalse(UsageConsent.grantedCurrentRevision(in: defaults))
+        UsageConsent.store(granted: true, in: defaults)
+        XCTAssertTrue(UsageConsent.grantedCurrentRevision(in: defaults))
+    }
 }
 
 /// 주간 변화율(SPEC §9.10 10). 2026-10-05·12·19·26이 월요일이다.
@@ -532,15 +563,15 @@ final class WeeklyChangeTests: XCTestCase {
                 boundaryHour: 4, calendar: calendar)
         }
 
-        // 개정 전 판 동의: 아무것도 만들지 않고 워터마크도 놓지 않는다.
-        UsageConsent.store(granted: true, in: defaults)
+        // 개정 전 판 동의(그 버전은 답만 저장했다): 아무것도 만들지 않고 워터마크도 놓지 않는다.
+        defaults.set(true, forKey: UsageConsent.key)
         XCTAssertFalse(UsageConsent.grantedCurrentRevision(in: defaults))
         try run()
         XCTAssertEqual(try queue.load(), [])
         XCTAssertNil(defaults.string(forKey: WeeklyChange.watermarkKey))
 
         // 개정판에 동의하면 지난 기록을 소급하고, 다시 돌아도 같은 주를 또 보내지 않는다.
-        defaults.set(UsageConsent.currentRevision, forKey: UsageConsent.revisionKey)
+        UsageConsent.store(granted: true, in: defaults)
         XCTAssertTrue(UsageConsent.grantedCurrentRevision(in: defaults))
         try run()
         try run()

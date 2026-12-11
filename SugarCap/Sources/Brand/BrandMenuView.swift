@@ -94,7 +94,7 @@ struct BrandMenuView: View {
 
     /// 브랜드 잔 기준 안내가 짧으면 소제목으로, 길면 메뉴 수로(길면 줄이 넘친다).
     private var kicker: String {
-        brand.servingNote.count <= 20 ? brand.servingNote : Brand.menuCount(drinks.count)
+        if let note = brand.shownServingNote, note.count <= 20 { note } else { Brand.menuCount(drinks.count) }
     }
 
     var body: some View {

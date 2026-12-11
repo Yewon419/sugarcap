@@ -28,6 +28,14 @@ class CatalogTests {
     }
 
     @Test
+    fun basicMenuHidesServingNote() {
+        val brands = loadCatalog().brands.associateBy { it.id }
+
+        assertEquals(null, brands.getValue("basic").shownServingNote)
+        assertEquals(brands.getValue("starbucks").servingNote, brands.getValue("starbucks").shownServingNote)
+    }
+
+    @Test
     fun everyDrinkPointsAtAKnownBrand() {
         val catalog = loadCatalog()
         val brandIds = catalog.brands.map { it.id }.toSet()

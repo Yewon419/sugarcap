@@ -161,11 +161,13 @@ fun ServingPanel(
                 }
             }
 
-            Text(
-                brand.servingNote,
-                Modifier.padding(top = 12.dp).onGloballyPositioned { noteBottom = it.boundsInWindow().bottom },
-                style = AppFont.style(12.sp, FontWeight.Normal, color = AppColors.secondaryLabel),
-            )
+            brand.shownServingNote?.let { note ->
+                Text(
+                    note,
+                    Modifier.padding(top = 12.dp).onGloballyPositioned { noteBottom = it.boundsInWindow().bottom },
+                    style = AppFont.style(12.sp, FontWeight.Normal, color = AppColors.secondaryLabel),
+                )
+            }
             // 안내 글이 들어갈 자리(iOS는 패널이 중간 높이로 떠서 아래가 비어 있다).
             if (tutorial != null) Spacer(Modifier.height(COACH_TEXT_ROOM))
         }

@@ -103,11 +103,13 @@ struct ServingPanel: View {
                     .accessibilityIdentifier("add-entry")
                 }
 
-                Text(brand.servingNote)
-                    .font(AppFont.pretendard(12, .regular, relativeTo: .caption))
-                    .foregroundStyle(.secondary)
-                    .padding(.top, 12)
-                    .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).maxY } action: { noteBottom = $0 }
+                if let note = brand.shownServingNote {
+                    Text(note)
+                        .font(AppFont.pretendard(12, .regular, relativeTo: .caption))
+                        .foregroundStyle(.secondary)
+                        .padding(.top, 12)
+                        .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).maxY } action: { noteBottom = $0 }
+                }
             }
             .padding(.horizontal, 20)
             .padding(.top, 18)

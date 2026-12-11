@@ -115,7 +115,8 @@ fun BrandMenuScreen(
     }
 
     // 브랜드 잔 기준 안내가 짧으면 소제목으로, 길면 메뉴 수로(길면 줄이 넘친다).
-    val kicker = if (brand.servingNote.length <= 20) brand.servingNote else menuCount(drinks.size)
+    val note = brand.shownServingNote
+    val kicker = if (note != null && note.length <= 20) note else menuCount(drinks.size)
 
     // 안내 중에는 뒤로 가기를 숨기고 막아 안내 밖으로 못 나가게 한다(iOS `navigationBarBackButtonHidden`).
     BackHandler(enabled = tutorial != null) {}

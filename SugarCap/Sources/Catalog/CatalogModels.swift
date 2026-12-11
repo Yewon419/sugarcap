@@ -22,6 +22,11 @@ struct Brand: Decodable, Identifiable, Hashable {
     let servingNote: String
     /// false면 해당 브랜드의 drink는 serving이 정확히 1개다(수집 단계 검증이 강제).
     let hasSizeChoice: Bool
+
+    /// 화면에 보일 잔 기준 안내. 한국 기본 메뉴는 보이지 않는다(대표님 2026-12-12).
+    var shownServingNote: String? {
+        id == "basic" ? nil : servingNote
+    }
 }
 
 struct Drink: Decodable, Identifiable, Hashable {

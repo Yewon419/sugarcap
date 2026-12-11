@@ -23,6 +23,13 @@ final class CatalogTests: XCTestCase {
         XCTAssertFalse(catalog.drinks.isEmpty)
     }
 
+    func testBasicMenuHidesServingNote() throws {
+        let brands = Dictionary(uniqueKeysWithValues: try loadCatalog().brands.map { ($0.id, $0) })
+
+        XCTAssertNil(brands["basic"]?.shownServingNote)
+        XCTAssertEqual(brands["starbucks"]?.shownServingNote, brands["starbucks"]?.servingNote)
+    }
+
     func testEveryDrinkPointsAtAKnownBrand() throws {
         let catalog = try loadCatalog()
         let brandIDs = Set(catalog.brands.map(\.id))

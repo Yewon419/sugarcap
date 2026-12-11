@@ -32,7 +32,10 @@ data class Brand(
     @SerialName("serving_note") val servingNote: String,
     /** false면 그 브랜드의 drink는 serving이 정확히 1개다(수집 단계 검증이 강제). */
     @SerialName("has_size_choice") val hasSizeChoice: Boolean,
-)
+) {
+    /** 화면에 보일 잔 기준 안내. 한국 기본 메뉴는 보이지 않는다(대표님 2026-12-12). */
+    val shownServingNote: String? get() = if (id == "basic") null else servingNote
+}
 
 @Serializable
 data class Drink(

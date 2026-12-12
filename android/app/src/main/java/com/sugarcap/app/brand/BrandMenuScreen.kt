@@ -115,7 +115,7 @@ fun BrandMenuScreen(
     }
 
     // 브랜드 잔 기준 안내가 짧으면 소제목으로, 길면 메뉴 수로(길면 줄이 넘친다).
-    val note = brand.shownServingNote
+    val note = catalog.shownServingNote(brand.id)
     val kicker = if (note != null && note.length <= 20) note else menuCount(drinks.size)
 
     // 안내 중에는 뒤로 가기를 숨기고 막아 안내 밖으로 못 나가게 한다(iOS `navigationBarBackButtonHidden`).
@@ -181,7 +181,7 @@ fun BrandMenuScreen(
     }
 
     panelDrink?.let { drink ->
-        ServingPanel(drink, brand, todayTotals, limits, onDismiss = { panelDrink = null }) { selection ->
+        ServingPanel(drink, catalog.shownServingNote(brand.id), todayTotals, limits, onDismiss = { panelDrink = null }) { selection ->
             // 패널을 먼저 닫고 기록한다. 기록하면 오늘로 돌아간다(§4.2).
             onAdd(selection)
         }

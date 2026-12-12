@@ -23,11 +23,19 @@ final class CatalogTests: XCTestCase {
         XCTAssertFalse(catalog.drinks.isEmpty)
     }
 
-    func testBasicMenuHidesServingNote() throws {
-        let brands = Dictionary(uniqueKeysWithValues: try loadCatalog().brands.map { ($0.id, $0) })
+    /// 통째 추정 브랜드의 "값은 추정치" 안내는 숨기고, 빈 칸만 추정한 게시 브랜드(투썸)의 안내는 그대로 둔다.
+    func testEstimateBrandsHideServingNote() throws {
+        let index = CatalogIndex(catalog: try loadCatalog())
 
-        XCTAssertNil(brands["basic"]?.shownServingNote)
-        XCTAssertEqual(brands["starbucks"]?.shownServingNote, brands["starbucks"]?.servingNote)
+        for id in ["basic", "bluebottle", "amasvin", "oozy"] {
+            XCTAssertNil(index.shownServingNote(brandID: id), id)
+        }
+        XCTAssertEqual(index.shownServingNote(brandID: "starbucks"), index.brand(id: "starbucks")?.servingNote)
+        XCTAssertEqual(index.shownServingNote(brandID: "twosome"), index.brand(id: "twosome")?.servingNote)
+
+        let us = CatalogIndex(catalog: try CatalogStore.loadBundled(.us, from: Bundle(for: Self.self)))
+        XCTAssertNil(us.shownServingNote(brandID: "us-basic"))
+        XCTAssertNotNil(us.shownServingNote(brandID: "us-starbucks"))
     }
 
     func testEveryDrinkPointsAtAKnownBrand() throws {

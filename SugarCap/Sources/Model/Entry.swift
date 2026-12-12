@@ -60,10 +60,6 @@ final class Entry {
         self.sizeLabel = sizeLabel
     }
 
-    var estimatedOnlySide: CupSide? {
-        estimatedOnly.flatMap(CupSide.init(rawValue:))
-    }
-
     var consumption: Consumption {
         Consumption(sugarG: sugarG, caffeineMg: caffeineMg)
     }

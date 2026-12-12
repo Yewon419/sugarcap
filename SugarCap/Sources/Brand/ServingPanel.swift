@@ -5,7 +5,8 @@ import SwiftUI
 /// 사이즈·원두 → "마시면 남는 당/카페인"(지금 → 마신 뒤, 컵 전후 사진) → 수량 + 추가.
 /// 사이즈는 사이즈 선택 브랜드만, 원두는 더벤티만 나온다.
 struct ServingPanel: View {
-    let brand: Brand
+    /// 브랜드 잔 기준 안내(`CatalogIndex.shownServingNote`). nil이면 줄이 없다.
+    let servingNote: String?
     let todayTotals: DayTotals
     let limits: DailyLimits
     let onAdd: (ServingSelection) -> Void
@@ -23,8 +24,11 @@ struct ServingPanel: View {
     /// 패널 맨 아래 안내(`servingNote`) 끝. 첫 기록 안내 글을 패널 내용 대신 그 아래 빈 자리에 둔다.
     @State private var noteBottom: CGFloat = 0
 
-    init(drink: Drink, brand: Brand, todayTotals: DayTotals, limits: DailyLimits, onAdd: @escaping (ServingSelection) -> Void) {
-        self.brand = brand
+    init(
+        drink: Drink, servingNote: String?, todayTotals: DayTotals, limits: DailyLimits,
+        onAdd: @escaping (ServingSelection) -> Void
+    ) {
+        self.servingNote = servingNote
         self.todayTotals = todayTotals
         self.limits = limits
         self.onAdd = onAdd
@@ -103,7 +107,7 @@ struct ServingPanel: View {
                     .accessibilityIdentifier("add-entry")
                 }
 
-                if let note = brand.shownServingNote {
+                if let note = servingNote {
                     Text(note)
                         .font(AppFont.pretendard(12, .regular, relativeTo: .caption))
                         .foregroundStyle(.secondary)
@@ -153,9 +157,7 @@ struct ServingPanel: View {
             guard let amount else { return String(localized: "\(side.label) 미공개 메뉴라 컵은 그대로예요") }
             return afterOver > 0
                 ? String(localized: "하루 기준을 \(Amount.number(afterOver)) \(side.unit) 넘겨요")
-                : selection.serving.isEstimated(side)
-                    ? String(localized: "이 잔은 \(side.label) 추정 \(Amount.number(amount)) \(side.unit)")
-                    : String(localized: "이 잔은 \(side.label) \(Amount.number(amount)) \(side.unit)")
+                : String(localized: "이 잔은 \(side.label) \(Amount.number(amount)) \(side.unit)")
         }()
 
         return HStack(spacing: 12) {
@@ -186,11 +188,7 @@ struct ServingPanel: View {
                     Text("카페인은 구간(\(range.numbers) mg)으로 게시돼 \(Amount.number(bound)) mg으로 셌어요")
                 }
                 if trackedSides.contains(other) {
-                    if let otherAmount = selection.amount(other), selection.serving.isEstimated(other) {
-                        Text("\(other.label) 추정 \(Amount.number(otherAmount)) \(other.unit) · \(Amount.number(otherAfter)) \(other.unit) 남아요")
-                    } else {
-                        Text("\(other.label)은 \(Amount.number(otherAfter)) \(other.unit) 남아요")
-                    }
+                    Text("\(other.label)은 \(Amount.number(otherAfter)) \(other.unit) 남아요")
                 }
             }
             .font(AppFont.pretendard(12, .regular, relativeTo: .caption))

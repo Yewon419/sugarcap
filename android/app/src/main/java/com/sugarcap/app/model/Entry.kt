@@ -5,7 +5,6 @@ import androidx.room3.Index
 import androidx.room3.PrimaryKey
 import com.sugarcap.app.day.Consumption
 import com.sugarcap.app.day.DayKey
-import com.sugarcap.app.today.CupSide
 import java.time.Instant
 import java.time.ZoneId
 import java.util.UUID
@@ -38,8 +37,6 @@ data class Entry(
     val sizeLabel: String,
 ) {
     val consumption: Consumption get() = Consumption(sugarG = sugarG, caffeineMg = caffeineMg)
-
-    val estimatedOnlySide: CupSide? get() = estimatedOnly?.let { code -> CupSide.entries.firstOrNull { it.code == code } }
 
     fun dayKey(boundaryHour: Int, zone: ZoneId): DayKey = DayKey.at(loggedAt, boundaryHour, zone)
 }

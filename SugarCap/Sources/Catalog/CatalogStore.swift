@@ -149,6 +149,9 @@ struct CatalogIndex {
     private let drinksByServingID: [String: Drink]
     private let searchNamesByDrinkID: [String: [DrinkSearchName]]
     private let flagshipDrinkIDs: Set<String>
+    /// 영양정보를 아예 공개하지 않아 값을 통째 추정한 브랜드(기본 메뉴·블루보틀·아마스빈·우지 등).
+    /// 게시 브랜드의 빈 칸 추정은 채운 면이 적혀 있어(`estimatedSides`) 여기 들지 않는다.
+    private let wholeEstimateBrandIDs: Set<String>
 
     init(catalog: Catalog) {
         self.catalog = catalog
@@ -166,9 +169,18 @@ struct CatalogIndex {
         self.flagshipDrinkIDs = Set(
             catalog.drinks.filter { Self.flagshipMenus[$0.brandId]?.contains($0.name) == true }.map(\.id)
         )
+        self.wholeEstimateBrandIDs = Set(
+            catalog.drinks.filter { $0.servings.contains { $0.isEstimated && $0.estimatedSides == nil } }.map(\.brandId)
+        )
     }
 
     func brand(id: String) -> Brand? { brandsByID[id] }
+
+    /// 메뉴 화면·패널에 보일 잔 기준 안내. 통째 추정 브랜드의 "값은 추정치" 안내는 보이지 않는다(대표님 2026-12-12).
+    func shownServingNote(brandID: String) -> String? {
+        guard !wholeEstimateBrandIDs.contains(brandID) else { return nil }
+        return brand(id: brandID)?.servingNote
+    }
     func drinks(brandID: String) -> [Drink] { drinksByBrandID[brandID] ?? [] }
     func serving(id: String) -> Serving? { servingsByID[id] }
     func drink(servingID: String) -> Drink? { drinksByServingID[servingID] }

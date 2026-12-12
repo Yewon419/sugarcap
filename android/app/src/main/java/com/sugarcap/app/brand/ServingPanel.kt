@@ -54,7 +54,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.sugarcap.app.R
-import com.sugarcap.app.catalog.Brand
 import com.sugarcap.app.catalog.Drink
 import com.sugarcap.app.day.DailyLimits
 import com.sugarcap.app.day.DayTotals
@@ -86,7 +85,8 @@ import com.sugarcap.app.today.LocalTrackedSides
 @Composable
 fun ServingPanel(
     drink: Drink,
-    brand: Brand,
+    /** 브랜드 잔 기준 안내(`CatalogIndex.shownServingNote`). null이면 줄이 없다. */
+    servingNote: String?,
     todayTotals: DayTotals,
     limits: DailyLimits,
     onDismiss: () -> Unit,
@@ -161,7 +161,7 @@ fun ServingPanel(
                 }
             }
 
-            brand.shownServingNote?.let { note ->
+            servingNote?.let { note ->
                 Text(
                     note,
                     Modifier.padding(top = 12.dp).onGloballyPositioned { noteBottom = it.boundsInWindow().bottom },
@@ -224,7 +224,6 @@ private fun Impact(selection: ServingSelection, todayTotals: DayTotals, limits: 
     val note = when {
         amount == null -> stringResource(R.string.serving_undisclosed, side.label)
         afterOver > 0 -> stringResource(R.string.serving_goes_over, Amount.number(afterOver), side.unit)
-        selection.serving.isEstimated(side) -> stringResource(R.string.serving_this_cup_estimate, side.label, Amount.number(amount), side.unit)
         else -> stringResource(R.string.serving_this_cup, side.label, Amount.number(amount), side.unit)
     }
     val small = AppFont.style(12.sp, FontWeight.Normal, color = AppColors.secondaryLabel).copy(textAlign = TextAlign.Center)
@@ -262,16 +261,7 @@ private fun Impact(selection: ServingSelection, todayTotals: DayTotals, limits: 
                 Text(keepUnit(stringResource(R.string.serving_caffeine_range, range.numbers, Amount.number(bound))), style = small)
             }
             if (other in tracked) {
-                val otherAmount = selection.amount(other)
-                val line = if (otherAmount != null && selection.serving.isEstimated(other)) {
-                    stringResource(
-                        R.string.serving_other_estimate_left,
-                        other.label, Amount.number(otherAmount), other.unit, Amount.number(otherAfter), other.unit,
-                    )
-                } else {
-                    stringResource(R.string.serving_other_left, other.label, Amount.number(otherAfter), other.unit)
-                }
-                Text(keepUnit(line), style = small)
+                Text(keepUnit(stringResource(R.string.serving_other_left, other.label, Amount.number(otherAfter), other.unit)), style = small)
             }
         }
         ImpactCup(side, CupLevel.step(remaining = afterLeft, limit = limit))

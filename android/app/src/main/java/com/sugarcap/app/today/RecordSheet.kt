@@ -155,7 +155,7 @@ fun RecordSheet(
 
         panelDrink?.let { drink ->
             val brand = catalog.brand(drink.brandId) ?: return@let
-            ServingPanel(drink, brand, todayTotals, limits, onDismiss = { panelDrink = null }) { selection ->
+            ServingPanel(drink, catalog.shownServingNote(brand.id), todayTotals, limits, onDismiss = { panelDrink = null }) { selection ->
                 close { onAdd(selection, brand) }
             }
         }

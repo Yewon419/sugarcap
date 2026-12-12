@@ -28,11 +28,18 @@ class CatalogTests {
     }
 
     @Test
-    fun basicMenuHidesServingNote() {
-        val brands = loadCatalog().brands.associateBy { it.id }
+    fun estimateBrandsHideServingNote() {
+        // 통째 추정 브랜드의 "값은 추정치" 안내는 숨기고, 빈 칸만 추정한 게시 브랜드(투썸)의 안내는 그대로 둔다.
+        val index = CatalogIndex(loadCatalog())
+        for (id in listOf("basic", "bluebottle", "amasvin", "oozy")) {
+            assertEquals(id, null, index.shownServingNote(id))
+        }
+        assertEquals(index.brand("starbucks")?.servingNote, index.shownServingNote("starbucks"))
+        assertEquals(index.brand("twosome")?.servingNote, index.shownServingNote("twosome"))
 
-        assertEquals(null, brands.getValue("basic").shownServingNote)
-        assertEquals(brands.getValue("starbucks").servingNote, brands.getValue("starbucks").shownServingNote)
+        val us = CatalogIndex(BundledCatalogs.catalog(MenuCountry.US))
+        assertEquals(null, us.shownServingNote("us-basic"))
+        assertNotNull(us.shownServingNote("us-starbucks"))
     }
 
     @Test

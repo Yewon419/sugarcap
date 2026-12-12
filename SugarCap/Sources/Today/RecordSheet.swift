@@ -109,7 +109,10 @@ struct RecordSheet: View {
         .presentationBackground(.regularMaterial)
         .sheet(item: $panelDrink) { drink in
             if let brand = catalog.brand(id: drink.brandId) {
-                ServingPanel(drink: drink, brand: brand, todayTotals: todayTotals, limits: limits) { selection in
+                ServingPanel(
+                    drink: drink, servingNote: catalog.shownServingNote(brandID: brand.id), todayTotals: todayTotals,
+                    limits: limits
+                ) { selection in
                     panelDrink = nil
                     onAdd(selection, brand)
                 }

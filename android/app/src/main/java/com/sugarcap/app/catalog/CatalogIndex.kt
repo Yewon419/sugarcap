@@ -22,7 +22,18 @@ class CatalogIndex(val catalog: Catalog) {
     private val flagshipDrinkIds: Set<String> =
         catalog.drinks.filter { flagshipMenus[it.brandId]?.contains(it.name) == true }.map { it.id }.toSet()
 
+    /**
+     * 영양정보를 아예 공개하지 않아 값을 통째 추정한 브랜드(기본 메뉴·블루보틀·아마스빈·우지 등).
+     * 게시 브랜드의 빈 칸 추정은 채운 면이 적혀 있어(`estimatedSides`) 여기 들지 않는다.
+     */
+    private val wholeEstimateBrandIds: Set<String> =
+        catalog.drinks.filter { drink -> drink.servings.any { it.isEstimated && it.estimatedSides == null } }.map { it.brandId }.toSet()
+
     fun brand(id: String): Brand? = brandsById[id]
+
+    /** 메뉴 화면·패널에 보일 잔 기준 안내. 통째 추정 브랜드의 "값은 추정치" 안내는 보이지 않는다(대표님 2026-12-12). */
+    fun shownServingNote(brandId: String): String? =
+        if (brandId in wholeEstimateBrandIds) null else brand(brandId)?.servingNote
 
     fun drinks(brandId: String): List<Drink> = drinksByBrandId[brandId].orEmpty()
 

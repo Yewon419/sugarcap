@@ -94,7 +94,7 @@ struct BrandMenuView: View {
 
     /// 브랜드 잔 기준 안내가 짧으면 소제목으로, 길면 메뉴 수로(길면 줄이 넘친다).
     private var kicker: String {
-        if let note = brand.shownServingNote, note.count <= 20 { note } else { Brand.menuCount(drinks.count) }
+        if let note = catalog.shownServingNote(brandID: brand.id), note.count <= 20 { note } else { Brand.menuCount(drinks.count) }
     }
 
     var body: some View {
@@ -150,7 +150,10 @@ struct BrandMenuView: View {
             Button("확인", role: .cancel) {}
         }
         .sheet(item: $panelDrink) { drink in
-            ServingPanel(drink: drink, brand: brand, todayTotals: todayTotals, limits: limits) { selection in
+            ServingPanel(
+                drink: drink, servingNote: catalog.shownServingNote(brandID: brand.id), todayTotals: todayTotals,
+                limits: limits
+            ) { selection in
                 // 패널을 먼저 닫고 기록한다. 기록하면 오늘 루트로 돌아간다(§4.2).
                 panelDrink = nil
                 onAdd(selection)

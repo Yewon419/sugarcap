@@ -217,10 +217,11 @@ jobs:
             done
             shot "$d" trade-apply-ring large -screenshotTrade apply -screenshotTradeItem cafe-latte -tradeApplyAt 1.05
 
-            shot "$d" weekkept large -screenshotWeekKept sugar -weekKeptAt 1.75
-            shot "$d" weekkept-slide large -screenshotWeekKept both -weekKeptAt 2.75
-            shot "$d" weekkept-kain large -screenshotWeekKept both -weekKeptAt 4.1
+            shot "$d" weekkept large -screenshotWeekKept sugar -weekKeptAt 2.0
+            shot "$d" weekkept-slide large -screenshotWeekKept both -weekKeptAt 3.1
+            shot "$d" weekkept-kain large -screenshotWeekKept both -weekKeptAt 4.35
             shot "$d" weekkept-ax-xl accessibility-extra-large -screenshotWeekKept sugar -weekKeptAt 2.0
+            shot "$d" weeksummary large -screenshotWeekSummary sugar -screenshotWeekSlots kkmkmmk -screenshotLastWeek 4 -weekKeptAt 2.0
             shot "$d" settings-nickname large -initialTab settings -screenshotNicknameRows YES -nickname.roshu "$nick"
 
             shot "$d" trends-month-fanfare large -mockProOwned YES -initialTab trends -trendRange month -screenshotMonthHearts 3 -screenshotCaps 2 -screenshotMonthFanfare 9 -screenshotMonthFanfareAt 2

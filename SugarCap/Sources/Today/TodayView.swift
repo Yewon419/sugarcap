@@ -638,12 +638,37 @@ struct TodayView: View {
 
     /// CI 스크린샷·UI 테스트 전용(Debug `-screenshotLevelUp <단계>`): 보고 있는 면에서 무대를 바로 연다.
     /// 저장소에 넣지 않는다(스크린샷 단계는 저장소를 이어 쓰니 뒤 컷에 무대가 남지 않게).
-    /// Debug `-screenshotWeekKept sugar|caffeine|both`(+ `-weekKeptAt <초>`). 오늘을 그 주 일요일로 본다.
+    /// Debug `-screenshotWeekKept sugar|caffeine|both`(+ `-weekKeptAt <초>`). 이번 주 금요일(다섯 번째 날)을 마감 날로 보고
+    /// 월~금 다 지킨 칸. 실행한 요일과 상관없이 시간표가 같아 `-weekKeptAt`이 늘 같은 장면을 찍는다.
+    /// Debug `-screenshotWeekSummary sugar|caffeine|both`: 이번 주 일요일을 마감한 못 지킨 주 요약. 칸은 `-screenshotWeekSlots kkmkmmk`,
+    /// 지난주 지킨 날은 `-screenshotLastWeek 4`(없으면 "-").
     private func presentScreenshotWeekKeptIfRequested(today: DayKey) {
         #if DEBUG
-        guard let raw = UserDefaults.standard.string(forKey: "screenshotWeekKept"), weekKept == nil else { return }
-        let sides = raw == "both" ? CupSide.allCases.filter(trackedSides.contains) : [CupSide(rawValue: raw) ?? side]
-        weekKept = WeekKeptCelebration(closed: today, sides: sides, carrier: sides.last ?? side)
+        let defaults = UserDefaults.standard
+        guard weekKept == nil else { return }
+        func pickSides(_ raw: String) -> [CupSide] {
+            raw == "both" ? CupSide.allCases.filter(trackedSides.contains) : [CupSide(rawValue: raw) ?? side]
+        }
+        let monday = GiftMath.weekStart(of: today)
+        if let raw = defaults.string(forKey: "screenshotWeekKept") {
+            let sides = pickSides(raw)
+            let friday = monday.shifted(by: 4)
+            weekKept = WeekKeptCelebration(
+                closed: friday, sides: sides, carrier: sides.last ?? side, outcome: .kept,
+                slots: WeekKeptCelebration.demoSlots(closed: friday)
+            )
+        } else if let raw = defaults.string(forKey: "screenshotWeekSummary") {
+            let sides = pickSides(raw)
+            let sunday = monday.shifted(by: 6)
+            let slots: [GiftMath.WeekSlot] = (defaults.string(forKey: "screenshotWeekSlots") ?? "kkmkmmk")
+                .prefix(7).map { $0 == "k" ? .kept : $0 == "m" ? .missed : .upcoming }
+            let lastWeek: Int? = defaults.object(forKey: "screenshotLastWeek") == nil
+                ? nil : defaults.integer(forKey: "screenshotLastWeek")
+            weekKept = WeekKeptCelebration(
+                closed: sunday, sides: sides, carrier: sides.last ?? side, outcome: .summary(lastWeekKept: lastWeek),
+                slots: slots
+            )
+        }
         #endif
     }
 
@@ -1992,9 +2017,11 @@ struct TodayView: View {
         let now = AppClock.now
         let results: [FeedResult]
         var keptWeek: DayKey?
+        let closedDay: DayKey
         switch request.kind {
         case .closeToday:
             let today = DayKey(at: now, boundaryHour: boundaryHour)
+            closedDay = today
             let row = try SettlementStore.row(for: today, in: context)
             SettlementStore.close(row, totals: try storedTotals(for: today), now: now)
             CloseReminder.markFed(today)
@@ -2004,6 +2031,7 @@ struct TodayView: View {
                 keptWeek = today
             }
         case .pastDay(let day):
+            closedDay = day
             results = try SettlementStore.feedPastDay(
                 day, entries: try context.fetch(FetchDescriptor<Entry>()), limits: limits, boundaryHour: boundaryHour,
                 sides: trackedSides, isPro: pro.isPro, now: now, in: context
@@ -2030,19 +2058,30 @@ struct TodayView: View {
         }
         didFeed = true
         consentDue = true
-        if let keptWeek {
-            weekKeptPending = keptWeek.rawValue
-            pendingWeekKept = try weekKeptCelebration(closed: keptWeek)
+        // 선물이 안 온 주라도 일요일을 마감했으면 주 요약(마감한 날 2일 이상, 대표님 2026-12-09).
+        var weekScreen = keptWeek
+        if weekScreen == nil, try GiftStore.showsWeekSummary(closed: closedDay, in: context) {
+            weekScreen = closedDay
+        }
+        if let weekScreen {
+            weekKeptPending = weekScreen.rawValue
+            pendingWeekKept = try weekKeptCelebration(closed: weekScreen)
         }
         return results
     }
 
-    /// 그 주 선물을 든 캐릭터 쪽으로 끝나는 축하. 축하할 면은 기록하는 면 전부(전부 지켜야 선물이 온다).
+    /// 그 주 선물이 있으면 선물을 든 캐릭터 쪽으로 끝나는 축하, 없으면 못 지킨 주 요약.
+    /// 보여 줄 면은 기록하는 면 전부(전부 지켜야 선물이 온다).
     private func weekKeptCelebration(closed: DayKey) throws -> WeekKeptCelebration {
         let week = GiftMath.weekStart(of: closed).rawValue
         let carrier = try GiftStore.all(in: context)
             .first { $0.giftKind == .weekKept && $0.week == week }?.cupSide
-        return WeekKeptCelebration(closed: closed, sides: trackedSides, carrier: carrier ?? side)
+        let slots = try GiftStore.weekSlots(closed: closed, sides: trackedSides, in: context)
+        var outcome = WeekKeptCelebration.Outcome.kept
+        if carrier == nil {
+            outcome = .summary(lastWeekKept: try GiftStore.lastWeekKept(closed: closed, sides: trackedSides, in: context))
+        }
+        return WeekKeptCelebration(closed: closed, sides: trackedSides, carrier: carrier ?? side, outcome: outcome, slots: slots)
     }
 
     /// 먹이기(오늘·어젯밤) 화면이 닫힌 뒤. 기준 지킨 주를 방금 채웠으면 축하부터, 아니면 첫 마감 알림 질문.
@@ -2240,7 +2279,10 @@ struct TodayView: View {
                 let carrier = picked.owner ?? trackedSides.randomElement() ?? side
                 context.insert(GiftEvent(kind: .weekKept, side: carrier, payload: picked.payload, createdAt: now))
                 try context.save()
-                weekKept = WeekKeptCelebration(closed: today, sides: trackedSides, carrier: carrier)
+                weekKept = WeekKeptCelebration(
+                    closed: today, sides: trackedSides, carrier: carrier, outcome: .kept,
+                    slots: WeekKeptCelebration.demoSlots(closed: today)
+                )
             } catch {
                 Self.logger.error("테스트 주 선물 저장 실패: \(String(describing: error), privacy: .public)")
                 context.rollback()

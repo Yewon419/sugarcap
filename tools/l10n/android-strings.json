@@ -149,6 +149,14 @@
   "settings_privacy": "개인정보",
   "settings_privacy_policy": "개인정보처리방침",
   "settings_source_cvs": "편의점 음료: 식품의약품안전처 식품영양성분 데이터베이스",
+  "settings_menu_info": "메뉴 상세정보",
+  "menu_info_name_en": "영문 이름",
+  "menu_info_category": "분류",
+  "menu_info_temperature": "온도",
+  "menu_info_official": "공식",
+  "menu_info_estimate": "추정",
+  "menu_info_caffeine_range": "카페인 구간",
+  "menu_info_brand_note": "브랜드 안내",
 
   "companion_intro_description": "로슈와 카인 소개. 남긴 당은 로슈가, 남긴 카페인은 카인이 먹어요. 많이 남길수록 더 가까워져요.",
 

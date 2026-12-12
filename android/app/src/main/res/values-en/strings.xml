@@ -142,6 +142,14 @@
     <string name="settings_privacy">Privacy</string>
     <string name="settings_privacy_policy">Privacy Policy</string>
     <string name="settings_source_cvs">Convenience store drinks: Korea MFDS Food Nutrition Database</string>
+    <string name="settings_menu_info">Menu details</string>
+    <string name="menu_info_name_en">English name</string>
+    <string name="menu_info_category">Category</string>
+    <string name="menu_info_temperature">Temperature</string>
+    <string name="menu_info_official">Official</string>
+    <string name="menu_info_estimate">Est.</string>
+    <string name="menu_info_caffeine_range">Caffeine range</string>
+    <string name="menu_info_brand_note">Brand note</string>
     <string name="companion_intro_description">Meet Roshu and Kain. Roshu eats the sugar you leave, Kain eats the caffeine. The more you leave, the closer you get.</string>
     <string name="feeding_close_yesterday">Yesterday\'s close</string>
     <string name="feeding_drink_save_failed">Couldn\'t save the drink. Please try again.</string>

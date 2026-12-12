@@ -97,6 +97,7 @@ fun SettingsScreen(
     onTracks: (CupSide, Boolean) -> Unit,
     onLimit: (CupSide) -> Unit,
     onMenuCountry: (MenuCountry) -> Unit,
+    onMenuInfo: () -> Unit,
     reminderOn: Boolean,
     onReminder: (Boolean) -> Unit,
     affinityLevels: Map<CupSide, Int>,
@@ -140,6 +141,9 @@ fun SettingsScreen(
             }
             Section(footer = stringResource(R.string.settings_country_footer)) {
                 CountryRow(country, onMenuCountry)
+                // 메뉴 상세정보(대표님 2026-12-12). 당·카페인과 공식값인지 추정값인지를 메뉴마다 본다.
+                RowDivider()
+                LinkRow(stringResource(R.string.settings_menu_info), "", onMenuInfo)
             }
             Section(footer = stringResource(R.string.settings_reminder_footer)) {
                 SwitchRow(stringResource(R.string.settings_reminder), reminderOn, enabled = true, onChange = onReminder)
@@ -247,8 +251,9 @@ private fun NicknameDialog(side: CupSide, onSave: (String) -> Unit, onDismiss: (
     )
 }
 
+/** 설정 아래 화면(메뉴 상세정보)도 같은 그룹 목록을 쓴다. */
 @Composable
-private fun Section(header: String? = null, footer: String? = null, rows: @Composable ColumnScope.() -> Unit) {
+internal fun Section(header: String? = null, footer: String? = null, rows: @Composable ColumnScope.() -> Unit) {
     Column {
         header?.let {
             Text(
@@ -269,11 +274,11 @@ private fun Section(header: String? = null, footer: String? = null, rows: @Compo
 }
 
 @Composable
-private fun RowDivider() {
+internal fun RowDivider() {
     HorizontalDivider(Modifier.padding(start = 16.dp), thickness = 0.5.dp, color = AppColors.separator)
 }
 
-private val rowText get() = AppFont.style(16.sp, FontWeight.Normal, color = AppColors.ink)
+internal val rowText get() = AppFont.style(16.sp, FontWeight.Normal, color = AppColors.ink)
 
 @Composable
 private fun SwitchRow(label: String, isOn: Boolean, enabled: Boolean, onChange: (Boolean) -> Unit) {
@@ -306,7 +311,7 @@ private fun SwitchRow(label: String, isOn: Boolean, enabled: Boolean, onChange: 
 }
 
 @Composable
-private fun LinkRow(label: String, value: String, onClick: () -> Unit) {
+internal fun LinkRow(label: String, value: String, onClick: () -> Unit) {
     LinkRow(label, value, R.drawable.ic_chevron_right, onClick)
 }
 

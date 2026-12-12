@@ -141,6 +141,14 @@
     <string name="settings_privacy">隱私</string>
     <string name="settings_privacy_policy">隱私權政策</string>
     <string name="settings_source_cvs">便利商店飲料：韓國食品醫藥品安全處 食品營養成分資料庫</string>
+    <string name="settings_menu_info">菜單詳細資訊</string>
+    <string name="menu_info_name_en">英文名稱</string>
+    <string name="menu_info_category">分類</string>
+    <string name="menu_info_temperature">溫度</string>
+    <string name="menu_info_official">官方</string>
+    <string name="menu_info_estimate">估計</string>
+    <string name="menu_info_caffeine_range">咖啡因區間</string>
+    <string name="menu_info_brand_note">品牌說明</string>
     <string name="companion_intro_description">認識羅秀和卡因。省下的糖給羅秀吃，省下的咖啡因給卡因吃。省得越多，就越親近。</string>
     <string name="feeding_close_yesterday">昨天的結算</string>
     <string name="feeding_drink_save_failed">無法儲存飲料。請再試一次。</string>

@@ -141,6 +141,14 @@
     <string name="settings_privacy">개인정보</string>
     <string name="settings_privacy_policy">개인정보처리방침</string>
     <string name="settings_source_cvs">편의점 음료: 식품의약품안전처 식품영양성분 데이터베이스</string>
+    <string name="settings_menu_info">메뉴 상세정보</string>
+    <string name="menu_info_name_en">영문 이름</string>
+    <string name="menu_info_category">분류</string>
+    <string name="menu_info_temperature">온도</string>
+    <string name="menu_info_official">공식</string>
+    <string name="menu_info_estimate">추정</string>
+    <string name="menu_info_caffeine_range">카페인 구간</string>
+    <string name="menu_info_brand_note">브랜드 안내</string>
     <string name="companion_intro_description">로슈와 카인 소개. 남긴 당은 로슈가, 남긴 카페인은 카인이 먹어요. 많이 남길수록 더 가까워져요.</string>
     <string name="feeding_close_yesterday">어제 마감</string>
     <string name="feeding_drink_save_failed">음료를 저장하지 못했어요. 다시 시도해 주세요.</string>

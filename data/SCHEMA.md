@@ -88,7 +88,7 @@ cd tools\scrape
 | `caffeine_mg` | float \| null | null = 브랜드 미공개. `gb-*` 넷과 `au-zarraffas`는 항상 null(카페인 미게시). 변형이 있으면 첫 변형 값과 같다. `parisbaguette`는 박스마다 다른 게시값 중 최댓값. `cvs`는 항상 null(출처에 카페인 없음) |
 | `caffeine_variants` | CaffeineVariant[] | 원두 선택에 따라 카페인이 갈리는 경우만. 없으면 `[]` |
 | `caffeine_range` | CaffeineRange \| 없음 | v2. 브랜드가 카페인을 정확한 값이 아니라 구간으로만 게시한 경우(대만 표시 규정의 `≤100` `101~200` `≥201`, 폴바셋 `10mg이하`, 배스킨라빈스 `5~6`, Starbucks AU `260-360`). 정확한 값이면 키가 없거나 null |
-| `estimated` | bool \| 없음 | v3. 참이면 `sugar_g`·`caffeine_mg`는 브랜드 게시값이 아니라 다른 카페 같은 메뉴의 중앙값(SPEC §2 예외, `bluebottle`·`amasvin`·`oozy`·`basic`·`us-basic`·`tw-basic`·`global-basic`·`ie-basic`·`ca-basic`·`gb-basic`·`au-basic`(기본 메뉴)만). 앱은 숫자 앞에 "추정"을 붙인다. 거짓이면 키가 없다
+| `estimated` | bool \| 없음 | v3. 참이면 `sugar_g`·`caffeine_mg`는 브랜드 게시값이 아니라 다른 카페 같은 메뉴의 중앙값(SPEC §2 예외, `bluebottle`·`amasvin`·`oozy`·`basic`·`us-basic`·`tw-basic`·`global-basic`·`ie-basic`·`ca-basic`·`gb-basic`·`au-basic`(기본 메뉴)만). 앱은 설정 > 메뉴 상세정보에서만 추정 여부를 보여 준다(2026-12-12, 그 전엔 숫자 앞에 "추정"). 거짓이면 키가 없다
 
 ### CaffeineRange
 

@@ -11,7 +11,6 @@
     <string name="common_done">完成</string>
     <string name="common_drank">有喝</string>
     <string name="common_edit">編輯</string>
-    <string name="common_estimate">估計</string>
     <string name="common_go_feed">去餵食</string>
     <string name="common_manual_entry">手動輸入</string>
     <string name="common_menu">菜單</string>
@@ -65,13 +64,10 @@
     <string name="serving_tap_add">點「新增」就會記錄</string>
     <string name="serving_undisclosed">這項飲料未公開%1$s，杯子維持不變</string>
     <string name="serving_goes_over">超過每日標準 %1$s %2$s</string>
-    <string name="serving_this_cup_estimate">這杯：%1$s 估計 %2$s %3$s</string>
     <string name="serving_this_cup">這杯：%1$s %2$s %3$s</string>
     <string name="serving_left_after">喝完還剩的%1$s</string>
     <string name="serving_caffeine_range">咖啡因以區間（%1$s mg）標示，以 %2$s mg 計算</string>
     <string name="serving_other_left">%1$s還剩 %2$s %3$s</string>
-    <string name="serving_other_estimate_left">%1$s 估計 %2$s %3$s · 還剩 %4$s %5$s</string>
-    <string name="drink_figure_other_estimate">%1$s 估計 %2$s</string>
     <string name="serving_to_half">改成半杯</string>
     <string name="serving_minus_one">少一杯</string>
     <string name="serving_half">半杯</string>

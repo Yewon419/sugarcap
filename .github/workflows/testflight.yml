@@ -304,7 +304,7 @@ jobs:
           shoot brand-mega light large -seedDemo YES -screenshotBrand mega
           shoot brand-cvs-juice light large -seedDemo YES -screenshotBrand cvs -screenshotBrandQuery "주스"
           shoot brand-panel light large -seedDemo YES -screenshotBrand starbucks -screenshotBrandQuery "딸기" -screenshotBrandPanel YES
-          # 게시 브랜드의 빈 칸 추정(2026-12-01): 추정한 면에만 "추정". 작은 줄만 추정(투썸 고구마)·큰 숫자가 추정(파바 디카페인 빅).
+          # 게시 브랜드의 빈 칸 추정(2026-12-01): 작은 줄만 추정(투썸 고구마)·큰 숫자가 추정(파바 디카페인 빅). 2026-12-12부터 "추정" 표시 없이 값만.
           shoot brand-gap-small light large -seedDemo YES -screenshotBrand twosome -screenshotBrandQuery "고구마"
           shoot brand-gap-small-panel light large -seedDemo YES -screenshotBrand twosome -screenshotBrandQuery "꿀 고구마" -screenshotBrandPanel YES
           shoot brand-gap-primary light large -seedDemo YES -screenshotBrand parisbaguette -screenshotBrandQuery "디카페인"
@@ -324,7 +324,7 @@ jobs:
           shoot tracks-record-caffeine light large -seedDemo YES -screenshotTracks caffeine -screenshotRecord YES
           shoot tracks-daylog-caffeine light large -seedDemo YES -screenshotTracks caffeine -screenshotDayLog YES
           shoot brand-type-ax-xl light accessibility-extra-large -seedDemo YES -screenshotBrand starbucks
-          # 영양정보 비공개 브랜드는 추정치에 "추정"을 붙인다(2026-11-01, SPEC §2 예외).
+          # 영양정보 비공개 브랜드(추정치, SPEC §2 예외). 2026-12-12부터 "추정" 표시·잔 기준 안내 없이 값만.
           shoot brand-estimated light large -seedDemo YES -screenshotBrand bluebottle
           shoot brand-estimated-dark dark large -seedDemo YES -screenshotBrand bluebottle
           shoot brand-estimated-panel light large -seedDemo YES -screenshotBrand bluebottle -screenshotBrandQuery "라떼" -screenshotBrandPanel YES

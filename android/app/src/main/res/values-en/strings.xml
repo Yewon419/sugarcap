@@ -11,7 +11,6 @@
     <string name="common_done">Done</string>
     <string name="common_drank">I did</string>
     <string name="common_edit">Edit</string>
-    <string name="common_estimate">est.</string>
     <string name="common_go_feed">Go feed</string>
     <string name="common_manual_entry">Manual entry</string>
     <string name="common_menu">Menu</string>
@@ -65,13 +64,10 @@
     <string name="serving_tap_add">Tap Add to log it</string>
     <string name="serving_undisclosed">%1$s isn\'t published for this item, so the cup stays the same</string>
     <string name="serving_goes_over">%1$s %2$s over your daily limit</string>
-    <string name="serving_this_cup_estimate">This drink: %1$s est. %2$s %3$s</string>
     <string name="serving_this_cup">This drink: %1$s %2$s %3$s</string>
     <string name="serving_left_after">%1$s left after this</string>
     <string name="serving_caffeine_range">Caffeine is published as a range (%1$s mg), counted as %2$s mg</string>
     <string name="serving_other_left">%1$s left: %2$s %3$s</string>
-    <string name="serving_other_estimate_left">%1$s est. %2$s %3$s · %4$s %5$s left</string>
-    <string name="drink_figure_other_estimate">%1$s est. %2$s</string>
     <string name="serving_to_half">Make it half</string>
     <string name="serving_minus_one">One less</string>
     <string name="serving_half">Half a drink</string>

@@ -30,6 +30,31 @@ final class CatalogTests: XCTestCase {
         XCTAssertEqual(brands["starbucks"]?.shownServingNote, brands["starbucks"]?.servingNote)
     }
 
+    /// 추정치 안내뿐인 브랜드(값이 통째 추정)만 메뉴 화면에서 잔 기준 안내를 숨긴다. 모든 나라 카탈로그로 확인한다.
+    func testEstimateOnlyBrandsHideServingNote() throws {
+        for country in MenuCountry.allCases {
+            let catalog = try CatalogStore.loadBundled(country, from: Bundle(for: Self.self))
+            // 근거가 모자라 추정도 못 한 잔은 두 값이 다 비어 있다. 값이 하나라도 있는 비추정 잔이 게시값이다.
+            let whole = Set(
+                catalog.drinks.filter { $0.servings.contains { $0.isEstimated && $0.estimatedSides == nil } }.map(\.brandId)
+            )
+            let published = Set(
+                catalog.drinks.filter {
+                    $0.servings.contains { !$0.isEstimated && ($0.sugarG != nil || $0.caffeineMg != nil) }
+                }.map(\.brandId)
+            )
+            for brand in catalog.brands {
+                if brand.publishesNothing {
+                    XCTAssertTrue(whole.contains(brand.id) && !published.contains(brand.id), "\(country) \(brand.id)")
+                    XCTAssertNil(brand.shownServingNote, "\(country) \(brand.id)")
+                } else {
+                    XCTAssertFalse(whole.contains(brand.id) && !published.contains(brand.id), "\(country) \(brand.id)")
+                    XCTAssertEqual(brand.shownServingNote, brand.servingNote, "\(country) \(brand.id)")
+                }
+            }
+        }
+    }
+
     func testEveryDrinkPointsAtAKnownBrand() throws {
         let catalog = try loadCatalog()
         let brandIDs = Set(catalog.brands.map(\.id))

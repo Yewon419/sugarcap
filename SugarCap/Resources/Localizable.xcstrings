@@ -519,22 +519,6 @@
     "%@ %@" : {
       "shouldTranslate" : false
     },
-    "%@ 추정 %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ est. %2$@"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ 估計 %2$@"
-          }
-        }
-      }
-    },
     "%@ %@ %@를 %@에게 주기" : {
       "localizations" : {
         "en" : {
@@ -1068,22 +1052,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@還剩 %2$@ %3$@"
-          }
-        }
-      }
-    },
-    "%@ 추정 %@ %@ · %@ %@ 남아요" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ est. %2$@ %3$@ · %4$@ %5$@ left"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ 估計 %2$@ %3$@ · 還剩 %4$@ %5$@"
           }
         }
       }
@@ -2720,22 +2688,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "歐盟EFSA、美國FDA建議"
-          }
-        }
-      }
-    },
-    "흔한 카페 메뉴 (값은 추정)" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Everyday café drinks (estimated values)"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "常見咖啡廳飲品（數值為估計）"
           }
         }
       }
@@ -5172,22 +5124,6 @@
         }
       }
     },
-    "이 잔은 %@ 추정 %@ %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This drink: %1$@ est. %2$@ %3$@"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "這杯：%1$@ 估計 %2$@ %3$@"
-          }
-        }
-      }
-    },
     "이 잔은 %@ %@ %@" : {
       "localizations" : {
         "en" : {
@@ -5200,22 +5136,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "這杯：%1$@ %2$@ %3$@"
-          }
-        }
-      }
-    },
-    "추정" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "est."
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "估計"
           }
         }
       }
@@ -10988,6 +10908,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "刪掉的份量又補回來了"
+          }
+        }
+      }
+    },
+    "흔한 카페 메뉴" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Everyday café drinks"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "常見咖啡廳飲品"
           }
         }
       }

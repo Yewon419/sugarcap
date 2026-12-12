@@ -23,9 +23,14 @@ struct Brand: Decodable, Identifiable, Hashable {
     /// false면 해당 브랜드의 drink는 serving이 정확히 1개다(수집 단계 검증이 강제).
     let hasSizeChoice: Bool
 
-    /// 화면에 보일 잔 기준 안내. 한국 기본 메뉴는 보이지 않는다(대표님 2026-12-12).
+    /// 영양정보를 공개하지 않아 값이 통째 추정인 브랜드(SPEC §2 예외). 나라마다 기본 메뉴(`basic`, `us-basic` 등)와 한국 세 곳.
+    var publishesNothing: Bool {
+        id == "basic" || id.hasSuffix("-basic") || ["bluebottle", "amasvin", "oozy"].contains(id)
+    }
+
+    /// 메뉴 화면에 보일 잔 기준 안내. 추정치 안내뿐인 브랜드는 보이지 않고 설정 > 메뉴 상세정보에서만 본다(대표님 2026-12-12).
     var shownServingNote: String? {
-        id == "basic" ? nil : servingNote
+        publishesNothing ? nil : servingNote
     }
 }
 

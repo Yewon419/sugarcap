@@ -154,7 +154,7 @@ struct LocaleCheck: View {
         case .ie: "Insomnia"
         case .ca: "Starbucks · Booster Juice"
         case .au: "Starbucks · Zarraffa's Coffee"
-        case .global: String(localized: "흔한 카페 메뉴 (값은 추정)")
+        case .global: String(localized: "흔한 카페 메뉴")
         }
     }
 

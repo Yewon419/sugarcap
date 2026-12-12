@@ -35,6 +35,26 @@ class CatalogTests {
         assertEquals(brands.getValue("starbucks").servingNote, brands.getValue("starbucks").shownServingNote)
     }
 
+    /** 추정치 안내뿐인 브랜드(값이 통째 추정)만 메뉴 화면에서 잔 기준 안내를 숨긴다. 모든 나라 카탈로그로 확인한다. */
+    @Test
+    fun estimateOnlyBrandsHideServingNote() {
+        for (country in MenuCountry.entries) {
+            val catalog = BundledCatalogs.catalog(country)
+            // 근거가 모자라 추정도 못 한 잔은 두 값이 다 비어 있다. 값이 하나라도 있는 비추정 잔이 게시값이다.
+            val whole = catalog.drinks
+                .filter { drink -> drink.servings.any { it.isEstimated && it.estimatedSides == null } }
+                .map { it.brandId }.toSet()
+            val published = catalog.drinks
+                .filter { drink -> drink.servings.any { !it.isEstimated && (it.sugarG != null || it.caffeineMg != null) } }
+                .map { it.brandId }.toSet()
+            for (brand in catalog.brands) {
+                val estimateOnly = brand.id in whole && brand.id !in published
+                assertEquals("$country ${brand.id}", estimateOnly, brand.publishesNothing)
+                assertEquals("$country ${brand.id}", if (estimateOnly) null else brand.servingNote, brand.shownServingNote)
+            }
+        }
+    }
+
     @Test
     fun everyDrinkPointsAtAKnownBrand() {
         val catalog = loadCatalog()

@@ -36,9 +36,10 @@ struct BrandMenuView: View {
 
     private static let allCategory = String(localized: "전체")
     /// 이보다 메뉴가 많으면(편의점) 전체 목록·분류 칩 대신 검색부터 보여 준다. 카페 최대는 빽다방 296개.
-    private static let searchFirstThreshold = 1000
+    /// 설정 > 메뉴 상세정보도 같은 값을 쓴다.
+    static let searchFirstThreshold = 1000
     /// 검색 우선 브랜드에서 한 번에 그리는 결과 수. 넘치면 더 입력하라고 안내한다.
-    private static let searchFirstLimit = 100
+    static let searchFirstLimit = 100
 
     /// CI 스크린샷이 검색 결과를 찍게 검색어를 미리 넣는다(`-screenshotBrandQuery 바나나`, Debug 빌드만).
     private static var initialQuery: String {

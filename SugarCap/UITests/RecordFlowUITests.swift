@@ -900,6 +900,38 @@ extension RecordFlowUITests {
         XCTAssertTrue(text.waitForExistence(timeout: 5), "닫으면 설정으로 돌아와야 한다")
     }
 
+    /// 설정 > 메뉴 상세정보(SPEC §4.4, 2026-12-12): 브랜드 → 메뉴 → 상세로 들어가 값 옆 "추정"을 보고, 뒤로 한 단씩 돌아온다.
+    /// 기록 화면에서는 "추정"이 빠졌고 여기서만 보인다. 이름을 testRecording… 뒤에 오게 둔다.
+    @MainActor
+    func testSettingsMenuInfoShowsEstimateTag() throws {
+        continueAfterFailure = false
+        let app = XCUIApplication.withTestSkips()
+        app.launch()
+        completeOnboardingIfPresented(app)
+        XCTAssertTrue(app.descendants(matching: .any)["cup-summary"].waitForExistence(timeout: 15), "오늘 화면이 안 뜸")
+        let settingsClose = app.buttons["settings-close"]
+        app.buttons["open-settings"].tap()
+        if !settingsClose.waitForExistence(timeout: 5) { app.buttons["open-settings"].tap() }
+        XCTAssertTrue(settingsClose.waitForExistence(timeout: 5), "설정이 안 열림")
+        let ui = Driver(app: app)
+
+        ui.tap(app.buttons["open-menu-info"])
+        let brand = app.buttons["menu-info-brand-bluebottle"]
+        XCTAssertTrue(brand.waitForExistence(timeout: 5), "메뉴 상세정보에 블루보틀이 없음")
+        ui.tap(brand)
+        let drink = app.buttons["menu-info-drink-bluebottle:뉴올리언스:both"]
+        XCTAssertTrue(drink.waitForExistence(timeout: 5), "블루보틀 메뉴에 뉴올리언스가 없음")
+        ui.tap(drink)
+
+        let estimated = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@ AND label CONTAINS %@", "181 mg", "추정")).firstMatch
+        XCTAssertTrue(estimated.waitForExistence(timeout: 5), "뉴올리언스 카페인 줄에 추정 표시가 없음")
+
+        app.navigationBars.buttons.firstMatch.tap()
+        XCTAssertTrue(drink.waitForExistence(timeout: 5), "뒤로 가면 블루보틀 메뉴 목록이어야 한다")
+        app.navigationBars.buttons.firstMatch.tap()
+        XCTAssertTrue(brand.waitForExistence(timeout: 5), "뒤로 가면 브랜드 목록이어야 한다")
+    }
+
     /// 편의점은 메뉴가 수천 개라 검색 우선 화면이다(2026-10-01). 검색 전에는 목록이 없고,
     /// 띄어쓰기를 섞어 쳐도 붙여 쓴 제품명이 나와야 한다. 기록은 남기지 않는다.
     /// 이름을 testRecording… 뒤에 오게 둔다(첫 테스트가 새 시뮬레이터의 온보딩을 확인한다).

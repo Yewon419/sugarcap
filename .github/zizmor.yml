@@ -1,0 +1,9 @@
+# security.yml의 워크플로 점검(zizmor) 설정.
+# 공식(actions/*)·Gradle(gradle/*) 액션은 태그 고정을 허용한다. 그 밖의 액션은 커밋 해시로 고정해야 통과한다.
+rules:
+  unpinned-uses:
+    config:
+      policies:
+        actions/*: ref-pin
+        github/*: ref-pin
+        gradle/*: ref-pin

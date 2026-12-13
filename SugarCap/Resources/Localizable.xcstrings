@@ -1,6 +1,118 @@
 {
   "sourceLanguage" : "ko",
   "strings" : {
+    "%lld일 → %lld일" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld → %lld days"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld天 → %lld天"
+          }
+        }
+      }
+    },
+    "+%@ %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+%1$@ %2$@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+%1$@ %2$@"
+          }
+        }
+      }
+    },
+    "로슈가 선물을 챙겨 왔어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Roshu brought you a gift."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "羅秀帶了禮物來。"
+          }
+        }
+      }
+    },
+    "제일 많이 넘긴 날" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Most over"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "超標最多的一天"
+          }
+        }
+      }
+    },
+    "지난주와 비교" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "vs. last week"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "與上週相比"
+          }
+        }
+      }
+    },
+    "지킨 날 %lld / %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Days kept %lld / %lld"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "達標天數 %lld / %lld"
+          }
+        }
+      }
+    },
+    "카인이 선물을 챙겨 왔어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kain brought you a gift."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "卡因帶了禮物來。"
+          }
+        }
+      }
+    },
     "커피 사러 가는 길이에요?" : {
       "localizations" : {
         "en" : {

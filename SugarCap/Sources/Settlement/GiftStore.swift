@@ -59,6 +59,15 @@ enum GiftStore {
         GiftMath.weekSlots(closed: closed, days: try closedDays(in: context), sides: sides)
     }
 
+    /// 방금 마감한 `closed`가 일요일이고 그 주를 못 지켰으면 참(`GiftMath.showsWeekSummary`). 선물을 넣은 뒤에 부른다.
+    static func showsWeekSummary(closed: DayKey, in context: ModelContext) throws -> Bool {
+        GiftMath.showsWeekSummary(closed: closed, days: try closedDays(in: context), gifts: try records(in: context))
+    }
+
+    static func lastWeekKept(closed: DayKey, sides: [CupSide], in context: ModelContext) throws -> Int? {
+        GiftMath.lastWeekKept(closed: closed, days: try closedDays(in: context), sides: sides)
+    }
+
     private static func closedDays(in context: ModelContext) throws -> [GiftMath.ClosedDay] {
         try context.fetch(FetchDescriptor<DaySettlement>()).compactMap { row -> GiftMath.ClosedDay? in
             guard row.isClosed, let day = row.dayKey else { return nil }

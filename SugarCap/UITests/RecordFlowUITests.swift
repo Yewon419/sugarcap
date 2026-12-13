@@ -917,11 +917,12 @@ extension RecordFlowUITests {
 
         ui.tap(app.buttons["open-menu-info"])
         let brand = app.buttons["menu-info-brand-bluebottle"]
-        XCTAssertTrue(brand.waitForExistence(timeout: 5), "메뉴 상세정보에 블루보틀이 없음")
-        ui.tap(brand)
+        // 블루보틀은 브랜드 목록 아래쪽이라 화면 밖 줄은 아직 없다. 스크롤해서 꺼낸 뒤 누른다.
+        XCTAssertTrue(ui.reveal(brand), "메뉴 상세정보에 블루보틀이 없음")
+        brand.tap()
         let drink = app.buttons["menu-info-drink-bluebottle:뉴올리언스:both"]
-        XCTAssertTrue(drink.waitForExistence(timeout: 5), "블루보틀 메뉴에 뉴올리언스가 없음")
-        ui.tap(drink)
+        XCTAssertTrue(ui.reveal(drink), "블루보틀 메뉴에 뉴올리언스가 없음")
+        drink.tap()
 
         let estimated = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@ AND label CONTAINS %@", "181 mg", "추정")).firstMatch
         XCTAssertTrue(estimated.waitForExistence(timeout: 5), "뉴올리언스 카페인 줄에 추정 표시가 없음")

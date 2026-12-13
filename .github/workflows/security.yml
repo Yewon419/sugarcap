@@ -1,0 +1,82 @@
+name: Security
+
+# 주간 보안 점검(2026-12-14). 리포가 public이라 히스토리·워크플로·의존성을 매주 다시 본다.
+# 실패하면 GitHub가 cron을 마지막으로 바꾼 사람에게 메일을 보낸다.
+# - secrets: 전체 히스토리 gitleaks
+# - workflows: zizmor(high 이상만 실패). 기존 medium(권한 미선언·persist-credentials)은 결과 로그에만 남는다.
+# - python-deps: tools/scrape 의존성 pip-audit
+# - gradle-deps: Android 의존성 그래프 제출. 취약점은 이 잡이 아니라 Dependabot 알림으로 온다(Gradle은 제출해야 보인다).
+on:
+  schedule:
+    - cron: "0 0 * * 1" # 월 09:00 KST
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - ".github/workflows/security.yml"
+      - ".github/zizmor.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  secrets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GITLEAKS_VERSION: "8.30.1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: gitleaks 설치
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/gitleaks.tgz" \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          tar -xzf "$RUNNER_TEMP/gitleaks.tgz" -C "$RUNNER_TEMP" gitleaks
+      - name: 전체 히스토리 검사
+        run: '"$RUNNER_TEMP/gitleaks" git . --log-opts="--all" --redact --no-banner'
+
+  workflows:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: zizmor 전체 결과
+        run: pipx run zizmor==1.33.1 --offline --config .github/zizmor.yml .github/workflows || true
+      - name: zizmor high 이상
+        run: pipx run zizmor==1.33.1 --offline --config .github/zizmor.yml --min-severity high .github/workflows
+
+  python-deps:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: pip-audit
+        run: pipx run pip-audit==2.10.1 tools/scrape
+
+  gradle-deps:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Install Android platform 37.2
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.2" > /dev/null
+      - uses: gradle/actions/dependency-submission@v6
+        with:
+          build-root-directory: android

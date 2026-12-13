@@ -782,11 +782,14 @@ struct WeekKeptCelebrationView: View {
                     let together = reduceMotion ? (lift: 0.0, squash: 0.0) : WeekKeptTimeline.finaleHop(finaleSince)
                     let burst: Double? = reduceMotion ? nil : finaleSince - WeekKeptTimeline.finaleJumpAt
                     figure(
-                        side: .sugar, cupX: cupCenter(at - 2.1, count: count, width: width), width: width,
+                        side: .sugar, cupX: cupCenter(at - 1.8, count: count, width: width), fromLeft: false, width: width,
                         pose: together, drop: (1 - rise) * 140, fanfare: burst
                     )
                 }
-                figure(side: side, cupX: cupCenter(at, count: count, width: width), width: width, pose: pose, drop: 0, fanfare: fanfare)
+                figure(
+                    side: side, cupX: cupCenter(at, count: count, width: width), fromLeft: at < count / 2, width: width,
+                    pose: pose, drop: 0, fanfare: fanfare
+                )
             }
             .frame(width: width, height: Self.wallHeight, alignment: .top)
             .accessibilityHidden(true)
@@ -806,14 +809,15 @@ struct WeekKeptCelebrationView: View {
         return (main.lift + together.lift, main.squash + together.squash)
     }
 
-    /// 캐릭터 그림 하나를 잔 가운데 `cupX` 뒤에 세운다. `drop`만큼 식탁 아래로 내려가 있다(마무리에서 올라올 때).
+    /// 캐릭터 그림 하나를 잔 뒤에 세운다. 몸 한쪽 끝을 잔 가운데 `cupX`에 붙인다(`fromLeft`면 왼쪽 끝, 아니면 오른쪽 끝).
+    /// 마무리 로슈는 늘 오른쪽 끝을 붙여 카인 왼쪽에 선다. `drop`만큼 식탁 아래로 내려가 있다(마무리에서 올라올 때).
     /// `fanfare` = 터진 뒤 초(nil이면 안 그림).
     private func figure(
-        side: CupSide, cupX: CGFloat, width: CGFloat, pose: (lift: Double, squash: Double), drop: Double, fanfare: Double?
+        side: CupSide, cupX: CGFloat, fromLeft: Bool, width: CGFloat, pose: (lift: Double, squash: Double), drop: Double,
+        fanfare: Double?
     ) -> some View {
         let height: CGFloat = side == .sugar ? 190 : 168
         let sink: CGFloat = side == .sugar ? 64 : 40
-        let fromLeft = cupX < width / 2
         let boxWidth: CGFloat = fromLeft ? max(0, width - cupX + 4) : cupX + 4
         let lift: CGFloat = CGFloat(pose.lift) * height
         let squash = CGFloat(pose.squash)

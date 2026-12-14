@@ -206,6 +206,39 @@ tasks.withType<Test>().configureEach {
     maxHeapSize = "2g"
 }
 
+// Dependabot 알림이 걸린 전이 의존성을 해결 버전까지 올린다(2026-12-14). 루트 build.gradle.kts buildscript 제약과 같은 목록.
+// APK 런타임(Guava ← media3), Lint 도구(androidLintTool), KSP 처리기 클래스패스에 걸린다.
+// 더 낮은 버전만 올리고 이미 높으면 그대로 둔다. Guava의 -android/-jre 구분은 유지한다.
+configurations.configureEach {
+    resolutionStrategy.eachDependency {
+        val minimumSafe = mapOf(
+            "com.google.guava:guava" to "33.7.2-jre",
+            "org.bouncycastle:bcprov-jdk18on" to "1.85",
+            "org.bouncycastle:bcpkix-jdk18on" to "1.85",
+            "org.bouncycastle:bcutil-jdk18on" to "1.85",
+            "org.bitbucket.b_c:jose4j" to "0.9.6",
+            "org.jdom:jdom2" to "2.0.6.1",
+            "org.apache.commons:commons-lang3" to "3.18.0",
+            "org.apache.httpcomponents:httpclient" to "4.5.14",
+        )
+        val safe = minimumSafe["${requested.group}:${requested.name}"] ?: return@eachDependency
+        val current = requested.version?.takeIf { it.isNotEmpty() } ?: return@eachDependency
+        fun parts(version: String): List<Int> = version.substringBefore('-').split('.').map { it.toIntOrNull() ?: 0 }
+        val a = parts(current)
+        val b = parts(safe)
+        val older = (0 until maxOf(a.size, b.size))
+            .map { a.getOrElse(it) { 0 } to b.getOrElse(it) { 0 } }
+            .firstOrNull { (x, y) -> x != y }
+            ?.let { (x, y) -> x < y } ?: false
+        if (older) {
+            val flavor = current.substringAfter('-', "").ifEmpty { safe.substringAfter('-', "") }
+            val base = safe.substringBefore('-')
+            useVersion(if (flavor.isEmpty()) base else "$base-$flavor")
+            because("Dependabot 알림 해결 버전")
+        }
+    }
+}
+
 dependencies {
     implementation(platform("androidx.compose:compose-bom:2026.11.01"))
     implementation("androidx.compose.ui:ui")

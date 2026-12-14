@@ -9349,7 +9349,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "App usage records (including search terms that returned no results), drink records (menu, cup count, weekday, time of day, weekly change in sugar and caffeine), randomly generated identifiers, app version, OS version, language and region settings"
+            "value" : "App usage (incl. searches with no results), drink records (menu, cups, weekday, time, weekly sugar/caffeine change), random IDs, app/OS version, language and region"
           }
         },
         "zh-Hant" : {

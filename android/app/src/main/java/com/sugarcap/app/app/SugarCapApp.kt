@@ -55,6 +55,9 @@ import com.sugarcap.app.model.AppSettings
 import com.sugarcap.app.model.Entry
 import com.sugarcap.app.model.MenuCountry
 import com.sugarcap.app.onboarding.OnboardingScreen
+import com.sugarcap.app.settings.MenuInfoBrandScreen
+import com.sugarcap.app.settings.MenuInfoDrinkScreen
+import com.sugarcap.app.settings.MenuInfoScreen
 import com.sugarcap.app.settings.SettingsScreen
 import com.sugarcap.app.settlement.FeedingKind
 import com.sugarcap.app.settlement.FeedingOpening
@@ -88,6 +91,16 @@ data object SettingsRoute : NavKey
 /** 하루 기준 화면. `side`는 `CupSide.code`. */
 @Serializable
 data class LimitRoute(val side: String) : NavKey
+
+/** 설정 > 메뉴 상세정보(SPEC §4.4): 브랜드 목록 → 브랜드 메뉴 → 메뉴 상세. */
+@Serializable
+data object MenuInfoRoute : NavKey
+
+@Serializable
+data class MenuInfoBrandRoute(val brandId: String) : NavKey
+
+@Serializable
+data class MenuInfoDrinkRoute(val brandId: String, val drinkId: String) : NavKey
 
 /** 띄운 먹이기 한 번(요청 + 여는 방식). [isRehearsal]이면 사용설명서 "하루 마감법"이라 아무것도 저장하지 않는다. */
 private data class FeedingPresentation(val request: FeedingRequest, val opening: FeedingOpening, val isRehearsal: Boolean = false)
@@ -339,6 +352,7 @@ private fun Record(
                             onTracks = model::setTracks,
                             onLimit = { backStack.add(LimitRoute(it.code)) },
                             onMenuCountry = model::setMenuCountry,
+                            onMenuInfo = { backStack.add(MenuInfoRoute) },
                             reminderOn = currentReminderOn,
                             onReminder = { if (it) turnOnReminder(fromSettings = true) else model.disableReminder() },
                             affinityLevels = currentAffinity,
@@ -349,6 +363,33 @@ private fun Record(
                             onCloseGuide = ::startCloseGuide,
                             onBack = { backStack.removeAt(backStack.lastIndex) },
                         )
+                    }
+                    is MenuInfoRoute -> NavEntry(key) {
+                        MenuInfoScreen(
+                            catalog = currentCatalog,
+                            onBrand = { backStack.add(MenuInfoBrandRoute(it.id)) },
+                            onBack = { backStack.removeAt(backStack.lastIndex) },
+                        )
+                    }
+                    is MenuInfoBrandRoute -> NavEntry(key) {
+                        val menu = currentCatalog
+                        val brand = menu.brand(key.brandId)
+                        if (brand != null) {
+                            MenuInfoBrandScreen(
+                                brand = brand,
+                                catalog = menu,
+                                onDrink = { backStack.add(MenuInfoDrinkRoute(brand.id, it.id)) },
+                                onBack = { backStack.removeAt(backStack.lastIndex) },
+                            )
+                        }
+                    }
+                    is MenuInfoDrinkRoute -> NavEntry(key) {
+                        val menu = currentCatalog
+                        val brand = menu.brand(key.brandId)
+                        val drink = menu.drinks(key.brandId).firstOrNull { it.id == key.drinkId }
+                        if (brand != null && drink != null) {
+                            MenuInfoDrinkScreen(drink = drink, brand = brand, onBack = { backStack.removeAt(backStack.lastIndex) })
+                        }
                     }
                     is LimitRoute -> NavEntry(key) {
                         val side = CupSide.entries.first { it.code == key.side }

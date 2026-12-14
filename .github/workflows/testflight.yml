@@ -211,6 +211,13 @@ jobs:
           shoot consent-type-ax-xl light accessibility-extra-large -screenshotConsent summary
           shoot glass-inventory light large -cupSet.sugar glass-soda -cupSet.caffeine glass-beans -initialTab settings -screenshotInventory YES -screenshotCaps 3
           shoot settings light large -initialTab settings
+          # 설정 > 메뉴 상세정보(SPEC §4.4): 브랜드 목록 → 블루보틀(통째 추정) 메뉴 → 투썸 카페인만 추정 → 더벤티 원두별 → 큰 글자.
+          shoot menu-info light large -initialTab settings -screenshotMenuInfo list
+          shoot menu-info-bluebottle light large -initialTab settings -screenshotMenuInfo bluebottle
+          shoot menu-info-bluebottle-drink light large -initialTab settings -screenshotMenuInfo bluebottle -screenshotMenuInfoDrink bluebottle:뉴올리언스:both
+          shoot menu-info-twosome-drink light large -initialTab settings -screenshotMenuInfo twosome -screenshotMenuInfoDrink twosome:구운-밤-라떼:iced
+          shoot menu-info-theventi-drink light large -initialTab settings -screenshotMenuInfo theventi -screenshotMenuInfoDrink theventi:바닐라딥라떼:both
+          shoot menu-info-drink-type-ax-xl light accessibility-extra-large -initialTab settings -screenshotMenuInfo twosome -screenshotMenuInfoDrink twosome:구운-밤-라떼:iced
           # 위젯(SPEC §4.6). 홈 화면은 못 찍으니 위젯과 같은 그림을 앱이 늘어놓는다(Debug `-screenshotWidget small|medium|large|large-more`).
           shoot widget-small light large -screenshotWidget small
           shoot widget-medium light large -screenshotWidget medium
@@ -304,7 +311,7 @@ jobs:
           shoot brand-mega light large -seedDemo YES -screenshotBrand mega
           shoot brand-cvs-juice light large -seedDemo YES -screenshotBrand cvs -screenshotBrandQuery "주스"
           shoot brand-panel light large -seedDemo YES -screenshotBrand starbucks -screenshotBrandQuery "딸기" -screenshotBrandPanel YES
-          # 게시 브랜드의 빈 칸 추정(2026-12-01): 추정한 면에만 "추정". 작은 줄만 추정(투썸 고구마)·큰 숫자가 추정(파바 디카페인 빅).
+          # 게시 브랜드의 빈 칸 추정(2026-12-01): 작은 줄만 추정(투썸 고구마)·큰 숫자가 추정(파바 디카페인 빅). 2026-12-12부터 "추정" 표시 없이 값만.
           shoot brand-gap-small light large -seedDemo YES -screenshotBrand twosome -screenshotBrandQuery "고구마"
           shoot brand-gap-small-panel light large -seedDemo YES -screenshotBrand twosome -screenshotBrandQuery "꿀 고구마" -screenshotBrandPanel YES
           shoot brand-gap-primary light large -seedDemo YES -screenshotBrand parisbaguette -screenshotBrandQuery "디카페인"
@@ -324,7 +331,7 @@ jobs:
           shoot tracks-record-caffeine light large -seedDemo YES -screenshotTracks caffeine -screenshotRecord YES
           shoot tracks-daylog-caffeine light large -seedDemo YES -screenshotTracks caffeine -screenshotDayLog YES
           shoot brand-type-ax-xl light accessibility-extra-large -seedDemo YES -screenshotBrand starbucks
-          # 영양정보 비공개 브랜드는 추정치에 "추정"을 붙인다(2026-11-01, SPEC §2 예외).
+          # 영양정보 비공개 브랜드(추정치, SPEC §2 예외). 2026-12-12부터 "추정" 표시·잔 기준 안내 없이 값만.
           shoot brand-estimated light large -seedDemo YES -screenshotBrand bluebottle
           shoot brand-estimated-dark dark large -seedDemo YES -screenshotBrand bluebottle
           shoot brand-estimated-panel light large -seedDemo YES -screenshotBrand bluebottle -screenshotBrandQuery "라떼" -screenshotBrandPanel YES
@@ -554,6 +561,7 @@ jobs:
           shoot_en type-ax-xl accessibility-extra-large
           shoot_en cup-hint large -screenshotCupHint YES
           shoot_en settings large -initialTab settings
+          shoot_en menu-info-drink large -initialTab settings -screenshotMenuInfo us-starbucks -screenshotMenuInfoDrink us-starbucks:aerocano:iced
           shoot_en settings-type-ax-xl accessibility-extra-large -initialTab settings
           shoot_en update-available large -screenshotUpdate available -mockPro YES
           shoot_en update-required large -screenshotUpdate required
@@ -654,6 +662,7 @@ jobs:
           shoot_zh light large
           shoot_zh type-ax-xl accessibility-extra-large
           shoot_zh settings large -initialTab settings
+          shoot_zh menu-info-drink large -initialTab settings -screenshotMenuInfo tw-cama -screenshotMenuInfoDrink tw-cama:厚蜜地瓜抹茶歐蕾:hot
           shoot_zh settings-type-ax-xl accessibility-extra-large -initialTab settings
           shoot_zh update-available large -screenshotUpdate available -mockPro YES
           shoot_zh update-required large -screenshotUpdate required

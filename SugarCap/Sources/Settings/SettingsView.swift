@@ -8,7 +8,8 @@ import WidgetKit
 /// 2026-11-21 대표님 "설정탭에서 하루 기준 바꿀 수 있게"로 하루 기준 줄을 다시 둔다. 누르면 추이와 같은 하루 기준 화면.
 /// 시간 → Pro·복원·소개·개인정보 → 테스트(TestFlight·Debug에서 개발자 모드를 켰을 때만).
 struct SettingsView: View {
-    let catalog: Catalog
+    /// 오늘 화면이 만든 색인을 그대로 받는다(메뉴 상세정보 검색용, 편의점 색인을 다시 만들지 않는다).
+    let catalog: CatalogIndex
     /// 테스트 카드에서 고른 일. 오늘 화면이 시트를 닫은 뒤 실행한다.
     let onTestAction: (SettingsTestAction) -> Void
 
@@ -47,7 +48,7 @@ enum HourChoices {
 
 private struct SettingsContent: View {
     @Bindable var settings: AppSettings
-    let catalog: Catalog
+    let catalog: CatalogIndex
     let onTestAction: (SettingsTestAction) -> Void
 
     @State private var showsPaywall = false
@@ -75,6 +76,7 @@ private struct SettingsContent: View {
     @State private var nicknameDraft = ""
     @State private var renamed = 0
     @State private var showsInventory = false
+    @State private var showsMenuInfo = false
     /// 컵 스킨 안내(`CupSkinGuide`) 설정 단계. 보관함 줄 자리(화면 좌표)에 구멍을 낸다.
     @AppStorage(CupSkinGuide.stageKey) private var cupSkinGuideStage = 0
     @AppStorage(CupSkinGuide.countKey) private var cupSkinGuideCount = 3
@@ -165,6 +167,13 @@ private struct SettingsContent: View {
                 .pickerStyle(.menu)
                 .rowText()
                 .accessibilityIdentifier("menu-country")
+                // 메뉴 상세정보(대표님 2026-12-12). 당·카페인과 공식값인지 추정값인지를 메뉴마다 본다.
+                Button {
+                    showsMenuInfo = true
+                } label: {
+                    linkRow(String(localized: "메뉴 상세정보"), trailing: "chevron.right")
+                }
+                .accessibilityIdentifier("open-menu-info")
             } footer: {
                 Text("브랜드와 메뉴가 이 나라 것으로 바뀌어요. 지난 기록은 그대로예요.")
             }
@@ -277,8 +286,8 @@ private struct SettingsContent: View {
             Section {
             } footer: {
                 VStack(spacing: 4) {
-                    Text("슈가캡 \(Self.appVersion) · 메뉴 데이터 \(catalog.builtAtDate?.formatted(date: .abbreviated, time: .omitted) ?? catalog.builtAt)")
-                    if catalog.brands.contains(where: { $0.id == CatalogIndex.convenienceStoreID }) {
+                    Text("슈가캡 \(Self.appVersion) · 메뉴 데이터 \(catalog.catalog.builtAtDate?.formatted(date: .abbreviated, time: .omitted) ?? catalog.catalog.builtAt)")
+                    if catalog.catalog.brands.contains(where: { $0.id == CatalogIndex.convenienceStoreID }) {
                         Text("편의점 음료: 식품의약품안전처 식품영양성분 데이터베이스")
                     }
                 }
@@ -294,12 +303,14 @@ private struct SettingsContent: View {
         .background(Color.wall.ignoresSafeArea())
         .overlay { cupSkinCoach }
         .navigationDestination(isPresented: $showsInventory) { InventoryView() }
+        .navigationDestination(isPresented: $showsMenuInfo) { MenuInfoView(catalog: catalog) }
         .navigationDestination(item: $limitSide) { side in
             LimitDetailView(side: side)
         }
         .task {
             #if DEBUG
             if UserDefaults.standard.bool(forKey: "screenshotInventory") { showsInventory = true }
+            if UserDefaults.standard.string(forKey: "screenshotMenuInfo") != nil { showsMenuInfo = true }
             #endif
             await CloseReminder.refresh()
             isTestBuild = await TestBuild.isActive()
@@ -349,7 +360,7 @@ private struct SettingsContent: View {
         // 온보딩 화면을 그대로 전체 화면으로 띄운다. 완료 플래그는 건드리지 않는다.
         .fullScreenCover(isPresented: $showsOnboarding) {
             OnboardingView(
-                brands: catalog.brands,
+                brands: catalog.catalog.brands,
                 onStart: { showsOnboarding = false },
                 onClose: { showsOnboarding = false }
             )
@@ -713,8 +724,8 @@ private struct SettingsContent: View {
     }
 }
 
-private extension View {
-    /// 목록 행 글자. 버튼 행이 액센트 색으로 칠해지지 않게 잉크로 둔다.
+extension View {
+    /// 목록 행 글자. 버튼 행이 액센트 색으로 칠해지지 않게 잉크로 둔다. 설정 아래 화면(메뉴 상세정보)도 쓴다.
     func rowText() -> some View {
         font(AppFont.pretendard(16, .regular, relativeTo: .body))
             .foregroundStyle(Color.ink)

@@ -190,8 +190,7 @@ struct DayLogSheet: View {
         let figure: DrinkFigure? = isEditing
             ? nil
             : DrinkFigure(
-                name: entry.drinkName, sugarG: entry.sugarG, caffeineMg: entry.caffeineMg,
-                estimated: entry.estimated, estimatedOnly: entry.estimatedOnlySide
+                name: entry.drinkName, sugarG: entry.sugarG, caffeineMg: entry.caffeineMg
             )
         return DrinkLine(title: name, meta: meta, figure: figure, liquid: liquid) {
             if isEditing {

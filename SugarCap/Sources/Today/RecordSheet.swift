@@ -369,9 +369,7 @@ struct RecordSheet: View {
                     name: drink.name,
                     sugarG: first?.sugarG,
                     caffeineMg: first.flatMap { $0.caffeineVariants.first?.caffeineMg ?? $0.caffeineMg },
-                    caffeineRange: first?.caffeineRange,
-                    estimated: first?.isEstimated ?? false,
-                    estimatedOnly: first?.estimatedOnly
+                    caffeineRange: first?.caffeineRange
                 ),
                 liquid: drink.liquid
             )

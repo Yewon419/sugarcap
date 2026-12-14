@@ -210,10 +210,7 @@ private fun EntryRow(
         title = name,
         meta = meta,
         figure = { alignment ->
-            DrinkFigure(
-                entry.drinkName, entry.sugarG, entry.caffeineMg, alignment,
-                estimated = entry.estimated, estimatedOnly = entry.estimatedOnlySide,
-            )
+            DrinkFigure(entry.drinkName, entry.sugarG, entry.caffeineMg, alignment)
         },
         liquid = liquid,
         leading = {

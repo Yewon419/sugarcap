@@ -262,7 +262,7 @@ struct TodayView: View {
             cupSkinGuideStage = 0
             runPendingTestAction()
         }) {
-            SettingsView(catalog: catalog.catalog) { action in
+            SettingsView(catalog: catalog) { action in
                 pendingTestAction = action
                 isSettingsPresented = false
             }

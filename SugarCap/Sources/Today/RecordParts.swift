@@ -99,10 +99,6 @@ struct DrinkFigure: View {
     let caffeineMg: Double?
     /// 카탈로그가 카페인을 구간으로 준 메뉴(대만). 값 대신 구간을 적는다. 기록(`Entry`)에는 없다.
     var caffeineRange: CaffeineRange? = nil
-    /// 추정치. 추정한 면의 숫자 앞에 "추정"을 붙인다.
-    var estimated = false
-    /// 한 면만 추정(게시 브랜드의 빈 칸, `Serving.estimatedOnly`). nil이면 `estimated`가 두 면 다다.
-    var estimatedOnly: CupSide? = nil
     var alignment: HorizontalAlignment = .trailing
 
     @Environment(\.recordCup) private var recordCup
@@ -110,13 +106,8 @@ struct DrinkFigure: View {
 
     func aligned(_ value: HorizontalAlignment) -> DrinkFigure {
         DrinkFigure(
-            name: name, sugarG: sugarG, caffeineMg: caffeineMg, caffeineRange: caffeineRange, estimated: estimated,
-            estimatedOnly: estimatedOnly, alignment: value
+            name: name, sugarG: sugarG, caffeineMg: caffeineMg, caffeineRange: caffeineRange, alignment: value
         )
-    }
-
-    private func isEstimated(_ side: CupSide) -> Bool {
-        estimated && (estimatedOnly ?? side) == side
     }
 
     private func amount(_ side: CupSide) -> Double? {
@@ -143,12 +134,6 @@ struct DrinkFigure: View {
         VStack(alignment: alignment, spacing: 2) {
             if let value = amount(primary) {
                 HStack(alignment: .firstTextBaseline, spacing: 1) {
-                    if isEstimated(primary) {
-                        Text("추정")
-                            .font(AppFont.pretendard(12, .medium, relativeTo: .caption))
-                            .foregroundStyle(.secondary)
-                            .padding(.trailing, 3)
-                    }
                     Text(number(primary, value))
                         .font(AppFont.pretendard(22, .bold, relativeTo: .title2))
                         .tracking(-0.6)
@@ -162,15 +147,8 @@ struct DrinkFigure: View {
                     .foregroundStyle(.secondary)
             }
             // 끈 면(설정 "기록할 것")은 작은 줄도 숨긴다.
-            // 작은 면만 추정인 잔(게시 브랜드의 빈 칸)은 그 줄에 "추정"을 적는다. 통째 추정은 큰 숫자 앞 하나로 충분하다.
             if trackedSides.contains(primary.other) {
-                Group {
-                    if estimatedOnly == primary.other && amount(primary.other) != nil {
-                        Text("\(primary.other.label) 추정 \(smallText(primary.other))")
-                    } else {
-                        Text("\(primary.other.label) \(smallText(primary.other))")
-                    }
-                }
+                Text("\(primary.other.label) \(smallText(primary.other))")
                     .font(AppFont.pretendard(12, .regular, relativeTo: .caption))
                     .monospacedDigit()
                     .foregroundStyle(.secondary)

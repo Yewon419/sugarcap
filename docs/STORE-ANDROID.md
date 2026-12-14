@@ -37,7 +37,7 @@ Play 규정은 2026-12-05 Play Console 고객센터에서 확인했다. 출처�
 ## 2. 간단한 설명 (80자)
 
 ```
-마실 때마다 줄어드는 컵으로 오늘 마신 당과 카페인을 기록합니다.
+음료 줄이기는 즐거워야 하니까. 건강 관리를 트렌디하게, 당신을 위한 음료 기록 앱 슈가캡.
 ```
 ```
 A cup of sugar and caffeine that shrinks with every drink you log.
@@ -51,7 +51,8 @@ A cup of sugar and caffeine that shrinks with every drink you log.
 ### 한국어
 
 ```
-슈가캡은 당과 카페인을 줄이는 기록 앱입니다.
+음료 줄이기는 즐거워야 하니까.
+건강 관리를 트렌디하게, 당신을 위한 음료 기록 앱 슈가캡.
 
 ■ 마실수록 줄어드는 컵
 하루 기준만큼 채워진 컵에서 시작해 마실 때마다 컵이 줄어듭니다. 그날 남은 허용량을 한눈에 확인할 수 있습니다.

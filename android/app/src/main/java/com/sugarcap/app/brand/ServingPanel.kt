@@ -161,11 +161,13 @@ fun ServingPanel(
                 }
             }
 
-            Text(
-                brand.servingNote,
-                Modifier.padding(top = 12.dp).onGloballyPositioned { noteBottom = it.boundsInWindow().bottom },
-                style = AppFont.style(12.sp, FontWeight.Normal, color = AppColors.secondaryLabel),
-            )
+            brand.shownServingNote?.let { note ->
+                Text(
+                    note,
+                    Modifier.padding(top = 12.dp).onGloballyPositioned { noteBottom = it.boundsInWindow().bottom },
+                    style = AppFont.style(12.sp, FontWeight.Normal, color = AppColors.secondaryLabel),
+                )
+            }
             // 안내 글이 들어갈 자리(iOS는 패널이 중간 높이로 떠서 아래가 비어 있다).
             if (tutorial != null) Spacer(Modifier.height(COACH_TEXT_ROOM))
         }
@@ -222,7 +224,6 @@ private fun Impact(selection: ServingSelection, todayTotals: DayTotals, limits: 
     val note = when {
         amount == null -> stringResource(R.string.serving_undisclosed, side.label)
         afterOver > 0 -> stringResource(R.string.serving_goes_over, Amount.number(afterOver), side.unit)
-        selection.serving.isEstimated(side) -> stringResource(R.string.serving_this_cup_estimate, side.label, Amount.number(amount), side.unit)
         else -> stringResource(R.string.serving_this_cup, side.label, Amount.number(amount), side.unit)
     }
     val small = AppFont.style(12.sp, FontWeight.Normal, color = AppColors.secondaryLabel).copy(textAlign = TextAlign.Center)
@@ -260,16 +261,7 @@ private fun Impact(selection: ServingSelection, todayTotals: DayTotals, limits: 
                 Text(keepUnit(stringResource(R.string.serving_caffeine_range, range.numbers, Amount.number(bound))), style = small)
             }
             if (other in tracked) {
-                val otherAmount = selection.amount(other)
-                val line = if (otherAmount != null && selection.serving.isEstimated(other)) {
-                    stringResource(
-                        R.string.serving_other_estimate_left,
-                        other.label, Amount.number(otherAmount), other.unit, Amount.number(otherAfter), other.unit,
-                    )
-                } else {
-                    stringResource(R.string.serving_other_left, other.label, Amount.number(otherAfter), other.unit)
-                }
-                Text(keepUnit(line), style = small)
+                Text(keepUnit(stringResource(R.string.serving_other_left, other.label, Amount.number(otherAfter), other.unit)), style = small)
             }
         }
         ImpactCup(side, CupLevel.step(remaining = afterLeft, limit = limit))

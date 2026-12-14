@@ -11,7 +11,6 @@
     <string name="common_done">완료</string>
     <string name="common_drank">마셨어요</string>
     <string name="common_edit">편집</string>
-    <string name="common_estimate">추정</string>
     <string name="common_go_feed">먹이러 가기</string>
     <string name="common_manual_entry">직접 입력</string>
     <string name="common_menu">메뉴</string>
@@ -65,13 +64,10 @@
     <string name="serving_tap_add">추가를 탭하면 기록돼요</string>
     <string name="serving_undisclosed">%1$s 미공개 메뉴라 컵은 그대로예요</string>
     <string name="serving_goes_over">하루 기준을 %1$s %2$s 넘겨요</string>
-    <string name="serving_this_cup_estimate">이 잔은 %1$s 추정 %2$s %3$s</string>
     <string name="serving_this_cup">이 잔은 %1$s %2$s %3$s</string>
     <string name="serving_left_after">마시면 남는 %1$s</string>
     <string name="serving_caffeine_range">카페인은 구간(%1$s mg)으로 게시돼 %2$s mg으로 셌어요</string>
     <string name="serving_other_left">%1$s은 %2$s %3$s 남아요</string>
-    <string name="serving_other_estimate_left">%1$s 추정 %2$s %3$s · %4$s %5$s 남아요</string>
-    <string name="drink_figure_other_estimate">%1$s 추정 %2$s</string>
     <string name="serving_to_half">반 잔으로</string>
     <string name="serving_minus_one">한 잔 빼기</string>
     <string name="serving_half">반 잔</string>
@@ -145,6 +141,14 @@
     <string name="settings_privacy">개인정보</string>
     <string name="settings_privacy_policy">개인정보처리방침</string>
     <string name="settings_source_cvs">편의점 음료: 식품의약품안전처 식품영양성분 데이터베이스</string>
+    <string name="settings_menu_info">메뉴 상세정보</string>
+    <string name="menu_info_name_en">영문 이름</string>
+    <string name="menu_info_category">분류</string>
+    <string name="menu_info_temperature">온도</string>
+    <string name="menu_info_official">공식</string>
+    <string name="menu_info_estimate">추정</string>
+    <string name="menu_info_caffeine_range">카페인 구간</string>
+    <string name="menu_info_brand_note">브랜드 안내</string>
     <string name="companion_intro_description">로슈와 카인 소개. 남긴 당은 로슈가, 남긴 카페인은 카인이 먹어요. 많이 남길수록 더 가까워져요.</string>
     <string name="feeding_close_yesterday">어제 마감</string>
     <string name="feeding_drink_save_failed">음료를 저장하지 못했어요. 다시 시도해 주세요.</string>

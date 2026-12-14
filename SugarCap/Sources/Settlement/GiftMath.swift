@@ -76,6 +76,31 @@ enum GiftMath {
         return slots.filter { $0 == .kept }.count >= requiredKeptDays
     }
 
+    /// 못 지킨 주 요약을 띄우는 그 주 최소 마감 날 수(대표님 2026-12-09).
+    static let summaryMinClosedDays = 2
+
+    /// 일요일을 마감한 직후 못 지킨 주 요약을 띄울지(대표님 2026-12-09). 그 주 선물이 아직 없고(축하를 못 봤고)
+    /// 그 주에 마감한 날이 `summaryMinClosedDays` 이상일 때. 일요일이 아닌 날을 마감했으면 띄우지 않는다.
+    static func showsWeekSummary(
+        closed: DayKey, days: [ClosedDay], gifts: [Record], calendar: Calendar = .current
+    ) -> Bool {
+        let monday = weekStart(of: closed, calendar: calendar)
+        guard closed == monday.shifted(by: 6, calendar: calendar) else { return false }
+        guard !gifts.contains(where: { $0.kind == .weekKept && $0.week == monday }) else { return false }
+        let closedInWeek = days.filter { $0.day >= monday && $0.day <= closed }.count
+        return closedInWeek >= summaryMinClosedDays
+    }
+
+    /// `closed`가 든 주의 바로 앞 주에 지킨 날 수. 그 주에 마감한 날이 하나도 없으면 nil(비교할 게 없다).
+    static func lastWeekKept(
+        closed: DayKey, days: [ClosedDay], sides: [CupSide], calendar: Calendar = .current
+    ) -> Int? {
+        let lastSunday = weekStart(of: closed, calendar: calendar).shifted(by: -1, calendar: calendar)
+        let lastMonday = weekStart(of: lastSunday, calendar: calendar)
+        guard days.contains(where: { $0.day >= lastMonday && $0.day <= lastSunday }) else { return nil }
+        return weekSlots(closed: lastSunday, days: days, sides: sides, calendar: calendar).filter { $0 == .kept }.count
+    }
+
     /// 튜토리얼 상자(병뚜껑 1개) 수(§4.10 초반 보상 고정).
     static let starterCaps = 2
 

@@ -36,9 +36,10 @@ struct BrandMenuView: View {
 
     private static let allCategory = String(localized: "전체")
     /// 이보다 메뉴가 많으면(편의점) 전체 목록·분류 칩 대신 검색부터 보여 준다. 카페 최대는 빽다방 296개.
-    private static let searchFirstThreshold = 1000
+    /// 설정 > 메뉴 상세정보도 같은 값을 쓴다.
+    static let searchFirstThreshold = 1000
     /// 검색 우선 브랜드에서 한 번에 그리는 결과 수. 넘치면 더 입력하라고 안내한다.
-    private static let searchFirstLimit = 100
+    static let searchFirstLimit = 100
 
     /// CI 스크린샷이 검색 결과를 찍게 검색어를 미리 넣는다(`-screenshotBrandQuery 바나나`, Debug 빌드만).
     private static var initialQuery: String {
@@ -94,7 +95,7 @@ struct BrandMenuView: View {
 
     /// 브랜드 잔 기준 안내가 짧으면 소제목으로, 길면 메뉴 수로(길면 줄이 넘친다).
     private var kicker: String {
-        brand.servingNote.count <= 20 ? brand.servingNote : Brand.menuCount(drinks.count)
+        if let note = brand.shownServingNote, note.count <= 20 { note } else { Brand.menuCount(drinks.count) }
     }
 
     var body: some View {
@@ -216,9 +217,7 @@ struct BrandMenuView: View {
                             name: drink.name,
                             sugarG: drink.servings.first?.sugarG,
                             caffeineMg: drink.servings.first.flatMap { $0.caffeineVariants.first?.caffeineMg ?? $0.caffeineMg },
-                            caffeineRange: drink.servings.first?.caffeineRange,
-                            estimated: drink.servings.first?.isEstimated ?? false,
-                            estimatedOnly: drink.servings.first?.estimatedOnly
+                            caffeineRange: drink.servings.first?.caffeineRange
                         ),
                         liquid: drink.liquid
                     )

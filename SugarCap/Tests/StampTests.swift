@@ -194,7 +194,7 @@ final class StampTests: XCTestCase {
         XCTAssertFalse(candidates.contains { $0.id.hasPrefix("glass-") }, "특전 잔은 14칸 룰렛에 없다")
     }
 
-    func testEarlyBirdYearIsKoreanTime() throws {
+    func testEarlyBirdPeriodIsKoreanTime() throws {
         let utc = try XCTUnwrap(TimeZone(identifier: "UTC"))
         func at(_ text: String) throws -> Date {
             let formatter = ISO8601DateFormatter()
@@ -203,8 +203,9 @@ final class StampTests: XCTestCase {
         }
         XCTAssertTrue(EarlyBird.isEarly(firstDownload: try at("2025-12-31T15:30:00Z")), "한국 2026-01-01 00:30")
         XCTAssertFalse(EarlyBird.isEarly(firstDownload: try at("2025-12-31T14:59:00Z")), "한국 2025-12-31 23:59")
-        XCTAssertTrue(EarlyBird.isEarly(firstDownload: try at("2026-12-31T14:59:00Z")), "한국 2026-12-31 23:59")
-        XCTAssertFalse(EarlyBird.isEarly(firstDownload: try at("2026-12-31T15:00:00Z")), "한국 2027-01-01 00:00")
+        XCTAssertTrue(EarlyBird.isEarly(firstDownload: try at("2026-12-31T15:00:00Z")), "한국 2027-01-01 00:00")
+        XCTAssertTrue(EarlyBird.isEarly(firstDownload: try at("2027-02-28T14:59:00Z")), "한국 2027-02-28 23:59")
+        XCTAssertFalse(EarlyBird.isEarly(firstDownload: try at("2027-02-28T15:00:00Z")), "한국 2027-03-01 00:00")
     }
 
     func testEarlyBirdUsesTheStoredVerdict() async throws {
@@ -213,9 +214,24 @@ final class StampTests: XCTestCase {
         defer { defaults.removePersistentDomain(forName: "EarlyBirdTests") }
         XCTAssertNil(EarlyBird.known(defaults))
         defaults.set(false, forKey: EarlyBird.key)
+        defaults.set(EarlyBird.rule, forKey: EarlyBird.ruleKey)
         XCTAssertEqual(EarlyBird.known(defaults), false)
         let resolved = await EarlyBird.resolve(defaults)
         XCTAssertEqual(resolved, false, "저장된 판정이 있으면 영수증을 다시 읽지 않는다")
+    }
+
+    /// 1.1.5까지 저장한 `false`(규칙 없음, 2026년만 대상)는 마감 연장 뒤 다시 판정한다. `true`는 그대로 둔다.
+    func testEarlyBirdRechecksFalseFromOlderRule() throws {
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: "EarlyBirdRuleTests"))
+        defaults.removePersistentDomain(forName: "EarlyBirdRuleTests")
+        defer { defaults.removePersistentDomain(forName: "EarlyBirdRuleTests") }
+        defaults.set(false, forKey: EarlyBird.key)
+        XCTAssertNil(EarlyBird.known(defaults), "옛 규칙의 false는 모르는 것으로 본다")
+        defaults.set("until-2026-12-31", forKey: EarlyBird.ruleKey)
+        XCTAssertNil(EarlyBird.known(defaults), "다른 규칙의 false도 다시 본다")
+        defaults.set(true, forKey: EarlyBird.key)
+        defaults.removeObject(forKey: EarlyBird.ruleKey)
+        XCTAssertEqual(EarlyBird.known(defaults), true, "이미 대상이면 규칙과 상관없이 대상")
     }
 
     /// 룰렛 시간표(대표님 2026-11-21 시안): 당첨 칸에 앉고, 끝에 다음 방울이 반쯤 올라와도 칸이 넘어가지 않는다.

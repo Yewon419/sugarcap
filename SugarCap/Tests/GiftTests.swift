@@ -153,6 +153,56 @@ final class GiftTests: XCTestCase {
         XCTAssertFalse(GiftMath.grantsWeekKept(closed: sunday, days: week(), sides: [], gifts: [], calendar: gregorian))
     }
 
+    func testWeekSummaryOnlyOnSundayOfUnkeptWeekWithTwoClosedDays() {
+        let sunday = DayKey(year: 2026, month: 10, day: 11)
+        let days = week()
+        XCTAssertTrue(GiftMath.showsWeekSummary(closed: sunday, days: days, gifts: [], calendar: gregorian))
+        XCTAssertFalse(
+            GiftMath.showsWeekSummary(closed: DayKey(year: 2026, month: 10, day: 10), days: days, gifts: [], calendar: gregorian),
+            "일요일이 아니면 안 띄운다"
+        )
+        let given = [GiftMath.Record(kind: .weekKept, isOpened: false, week: DayKey(year: 2026, month: 10, day: 5))]
+        XCTAssertFalse(GiftMath.showsWeekSummary(closed: sunday, days: days, gifts: given, calendar: gregorian), "축하를 본 주는 안 띄운다")
+        XCTAssertFalse(GiftMath.showsWeekSummary(closed: sunday, days: [days[6]], gifts: [], calendar: gregorian), "마감한 날 하루뿐")
+        XCTAssertTrue(GiftMath.showsWeekSummary(closed: sunday, days: [days[0], days[6]], gifts: [], calendar: gregorian), "이틀이면 띄운다")
+        let lastWeekSunday = GiftMath.ClosedDay(day: DayKey(year: 2026, month: 10, day: 4), sugarOver: 0, caffeineOver: 0)
+        XCTAssertFalse(
+            GiftMath.showsWeekSummary(closed: sunday, days: [lastWeekSunday, days[6]], gifts: [], calendar: gregorian),
+            "지난주 마감은 세지 않는다"
+        )
+    }
+
+    func testLastWeekKeptCountsPreviousCalendarWeek() {
+        let nextSunday = DayKey(year: 2026, month: 10, day: 18)
+        var over: [Double?] = Array(repeating: 0, count: 7)
+        over[2] = 5
+        let days = Array(week(sugarOver: over).prefix(6))
+        XCTAssertEqual(GiftMath.lastWeekKept(closed: nextSunday, days: days, sides: [.sugar], calendar: gregorian), 5, "수 넘김·일 마감 안 함")
+        XCTAssertEqual(
+            GiftMath.lastWeekKept(closed: DayKey(year: 2026, month: 10, day: 13), days: days, sides: [.sugar], calendar: gregorian), 5,
+            "주 중간에 물어도 앞 주 전체"
+        )
+        XCTAssertNil(GiftMath.lastWeekKept(closed: DayKey(year: 2026, month: 10, day: 11), days: days, sides: [.sugar], calendar: gregorian), "앞 주 마감 없음")
+    }
+
+    func testWeekKeptTimelineLocksRightAfterClosedDayCup() {
+        let lead = WeekKeptTimeline.firstLead
+        let friday = WeekKeptTimeline.lockAt(lead: lead, closedIndex: 4)
+        XCTAssertEqual(friday, lead + WeekKeptTimeline.cupGap * 4 + WeekKeptTimeline.lockAfterLastCup, accuracy: 1e-9)
+        XCTAssertLessThan(friday, WeekKeptTimeline.lockAt(lead: lead, closedIndex: 6))
+        let plan = WeekKeptTimeline.plan(sides: 2, closedIndex: 6, hold: WeekKeptTimeline.keptHold, finale: WeekKeptTimeline.finale)
+        XCTAssertEqual(plan.starts.count, 2)
+        XCTAssertEqual(plan.starts[1], plan.locks[0] + plan.hold + WeekKeptTimeline.slide, accuracy: 1e-9)
+        XCTAssertEqual(plan.end, plan.finaleAt + WeekKeptTimeline.finale, accuracy: 1e-9)
+        XCTAssertEqual(WeekKeptTimeline.page(plan.starts[1], plan: plan), 1, accuracy: 1e-9)
+        XCTAssertEqual(
+            WeekKeptTimeline.scramble(from: "남긴 당", to: "주 목표 달성!", t: plan.locks[0], lock: plan.locks[0]), "주 목표 달성!"
+        )
+        let missed = WeekKeptTimeline.cup(lead + 0.16, index: 0, lead: lead, kept: false)
+        XCTAssertEqual(missed.lift, 0, "못 지킨 날 잔은 안 튄다")
+        XCTAssertGreaterThan(WeekKeptTimeline.cup(lead + 0.16, index: 0, lead: lead, kept: true).lift, 10)
+    }
+
     func testProOfferStartsFromTheSecondHeartForFreeUsers() {
         XCTAssertFalse(GiftMath.offersPro(heartsBefore: 0, isPro: false), "첫 마음은 그냥 웃고 넘어간다")
         XCTAssertTrue(GiftMath.offersPro(heartsBefore: 1, isPro: false))

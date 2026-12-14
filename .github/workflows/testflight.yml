@@ -212,6 +212,13 @@ jobs:
           shoot consent-revised light large -screenshotConsent revised
           shoot glass-inventory light large -cupSet.sugar glass-soda -cupSet.caffeine glass-beans -initialTab settings -screenshotInventory YES -screenshotCaps 3
           shoot settings light large -initialTab settings
+          # 설정 > 메뉴 상세정보(SPEC §4.4): 브랜드 목록 → 블루보틀(통째 추정) 메뉴 → 투썸 카페인만 추정 → 더벤티 원두별 → 큰 글자.
+          shoot menu-info light large -initialTab settings -screenshotMenuInfo list
+          shoot menu-info-bluebottle light large -initialTab settings -screenshotMenuInfo bluebottle
+          shoot menu-info-bluebottle-drink light large -initialTab settings -screenshotMenuInfo bluebottle -screenshotMenuInfoDrink bluebottle:뉴올리언스:both
+          shoot menu-info-twosome-drink light large -initialTab settings -screenshotMenuInfo twosome -screenshotMenuInfoDrink twosome:구운-밤-라떼:iced
+          shoot menu-info-theventi-drink light large -initialTab settings -screenshotMenuInfo theventi -screenshotMenuInfoDrink theventi:바닐라딥라떼:both
+          shoot menu-info-drink-type-ax-xl light accessibility-extra-large -initialTab settings -screenshotMenuInfo twosome -screenshotMenuInfoDrink twosome:구운-밤-라떼:iced
           # 위젯(SPEC §4.6). 홈 화면은 못 찍으니 위젯과 같은 그림을 앱이 늘어놓는다(Debug `-screenshotWidget small|medium|large|large-more`).
           shoot widget-small light large -screenshotWidget small
           shoot widget-medium light large -screenshotWidget medium
@@ -305,7 +312,7 @@ jobs:
           shoot brand-mega light large -seedDemo YES -screenshotBrand mega
           shoot brand-cvs-juice light large -seedDemo YES -screenshotBrand cvs -screenshotBrandQuery "주스"
           shoot brand-panel light large -seedDemo YES -screenshotBrand starbucks -screenshotBrandQuery "딸기" -screenshotBrandPanel YES
-          # 게시 브랜드의 빈 칸 추정(2026-12-01): 추정한 면에만 "추정". 작은 줄만 추정(투썸 고구마)·큰 숫자가 추정(파바 디카페인 빅).
+          # 게시 브랜드의 빈 칸 추정(2026-12-01): 작은 줄만 추정(투썸 고구마)·큰 숫자가 추정(파바 디카페인 빅). 2026-12-12부터 "추정" 표시 없이 값만.
           shoot brand-gap-small light large -seedDemo YES -screenshotBrand twosome -screenshotBrandQuery "고구마"
           shoot brand-gap-small-panel light large -seedDemo YES -screenshotBrand twosome -screenshotBrandQuery "꿀 고구마" -screenshotBrandPanel YES
           shoot brand-gap-primary light large -seedDemo YES -screenshotBrand parisbaguette -screenshotBrandQuery "디카페인"
@@ -325,7 +332,7 @@ jobs:
           shoot tracks-record-caffeine light large -seedDemo YES -screenshotTracks caffeine -screenshotRecord YES
           shoot tracks-daylog-caffeine light large -seedDemo YES -screenshotTracks caffeine -screenshotDayLog YES
           shoot brand-type-ax-xl light accessibility-extra-large -seedDemo YES -screenshotBrand starbucks
-          # 영양정보 비공개 브랜드는 추정치에 "추정"을 붙인다(2026-11-01, SPEC §2 예외).
+          # 영양정보 비공개 브랜드(추정치, SPEC §2 예외). 2026-12-12부터 "추정" 표시·잔 기준 안내 없이 값만.
           shoot brand-estimated light large -seedDemo YES -screenshotBrand bluebottle
           shoot brand-estimated-dark dark large -seedDemo YES -screenshotBrand bluebottle
           shoot brand-estimated-panel light large -seedDemo YES -screenshotBrand bluebottle -screenshotBrandQuery "라떼" -screenshotBrandPanel YES
@@ -523,13 +530,21 @@ jobs:
           shoot early-apply-beans light large -screenshotTrade apply -screenshotTradeItem glass-beans -tradeApplyAt 1.05
           shoot starter-cap light large -screenshotSide caffeine -screenshotGift starterCap -screenshotGiftCard YES -screenshotGiftContent cap -giftRevealAt 3
           shoot trends-caps light large -initialTab trends -screenshotCaps 3
-          # 기준 지킨 주 축하(2026-10-12): -weekKeptAt = 시작 뒤 초(가속 시계). 한 면: 0.8 글자 섞이는 중, 1.3 점프·팡파레.
-          # 두 면: 2.75 카페인으로 넘기는 중, 4.1 카페인 점프.
-          shoot weekkept-scramble light large -screenshotWeekKept sugar -weekKeptAt 0.8
-          shoot weekkept-jump light large -screenshotWeekKept sugar -weekKeptAt 1.3
-          shoot weekkept-slide light large -screenshotWeekKept both -weekKeptAt 2.75
-          shoot weekkept-kain light large -screenshotWeekKept both -weekKeptAt 4.1
+          # 기준 지킨 주 축하(2026-10-12, 강화 2026-12-11): -weekKeptAt = 시작 뒤 초(가속 시계). 마감 날은 그 주 금요일로 고정.
+          # 한 면: 0.7 잔이 튀며 글자 섞이는 중, 1.2 첫 점프·팡파레·색종이, 2.0 한마디. 두 면: 3.1 카페인으로 넘기는 중,
+          # 4.35 카인 점프, 6.75 로슈가 올라와 같이 뜀.
+          shoot weekkept-scramble light large -screenshotWeekKept sugar -weekKeptAt 0.7
+          shoot weekkept-jump light large -screenshotWeekKept sugar -weekKeptAt 1.2
+          shoot weekkept-line light large -screenshotWeekKept sugar -weekKeptAt 2.0
+          shoot weekkept-slide light large -screenshotWeekKept both -weekKeptAt 3.1
+          shoot weekkept-kain light large -screenshotWeekKept both -weekKeptAt 4.35
+          shoot weekkept-finale light large -screenshotWeekKept both -weekKeptAt 6.75
           shoot weekkept-ax-xl light accessibility-extra-large -screenshotWeekKept sugar -weekKeptAt 2.0
+          # 못 지킨 주 요약(2026-12-11): 그 주 일요일 마감. 2.0 = 멈추고 아래 두 줄까지 올라온 뒤. 지킨 날 0이면 큰 숫자 없음.
+          shoot weeksummary light large -screenshotWeekSummary sugar -screenshotWeekSlots kkmkmmk -screenshotLastWeek 4 -weekKeptAt 2.0
+          shoot weeksummary-both light large -screenshotWeekSummary both -screenshotWeekSlots kkmkmmk -weekKeptAt 2.0
+          shoot weeksummary-zero light large -screenshotWeekSummary sugar -screenshotWeekSlots mmmmmmm -screenshotLastWeek 2 -weekKeptAt 2.0
+          shoot weeksummary-ax-xl light accessibility-extra-large -screenshotWeekSummary sugar -screenshotWeekSlots kkmkmmk -screenshotLastWeek 4 -weekKeptAt 2.0
           shoot levelup-nickname light large -screenshotLevelUp 8 -levelUpAt 2.2 -nickname.roshu 몽실
           shoot settings-nickname light large -initialTab settings -screenshotNicknameRows YES -nickname.roshu 몽실
           # 영어판(SPEC §9.9 Phase 1b). 긴 영어 문장이 넘치는지 큰 글자에서도 본다.
@@ -547,6 +562,7 @@ jobs:
           shoot_en type-ax-xl accessibility-extra-large
           shoot_en cup-hint large -screenshotCupHint YES
           shoot_en settings large -initialTab settings
+          shoot_en menu-info-drink large -initialTab settings -screenshotMenuInfo us-starbucks -screenshotMenuInfoDrink us-starbucks:aerocano:iced
           shoot_en settings-type-ax-xl accessibility-extra-large -initialTab settings
           shoot_en update-available large -screenshotUpdate available -mockPro YES
           shoot_en update-required large -screenshotUpdate required
@@ -578,7 +594,8 @@ jobs:
           shoot_en stamp-roulette large -screenshotStamps 14 -screenshotStampSeen 13 -screenshotStampInstant YES
           shoot_en stamp-early-stage large -screenshotStamps 7 -screenshotStampSeen 6 -earlyBird YES -screenshotStampInstant YES
           shoot_en trends-caps large -initialTab trends -screenshotCaps 3
-          shoot_en weekkept large -screenshotWeekKept sugar -weekKeptAt 1.75
+          shoot_en weekkept large -screenshotWeekKept sugar -weekKeptAt 2.0
+          shoot_en weeksummary large -screenshotWeekSummary sugar -screenshotWeekSlots kkmkmmk -screenshotLastWeek 4 -weekKeptAt 2.0
           shoot_en paywall-type-ax-xl accessibility-extra-large -mockPro YES -screenshotPaywall YES
           shoot_en record large -seedDemo YES -screenshotRecord YES
           shoot_en daylog large -seedDemo YES -screenshotDayLog YES
@@ -646,6 +663,7 @@ jobs:
           shoot_zh light large
           shoot_zh type-ax-xl accessibility-extra-large
           shoot_zh settings large -initialTab settings
+          shoot_zh menu-info-drink large -initialTab settings -screenshotMenuInfo tw-cama -screenshotMenuInfoDrink tw-cama:厚蜜地瓜抹茶歐蕾:hot
           shoot_zh settings-type-ax-xl accessibility-extra-large -initialTab settings
           shoot_zh update-available large -screenshotUpdate available -mockPro YES
           shoot_zh update-required large -screenshotUpdate required

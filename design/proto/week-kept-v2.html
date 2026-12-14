@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>슈가캡 · 주간 축하 강화 + 못 지킨 주 요약 (시안)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 주간 축하 강화 + 못 지킨 주 요약 시안(2026-12-09 대표님). 좌표는 폰 pt(402×874), 앱 WeekKeptCelebrationView와 같은 자리.
+     URL: ?mode=kept|now|summary &sides=sugar|caffeine|both &case=four|three|zero|one|achieved &confetti=0 &carrier=last|sugar|caffeine &rm=1 &t=<초>(그 순간에 멈춤) &z=<배율>
+     kept = 강화안, now = 지금 앱(비교용), summary = 못 지킨 주 요약. 무대를 누르면 앱처럼 시계가 두 배씩(최대 4배) 빨라진다. */
+  * { box-sizing: border-box; margin: 0; }
+  html, body { background: #2A2A2E; font-family: "Pretendard", sans-serif; color: #18181B; }
+  body { display: flex; gap: 28px; padding: 24px; align-items: flex-start; }
+  .phone { position: relative; width: 402px; height: 874px; overflow: hidden; background: #F3F5F8; border-radius: 44px; flex: none; transform-origin: 0 0; cursor: pointer; user-select: none; }
+  .abs { position: absolute; }
+
+  .head { position: absolute; left: 24px; right: 24px; top: 124px; }
+  .mast { display: flex; align-items: center; justify-content: space-between; min-height: 44px; border-bottom: 1px solid #18181B; }
+  .mast b { font-size: 15px; font-weight: 700; }
+  .mast span { font-size: 13px; font-weight: 500; color: #8A8A8E; font-variant-numeric: tabular-nums; }
+  .title { margin-top: 18px; font-size: 34px; font-weight: 800; letter-spacing: -0.68px; line-height: 41px; white-space: nowrap; }
+  .figure { display: flex; align-items: flex-start; gap: 6px; margin-top: 4px; }
+  .figure b { font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; }
+  .figure span { font-size: 22px; font-weight: 700; }
+  .row { display: flex; justify-content: space-between; align-items: center; min-height: 44px; border-top: 1px solid rgba(60,60,67,.18);
+    font-size: 15px; color: #8A8A8E; }
+  .row b { font-weight: 700; color: #18181B; font-variant-numeric: tabular-nums; }
+  .row.deck { justify-content: flex-end; gap: 6px; margin-top: 22px; }
+  .row .over { color: #D23B55; }
+  .nudge { margin-top: 14px; font-size: 17px; font-weight: 700; letter-spacing: -0.2px; }
+
+  .wall { position: absolute; left: 0; right: 0; top: 0; height: 706px; background: #F3F5F8; }
+  .table { position: absolute; left: 0; right: 0; top: 706px; bottom: 0; background: #ECEFF2; border-top: 1px solid #E1E5E9; }
+  .strip { position: absolute; left: 0; top: 0; width: 402px; height: 874px; }
+  .char { position: absolute; transform-origin: 50% 100%; }
+  .char img { display: block; height: 100%; }
+  .cup { position: absolute; top: 654px; width: 55.14px; text-align: center; }
+  .cup img { display: block; width: 50px; height: 97.5px; object-fit: contain; margin: 0 auto; transform-origin: 50% 100%; }
+  .cup .n { margin-top: 10px; font-size: 17px; font-weight: 700; letter-spacing: -0.3px; font-variant-numeric: tabular-nums; height: 22px; }
+  .cup .d { font-size: 12px; color: #8A8A8E; height: 18px; line-height: 18px; }
+  .cup .d.today { color: #18181B; font-weight: 600; }
+  .dots { position: absolute; left: 0; right: 0; top: 798px; text-align: center; }
+  .dots i { display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin: 0 4px; }
+  canvas { position: absolute; left: 0; top: 0; pointer-events: none; }
+  .gone { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 40px;
+    font-size: 17px; color: #6E6E73; line-height: 1.5; }
+  .gone[hidden] { display: none; }
+
+  .panel { width: 330px; color: #EDEDF0; font-size: 13px; line-height: 1.45; }
+  .panel h1 { font-size: 17px; font-weight: 700; margin-bottom: 14px; }
+  .panel h2 { font-size: 12px; font-weight: 600; color: #A1A1A8; margin: 16px 0 6px; }
+  .seg { display: flex; flex-wrap: wrap; gap: 6px; }
+  .seg button { font: inherit; font-size: 13px; padding: 7px 10px; border-radius: 8px; border: 1px solid #4A4A50; background: #343438; color: #EDEDF0; cursor: pointer; }
+  .seg button.on { background: #EDEDF0; color: #18181B; border-color: #EDEDF0; font-weight: 600; }
+  .note { color: #A1A1A8; margin-top: 6px; }
+  .log { margin-top: 6px; min-height: 120px; background: #1F1F22; border-radius: 8px; padding: 8px 10px; font-size: 12px; color: #C9C9CF; }
+  .log div { display: flex; justify-content: space-between; }
+  .clock { margin-top: 8px; color: #A1A1A8; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<div class="phone" id="phone">
+  <div class="wall"></div>
+  <div class="strip" id="chars"></div>
+  <div class="table"></div>
+  <div class="strip" id="cups"></div>
+  <div class="head" id="head">
+    <div class="mast"><b>이번 주</b><span>12.1 – 12.7</span></div>
+    <div class="title" id="title"></div>
+    <div class="figure" id="figure"><b id="fig"></b><span id="unit"></span></div>
+    <div class="row deck"><span>하루 기준</span><b id="limit"></b></div>
+    <div id="extra"></div>
+  </div>
+  <div class="dots" id="dots"></div>
+  <canvas id="fx" width="402" height="874"></canvas>
+  <div class="gone" id="gone" hidden>마감한 날이 2일 미만인 주라<br>요약이 뜨지 않아요.<br>먹이기를 닫으면 바로 오늘 화면.</div>
+</div>
+
+<div class="panel">
+  <h1>주간 축하 강화 · 못 지킨 주 요약</h1>
+  <h2>화면</h2>
+  <div class="seg" data-key="mode">
+    <button data-v="kept">지킨 주 · 강화안</button><button data-v="now">지킨 주 · 지금 앱</button><button data-v="summary">못 지킨 주 요약</button>
+  </div>
+  <h2>기록하는 면</h2>
+  <div class="seg" data-key="sides"><button data-v="sugar">당</button><button data-v="caffeine">카페인</button><button data-v="both">둘 다</button></div>
+  <div id="summaryOnly">
+    <h2>요약 상황</h2>
+    <div class="seg" data-key="case">
+      <button data-v="four">7일 마감 · 4일 지킴</button><button data-v="three">6일 마감 · 3일 지킴</button>
+      <button data-v="zero">6일 마감 · 0일 지킴</button><button data-v="one">1일만 마감</button>
+      <button data-v="achieved">이미 달성한 주</button>
+    </div>
+  </div>
+  <div id="keptOnly">
+    <h2>선물 가져오는 캐릭터 (한마디가 이 면에서 뜸)</h2>
+    <div class="seg" data-key="carrier"><button data-v="last">마지막 면</button><button data-v="sugar">로슈</button><button data-v="caffeine">카인</button></div>
+    <h2>색종이</h2>
+    <div class="seg" data-key="confetti"><button data-v="1">켬</button><button data-v="0">끔</button></div>
+  </div>
+  <h2>동작 줄이기</h2>
+  <div class="seg" data-key="rm"><button data-v="0">끔</button><button data-v="1">켬</button></div>
+  <h2>재생</h2>
+  <div class="seg"><button id="replay">다시 보기</button></div>
+  <div class="note">무대를 누르면 앱처럼 두 배씩 빨라져요(최대 4배).</div>
+  <h2>햅틱 (실기기에서 울릴 것)</h2>
+  <div class="log" id="log"></div>
+  <div class="clock" id="clock"></div>
+</div>
+
+<script>
+const q = new URLSearchParams(location.search);
+const S = {
+  mode: q.get("mode") || "kept",
+  sides: q.get("sides") || "both",
+  case: q.get("case") || "four",
+  confetti: q.get("confetti") || "1",
+  carrier: q.get("carrier") || "last",
+  rm: q.get("rm") || "0",
+};
+const frozen = q.has("t") ? parseFloat(q.get("t")) : null;
+if (q.has("z")) document.getElementById("phone").style.transform = `scale(${q.get("z")})`;
+
+const SIDE = {
+  sugar: { label: "당", unit: "g", limit: 50, cup: "strawberry-latte", char: "../../SugarCap/Resources/Shared.xcassets/character-roshu.imageset/roshu.png",
+    height: 190, sink: 64, over: "#D23B55", fan: ["#F6E56A", "#5DA9F0", "#FFFFFF", "#F2A7B8", "#F2CF3F"], name: "로슈" },
+  caffeine: { label: "카페인", unit: "mg", limit: 400, cup: "iced-americano", char: "../../SugarCap/Resources/Shared.xcassets/character-kain.imageset/kain.png",
+    height: 168, sink: 40, over: "#9A5B2A", fan: ["#8FCB96", "#EDE8C9", "#FFFFFF", "#5FA868", "#F2CF3F"], name: "카인" },
+};
+// 그 주 월~일 먹은 양. null = 기록도 마감도 없는 날.
+// 그 주 월~일 먹은 양. null = 마감 안 한 날, at = 이 화면이 뜬 마감 날(0=월, 그 뒤는 아직 안 온 날).
+// 지킨 날 = 기록하는 면 전부 기준 안(GiftMath.weekSlots). 선물은 5일째 지킨 날 그 자리에서(2026-11-19 규칙).
+const DATA = {
+  kept: { at: 4, sugar: [32, 41, 18, 45, 27, null, null], caffeine: [180, 250, 120, 300, 210, null, null], lastWeek: 3 },
+  four: { at: 6, sugar: [32, 63, 18, 45, 71, 38, 22], caffeine: [180, 450, 120, 300, 210, 520, 90], lastWeek: 4 },
+  three: { at: 6, sugar: [null, 58, 41, 66, 30, 42, 25], caffeine: [null, 380, 360, 290, 510, 240, 330], lastWeek: 2 },
+  zero: { at: 6, sugar: [62, 55, 70, null, 58, 61, 80], caffeine: [420, 450, 480, null, 520, 410, 600], lastWeek: 1 },
+  one: { at: 6, sugar: [null, null, null, null, null, null, 40], caffeine: [null, null, null, null, null, null, 300], lastWeek: null },
+  achieved: { at: 6, sugar: [32, 41, 18, 45, 27, 62, 22], caffeine: [180, 250, 120, 300, 210, 150, 90], lastWeek: 4 },
+};
+const WEEKDAYS = ["월", "화", "수", "목", "금", "토", "일"];
+const CUP_STEPS = (left, limit) => left <= 0 ? 0 : left >= limit ? 100 : left / limit < 0.5 ? 30 : left / limit < 0.8 ? 50 : 80;
+const cupSrc = (side, step) => `../../SugarCap/Resources/Assets.xcassets/cutout-${SIDE[side].cup}-${step}.imageset/${step}.png`;
+const fmt = (n) => Math.round(n).toLocaleString("ko-KR");
+
+// ── 시간표 ───────────────────────────────────────────
+const T = {
+  firstLead: 0.4, nextLead: 0.2, scramble: 0.4, stagger: 0.05, slide: 0.5,
+  cupGap: 0.11, cupPop: 0.32,
+  hold: { now: 1.4, kept: 1.9, summary: 1.7 },
+  finale: 1.5,
+};
+const seg = (t, a, b, ease = (x) => x) => t <= a ? 0 : t >= b ? 1 : ease((t - a) / (b - a));
+const p3io = (x) => x < 0.5 ? 8 * x ** 4 : 1 - (-2 * x + 2) ** 4 / 2;
+const p2o = (x) => 1 - (1 - x) ** 2;
+
+function carrier() { const l = sidesList(); return l.includes(S.carrier) ? S.carrier : l[l.length - 1]; }
+function sidesList() { return S.sides === "both" ? ["sugar", "caffeine"] : [S.sides]; }
+function dataset() { return S.mode === "summary" ? DATA[S.case] : DATA.kept; }
+
+const REQUIRED = 5;
+function closedAt() { return dataset().at; }
+// 그날을 지켰는지: 기록하는 면 전부 마감했고 기준 안.
+function keptDay(i) { return i <= closedAt() && sidesList().every((side) => { const u = dataset()[side][i]; return u !== null && u <= SIDE[side].limit; }); }
+function keptCount() { let n = 0; for (let i = 0; i < 7; i++) if (keptDay(i)) n++; return n; }
+function closedCount() { return dataset()[sidesList()[0]].filter((u, i) => i <= closedAt() && u !== null).length; }
+function stats(side) {
+  const used = dataset()[side];
+  const limit = SIDE[side].limit;
+  const days = used.map((u, i) => ({ i, used: u, recorded: u !== null, left: u === null ? 0 : Math.max(0, limit - u), over: u === null ? 0 : Math.max(0, u - limit) }));
+  const recorded = days.filter((d) => d.recorded).length;
+  const kept = days.filter((d) => d.recorded && d.over === 0).length;
+  const total = days.reduce((s, d) => s + d.left, 0);
+  const worst = days.filter((d) => d.over > 0).sort((a, b) => b.over - a.over)[0] || null;
+  return { days, recorded, kept, total, worst };
+}
+
+function targetText(side) {
+  if (S.mode !== "summary") return "주 목표 달성!";
+  return `지킨 날 ${keptCount()} / ${REQUIRED}`;
+}
+
+// 면마다 시작·멈춤 시각, 그리고 끝.
+function plan() {
+  const sides = sidesList();
+  const hold = T.hold[S.mode];
+  const starts = [], locks = [];
+  let cursor = 0;
+  sides.forEach((side, k) => {
+    const lead = k === 0 ? T.firstLead : T.nextLead;
+    starts.push(cursor);
+    const letters = [...targetText(side)].length;
+    // 지금 앱: 글자만 차례로 멈춘다. 강화안·요약: 잔이 월→일 차례로 튀고 일요일 잔과 함께 마지막 글자가 멈춘다.
+    const lock = S.mode === "now" ? lead + T.scramble + T.stagger * (letters - 1) : lead + T.cupGap * closedAt() + 0.12;
+    locks.push(cursor + lock);
+    cursor += lock + hold + (k < sides.length - 1 ? T.slide : 0);
+  });
+  const finale = S.mode === "kept" && sides.length > 1 ? T.finale : 0;
+  return { starts, locks, end: cursor + finale, finaleAt: cursor, hold };
+}
+
+function page(t, P) {
+  let p = 0;
+  for (const lock of P.locks.slice(0, -1)) p += seg(t, lock + P.hold, lock + P.hold + T.slide, p3io);
+  return p;
+}
+
+// 글자 섞기. 멈추는 순서는 앞 글자부터, 마지막 글자가 `lock`에 멈춘다.
+const POOL = [..."가날담롱뭉별솔앙잔콩탕퐁훅달목표주성당남긴일중켰지"];
+function scramble(from, to, t, lock) {
+  const a = [...from], b = [...to], n = Math.max(a.length, b.length);
+  let out = "";
+  for (let i = 0; i < n; i++) {
+    const stop = lock - T.stagger * (b.length - 1 - Math.min(i, b.length - 1));
+    const start = stop - T.scramble;
+    const goal = b[i];
+    if (t < start) { if (i < a.length) out += a[i]; }
+    else if (t >= stop) { if (goal !== undefined) out += goal; }
+    else if (goal === " ") out += " ";
+    else if (goal !== undefined && /[0-9!]/.test(goal)) out += "0123456789"[(Math.floor(t * 20) * 7 + i * 3) % 10];
+    else out += POOL[Math.abs((Math.floor(t * 20) * 31 + i * 17) * 2654435761 >> 7) % POOL.length];
+  }
+  return out;
+}
+
+// 앱 WeekKeptTimeline.jump와 같은 세 번 방방. u = 멈춘 뒤 초.
+function jump(u, hops) {
+  const bump = (t, a, len) => { const k = seg(t, a, a + len); return k > 0 && k < 1 ? Math.sin(Math.PI * k) : 0; };
+  let lift = 0, squash = 0;
+  for (const h of hops) {
+    const p = (u - h.at) / h.length;
+    if (p > 0 && p < 1) { lift += 4 * p * (1 - p) * h.height; squash -= 0.5 * (1 - Math.abs(2 * p - 1)); }
+    squash += bump(u, h.at - 0.08, 0.08) * h.height / 0.3;
+    squash += bump(u, h.at + h.length, 0.1) * h.height / 0.3;
+  }
+  return { lift, squash };
+}
+const HOPS3 = [{ at: 0, length: 0.42, height: 0.3 }, { at: 0.52, length: 0.34, height: 0.18 }, { at: 0.96, length: 0.28, height: 0.1 }];
+const HOP1 = [{ at: 0.05, length: 0.36, height: 0.12 }];
+
+// ── 장면 만들기 ───────────────────────────────────────
+const $ = (id) => document.getElementById(id);
+const cupX = (i) => 8 + 386 * (i + 0.5) / 7;
+let dom = null;
+
+function build() {
+  const sides = sidesList();
+  $("chars").innerHTML = ""; $("cups").innerHTML = ""; $("dots").innerHTML = "";
+  dom = { sides: {} };
+  sides.forEach((side, k) => {
+    const st = stats(side), def = SIDE[side];
+    const ch = document.createElement("div");
+    ch.className = "char";
+    ch.style.height = def.height + "px";
+    ch.innerHTML = `<img src="${def.char}" alt="">`;
+    $("chars").appendChild(ch);
+    const cups = st.days.map((d, i) => {
+      const el = document.createElement("div");
+      el.className = "cup";
+      const step = d.recorded ? CUP_STEPS(d.left, def.limit) : 0;
+      let n;
+      if (!d.recorded) n = `<div class="n" style="color:rgba(60,60,67,.3);font-weight:500">-</div>`;
+      else if (d.over > 0) n = `<div class="n" style="color:${def.over}">+${fmt(d.over)}</div>`;
+      else n = `<div class="n">${fmt(d.left)}</div>`;
+      el.innerHTML = `<img src="${cupSrc(side, step)}" alt="">${n}<div class="d ${i === closedAt() ? "today" : ""}">${i === closedAt() ? "오늘" : WEEKDAYS[i]}</div>`;
+      $("cups").appendChild(el);
+      return el;
+    });
+    // 강화안 마무리: 두 면을 다 지켰으면 로슈가 카인 옆으로 올라와 같이 뛴다.
+    let guest = null;
+    if (k === sides.length - 1 && S.mode === "kept" && sides.length > 1) {
+      guest = document.createElement("div");
+      guest.className = "char";
+      guest.style.height = SIDE.sugar.height + "px";
+      guest.innerHTML = `<img src="${SIDE.sugar.char}" alt="">`;
+      $("chars").appendChild(guest);
+    }
+    dom.sides[side] = { k, ch, cups, guest, stats: st };
+    if (sides.length > 1) { const d = document.createElement("i"); $("dots").appendChild(d); }
+  });
+  const digits = Math.max(...sides.map((s) => fmt(stats(s).total).length));
+  dom.figSize = digits <= 2 ? 150 : digits === 3 ? 124 : digits <= 5 ? 100 : 80;
+  $("fig").style.fontSize = dom.figSize + "px";
+  $("fig").style.letterSpacing = (-0.045 * dom.figSize) + "px";
+  $("fig").style.margin = `${-0.04 * dom.figSize}px ${0.045 * dom.figSize}px ${-0.06 * dom.figSize}px 0`;
+  $("unit").style.marginTop = (dom.figSize * 0.03) + "px";
+  // 요약은 일요일 마감에서, 마감한 날 2일 이상이고 그 주 선물을 아직 안 받았을 때만(대표님 2026-12-09·12-11).
+  const none = S.mode === "summary" && (closedCount() < 2 || keptCount() >= REQUIRED);
+  $("gone").innerHTML = keptCount() >= REQUIRED
+    ? "이미 달성해 축하를 본 주라<br>요약이 뜨지 않아요.<br>먹이기를 닫으면 바로 오늘 화면."
+    : "마감한 날이 2일 미만인 주라<br>요약이 뜨지 않아요.<br>먹이기를 닫으면 바로 오늘 화면.";
+  $("gone").hidden = !none;
+  for (const id of ["head", "chars", "cups", "dots", "fx"]) $(id).style.visibility = none ? "hidden" : "visible";
+  dom.none = none;
+}
+
+// ── 그리기 (t의 순수 함수) ─────────────────────────────
+const fx = $("fx").getContext("2d");
+function noise(i, c) { const x = Math.sin(i * 127.1 + c * 311.7) * 43758.5453; return x - Math.floor(x); }
+
+function drawFanfare(foot, height, since, colors) {
+  for (let i = 0; i < 40; i++) {
+    const left = i % 2 === 0, kind = i % 4;
+    const s = since - (left ? 0 : 0.12);
+    if (s <= 0 || s >= 1.5) continue;
+    const lean = left ? -0.35 : 0.35;
+    const angle = -Math.PI / 2 + lean + (noise(i, 1) - 0.5) * 0.9;
+    const speed = 260 + noise(i, 2) * 170;
+    const ox = foot.x + (left ? -1 : 1) * height * 0.75, oy = foot.y - 6;
+    const drag = 1 - 0.25 * s;
+    const x = ox + Math.cos(angle) * speed * s * drag;
+    const y = oy + Math.sin(angle) * speed * s + 0.5 * 560 * s * s;
+    piece(x, y, (noise(i, 3) - 0.5) * 1100 * s, kind, i, colors[i % colors.length], s < 1.15 ? 1 : Math.max(0, 1 - (s - 1.15) / 0.35));
+  }
+}
+
+function piece(x, y, deg, kind, i, color, alpha) {
+  const w = kind === 0 ? 6 : kind === 1 ? 3 : 5 + i % 3, h = kind === 0 ? 6 : kind === 1 ? 13 : 8;
+  fx.save(); fx.globalAlpha = alpha; fx.translate(x, y); fx.rotate(deg * Math.PI / 180); fx.fillStyle = color;
+  if (kind === 0) { fx.beginPath(); fx.ellipse(0, 0, w / 2, h / 2, 0, 0, Math.PI * 2); fx.fill(); }
+  else { fx.beginPath(); fx.roundRect(-w / 2, -h / 2, w, h, 1); fx.fill(); }
+  fx.restore();
+}
+
+// 위에서 내리는 색종이. 단색 납작 조각, 흔들리며 떨어진다(글로우·그라데이션 없음).
+function drawRain(since, colors) {
+  for (let i = 0; i < 90; i++) {
+    const delay = noise(i, 4) * 0.5;
+    const s = since - delay;
+    if (s <= 0 || s > 2.6) continue;
+    const x0 = noise(i, 5) * 402;
+    const speed = 210 + noise(i, 6) * 160;
+    const y = -20 + speed * s + 40 * s * s;
+    const x = x0 + Math.sin(s * (3 + noise(i, 7) * 3) + i) * 16;
+    const flip = Math.abs(Math.cos(s * (5 + noise(i, 8) * 6) + i));
+    fx.save(); fx.translate(x, y); fx.rotate((noise(i, 9) * 360 + s * 200) * Math.PI / 180); fx.scale(1, 0.25 + 0.75 * flip);
+    fx.globalAlpha = s > 2.1 ? Math.max(0, 1 - (s - 2.1) / 0.5) : 1;
+    fx.fillStyle = colors[i % colors.length];
+    const kind = i % 3;
+    if (kind === 0) fx.fillRect(-4, -6, 8, 12); else if (kind === 1) fx.fillRect(-2, -7, 4, 14); else { fx.beginPath(); fx.ellipse(0, 0, 4, 4, 0, 0, Math.PI * 2); fx.fill(); }
+    fx.restore();
+  }
+}
+
+function render(t) {
+  if (dom.none) return;
+  const P = plan(), sides = sidesList();
+  const pg = page(t, P);
+  const rm = S.rm === "1";
+  const idx = Math.min(sides.length - 1, Math.floor(pg + 0.5));
+  const side = sides[idx], def = SIDE[side], st = dom.sides[side].stats;
+  const local = t - P.starts[idx], lock = P.locks[idx] - P.starts[idx];
+  const enhanced = S.mode !== "now";
+
+  // 머리: 글자·큰 숫자·기준
+  const source = `남긴 ${def.label}`, target = targetText(side);
+  $("title").textContent = rm ? (local >= lock ? target : source) : scramble(source, target, local, lock);
+  let shown = st.total;
+  if (enhanced && !rm) {
+    // 잔이 튈 때마다 그날 남긴 양이 더해진다.
+    const lead = idx === 0 ? T.firstLead : T.nextLead;
+    shown = st.days.reduce((s, d) => s + d.left * seg(local, lead + T.cupGap * d.i, lead + T.cupGap * d.i + 0.18, p2o), 0);
+  }
+  // 지킨 날이 0일인 요약은 큰 숫자를 뺀다(대표님 2026-12-11).
+  $("figure").style.display = S.mode === "summary" && keptCount() === 0 ? "none" : "";
+  $("fig").textContent = fmt(shown);
+  $("unit").textContent = def.unit;
+  $("limit").textContent = `${fmt(def.limit)} ${def.unit}`;
+
+  // 요약 줄(못 지킨 주만): 제일 많이 넘긴 날, 지난주 비교, 한마디.
+  let extra = "";
+  if (S.mode === "summary") {
+    const appear = rm ? (local >= lock ? 1 : 0) : seg(local, lock + 0.15, lock + 0.45, p2o);
+    const rise = (1 - appear) * 12;
+    const days = ["월요일", "화요일", "수요일", "목요일", "금요일", "토요일", "일요일"];
+    const lw = dataset().lastWeek;
+    const worst = st.worst ? `${days[st.worst.i]} <b class="over" style="color:${def.over}">+${fmt(st.worst.over)} ${def.unit}</b>` : "<b>-</b>";
+    const cmp = lw === null ? "<b>-</b>" : `<b>${lw}일 → ${keptCount()}일</b>`;
+    extra = `<div style="opacity:${appear};transform:translateY(${rise}px)">
+      <div class="row"><span>제일 많이 넘긴 날</span><span>${worst}</span></div>
+      <div class="row" style="border-bottom:1px solid rgba(60,60,67,.18)"><span>지난주와 비교</span><span>${cmp}</span></div></div>`;
+  } else if (S.mode === "kept" && side === carrier()) {
+    // 선물을 가져오는 캐릭터 면에서만, 글자가 멈춘 뒤 한 줄(대표님 2026-12-10 "A만 넣어 담백하게").
+    const a2 = rm ? (local >= lock ? 1 : 0) : seg(local, lock + 0.6, lock + 0.9, p2o);
+    const name = side === "sugar" ? "로슈가" : "카인이";
+    extra = `<div class="nudge" style="opacity:${a2};transform:translateY(${(1 - a2) * 10}px)">${name} 선물을 챙겨 왔어요.</div>`;
+  }
+  $("extra").innerHTML = extra;
+
+  // 장면: 면마다 한 장씩 옆으로 붙어 있다.
+  const pageOpacity = rm ? 1 - Math.sin(Math.PI * (pg - Math.floor(pg))) : 1;
+  const shift = rm ? Math.round(pg) : pg;
+  fx.clearRect(0, 0, 402, 874);
+  sides.forEach((s, k) => {
+    const d = dom.sides[s], sd = SIDE[s];
+    const ox = (k - shift) * 402;
+    const kLocal = t - P.starts[k], kLock = P.locks[k] - P.starts[k];
+    const lead = k === 0 ? T.firstLead : T.nextLead;
+    d.cups.forEach((el, i) => {
+      el.style.left = (ox + cupX(i) - 27.57) + "px";
+      el.style.opacity = pageOpacity;
+      const day = d.stats.days[i];
+      const img = el.querySelector("img"), n = el.querySelector(".n");
+      if (!enhanced || rm) { img.style.transform = ""; n.style.opacity = 1; return; }
+      const at = lead + T.cupGap * i;
+      const p = seg(kLocal, at, at + T.cupPop);
+      // 지킨 날 잔만 통 튄다. 넘긴 날은 숫자만 드러나고, 기록 없는 날은 그대로.
+      const kept = keptDay(i);
+      const hop = kept && p > 0 && p < 1 ? Math.sin(Math.PI * p) : 0;
+      const sq = kept ? (seg(kLocal, at + T.cupPop, at + T.cupPop + 0.12) > 0 && seg(kLocal, at + T.cupPop, at + T.cupPop + 0.12) < 1 ? Math.sin(Math.PI * seg(kLocal, at + T.cupPop, at + T.cupPop + 0.12)) : 0) : 0;
+      img.style.transform = `translateY(${-14 * hop}px) scale(${1 + 0.05 * sq}, ${1 + 0.06 * hop - 0.06 * sq})`;
+      n.style.opacity = day.recorded && i <= closedAt() ? 0.22 + 0.78 * seg(kLocal, at, at + 0.15) : 1;
+    });
+    // 캐릭터: 일요일 잔 뒤.
+    const cx = ox + cupX(closedAt());
+    const since = kLocal - kLock;
+    let pose = { lift: 0, squash: 0 };
+    if (!rm) pose = S.mode === "summary" ? jump(since, HOP1) : jump(since, HOPS3);
+    place(d.ch, cx, sd, pose, pageOpacity);
+    if (!rm && S.mode !== "summary" && since > 0 && since < 1.6) drawFanfare({ x: cx, y: 706 }, sd.height, since, sd.fan);
+    if (!rm && S.mode === "kept" && S.confetti === "1" && since > 0) drawRain(since, sd.fan);
+
+    // 마무리: 로슈가 카인 왼쪽 잔 사이로 올라와 둘이 같이 크게 한 번.
+    if (d.guest) {
+      const u = t - P.finaleAt;
+      const up = rm ? (u > 0 ? 1 : 0) : seg(u, 0, 0.35, p2o);
+      d.guest.style.display = up > 0 ? "block" : "none";
+      const together = rm ? { lift: 0, squash: 0 } : jump(u - 0.5, [{ at: 0, length: 0.5, height: 0.34 }]);
+      place(d.guest, ox + cupX(closedAt() - 2.1), SIDE.sugar, { lift: together.lift, squash: together.squash }, pageOpacity, (1 - up) * (SIDE.sugar.height - SIDE.sugar.sink + 10));
+      if (u > 0.5) {
+        const both = rm ? { lift: 0, squash: 0 } : together;
+        place(d.ch, cx, sd, both, pageOpacity);
+        if (!rm) {
+          drawFanfare({ x: ox + cupX(closedAt() - 1.05), y: 706 }, 180, u - 0.5, [...SIDE.sugar.fan.slice(0, 3), ...SIDE.caffeine.fan.slice(0, 2)]);
+          if (S.confetti === "1") drawRain(u - 0.5, [...SIDE.sugar.fan, ...SIDE.caffeine.fan]);
+        }
+      }
+    }
+  });
+  [...$("dots").children].forEach((d, k) => { d.style.background = k === idx ? "#18181B" : "rgba(60,60,67,.22)"; });
+}
+
+function place(el, x, sd, pose, opacity, drop = 0) {
+  const w = sd.height * (sd === SIDE.sugar ? 935 / 1024 : 680 / 1024);
+  el.style.left = (x - w / 2) + "px";
+  el.style.top = (706 + sd.sink - sd.height - pose.lift * sd.height + drop) + "px";
+  el.style.transform = `scale(${1 + 0.06 * pose.squash}, ${1 - 0.1 * pose.squash})`;
+  el.style.opacity = opacity;
+}
+
+// ── 햅틱 기록 (실기기에서 울릴 것을 시안에선 목록으로) ──────────
+function haptics() {
+  const P = plan(), sides = sidesList(), list = [];
+  const enhanced = S.mode !== "now", rm = S.rm === "1";
+  sides.forEach((s, k) => {
+    const st = stats(s), lead = k === 0 ? T.firstLead : T.nextLead;
+    if (enhanced && !rm) st.days.forEach((d) => { if (keptDay(d.i)) list.push({ at: P.starts[k] + lead + T.cupGap * d.i, what: `${SIDE[s].label} ${WEEKDAYS[d.i]} 잔 · 톡(light)` }); });
+    list.push({ at: P.locks[k], what: S.mode === "summary" ? `${SIDE[s].label} 글자 멈춤 · 톡(soft)` : `${SIDE[s].label} 글자 멈춤 · 성공(success)` });
+    if (S.mode === "kept" && !rm) list.push({ at: P.locks[k] + 0.42, what: `${SIDE[s].name} 첫 착지 · 쿵(heavy)` });
+  });
+  if (S.mode === "kept" && sides.length > 1) list.push({ at: P.finaleAt + 1.0, what: "둘이 같이 착지 · 쿵(heavy)" });
+  return list.sort((a, b) => a.at - b.at);
+}
+
+// ── 시계 (앱 CelebrationClock과 같은 가속) ───────────────
+let clock = null, raf = 0, done = false;
+function newClock() { return { since: performance.now() / 1000, start: 0, from: sidesList().length > 1 ? 1.25 : 1, to: sidesList().length > 1 ? 1.25 : 1 }; }
+function clockTime(c, now) {
+  const u = Math.max(0, now - c.since), extra = c.to - c.from, ramp = 0.35;
+  return u < ramp ? c.start + c.from * u + extra * u * u / (2 * ramp) : c.start + c.from * u + extra * (u - ramp / 2);
+}
+function clockRate(c, now) { return c.from + (c.to - c.from) * Math.min(1, Math.max(0, now - c.since) / 0.35); }
+$("phone").addEventListener("click", () => {
+  if (!clock || done) return;
+  const now = performance.now() / 1000;
+  const r = clockRate(clock, now);
+  clock = { since: now, start: clockTime(clock, now), from: r, to: Math.min(4, Math.max(r, clock.to) * 2) };
+});
+
+function tick() {
+  const P = plan();
+  const t = frozen !== null ? frozen : clockTime(clock, performance.now() / 1000);
+  render(Math.min(t, P.end));
+  const hs = haptics();
+  $("log").innerHTML = hs.map((h) => `<div style="opacity:${t >= h.at ? 1 : 0.35}"><span>${h.what}</span><span>${h.at.toFixed(2)}초</span></div>`).join("");
+  done = t >= P.end;
+  $("clock").textContent = dom.none ? "" : done
+    ? `끝 (${P.end.toFixed(2)}초) → ${S.mode === "summary" ? "오늘 화면" : "선물 든 캐릭터 쪽 오늘 화면"}`
+    : `${t.toFixed(2)} / ${P.end.toFixed(2)}초`;
+  if (frozen === null && !done) raf = requestAnimationFrame(tick);
+}
+
+function start() {
+  cancelAnimationFrame(raf);
+  document.querySelectorAll(".seg[data-key]").forEach((g) => g.querySelectorAll("button").forEach((b) => b.classList.toggle("on", S[g.dataset.key] === b.dataset.v)));
+  $("summaryOnly").style.display = S.mode === "summary" ? "" : "none";
+  $("keptOnly").style.display = S.mode === "kept" ? "" : "none";
+  build();
+  clock = newClock();
+  done = false;
+  tick();
+}
+document.querySelectorAll(".seg[data-key]").forEach((g) => g.addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  S[g.dataset.key] = b.dataset.v;
+  const u = new URL(location.href); u.searchParams.set(g.dataset.key, b.dataset.v); u.searchParams.delete("t"); history.replaceState(null, "", u);
+  start();
+}));
+$("replay").addEventListener("click", start);
+Promise.all([...document.images].map((i) => i.decode().catch(() => {}))).then(start);
+</script>
+</body>
+</html>

@@ -40,7 +40,7 @@ Play 규정은 2026-12-05 Play Console 고객센터에서 확인했다. 출처�
 음료 줄이기는 즐거워야 하니까. 건강 관리를 트렌디하게, 당신을 위한 음료 기록 앱 슈가캡.
 ```
 ```
-A cup of sugar and caffeine that shrinks with every drink you log.
+Cutting back should be fun. SugarCap, the drink tracker made for you.
 ```
 ```
 每喝一杯，杯子就少一點。輕鬆記錄每天的糖和咖啡因。
@@ -78,7 +78,8 @@ A cup of sugar and caffeine that shrinks with every drink you log.
 ### English (US)
 
 ```
-SugarCap is a log for cutting back on sugar and caffeine.
+Cutting back should be fun.
+Healthy, made trendy. SugarCap, the drink tracker made for you.
 
 ■ A cup that empties as you drink
 Your day starts with a cup filled to your daily limit. Every drink you log takes its share out of the cup.

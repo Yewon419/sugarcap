@@ -162,12 +162,13 @@ sugar,caffeine,coffee,drink,tracker,log,diet,cut back,limit,starbucks,dutch bros
 
 프로모션 텍스트:
 ```
-Your daily cup of sugar and caffeine shrinks with every drink. At night, feed what's left to Roshu and Kain. 460+ Starbucks and Dutch Bros drinks, logged in two taps.
+Cutting back should be fun. Healthy, made trendy. SugarCap, the drink tracker made for you. 460+ Starbucks and Dutch Bros drinks, logged in two taps.
 ```
 
 설명:
 ```
-SugarCap is a log for cutting back on sugar and caffeine.
+Cutting back should be fun.
+Healthy, made trendy. SugarCap, the drink tracker made for you.
 
 ■ A cup that empties as you drink
 Your day starts with a cup filled to your daily limit. Every drink you log takes its share out of the cup.

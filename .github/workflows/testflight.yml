@@ -209,6 +209,7 @@ jobs:
           shoot consent light large -screenshotConsent summary
           shoot consent-full light large -screenshotConsent full
           shoot consent-type-ax-xl light accessibility-extra-large -screenshotConsent summary
+          shoot consent-revised light large -screenshotConsent revised
           shoot glass-inventory light large -cupSet.sugar glass-soda -cupSet.caffeine glass-beans -initialTab settings -screenshotInventory YES -screenshotCaps 3
           shoot settings light large -initialTab settings
           # 설정 > 메뉴 상세정보(SPEC §4.4): 브랜드 목록 → 블루보틀(통째 추정) 메뉴 → 투썸 카페인만 추정 → 더벤티 원두별 → 큰 글자.

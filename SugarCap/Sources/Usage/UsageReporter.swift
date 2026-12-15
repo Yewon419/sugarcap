@@ -35,6 +35,7 @@ struct IngestSignal: Codable, Equatable, Sendable {
 
     /// 퍼널: 설치 ID 해시 + 실행 세션, 시각 그대로.
     /// 음료 통계: 건마다 새 무작위 사용자 값, 세션 없음, 시각은 그날 0시(UTC)로 내려 퍼널 이벤트와 시각으로도 못 잇게 한다.
+    /// 주간 변화율: 음료 통계와 같되 시각을 그 주 월요일 0시(UTC)로 내린다.
     static func make(
         events: [UsageEvent], appID: String, installUser: String, isTestMode: Bool, technical: [String: String]
     ) -> [IngestSignal] {
@@ -44,6 +45,7 @@ struct IngestSignal: Codable, Equatable, Sendable {
         formatter.timeZone = TimeZone(secondsFromGMT: 0)
         var utc = Calendar(identifier: .gregorian)
         utc.timeZone = TimeZone(secondsFromGMT: 0)!
+        utc.firstWeekday = 2
 
         return events.map { event in
             let payload = technical.merging(event.parameters) { _, eventValue in eventValue }
@@ -53,9 +55,11 @@ struct IngestSignal: Codable, Equatable, Sendable {
                     receivedAt: formatter.string(from: event.createdAt), appID: appID, clientUser: installUser,
                     sessionID: event.sessionID?.uuidString, type: event.type, payload: payload,
                     isTestMode: isTestMode ? "true" : "false")
-            case .anonymous:
+            case .anonymous, .anonymousWeek:
+                let day = utc.startOfDay(for: event.createdAt)
+                let floored = event.scope == .anonymous ? day : utc.dateInterval(of: .weekOfYear, for: day)?.start ?? day
                 return IngestSignal(
-                    receivedAt: formatter.string(from: utc.startOfDay(for: event.createdAt)), appID: appID,
+                    receivedAt: formatter.string(from: floored), appID: appID,
                     clientUser: sha256Hex(UUID().uuidString), sessionID: nil, type: event.type, payload: payload,
                     isTestMode: isTestMode ? "true" : "false")
             }
@@ -164,9 +168,9 @@ final class UsageReporter {
         let isTestMode = await TestBuild.isActive()
         let technical = IngestSignal.technicalPayload(bundle: .main, locale: .current, process: .processInfo)
 
-        // 두 흐름을 같은 요청에 섞지 않는다.
+        // 흐름마다 따로 보내고 같은 요청에 섞지 않는다.
         var sent = 0
-        for scope in [UsageEvent.Scope.install, .anonymous] {
+        for scope in [UsageEvent.Scope.install, .anonymous, .anonymousWeek] {
             let batch = pending.filter { $0.scope == scope }
             guard !batch.isEmpty else { continue }
             let signals = IngestSignal.make(

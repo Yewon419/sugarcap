@@ -3,7 +3,7 @@ name: Security
 # 주간 보안 점검(2026-12-14). 리포가 public이라 히스토리·워크플로·의존성을 매주 다시 본다.
 # 실패하면 GitHub가 cron을 마지막으로 바꾼 사람에게 메일을 보낸다.
 # - secrets: 전체 히스토리 gitleaks
-# - workflows: zizmor(high 이상만 실패). 기존 medium(권한 미선언·persist-credentials)은 결과 로그에만 남는다.
+# - workflows: zizmor(high 이상만 실패). medium 이하는 결과 로그에만 남는다(2026-12-15 medium 0건으로 정리).
 # - python-deps: tools/scrape 의존성 pip-audit
 # - gradle-deps: Android 의존성 그래프 제출. 취약점은 이 잡이 아니라 Dependabot 알림으로 온다(Gradle은 제출해야 보인다).
 on:

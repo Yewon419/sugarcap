@@ -5,6 +5,9 @@ name: Store screenshots
 on:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 concurrency:
   group: store-screenshots-${{ github.ref }}
   cancel-in-progress: true
@@ -15,6 +18,8 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Xcode 버전
         run: xcodebuild -version

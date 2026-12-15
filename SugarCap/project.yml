@@ -52,6 +52,9 @@ targets:
         buildPhase: resources
       - path: ../data/catalog-global.json
         buildPhase: resources
+      # 개인정보 매니페스트. 위젯도 자기 번들에 따로 둔다(번들 안 파일 이름이 같아야 해서 폴더를 나눴다).
+      - path: Privacy/App/PrivacyInfo.xcprivacy
+        buildPhase: resources
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.sugarcap.app
@@ -180,6 +183,8 @@ targets:
       - path: Resources/Widget.xcassets
       - path: Resources/Fonts/Anton-Regular.ttf
       - path: Resources/Fonts/Pretendard-SemiBold.otf
+      - path: Privacy/Widget/PrivacyInfo.xcprivacy
+        buildPhase: resources
     dependencies:
       - sdk: WidgetKit.framework
       - sdk: SwiftUI.framework

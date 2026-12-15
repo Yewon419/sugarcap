@@ -37,13 +37,19 @@ jobs:
       - name: Install Android platform 37.2
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.2" > /dev/null
       # DB 테스트(androidTest)는 에뮬레이터가 없어 돌리지 않고 컴파일만 확인한다.
-      - name: Test and assemble
-        run: ./gradlew test assembleDebug assembleDebugAndroidTest --console=plain
+      # lint 오류가 쌓여도 CI가 몰랐다(2026-12-15 오류 5건 수정 후 추가). 경고는 통과, 오류만 실패.
+      - name: Test, assemble and lint
+        run: ./gradlew test assembleDebug assembleDebugAndroidTest lintDebug --console=plain
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: android-test-results
           path: android/app/build/reports/tests/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-lint-report
+          path: android/app/build/reports/lint-results-debug.html
       - uses: actions/upload-artifact@v4
         with:
           name: app-debug-apk

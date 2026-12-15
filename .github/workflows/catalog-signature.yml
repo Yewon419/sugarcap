@@ -1,0 +1,42 @@
+name: Catalog signature
+
+# 원격 카탈로그 서명 확인(SPEC §2.3, 2026-12-15). 개인키는 로컬(`PROJECT\_keys\슈가캡\`)에만 있고 CI는 공개키로 검증만 한다.
+# 실패하면 카탈로그를 고친 뒤 서명을 안 한 것이다: tools/scrape에서 `python -m sugarcap_scrape.sign --key <키> --data ..\..\data`.
+# main에서는 iOS 워크플로의 promote-catalog도 같은 검증을 통과해야 catalog-live를 옮긴다.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/catalog*"
+      - "tools/scrape/sugarcap_scrape/signing.py"
+      - "tools/scrape/sugarcap_scrape/verify_signatures.py"
+      - ".github/workflows/catalog-signature.yml"
+  pull_request:
+    paths:
+      - "data/catalog*"
+      - "tools/scrape/sugarcap_scrape/signing.py"
+      - "tools/scrape/sugarcap_scrape/verify_signatures.py"
+      - ".github/workflows/catalog-signature.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: tools/scrape
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: cryptography 설치
+        run: python -m pip install cryptography==51.0.1
+      - name: 서명 검증
+        run: python -m sugarcap_scrape.verify_signatures --data ../../data

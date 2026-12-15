@@ -100,6 +100,7 @@ Entry는 기록 시점 값을 스냅샷한다. 카탈로그 갱신으로 과거 
 - 수집 스크립트(Python, `tools/scrape/`) → `catalog.json` + 검증(`validate.py`: ID 유일성·ID 규칙 일치·브랜드별 최소 메뉴 수·이상치) → 리포 커밋. 검증 실패 시 파일을 쓰지 않고 exit 1.
 - 앱은 번들 JSON을 기본으로 쓰고, 원격 JSON이 더 최신(`built_at`)이면 교체. **서버 로직 없음 — 정적 파일 1개만 호스팅한다.**
 - 원격 배포처는 **GitHub raw의 `catalog-live` 브랜치**(2026-11-26 변경, 처음엔 Vercel 정적 배포였다, §9.4). 리포가 public으로 바뀌어(2026-09-24) raw URL이 인증 없이 열린다. iOS 워크플로가 main 테스트를 통과한 커밋으로만 이 브랜치를 옮기므로(`promote-catalog`), 검증·테스트를 안 거친 카탈로그는 앱에 가지 않는다.
+- 카탈로그마다 Ed25519 서명 `data/<이름>.json.sig`(서명 64바이트 base64)를 둔다(2026-12-15, 대표님 "로컬 키로"). 서명 대상은 raw가 내려주는 LF 바이트다. 개인키는 로컬에만 두고(`tools/scrape`의 `sugarcap_scrape.sign`), CI는 `data/catalog-signing.pub` 공개키로 검증만 한다. 서명이 안 맞으면 `promote-catalog`가 catalog-live를 옮기지 않는다. 앱 쪽 검증(같은 공개키를 앱에 넣고, 서명이 안 맞는 원격 파일은 버림)은 2단계로 따로 넣는다. 그 전 버전 앱은 서명을 보지 않는다.
 - 앱(`RemoteCatalog`, Release 빌드만)은 앞으로 올 때 나라별로 6시간에 한 번 ETag 조건부 요청을 보낸다. 받은 파일은 `CatalogStore.load`로 검증하고 `built_at`이 번들·기존 캐시보다 새로울 때만 Caches에 둔다. 쓰는 건 다음 실행(또는 메뉴 국가 전환)부터다. 네트워크·파싱 실패, 이 앱이 못 읽는 스키마, 깨진 캐시는 모두 번들 JSON으로 폴백하고, 앱 업데이트로 번들이 따라잡으면 캐시를 지운다.
 
 ## 3. 기준선

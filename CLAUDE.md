@@ -20,7 +20,9 @@ SSOT = `SPEC.md`. 세션 시작 시 SPEC §0·§8·§9부터 읽는다.
 ..\..\.venv\Scripts\python -m sugarcap_scrape.build --country global --out ..\..\data\catalog-global.json --reference ..\..\data\catalog.json   # 한국 카탈로그를 바꾸면 같이 다시 돌린다
 ..\..\.venv\Scripts\python -m sugarcap_scrape.build --country gb --out ..\..\data\catalog-gb.json --merge ..\..\data\catalog-gb.json --only gb-basic --reference ..\..\data\catalog.json   # ie·ca·au도 같다. 한국 카탈로그를 바꾸면 Basic만 다시 매긴다
 # 영어권(us·gb·au·ie·ca) 빌드는 나머지 네 카탈로그를 --neighbor로 하나씩 준다. 빠뜨리면 다른 나라 근거로 채운 빈칸이 지워진다(SPEC §2)
+..\..\.venv\Scripts\python -m sugarcap_scrape.sign --key ..\..\..\_keys\슈가캡\catalog-signing-ed25519.pem --data ..\..\data   # 카탈로그를 바꾸면 반드시. .sig를 카탈로그와 같이 커밋(SPEC §2.3)
 ```
+- 카탈로그 서명 개인키는 `PROJECT\_keys\슈가캡\catalog-signing-ed25519.pem`에만 있다. 리포·CI·문서에 넣지 않는다. 서명을 빠뜨리면 `test_signing.py`·`Catalog signature` 워크플로가 실패하고 `promote-catalog`가 catalog-live를 옮기지 않는다.
 게이트: ruff·mypy 0 에러 + pytest 통과 전에 "완료" 금지.
 
 ## 데이터 규칙 (SPEC §2, 스키마 계약은 `data/SCHEMA.md`)

@@ -9,6 +9,7 @@ dependencies = [
     "beautifulsoup4>=4.13",
     "python-calamine>=0.8",
     "pypdf>=5",
+    "cryptography>=51",
 ]
 
 [project.optional-dependencies]

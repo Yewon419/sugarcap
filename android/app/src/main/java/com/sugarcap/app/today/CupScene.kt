@@ -423,8 +423,8 @@ private fun rememberNumberRoll(text: String): NumberRoll {
     if (text != roll.current) {
         roll.previous = roll.current
         roll.current = text
-        roll.progress = Animatable(0f)
     }
+    roll.progress = remember(roll.current) { if (roll.previous == null) roll.progress else Animatable(0f) }
     LaunchedEffect(roll.current) {
         roll.progress.animateTo(1f, spring(dampingRatio = 0.825f, stiffness = NUMBER_STIFFNESS))
         roll.previous = null

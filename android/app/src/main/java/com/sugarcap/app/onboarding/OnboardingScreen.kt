@@ -3,6 +3,7 @@ package com.sugarcap.app.onboarding
 import android.provider.Settings
 import android.util.Log
 import androidx.activity.compose.BackHandler
+import androidx.annotation.OptIn
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
@@ -74,6 +75,7 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.media3.common.MediaItem
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
+import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.ui.compose.ContentFrame
 import com.sugarcap.app.R
@@ -218,6 +220,7 @@ private fun CloseButton(onDark: Boolean, onClose: () -> Unit, modifier: Modifier
 }
 
 /** 영상. 화면 전체가 "다음 장" 버튼이다(위 70dp는 진행 막대·닫기 자리). 마지막 장에서 누르거나 끝나면 하루 기준으로. */
+@OptIn(UnstableApi::class)
 @Composable
 private fun Reel(onDone: () -> Unit, onClose: (() -> Unit)?) {
     val context = LocalContext.current

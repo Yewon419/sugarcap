@@ -5,6 +5,7 @@ import android.content.res.Resources
 import android.graphics.BitmapFactory
 import android.provider.Settings
 import android.util.Log
+import androidx.annotation.OptIn
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.offset
@@ -34,6 +35,7 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.media3.common.MediaItem
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
+import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.ui.compose.PlayerSurface
 import androidx.media3.ui.compose.SURFACE_TYPE_TEXTURE_VIEW
@@ -97,6 +99,7 @@ fun CupIdleOverlay(setId: String, step: Int, left: Float, top: Float, width: Flo
 }
 
 /** 소리 없는 영상을 끝없이 돌린다. 화면이 내려가면 멈추고 돌아오면 다시 튼다. 첫 프레임 전엔 투명. */
+@OptIn(UnstableApi::class)
 @Composable
 private fun LoopingVideo(asset: String) {
     val context = LocalContext.current

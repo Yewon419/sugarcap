@@ -2,6 +2,7 @@ package com.sugarcap.app.settlement
 
 import android.provider.Settings
 import android.util.Log
+import androidx.annotation.OptIn
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -22,6 +23,7 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.media3.common.MediaItem
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
+import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.ui.compose.ContentFrame
 import com.sugarcap.app.R
@@ -33,6 +35,7 @@ import java.util.Locale
  * 끝나면 버튼 없이 바로 먹이기로 넘어간다. 건너뛰기는 없다. 두 캐릭터 이름은 첫 먹이기 튜토리얼이 알려 준다.
  * 동작 줄이기면 카메라가 휙휙 움직이는 영상이라 통째로 건너뛴다. 영상을 못 틀면 남기고 넘어간다.
  */
+@OptIn(UnstableApi::class)
 @Composable
 internal fun CompanionIntroScreen(onFinish: () -> Unit) {
     val context = LocalContext.current

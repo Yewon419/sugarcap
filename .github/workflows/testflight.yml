@@ -21,6 +21,9 @@ on:
         type: boolean
         default: true
 
+permissions:
+  contents: read
+
 concurrency:
   group: ios-${{ github.ref }}
   cancel-in-progress: true
@@ -40,6 +43,8 @@ jobs:
     timeout-minutes: 160
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Xcode 버전
         run: xcodebuild -version
@@ -773,6 +778,8 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Xcode 버전
         run: xcodebuild -version

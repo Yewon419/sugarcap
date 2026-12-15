@@ -160,9 +160,11 @@ sugar,caffeine,coffee,drink,tracker,log,diet,cut back,limit,starbucks,dutch bros
 ```
 브랜드명은 한국어 키워드와 같은 이유로 심사에서 걸릴 수 있다. 걸리면 빼고 일반 단어로 채운다.
 
+ASC 1.1.5 en-US·en-GB·en-AU·en-CA에 들어간 값(2026-12-15 대표님 선택). 얼리버드가 끝나면(2027-02-28) 뒤 문장을 뺀다.
+
 프로모션 텍스트:
 ```
-Cutting back should be fun. Healthy, made trendy. SugarCap, the drink tracker made for you. 460+ Starbucks and Dutch Bros drinks, logged in two taps.
+Cutting back should be fun. Healthy, made trendy. SugarCap, the drink tracker made for you. Start by Feb 28, 2027 for an early bird exclusive cup skin.
 ```
 
 설명:

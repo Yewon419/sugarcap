@@ -16,6 +16,9 @@ struct CupHero: View {
     var topping: String?
     /// 라벨 바로 위에 잠깐 뜨는 한 줄 안내("지난밤 먹인 음료가 반영됐어요" 등). 언제 지울지는 `TodayView`가 정한다.
     var notice: String?
+    /// 라벨 위에 되돌리기 한 줄(`UndoToastView`, `TodayView`가 이 칸 밖에 그린다)이 떠 있다. 안내 한 줄처럼 상식 줄을 접고,
+    /// 상식 줄 없이도 자리가 모자라는 작은 화면이면 머리기사를 통째로 뺀다.
+    var clearsAboveLabel = false
     /// 날짜 머리기사(요일 · 날짜 · 상식 한 줄 · 선)의 날. nil이면 그리지 않는다.
     var day: DayKey?
     /// 화면 위 안전 영역. 머리기사는 오른쪽 위 버튼 줄 바로 아래에서 시작한다.
@@ -104,8 +107,8 @@ struct CupHero: View {
             let mastheadTop: Double = mastheadBottom - (fullFits ? Self.mastheadHeight : Self.mastheadShortHeight)
             ZStack(alignment: .topLeading) {
                 Color.clear
-                if let day, shortFits {
-                    masthead(day: day, showsFact: notice == nil && fullFits)
+                if let day, shortFits, !(clearsAboveLabel && !fullFits) {
+                    masthead(day: day, showsFact: notice == nil && !clearsAboveLabel && fullFits)
                         .frame(maxWidth: .infinity, alignment: Alignment(horizontal: edge, vertical: .top))
                         .padding(.horizontal, 24)
                         .offset(y: mastheadTop)

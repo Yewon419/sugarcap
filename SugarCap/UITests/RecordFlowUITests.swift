@@ -212,37 +212,36 @@ extension RecordFlowUITests {
         app.buttons["daylog-close"].tap()
     }
 
-    /// 즐겨찾기·최근 음료 `+`로 바로 기록한 뒤 토스트 스테퍼로 잔 수를 고친다(2026-11-29).
-    /// 앞선 테스트들이 남긴 기록으로 최근 음료 줄이 있다. 끝에 되돌리기로 그 잔을 지워 뒤 테스트의 기록은 그대로 둔다.
+    /// 즐겨찾기·최근 음료 `+`로 바로 기록하면 큰 숫자 위에 한 줄이 뜨고, 유턴 화살표로 그 잔을 지운다(베타 피드백 빌드 654).
+    /// 토스트에는 잔 수 스테퍼가 없다. 앞선 테스트들이 남긴 기록으로 최근 음료 줄이 있다. 되돌리기로 지워 뒤 테스트의 기록은 그대로 둔다.
     @MainActor
-    func testToastStepperChangesQuickAddedCups() throws {
+    func testToastUndoRemovesQuickAddedCup() throws {
         continueAfterFailure = false
         let app = XCUIApplication.withTestSkips()
-        // 토스트는 4초 뒤 저절로 닫혀 느린 CI가 스테퍼를 누르기 전에 사라진다. 되돌리기로 닫을 때까지 붙잡아 둔다.
+        // 토스트는 4초 뒤 저절로 닫혀 느린 CI가 누르기 전에 사라진다. 되돌리기로 닫을 때까지 붙잡아 둔다.
         app.launchArguments += ["-toastHold", "YES"]
         app.launch()
         completeOnboardingIfPresented(app)
 
         let summary = app.descendants(matching: .any)["cup-summary"]
         XCTAssertTrue(summary.waitForExistence(timeout: 15))
+        let before = summary.label
         app.buttons["record-add"].tap()
         let quickAdd = app.buttons.matching(identifier: "quick-add").firstMatch
         XCTAssertTrue(quickAdd.waitForExistence(timeout: 5), "기록 시트에 즐겨찾기·최근 음료 줄이 없음")
         quickAdd.tap()
 
-        let plus = app.buttons["quantity-plus"]
-        let minus = app.buttons["quantity-minus"]
-        let value = app.descendants(matching: .any)["quantity-value"]
-        XCTAssertTrue(plus.waitForExistence(timeout: 5), "토스트에 잔 수 스테퍼가 없음")
-        let oneCup = value.label
-        plus.tap()
-        XCTAssertNotEqual(value.label, oneCup, "토스트 스테퍼로 올려도 잔 수가 안 바뀜")
-        minus.tap()
-        minus.tap()
-        XCTAssertFalse(minus.isEnabled, "토스트 스테퍼가 반 잔 아래로 내려감")
+        let undo = app.buttons["toast-undo"]
+        XCTAssertTrue(undo.waitForExistence(timeout: 5), "기록 뒤 되돌리기가 안 뜸")
+        let line = app.staticTexts.matching(NSPredicate(format: "label ENDSWITH %@", "기록했어요")).firstMatch
+        XCTAssertTrue(line.exists, "되돌리기 줄에 음료 이름 글자가 없음")
+        XCTAssertFalse(app.buttons["quantity-plus"].exists, "토스트에 잔 수 스테퍼가 남아 있음")
 
-        app.buttons["toast-undo"].tap()
-        XCTAssertFalse(plus.waitForExistence(timeout: 2), "되돌리기 뒤에도 토스트가 남음")
+        undo.tap()
+        XCTAssertFalse(undo.waitForExistence(timeout: 2), "되돌리기 뒤에도 토스트가 남음")
+        let restored = NSPredicate(format: "label == %@", before)
+        expectation(for: restored, evaluatedWith: summary)
+        waitForExpectations(timeout: 5)
     }
 
     /// 설정의 하루 기준 줄에서도 같은 화면이 열리고, 바꾸면 오늘 화면 분모가 바뀐다(대표님 2026-11-21 "설정탭에서 하루 기준 바꿀 수 있게").

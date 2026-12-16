@@ -168,6 +168,11 @@ jobs:
           shoot cup-hint-type-ax-xl light accessibility-extra-large -screenshotCupHint YES
           # 오늘 화면 반영 알림 한 줄(큰 숫자 라벨 위). 3.5초 뒤 사라지므로 인자로 띄운 채 둔다.
           shoot notice-credit light large -screenshotCreditNotice YES
+          # 즐겨찾기 바로 기록 뒤 되돌리기 한 줄(큰 숫자 라벨 위, 카드 없이 글자 + 유턴 화살표, 베타 피드백 654). 4초 뒤 닫히니 붙잡아 둔다.
+          shoot undo-toast light large -toastHold YES -screenshotUndoToast 히비스커스
+          shoot undo-toast-caffeine light large -toastHold YES -screenshotUndoToast "아이스 아메리카노" -lastCupSide caffeine
+          shoot undo-toast-long light large -toastHold YES -screenshotUndoToast "자몽 허니 블랙 티 벤티 아이스 저당 시럽 추가"
+          shoot undo-toast-type-ax-xl light accessibility-extra-large -toastHold YES -screenshotUndoToast 히비스커스
           # 두 컵 사이를 넘기는 중(넓힌 사진의 날개가 겹쳐 녹는 자리). 0.3·0.5·0.7만큼 끈 채로.
           shoot today-caffeine light large -lastCupSide caffeine
           # 당만 기준을 0.2 g 넘긴 하루(카페인 0): 당 숫자 0과 "+0.2 g 넘김" 라벨이 단위와 겹치지 않는지(베타 피드백 468).

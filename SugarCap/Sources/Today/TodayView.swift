@@ -69,6 +69,8 @@ struct TodayView: View {
     @State private var isDayLogPresented = false
     /// 즐겨찾기 `+`로 방금 기록한 음료. 4초 동안 되돌리기 안내를 띄운다.
     @State private var undoToast: UndoToast?
+    /// Debug `-screenshotUndoToast` 주입을 한 실행에 한 번만 한다.
+    @State private var undoToastInjected = false
     /// 저장·정산 실패를 사용자에게 알린다. 로그만 남기면 기록이 사라져도 모른다.
     @State private var failureMessage: String?
     /// 상자를 눌러 조명 무대가 떠 있는 선물(SPEC §4.9). 눌러 닫아야 연 것으로 저장한다.
@@ -272,12 +274,11 @@ struct TodayView: View {
                 isSettingsPresented = false
             }
         }
-        .overlay(alignment: .bottom) {
-            if let undoToast {
-                UndoToastView(toast: undoToast, onChangeCount: { changeToastCount(undoToast, to: $0) }) { undo(undoToast) }
-                    .padding(.bottom, 110)
-                    .transition(.move(edge: .bottom).combined(with: .opacity))
-                    // 잔 수를 고칠 때마다 4초를 다시 센다.
+        .overlay {
+            // 숫자 자리에 붙으니 오늘 화면이 보일 때만 그린다(추이·브랜드 메뉴로 넘어가면 그 위에 떠 있지 않게).
+            if let undoToast, let hero = heroFrames[side], hero != .zero, path.isEmpty, !isTrendsPresented {
+                undoToastLayer(undoToast, hero: hero)
+                    .transition(.asymmetric(insertion: .opacity.combined(with: .offset(y: 6)), removal: .opacity))
                     .task(id: undoToast) {
                         #if DEBUG
                         // UI 테스트(`-toastHold YES`): 느린 CI에서 누르는 사이 4초가 지나 토스트가 닫혔다(2026-12-01 main f5c92e9).
@@ -287,8 +288,12 @@ struct TodayView: View {
                         if self.undoToast == undoToast { self.undoToast = nil }
                     }
             }
+            Color.clear
+                .frame(width: 0, height: 0)
+                .allowsHitTesting(false)
+                .task { injectUndoToastForScreenshot() }
         }
-        .animation(.spring(response: 0.35, dampingFraction: 1), value: undoToast?.id)
+        .animation(.timingCurve(0.23, 1, 0.32, 1, duration: 0.3), value: undoToast?.id)
         .sheet(isPresented: $isManualEntryPresented) {
             ManualEntrySheet { entry in
                 UsageReporter.shared?.logEntry(path: .manual, place: .today, brandID: nil, now: Date())
@@ -451,7 +456,9 @@ struct TodayView: View {
                             overflow: cupSide.overflow(totals), widest: widestNumber(totals),
                             rimLine: CupLevel.rimLineName(setID: shownSetID(cupSide), step: step),
                             topping: CupLevel.toppingName(setID: shownSetID(cupSide), step: step),
-                            notice: notice,
+                            // 되돌리기 한 줄이 같은 자리에 뜨는 동안은 안내 한 줄을 접는다.
+                            notice: undoToast != nil && cupSide == side ? nil : notice,
+                            clearsAboveLabel: undoToast != nil && cupSide == side,
                             // 줄어든 컵·다시 찬 컵 안내 글이 숫자 위(머리기사 자리)에 오므로 그동안 머리기사를 뺀다.
                             day: tutorial == .drop || tutorial == .refill ? nil : today,
                             topInset: Double(proxy.safeAreaInsets.top),
@@ -1393,6 +1400,17 @@ struct TodayView: View {
         #endif
     }
 
+    /// CI 스크린샷 전용(Debug `-screenshotUndoToast <음료 이름>`, `-toastHold YES`와 같이). 되돌리기 한 줄을 띄운 채 둔다.
+    /// 기록은 만들지 않아 되돌리기를 눌러도 지울 게 없다. 한 실행에 한 번만.
+    private func injectUndoToastForScreenshot() {
+        #if DEBUG
+        guard !undoToastInjected,
+              let name = UserDefaults.standard.string(forKey: "screenshotUndoToast"), !name.isEmpty else { return }
+        undoToastInjected = true
+        undoToast = UndoToast(entryID: UUID(), text: String(localized: "\(name) 기록했어요"))
+        #endif
+    }
+
     /// CI 스크린샷 전용(Debug `-screenshotCupHint YES`). CI 시뮬레이터는 UI 테스트 기록이 남아 첫 안내가 안 찍힌다.
     private var showsCupHintForScreenshot: Bool {
         #if DEBUG
@@ -1479,17 +1497,18 @@ struct TodayView: View {
         delete([entry])
     }
 
-    /// 방금 기록한 한 잔의 잔 수를 토스트에서 고친다. 이미 지워졌으면 토스트를 닫는다.
-    private func changeToastCount(_ toast: UndoToast, to count: CupCount) {
-        guard let entry = entries.first(where: { $0.id == toast.entryID }) else {
-            undoToast = nil
-            return
+    /// 되돌리기 한 줄을 보고 있는 면 큰 숫자 라벨 바로 위(`CupHero.notice` 자리)에 놓는다. `hero`는 라벨 위끝 4pt 위부터다.
+    /// 당은 왼쪽, 카페인은 오른쪽 정렬로 숫자를 따른다. 머리기사 상식 줄은 그동안 접혀 자리를 비운다(`CupHero.clearsAboveLabel`).
+    private func undoToastLayer(_ toast: UndoToast, hero: CGRect) -> some View {
+        GeometryReader { proxy in
+            let origin = proxy.frame(in: .global).origin
+            let centerY: Double = Double(hero.minY - origin.y) - 13
+            UndoToastView(toast: toast, side: side) { undo(toast) }
+                .frame(maxWidth: .infinity, alignment: Alignment(horizontal: CupHero.edge(side), vertical: .center))
+                .padding(.leading, 24)
+                .padding(.trailing, 12)
+                .position(x: proxy.size.width / 2, y: centerY)
         }
-        entry.setCount(count)
-        persist(String(localized: "기록 수정"))
-        var updated = toast
-        updated.count = entry.count
-        undoToast = updated
     }
 
     /// 오늘 화면(2026-09-24 디자인). 컵 장면이 화면을 꽉 채우고 수치·조작부가 그 위에 얹힌다.

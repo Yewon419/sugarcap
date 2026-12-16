@@ -33,6 +33,8 @@ struct UndoToastView: View {
             .accessibilityLabel("되돌리기")
             .accessibilityIdentifier("toast-undo")
         }
+        // 큰 숫자 위 좁은 자리라 접근성 크기까지 키우면 머리기사·라벨과 겹친다(CI undo-toast-type-ax-xl).
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         .accessibilityElement(children: .contain)
     }
 }

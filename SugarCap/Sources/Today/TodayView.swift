@@ -63,6 +63,8 @@ struct TodayView: View {
     @State private var proPaywallOrigin = PaywallOrigin.proButton
     /// 면마다 큰 숫자(`CupHero`)의 화면 자리. 누르기·보이스오버 요소를 여기에 맞춘다.
     @State private var heroFrames: [CupSide: CGRect] = [:]
+    /// 큰 숫자 위 "오늘 남은 당" 라벨의 화면 자리. 되돌리기 한 줄이 그 위에 붙는다.
+    @State private var heroLabelFrames: [CupSide: CGRect] = [:]
     @State private var isRecordSheetPresented = false
     /// 컵(숫자 포함)을 누른 횟수. 누를 때마다 진동(대표님 2026-10-23, 캐릭터보다 한 단계 큰 진동).
     @State private var cupTaps = 0
@@ -276,8 +278,8 @@ struct TodayView: View {
         }
         .overlay {
             // 숫자 자리에 붙으니 오늘 화면이 보일 때만 그린다(추이·브랜드 메뉴로 넘어가면 그 위에 떠 있지 않게).
-            if let undoToast, let hero = heroFrames[side], hero != .zero, path.isEmpty, !isTrendsPresented {
-                undoToastLayer(undoToast, hero: hero)
+            if let undoToast, let label = heroLabelFrames[side], label != .zero, path.isEmpty, !isTrendsPresented {
+                undoToastLayer(undoToast, label: label)
                     .transition(.asymmetric(insertion: .opacity.combined(with: .offset(y: 6)), removal: .opacity))
                     .task(id: undoToast) {
                         #if DEBUG
@@ -462,7 +464,8 @@ struct TodayView: View {
                             // 줄어든 컵·다시 찬 컵 안내 글이 숫자 위(머리기사 자리)에 오므로 그동안 머리기사를 뺀다.
                             day: tutorial == .drop || tutorial == .refill ? nil : today,
                             topInset: Double(proxy.safeAreaInsets.top),
-                            onFrame: { heroFrames[cupSide] = $0 }
+                            onFrame: { heroFrames[cupSide] = $0 },
+                            onLabelFrame: { heroLabelFrames[cupSide] = $0 }
                         ),
                         seam: seam(of: cupSide, index: index, width: width),
                         isActive: isActive
@@ -1497,17 +1500,18 @@ struct TodayView: View {
         delete([entry])
     }
 
-    /// 되돌리기 한 줄을 보고 있는 면 큰 숫자 라벨 바로 위(`CupHero.notice` 자리)에 놓는다. `hero`는 라벨 위끝 4pt 위부터다.
+    /// 되돌리기 한 줄을 보고 있는 면 큰 숫자 라벨 바로 위(`CupHero.notice` 자리)에 놓는다. 줄 아래 끝을 라벨 위끝에 붙여
+    /// 큰 글자에서 라벨이 커져도 겹치지 않는다. 화살표 누르기 칸(44pt)이 글자보다 아래로 약 13pt 내려오므로 그만큼 라벨 쪽으로 겹쳐 둔다.
     /// 당은 왼쪽, 카페인은 오른쪽 정렬로 숫자를 따른다. 머리기사 상식 줄은 그동안 접혀 자리를 비운다(`CupHero.clearsAboveLabel`).
-    private func undoToastLayer(_ toast: UndoToast, hero: CGRect) -> some View {
+    private func undoToastLayer(_ toast: UndoToast, label: CGRect) -> some View {
         GeometryReader { proxy in
             let origin = proxy.frame(in: .global).origin
-            let centerY: Double = Double(hero.minY - origin.y) - 13
+            let bottom: Double = max(Double(label.minY - origin.y) + 7, 0)
             UndoToastView(toast: toast, side: side) { undo(toast) }
-                .frame(maxWidth: .infinity, alignment: Alignment(horizontal: CupHero.edge(side), vertical: .center))
+                .frame(maxWidth: .infinity, alignment: Alignment(horizontal: CupHero.edge(side), vertical: .bottom))
                 .padding(.leading, 24)
                 .padding(.trailing, 12)
-                .position(x: proxy.size.width / 2, y: centerY)
+                .frame(height: bottom, alignment: .bottom)
         }
     }
 

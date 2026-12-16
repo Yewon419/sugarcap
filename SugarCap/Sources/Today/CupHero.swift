@@ -25,6 +25,9 @@ struct CupHero: View {
     var topInset: Double = 0
     /// 라벨 위끝 ~ 숫자 바닥(입구 위로 보이는 부분)의 화면 자리. 숫자를 누르면 하루 기록이 열린다(`TodayView.tapCup`).
     var onFrame: (CGRect) -> Void = { _ in }
+    /// "오늘 남은 당" 라벨(안내 한 줄 포함)의 화면 자리. 되돌리기 한 줄을 그 바로 위에 붙인다. 큰 글자에서 라벨이 커져
+    /// 숫자 자리 기준 고정 간격으로는 겹쳤다(CI undo-toast-type-ax-xl).
+    var onLabelFrame: (CGRect) -> Void = { _ in }
 
     static let fontName = "Anton-Regular"
     /// 숫자 바닥(사진 비율). 시안처럼 잔 앞쪽 입구 선(사진 10장 0.318~0.328)보다 살짝 아래까지 내려 선 너머로 글자 조각이
@@ -114,6 +117,7 @@ struct CupHero: View {
                         .offset(y: mastheadTop)
                 }
                 label
+                    .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { onLabelFrame($0) }
                     .frame(maxWidth: .infinity, alignment: Alignment(horizontal: edge, vertical: .center))
                     .frame(height: max(capTop - Self.labelGap, 0), alignment: Alignment(horizontal: edge, vertical: .bottom))
                     .padding(.horizontal, 24)

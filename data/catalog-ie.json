@@ -1,6 +1,6 @@
 {
  "schema_version": 3,
- "built_at": "2026-11-28T22:07:18+00:00",
+ "built_at": "2026-12-17T05:47:43+00:00",
  "brands": [
   {
    "id": "ie-basic",
@@ -2012,7 +2012,7 @@
      "size_label": "Regular",
      "volume_ml": null,
      "sugar_g": 9.0,
-     "caffeine_mg": 185.0,
+     "caffeine_mg": 182.0,
      "caffeine_variants": [],
      "caffeine_range": null,
      "estimated": true
@@ -2179,7 +2179,7 @@
      "id": "ie-basic:mocha:both:regular",
      "size_label": "Regular",
      "volume_ml": null,
-     "sugar_g": 30.0,
+     "sugar_g": 31.0,
      "caffeine_mg": 192.0,
      "caffeine_variants": [],
      "caffeine_range": null,
@@ -2284,7 +2284,7 @@
      "id": "ie-basic:yogurt-smoothie:both:regular",
      "size_label": "Regular",
      "volume_ml": null,
-     "sugar_g": 65.8,
+     "sugar_g": 66.2,
      "caffeine_mg": 0.0,
      "caffeine_variants": [],
      "caffeine_range": null,

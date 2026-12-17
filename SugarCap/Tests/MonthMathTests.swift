@@ -185,6 +185,25 @@ final class MonthMathTests: XCTestCase {
         XCTAssertEqual(caffeine.top.map(\.name), ["아메리카노"])
     }
 
+    /// 베타 피드백 빌드 517: 당 0 g 음료를 자주 먹어도 자주 먹은 음료 1위에 선다. 양 순 목록은 그대로다.
+    func testDigestFrequentRanksByCupsAndKeepsZeroValueDrinks() {
+        let entries = [
+            drink(1, name: "히비스커스", brand: "컴포즈커피", quantity: 3, sugar: 0),
+            drink(2, name: "히비스커스", brand: "컴포즈커피", quantity: 2, sugar: 0),
+            drink(3, name: "오렌지에이드", brand: "투썸플레이스", sugar: 34),
+            drink(4, name: "바나나맛 우유", brand: "편의점", sugar: nil),
+            drink(5, name: "딸기 라떼", sugar: 30),
+            drink(6, name: "딸기 라떼", sugar: 28),
+        ]
+        let sugar = digest(entries)
+        XCTAssertEqual(sugar.frequent.map(\.name), ["히비스커스", "딸기 라떼", "오렌지에이드"], "잔 수 순, 같으면 양 순, 0 g도 넣는다")
+        XCTAssertEqual(sugar.frequent.first?.cups, 5)
+        XCTAssertEqual(sugar.frequent.first?.amount, 0)
+        XCTAssertEqual(sugar.cups, 8, "미공개 잔도 센다")
+        XCTAssertEqual(sugar.top.map(\.name), ["딸기 라떼", "오렌지에이드"], "양 순 목록은 0 g·미공개를 뺀다")
+        XCTAssertEqual(digest(entries, side: .caffeine).frequent.prefix(2).map(\.name), ["히비스커스", "딸기 라떼"], "잔 수는 면과 상관없다")
+    }
+
     func testDigestSlotsFoldLateNightIntoEveningAndCountAfterTwo() {
         let entries = [
             drink(5, hour: 9, name: "a", sugar: 10),

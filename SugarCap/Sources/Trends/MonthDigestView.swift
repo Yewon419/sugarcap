@@ -43,10 +43,11 @@ struct MonthDigestView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            if digest.total == 0 && digest.closedDays == 0 {
-                section("많이 먹은 음료") { empty }
+            if digest.cups == 0 && digest.closedDays == 0 {
+                section("자주 먹은 음료") { empty }
             } else {
-                section("많이 먹은 음료") { topDrinks }
+                section("자주 먹은 음료") { frequentDrinks }
+                section(topTitle) { topDrinks }
                 section("시간대") { slots }
                     .id(Self.slotsID)
                 section("요일별 하루 평균") { weekdays }
@@ -154,7 +155,44 @@ struct MonthDigestView: View {
         }
     }
 
-    // MARK: - 많이 먹은 음료
+    // MARK: - 자주 먹은 음료 · 많이 먹은 음료
+
+    /// 잔 수 순과 양 순을 따로 둔다(베타 피드백 빌드 517 "히비스커스만 5잔씩 먹어도 오렌지에이드가 맨 위").
+    private var topTitle: LocalizedStringKey {
+        isSugar ? "당 많이 먹은 음료" : "카페인 많이 먹은 음료"
+    }
+
+    private var cupUnit: String { String(localized: "잔") }
+
+    /// 순위 줄 숫자 옆 잔 단위. 영어 "drinks"는 숫자에 붙지 않게 띄운다.
+    private var rowCupUnit: String {
+        cupUnit.first.map { $0.isASCII && $0.isLetter } == true ? " " + cupUnit : cupUnit
+    }
+
+    @ViewBuilder
+    private var frequentDrinks: some View {
+        if let first = digest.frequent.first {
+            let share = Text(verbatim: "\(percent(Double(first.cups), of: Double(digest.cups)))%")
+            VStack(spacing: 0) {
+                hero(
+                    "\(first.cups)", unit: cupUnit, title: first.name,
+                    detail: first.brand.isEmpty ? share : Text(verbatim: "\(first.brand) · ") + share
+                )
+                ForEach(Array(digest.frequent.enumerated().dropFirst()), id: \.offset) { index, drink in
+                    rankRow(
+                        rank: index + 1, name: drink.name,
+                        meta: Text(verbatim: drink.brand),
+                        figure: figure("\(drink.cups)", unit: rowCupUnit, size: 22),
+                        part: Double(drink.cups), of: Double(digest.cups)
+                    )
+                    .overlay(alignment: .top) { if index > 1 { faint.frame(height: 1) } }
+                }
+            }
+            .padding(.top, 6)
+        } else {
+            empty
+        }
+    }
 
     @ViewBuilder
     private var topDrinks: some View {
@@ -168,8 +206,13 @@ struct MonthDigestView: View {
                     detail: meta + Text(verbatim: " · \(percent(first.amount, of: digest.total))%")
                 )
                 ForEach(Array(digest.top.enumerated().dropFirst()), id: \.offset) { index, drink in
-                    drinkRow(rank: index + 1, drink: drink)
-                        .overlay(alignment: .top) { if index > 1 { faint.frame(height: 1) } }
+                    rankRow(
+                        rank: index + 1, name: drink.name,
+                        meta: drink.brand.isEmpty ? Text("\(drink.cups)잔") : Text("\(drink.brand) · \(drink.cups)잔"),
+                        figure: figure(Amount.number(drink.amount.rounded()), unit: side.unit, size: 22),
+                        part: drink.amount, of: digest.total
+                    )
+                    .overlay(alignment: .top) { if index > 1 { faint.frame(height: 1) } }
                 }
             }
             .padding(.top, 6)
@@ -178,9 +221,8 @@ struct MonthDigestView: View {
         }
     }
 
-    private func drinkRow(rank: Int, drink: MonthDigest.Drink) -> some View {
-        let share = digest.total > 0 ? drink.amount / digest.total : 0
-        let meta = drink.brand.isEmpty ? Text("\(drink.cups)잔") : Text("\(drink.brand) · \(drink.cups)잔")
+    private func rankRow(rank: Int, name: String, meta: Text, figure: Text, part: Double, of whole: Double) -> some View {
+        let share = whole > 0 ? part / whole : 0
         return VStack(spacing: 8) {
             HStack(alignment: .center, spacing: 10) {
                 Text(verbatim: "\(rank)")
@@ -188,7 +230,7 @@ struct MonthDigestView: View {
                     .foregroundStyle(dim)
                     .frame(width: rankWidth, alignment: .leading)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(verbatim: drink.name)
+                    Text(verbatim: name)
                         .font(AppFont.pretendard(16, .bold, relativeTo: .body))
                         .lineLimit(dynamicTypeSize.isAccessibilitySize ? 2 : 1)
                     meta
@@ -198,8 +240,8 @@ struct MonthDigestView: View {
                 }
                 Spacer(minLength: 8)
                 VStack(alignment: .trailing, spacing: 0) {
-                    figure(Amount.number(drink.amount.rounded()), unit: side.unit, size: 22)
-                    Text(verbatim: "\(percent(drink.amount, of: digest.total))%")
+                    figure
+                    Text(verbatim: "\(percent(part, of: whole))%")
                         .font(AppFont.pretendard(12, .regular, relativeTo: .caption))
                         .foregroundStyle(dim)
                 }

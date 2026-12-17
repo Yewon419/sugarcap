@@ -2,62 +2,39 @@ import SwiftUI
 
 /// 즐겨찾기 `+`로 바로 기록한 뒤 4초 동안 뜨는 되돌리기 안내(2026-09-26 HTML 프로토타입 확정).
 /// 한 번에 기록되는 만큼 잘못 누른 잔을 곧바로 지울 수 있어야 한다.
-/// 잔 수 스테퍼로 방금 기록한 잔을 ½·2잔으로 바로 고친다(대표님 2026-11-29). 고칠 때마다 4초가 다시 시작된다.
+/// 큰 숫자 라벨 위(`CupHero.notice` 자리)에 카드 없이 글자 한 줄 + 유턴 화살표로 뜬다. 잔 수는 하루 기록 시트에서 고친다
+/// (대표님 베타 피드백 2026-12-16 빌드 654 "수량 조절은 없애고 되돌리기는 유턴 화살표로 ... 총 한줄로 간결히. 검은 카드는 없이").
 struct UndoToast: Equatable, Identifiable {
     let id = UUID()
     let entryID: UUID
     let text: String
-    var count = CupCount()
 }
 
 struct UndoToastView: View {
     let toast: UndoToast
-    let onChangeCount: (CupCount) -> Void
+    let side: CupSide
     let onUndo: () -> Void
 
     var body: some View {
-        // 이름이 길어 한 줄에 안 들어가면 스테퍼·되돌리기를 아랫줄로 내린다(이름을 몇 글자로 자르지 않게).
-        ViewThatFits(in: .horizontal) {
-            HStack(spacing: 12) {
-                label
-                controls
-            }
-            VStack(alignment: .leading, spacing: 6) {
-                label
-                controls
-            }
-            .padding(.vertical, 8)
-        }
-        .foregroundStyle(.white)
-        .padding(.leading, 18)
-        .padding(.trailing, 8)
-        .frame(minHeight: 44)
-        .background(Color(white: 0.11, opacity: 0.88), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
-        .padding(.horizontal, 20)
-        .accessibilityElement(children: .contain)
-    }
-
-    private var label: some View {
-        Text(toast.text)
-            .font(AppFont.pretendard(14, .medium, relativeTo: .subheadline))
-            .lineLimit(1)
-    }
-
-    private var controls: some View {
-        HStack(spacing: 10) {
-            // 어두운 바탕이라 스테퍼 동그라미를 밝게 채운다.
-            QuantityStepper(count: Binding(get: { toast.count }, set: onChangeCount))
-                .environment(\.colorScheme, .dark)
+        HStack(spacing: 2) {
+            Text(toast.text)
+                .font(AppFont.pretendard(13, .medium, relativeTo: .footnote))
+                .foregroundStyle(Color.ink.opacity(0.7))
+                .lineLimit(1)
+                .truncationMode(.middle)
+                .allowsHitTesting(false)
             Button(action: onUndo) {
-                Text("되돌리기")
-                    .font(AppFont.pretendard(13, .semibold, relativeTo: .footnote))
-                    .padding(.horizontal, 12)
-                    .frame(minHeight: 32)
-                    .background(.white.opacity(0.16), in: Capsule())
+                Image(systemName: "arrow.uturn.backward")
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundStyle(CupHero.color(side))
                     .tapTarget()
             }
             .buttonStyle(.plain)
+            .accessibilityLabel("되돌리기")
             .accessibilityIdentifier("toast-undo")
         }
+        // 큰 숫자 위 좁은 자리라 접근성 크기까지 키우면 머리기사·라벨과 겹친다(CI undo-toast-type-ax-xl).
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+        .accessibilityElement(children: .contain)
     }
 }

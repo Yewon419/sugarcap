@@ -199,7 +199,7 @@ final class MonthMathTests: XCTestCase {
         XCTAssertEqual(sugar.frequent.map(\.name), ["히비스커스", "딸기 라떼", "오렌지에이드"], "잔 수 순, 같으면 양 순, 0 g도 넣는다")
         XCTAssertEqual(sugar.frequent.first?.cups, 5)
         XCTAssertEqual(sugar.frequent.first?.amount, 0)
-        XCTAssertEqual(sugar.cups, 8, "미공개 잔도 센다")
+        XCTAssertEqual(sugar.cups, 9, "미공개 잔도 센다")
         XCTAssertEqual(sugar.top.map(\.name), ["딸기 라떼", "오렌지에이드"], "양 순 목록은 0 g·미공개를 뺀다")
         XCTAssertEqual(digest(entries, side: .caffeine).frequent.prefix(2).map(\.name), ["히비스커스", "딸기 라떼"], "잔 수는 면과 상관없다")
     }

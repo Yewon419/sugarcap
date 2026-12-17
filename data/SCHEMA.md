@@ -76,6 +76,22 @@ cd tools\scrape
 | `temperature` | `"hot"` \| `"iced"` \| `"both"` | `both`는 브랜드가 온도를 구분해 게시하지 않았다는 뜻 |
 | `liquid_color` | string | 목록 썸네일 액체 색 `#RRGGBB`(대문자). 브랜드 데이터가 아니라 이름·분류 키워드로 고른 표시용 값(`sugarcap_scrape/colors.py`, SPEC §9.7). 항상 있다 |
 | `servings` | Serving[] | 최소 1개 |
+| `taxonomy` | DrinkTaxonomy \| 없음 | 2026-12-17 선택 키(schema_version은 3 유지, 두 앱 디코더는 모르는 키를 무시한다). 한국 카탈로그의 카페 브랜드(`cvs` 제외)만, 규칙(`sugarcap_scrape/taxonomy.py`)이나 검수값(`data/taxonomy_overrides.json`)으로 붙인 표준 분류. 분류하지 못한 메뉴는 키가 없다. 값 목록과 뜻은 `docs/TAXONOMY.md`, 결정은 SPEC §9.12 |
+
+### DrinkTaxonomy
+
+| 필드 | 타입 | 설명 |
+|---|---|---|
+| `family` | string | 대분류 11개(`coffee` `tea` `blended` ...). `type`에서 정해진다 |
+| `type` | string | 표준 유형(`americano` `flavored_latte` `fruit_tea` ...) |
+| `flavors` | string[] \| 없음 | 맛(`vanilla` `strawberry` ...). 비면 키가 없다 |
+| `components` | string[] \| 없음 | 구성(`espresso` `milk` `syrup_or_sauce` ...). 비면 키가 없다 |
+| `caffeine_source` | string | `coffee` `tea` `coffee_and_tea` `energy` `decaf` `none` |
+| `sweetness` | string | `regular` `less_sugar` `zero` `unsweetened` |
+| `decaf_of` | string \| 없음 | 이 메뉴가 디카페인 버전일 때 원래 메뉴의 `drink.id`(같은 브랜드) |
+| `zero_of` | string \| 없음 | 이 메뉴가 제로 버전일 때 원래 메뉴의 `drink.id`(같은 브랜드) |
+
+태그만 다시 매길 때(규칙·검수값 수정 뒤)는 다시 긁지 않고 `python -m sugarcap_scrape.retag --catalog ..\..\data\catalog.json`, 그 뒤 서명한다.
 
 ## Serving
 
@@ -118,6 +134,7 @@ cd tools\scrape
 6. 이상치: `sugar_g <= 200`, `caffeine_mg <= 800`, `20 <= volume_ml <= 1200`. 실제 최대치(138g / 680mg / 990ml)보다 넉넉하다 — 걸리면 신메뉴가 아니라 파싱 버그다. 미국은 당이 상한에 가깝다(Dutch Bros 셰이크 라지 190g, 2026-10-07).
 7. `caffeine_variants`가 있으면 `caffeine_mg`는 첫 변형의 값이다.
 8. `caffeine_range`가 있으면 구간이 비어 있지 않고(`min_mg <= max_mg`), `caffeine_mg == (max_mg ?? min_mg)`다.
+9. `taxonomy`가 있으면 `family`가 `type`의 대분류와 같고, `flavors`·`components`에 중복이 없고, `decaf_of`·`zero_of`는 자기 자신이 아닌 같은 브랜드의 존재하는 `drink.id`다.
 
 ## null 값 처리 (앱 규칙)
 

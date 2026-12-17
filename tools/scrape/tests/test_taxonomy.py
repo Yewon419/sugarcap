@@ -5,6 +5,7 @@ from pathlib import Path
 
 import pytest
 
+from sugarcap_scrape import retag
 from sugarcap_scrape.brands import registry
 from sugarcap_scrape.ids import serving_id_parts
 from sugarcap_scrape.models import (
@@ -315,3 +316,20 @@ def test_the_tagged_catalog_is_valid_and_convenience_stores_are_untouched(
 ) -> None:
     assert validate(tagged_catalog) == []
     assert all(drink.taxonomy is None for drink in tagged_catalog.drinks if drink.brand_id == "cvs")
+
+
+def test_retag_rewrites_only_taxonomy(tmp_path: Path) -> None:
+    out = tmp_path / "catalog.json"
+    out.write_text(CATALOG.read_text(encoding="utf-8"), encoding="utf-8")
+    assert retag.main(["--catalog", str(out)]) == 0
+
+    before = json.loads(CATALOG.read_text(encoding="utf-8"))
+    after = json.loads(out.read_text(encoding="utf-8"))
+    for drink in after["drinks"]:
+        drink.pop("taxonomy", None)
+    for drink in before["drinks"]:
+        drink.pop("taxonomy", None)
+    assert after == before
+    tagged = Catalog.model_validate(json.loads(out.read_text(encoding="utf-8")))
+    assert all(d.taxonomy is None for d in tagged.drinks if d.brand_id == "cvs")
+    assert sum(d.taxonomy is not None for d in tagged.drinks) > 1900

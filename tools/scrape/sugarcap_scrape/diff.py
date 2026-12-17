@@ -6,7 +6,8 @@ Usage:
 Every `catalog*.json` present in either directory is compared by file name. Drinks are matched
 by id, cups by serving id (`ids.py`), so a renamed drink shows up as one removed and one added.
 Published value changes are listed one by one. Estimated values (`estimate.py`) move together
-whenever a reference cup changes, so they are only counted per brand.
+whenever a reference cup changes, so they are only counted per brand. New drinks of a tagged
+brand that `taxonomy.py` could not tag are listed again for `data/taxonomy_overrides.json`.
 """
 
 from __future__ import annotations
@@ -64,6 +65,7 @@ class BrandDiff(BaseModel):
     brand_id: str
     brand_name: str
     added: tuple[DrinkRef, ...]
+    untagged_added: tuple[DrinkRef, ...]
     removed: tuple[DrinkRef, ...]
     cups_added: tuple[CupRef, ...]
     cups_removed: tuple[CupRef, ...]
@@ -127,6 +129,8 @@ def diff_brand(brand_id: str, brand_name: str, old: list[Drink], new: list[Drink
     new_by_id = {drink.id: drink for drink in new}
     added = tuple(DrinkRef(id=d.id, name=d.name) for d in new if d.id not in old_by_id)
     removed = tuple(DrinkRef(id=d.id, name=d.name) for d in old if d.id not in new_by_id)
+    tagged = any(drink.taxonomy is not None for drink in new)
+    untagged_added = tuple(ref for ref in added if tagged and new_by_id[ref.id].taxonomy is None)
     cups_added: list[CupRef] = []
     cups_removed: list[CupRef] = []
     changed: list[ValueChange] = []
@@ -164,6 +168,7 @@ def diff_brand(brand_id: str, brand_name: str, old: list[Drink], new: list[Drink
         brand_id=brand_id,
         brand_name=brand_name,
         added=added,
+        untagged_added=untagged_added,
         removed=removed,
         cups_added=tuple(cups_added),
         cups_removed=tuple(cups_removed),
@@ -217,6 +222,12 @@ def _brand_section(brand: BrandDiff) -> list[str]:
         lines.append(f"새 메뉴 {len(brand.added)}개")
         lines.extend(f"- {d.name} `{d.id}`" for d in brand.added[:MAX_ROWS])
         _folded(lines, len(brand.added))
+    if brand.untagged_added:
+        lines.append(
+            f"분류 못 한 새 메뉴 {len(brand.untagged_added)}개 (`data/taxonomy_overrides.json`)"
+        )
+        lines.extend(f"- {d.name} `{d.id}`" for d in brand.untagged_added[:MAX_ROWS])
+        _folded(lines, len(brand.untagged_added))
     if brand.removed:
         lines.append(
             f"빠진 메뉴 {len(brand.removed)}개 (즐겨찾기에 있던 사용자는 그 항목이 사라짐)"

@@ -722,6 +722,9 @@ def link_pairs(drinks: Iterable[Drink]) -> dict[str, tuple[str | None, str | Non
 OVERRIDES_ADAPTER: TypeAdapter[dict[str, DrinkTaxonomy]] = TypeAdapter(dict[str, DrinkTaxonomy])
 
 
+OVERRIDES = Path(__file__).resolve().parents[3] / "data" / "taxonomy_overrides.json"
+
+
 def load_overrides(path: Path) -> dict[str, DrinkTaxonomy]:
     """Reviewed tags by drink id. They replace the rules' tags whole, pair links included."""
     return OVERRIDES_ADAPTER.validate_python(json.loads(path.read_text(encoding="utf-8")))

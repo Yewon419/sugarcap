@@ -21,6 +21,7 @@ SSOT = `SPEC.md`. 세션 시작 시 SPEC §0·§8·§9부터 읽는다.
 ..\..\.venv\Scripts\python -m sugarcap_scrape.build --country gb --out ..\..\data\catalog-gb.json --merge ..\..\data\catalog-gb.json --only gb-basic --reference ..\..\data\catalog.json   # ie·ca·au도 같다. 한국 카탈로그를 바꾸면 Basic만 다시 매긴다
 ..\..\.venv\Scripts\python -m sugarcap_scrape.refresh --data ..\..\data --report report.md   # 전 나라 브랜드를 하나씩 merge(편의점 제외), 깨진 브랜드는 실패 목록에 남기고 계속. 서명은 따로
 ..\..\.venv\Scripts\python -m sugarcap_scrape.diff --old <옛 data 폴더> --new ..\..\data   # 새 메뉴·빠진 메뉴·공개값 변경 보고서(Markdown)
+..\..\.venv\Scripts\python -m sugarcap_scrape.weekly --repo <이 작업 전용 checkout> --key <개인키>   # refresh + 서명 + catalog/weekly-* PR. 작업 스케줄러 「SugarCap catalog weekly」가 월 06:00에 PROJECT\sugarcap-weekly(전용 worktree)에서 돌린다
 # 영어권(us·gb·au·ie·ca) 빌드는 나머지 네 카탈로그를 --neighbor로 하나씩 준다. 빠뜨리면 다른 나라 근거로 채운 빈칸이 지워진다(SPEC §2)
 ..\..\.venv\Scripts\python -m sugarcap_scrape.sign --key ..\..\..\_keys\슈가캡\catalog-signing-ed25519.pem --data ..\..\data   # 카탈로그를 바꾸면 반드시. .sig를 카탈로그와 같이 커밋(SPEC §2.3)
 ```
@@ -45,6 +46,7 @@ SSOT = `SPEC.md`. 세션 시작 시 SPEC §0·§8·§9부터 읽는다.
 - 편의점 출처 K-FIND 엑셀은 사이트가 활용정보 양식(소속·기관유형·목적)을 받은 뒤에 내려준다. 빌더가 받지 않고 사람이 받아 `tools/scrape/.raw/`에 둔다. 서버 연결이 자주 끊겨서 curl은 `-4`와 재시도가 필요했다(2026-10-01). 엑셀 읽기 약 1분.
 - K-FIND `데이터생성일자`는 출시일이 아니라 일괄 적재일이다(2019-06-30·2021-06-30 다수). 날짜로 자르면 스테디셀러가 빠진다.
 - live 테스트는 실사이트를 전수 호출해 느리다(투썸 약 3분, 더벤티 약 1분). 전체 빌드는 약 12분.
+- GitHub 러너(미국 데이터센터 IP)에서는 컴포즈(`Access denied (country US)`)·투썸 403·할리스 타임아웃·더벤티·배스킨·아마스빈·Insomnia(IE)가 막힌다(2026-12-17, 같은 날 로컬 정상). 수집은 CI로 옮기지 않는다. `catalog-weekly.yml`은 수동 점검용.
 - UI 테스트는 정리 단계(설정 되돌리기 등)도 대기 + assert로 확인한다. 탭만 하고 넘어가면 실패해도 통과하고, 뒤이은 CI 스크린샷이 오염된 상태로 찍힌다(Phase 2b, 당 기준 100 g이 남은 사례).
 - UIKit 외형 설정(`UISegmentedControl.appearance()` 등)을 `App.init`에서 부르면 에셋 `AccentColor`가 안 붙고 앱 전체가 시스템 파랑이 된다(2026-09-26). 첫 화면 `onAppear`에서 부른다. 루트에 `.tint(Color("AccentColor"))`도 걸려 있다.
 - UI 테스트는 이름순으로 돌고, 첫 실행(온보딩) 테스트 `testRecording…`이 맨 앞이어야 한다. 새 테스트 이름이 그보다 앞서면(`testOpen…` 등) 온보딩을 먼저 끝내 첫 테스트가 "첫 실행에 온보딩이 없음"으로 죽는다(2026-10-05).

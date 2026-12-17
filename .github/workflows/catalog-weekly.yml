@@ -1,0 +1,89 @@
+name: Catalog weekly
+
+# 주간 카탈로그 수집(SPEC §2.3). 전 나라 브랜드를 하나씩 다시 읽고(`sugarcap_scrape.refresh`, 편의점 제외)
+# 메뉴·공개값이 바뀌었으면 새 브랜치로 PR을 연다. 본문은 비교 보고서(`sugarcap_scrape.diff`).
+# 서명은 하지 않는다(개인키는 로컬만). PR을 받으면 로컬에서 `sugarcap_scrape.sign` 후 같은 브랜치에 푸시해야
+# `Catalog signature`가 돌고 머지할 수 있다. 봇(GITHUB_TOKEN)이 연 PR에는 다른 워크플로가 붙지 않는다.
+# 수집에 실패한 브랜드가 있으면 나머지로 PR은 열고 잡을 실패로 끝내 메일이 가게 한다.
+on:
+  schedule:
+    - cron: "0 21 * * 0" # 월 06:00 KST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: catalog-weekly
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    # 수집 브랜치 푸시와 PR 생성 때문에 이 잡만 쓰기 권한. 체크아웃은 자격 증명을 남기지 않고 푸시 때만 토큰을 쓴다.
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: 수집기 설치
+        run: python -m pip install ./tools/scrape
+
+      - name: 수집
+        id: refresh
+        working-directory: tools/scrape
+        run: |
+          set +e
+          python -m sugarcap_scrape.refresh --data ../../data --report "$RUNNER_TEMP/report.md"
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: catalog-report
+          path: ${{ runner.temp }}/report.md
+
+      - name: PR 열기
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          if ! grep -q '^### `catalog' "$RUNNER_TEMP/report.md"; then
+            echo "메뉴·공개값 변경 없음, PR 안 염"
+            exit 0
+          fi
+          today="$(date -u +%Y-%m-%d)"
+          branch="catalog/weekly-${today}-${GITHUB_RUN_ID}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add data/catalog*.json
+          git commit -q -m "Weekly catalog refresh ${today}"
+          git push -q "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" "HEAD:refs/heads/${branch}"
+          python - "$RUNNER_TEMP/report.md" "$RUNNER_TEMP/body.md" <<'EOF'
+          import sys
+          from pathlib import Path
+
+          head = (
+              "서명 전 카탈로그다. 로컬 `tools/scrape`에서 `sugarcap_scrape.sign`으로 서명해 "
+              "이 브랜치에 푸시한 뒤 체크가 녹색이면 머지한다. 보고서 전문은 실행 산출물 `catalog-report`.\n\n"
+          )
+          report = Path(sys.argv[1]).read_text(encoding="utf-8")
+          limit = 60000 - len(head)
+          if len(report) > limit:
+              report = report[:limit] + "\n\n… (잘림, 산출물 `catalog-report` 참고)\n"
+          Path(sys.argv[2]).write_text(head + report, encoding="utf-8")
+          EOF
+          gh pr create --repo "$REPO" --base main --head "$branch" \
+            --title "Weekly catalog refresh ${today}" --body-file "$RUNNER_TEMP/body.md"
+
+      - name: 수집 실패 확인
+        if: steps.refresh.outputs.code != '0'
+        run: |
+          echo "::error::수집에 실패한 브랜드가 있다. 산출물 catalog-report의 '수집 실패'를 본다."
+          exit 1

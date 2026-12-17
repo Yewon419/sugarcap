@@ -5,9 +5,9 @@ name: Catalog weekly
 # 서명은 하지 않는다(개인키는 로컬만). PR을 받으면 로컬에서 `sugarcap_scrape.sign` 후 같은 브랜치에 푸시해야
 # `Catalog signature`가 돌고 머지할 수 있다. 봇(GITHUB_TOKEN)이 연 PR에는 다른 워크플로가 붙지 않는다.
 # 수집에 실패한 브랜드가 있으면 나머지로 PR은 열고 잡을 실패로 끝내 메일이 가게 한다.
+# 예약 실행은 없다. 러너(미국 데이터센터 IP)는 한국 브랜드 6곳·Insomnia(IE)가 막아(2026-12-17 실행에서 9개 실패,
+# 같은 날 로컬은 정상) 주간 수집은 로컬 작업 스케줄러의 `sugarcap_scrape.weekly`가 한다. 이건 수동 점검용.
 on:
-  schedule:
-    - cron: "0 21 * * 0" # 월 06:00 KST
   workflow_dispatch:
 
 permissions:

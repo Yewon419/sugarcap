@@ -38,7 +38,7 @@ from sugarcap_scrape.brands import (
     tw_registry,
     us_registry,
 )
-from sugarcap_scrape.diff import diff_dirs, render_markdown
+from sugarcap_scrape.diff import CatalogDiff, diff_dirs, render_markdown
 from sugarcap_scrape.models import Brand
 
 log = logging.getLogger(__name__)
@@ -118,19 +118,28 @@ def render_failures(failures: list[Failure]) -> str:
     return "\n".join(lines) + "\n\n"
 
 
+def refresh_and_diff(data: Path) -> tuple[list[Failure], list[CatalogDiff]]:
+    """`refresh` plus what it changed in every catalog."""
+    with tempfile.TemporaryDirectory() as snapshot:
+        before = Path(snapshot)
+        for path in data.glob("catalog*.json"):
+            shutil.copy2(path, before / path.name)
+        failures = refresh(data)
+        return failures, diff_dirs(before, data)
+
+
+def render_report(failures: list[Failure], diffs: list[CatalogDiff]) -> str:
+    return render_failures(failures) + render_markdown(diffs)
+
+
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, required=True, help="repo data/ directory")
     parser.add_argument("--report", type=Path, required=True, help="Markdown report to write")
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO)
-    with tempfile.TemporaryDirectory() as snapshot:
-        before = Path(snapshot)
-        for path in args.data.glob("catalog*.json"):
-            shutil.copy2(path, before / path.name)
-        failures = refresh(args.data)
-        report = render_failures(failures) + render_markdown(diff_dirs(before, args.data))
-    args.report.write_text(report, encoding="utf-8")
+    failures, diffs = refresh_and_diff(args.data)
+    args.report.write_text(render_report(failures, diffs), encoding="utf-8")
     log.info("wrote %s, %d brands failed", args.report, len(failures))
     return 1 if failures else 0
 

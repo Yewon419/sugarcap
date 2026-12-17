@@ -1,6 +1,6 @@
 {
  "schema_version": 3,
- "built_at": "2026-11-29T12:06:31+00:00",
+ "built_at": "2026-12-17T07:01:17+00:00",
  "brands": [
   {
    "id": "tw-basic",
@@ -22,6 +22,1375 @@
   }
  ],
  "drinks": [
+  {
+   "id": "tw-kebuke:冷露歐蕾:both",
+   "brand_id": "tw-kebuke",
+   "name": "冷露歐蕾",
+   "name_en": null,
+   "category": "乎乾 鮮奶茶 Tea Latte",
+   "temperature": "both",
+   "liquid_color": "#C98B3A",
+   "servings": [
+    {
+     "id": "tw-kebuke:冷露歐蕾:both:中杯",
+     "size_label": "中杯",
+     "volume_ml": 500,
+     "sugar_g": 35.0,
+     "caffeine_mg": 0.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "tw-kebuke:冷露歐蕾:both:大杯",
+     "size_label": "大杯",
+     "volume_ml": 700,
+     "sugar_g": 48.0,
+     "caffeine_mg": 0.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "tw-kebuke:春梅冰茶:both",
+   "brand_id": "tw-kebuke",
+   "name": "春梅冰茶",
+   "name_en": null,
+   "category": "乎乾 手作 Mix tea",
+   "temperature": "both",
+   "liquid_color": "#E2B65A",
+   "servings": [
+    {
+     "id": "tw-kebuke:春梅冰茶:both:中杯",
+     "size_label": "中杯",
+     "volume_ml": 500,
+     "sugar_g": 59.3,
+     "caffeine_mg": 100.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 0.0,
+      "max_mg": 100.0
+     }
+    },
+    {
+     "id": "tw-kebuke:春梅冰茶:both:大杯",
+     "size_label": "大杯",
+     "volume_ml": 700,
+     "sugar_g": 85.9,
+     "caffeine_mg": 100.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 0.0,
+      "max_mg": 100.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "tw-kebuke:春檸綠茶:both",
+   "brand_id": "tw-kebuke",
+   "name": "春檸綠茶",
+   "name_en": null,
+   "category": "乎乾 手作 Mix tea",
+   "temperature": "both",
+   "liquid_color": "#F3D34A",
+   "servings": [
+    {
+     "id": "tw-kebuke:春檸綠茶:both:中杯",
+     "size_label": "中杯",
+     "volume_ml": 500,
+     "sugar_g": 49.4,
+     "caffeine_mg": 200.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 101.0,
+      "max_mg": 200.0
+     }
+    },
+    {
+     "id": "tw-kebuke:春檸綠茶:both:大杯",
+     "size_label": "大杯",
+     "volume_ml": 700,
+     "sugar_g": 59.3,
+     "caffeine_mg": 200.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 101.0,
+      "max_mg": 200.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "tw-kebuke:春芽冷露:both",
+   "brand_id": "tw-kebuke",
+   "name": "春芽冷露",
+   "name_en": null,
+   "category": "乎乾 冬瓜 White gourd",
+   "temperature": "both",
+   "liquid_color": "#C98B3A",
+   "servings": [
+    {
+     "id": "tw-kebuke:春芽冷露:both:中杯",
+     "size_label": "中杯",
+     "volume_ml": 500,
+     "sugar_g": 33.0,
+     "caffeine_mg": 200.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 101.0,
+      "max_mg": 200.0
+     }
+    },
+    {
+     "id": "tw-kebuke:春芽冷露:both:大杯",
+     "size_label": "大杯",
+     "volume_ml": 700,
+     "sugar_g": 52.0,
+     "caffeine_mg": 200.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 101.0,
+      "max_mg": 200.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "tw-kebuke:春芽奶茶:both",
+   "brand_id": "tw-kebuke",
+   "name": "春芽奶茶",
+   "name_en": null,
+   "category": "乎乾 奶茶 Milk Tea",
+   "temperature": "both",
+   "liquid_color": "#C8A27C",
+   "servings": [
+    {
+     "id": "tw-kebuke:春芽奶茶:both:中杯",
+     "size_label": "中杯",
+     "volume_ml": 500,
+     "sugar_g": 49.9,
+     "caffeine_mg": 100.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 0.0,
+      "max_mg": 100.0
+     }
+    },
+    {
+     "id": "tw-kebuke:春芽奶茶:both:大杯",
+     "size_label": "大杯",
+     "volume_ml": 700,
+     "sugar_g": 61.9,
+     "caffeine_mg": 200.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 101.0,
+      "max_mg": 200.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "tw-kebuke:春芽奶茶-＋酷涼配方:both",
+   "brand_id": "tw-kebuke",
+   "name": "春芽奶茶(＋酷涼配方)",
+   "name_en": null,
+   "category": "乎乾 奶茶 Milk Tea",
+   "temperature": "both",
+   "liquid_color": "#C8A27C",
+   "servings": [
+    {
+     "id": "tw-kebuke:春芽奶茶-＋酷涼配方:both:中杯",
+     "size_label": "中杯",
+     "volume_ml": 500,
+     "sugar_g": 48.4,
+     "caffeine_mg": 100.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 0.0,
+      "max_mg": 100.0
+     }
+    },
+    {
+     "id": "tw-kebuke:春芽奶茶-＋酷涼配方:both:大杯",
+     "size_label": "大杯",
+     "volume_ml": 700,
+     "sugar_g": 64.3,
+     "caffeine_mg": 200.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 101.0,
+      "max_mg": 200.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "tw-kebuke:春芽綠茶:both",
+   "brand_id": "tw-kebuke",
+   "name": "春芽綠茶",
+   "name_en": null,
+   "category": "乎乾 好茶 Classic",
+   "temperature": "both",
+   "liquid_color": "#8DB255",
+   "servings": [
+    {
+     "id": "tw-kebuke:春芽綠茶:both:中杯",
+     "size_label": "中杯",
+     "volume_ml": 500,
+     "sugar_g": 40.0,
+     "caffeine_mg": 200.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 101.0,
+      "max_mg": 200.0
+     }
+    },
+    {
+     "id": "tw-kebuke:春芽綠茶:both:大杯",
+     "size_label": "大杯",
+     "volume_ml": 700,
+     "sugar_g": 45.0,
+     "caffeine_mg": 201.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 201.0,
+      "max_mg": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "tw-kebuke:檸檬冷露:both",
+   "brand_id": "tw-kebuke",
+   "name": "檸檬冷露",
+   "name_en": null,
+   "category": "乎乾 冬瓜 White gourd",
+   "temperature": "both",
+   "liquid_color": "#F3D34A",
+   "servings": [
+    {
+     "id": "tw-kebuke:檸檬冷露:both:中杯",
+     "size_label": "中杯",
+     "volume_ml": 500,
+     "sugar_g": 38.8,
+     "caffeine_mg": 100.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 0.0,
+      "max_mg": 100.0
+     }
+    },
+    {
+     "id": "tw-kebuke:檸檬冷露:both:大杯",
+     "size_label": "大杯",
+     "volume_ml": 700,
+     "sugar_g": 54.4,
+     "caffeine_mg": 100.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 0.0,
+      "max_mg": 100.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "tw-kebuke:焙茶入魂・冬季烏龍茶作｜極上焙茶烏龍奶:both",
+   "brand_id": "tw-kebuke",
+   "name": "焙茶入魂・冬季烏龍茶作｜極上焙茶烏龍奶",
+   "name_en": null,
+   "category": "季節限定",
+   "temperature": "both",
+   "liquid_color": "#B5651D",
+   "servings": [
+    {
+     "id": "tw-kebuke:焙茶入魂・冬季烏龍茶作｜極上焙茶烏龍奶:both:中杯",
+     "size_label": "中杯",
+     "volume_ml": 500,
+     "sugar_g": 56.1,
+     "caffeine_mg": 133.9,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "tw-kebuke:焙茶入魂・冬季烏龍茶作｜極上焙茶烏龍奶:both:大杯",
+     "size_label": "大杯",
+     "volume_ml": 700,
+     "sugar_g": 70.4,
+     "caffeine_mg": 204.6,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "tw-kebuke:焙茶入魂・冬季烏龍茶作｜白玉紅豆烏龍歐蕾:both",
+   "brand_id": "tw-kebuke",
+   "name": "焙茶入魂・冬季烏龍茶作｜白玉紅豆烏龍歐蕾",
+   "name_en": null,
+   "category": "季節限定",
+   "temperature": "both",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "tw-kebuke:焙茶入魂・冬季烏龍茶作｜白玉紅豆烏龍歐蕾:both:中杯",
+     "size_label": "中杯",
+     "volume_ml": 500,
+     "sugar_g": 81.6,
+     "caffeine_mg": 25.5,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "tw-kebuke:焙茶入魂・冬季烏龍茶作｜白玉紅豆烏龍歐蕾:both:大杯",
+     "size_label": "大杯",
+     "volume_ml": 700,
+     "sugar_g": 91.1,
+     "caffeine_mg": 56.2,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "tw-kebuke:焙茶入魂・冬季烏龍茶作｜黑葉荔枝烏龍:both",
+   "brand_id": "tw-kebuke",
+   "name": "焙茶入魂・冬季烏龍茶作｜黑葉荔枝烏龍",
+   "name_en": null,
+   "category": "季節限定",
+   "temperature": "both",
+   "liquid_color": "#B5651D",
+   "servings": [
+    {
+     "id": "tw-kebuke:焙茶入魂・冬季烏龍茶作｜黑葉荔枝烏龍:both:中杯",
+     "size_label": "中杯",
+     "volume_ml": 500,
+     "sugar_g": 51.2,
+     "caffeine_mg": 73.4,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "tw-kebuke:焙茶入魂・冬季烏龍茶作｜黑葉荔枝烏龍:both:大杯",
+     "size_label": "大杯",
+     "volume_ml": 700,
+     "sugar_g": 63.6,
+     "caffeine_mg": 123.9,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "tw-kebuke:熟成冷露:both",
+   "brand_id": "tw-kebuke",
+   "name": "熟成冷露",
+   "name_en": null,
+   "category": "乎乾 冬瓜 White gourd",
+   "temperature": "both",
+   "liquid_color": "#C98B3A",
+   "servings": [
+    {
+     "id": "tw-kebuke:熟成冷露:both:中杯",
+     "size_label": "中杯",
+     "volume_ml": 500,
+     "sugar_g": 33.0,
+     "caffeine_mg": 200.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 101.0,
+      "max_mg": 200.0
+     }
+    },
+    {
+     "id": "tw-kebuke:熟成冷露:both:大杯",
+     "size_label": "大杯",
+     "volume_ml": 700,
+     "sugar_g": 52.0,
+     "caffeine_mg": 200.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 101.0,
+      "max_mg": 200.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "tw-kebuke:熟成奶茶:both",
+   "brand_id": "tw-kebuke",
+   "name": "熟成奶茶",
+   "name_en": null,
+   "category": "乎乾 奶茶 Milk Tea",
+   "temperature": "both",
+   "liquid_color": "#C8A27C",
+   "servings": [
+    {
+     "id": "tw-kebuke:熟成奶茶:both:中杯",
+     "size_label": "中杯",
+     "volume_ml": 500,
+     "sugar_g": 55.4,
+     "caffeine_mg": 200.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 101.0,
+      "max_mg": 200.0
+     }
+    },
+    {
+     "id": "tw-kebuke:熟成奶茶:both:大杯",
+     "size_label": "大杯",
+     "volume_ml": 700,
+     "sugar_g": 68.3,
+     "caffeine_mg": 200.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 101.0,
+      "max_mg": 200.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "tw-kebuke:熟成奶茶-＋酷涼配方:both",
+   "brand_id": "tw-kebuke",
+   "name": "熟成奶茶(＋酷涼配方)",
+   "name_en": null,
+   "category": "乎乾 奶茶 Milk Tea",
+   "temperature": "both",
+   "liquid_color": "#C8A27C",
+   "servings": [
+    {
+     "id": "tw-kebuke:熟成奶茶-＋酷涼配方:both:中杯",
+     "size_label": "中杯",
+     "volume_ml": 500,
+     "sugar_g": 53.9,
+     "caffeine_mg": 200.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 101.0,
+      "max_mg": 200.0
+     }
+    },
+    {
+     "id": "tw-kebuke:熟成奶茶-＋酷涼配方:both:大杯",
+     "size_label": "大杯",
+     "volume_ml": 700,
+     "sugar_g": 70.7,
+     "caffeine_mg": 200.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 101.0,
+      "max_mg": 200.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "tw-kebuke:熟成歐蕾:both",
+   "brand_id": "tw-kebuke",
+   "name": "熟成歐蕾",
+   "name_en": null,
+   "category": "乎乾 鮮奶茶 Tea Latte",
+   "temperature": "both",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "tw-kebuke:熟成歐蕾:both:中杯",
+     "size_label": "中杯",
+     "volume_ml": 500,
+     "sugar_g": 47.0,
+     "caffeine_mg": 201.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 201.0,
+      "max_mg": null
+     }
+    },
+    {
+     "id": "tw-kebuke:熟成歐蕾:both:大杯",
+     "size_label": "大杯",
+     "volume_ml": 700,
+     "sugar_g": 55.0,
+     "caffeine_mg": 201.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 201.0,
+      "max_mg": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "tw-kebuke:熟成紅茶:both",
+   "brand_id": "tw-kebuke",
+   "name": "熟成紅茶",
+   "name_en": null,
+   "category": "乎乾 好茶 Classic",
+   "temperature": "both",
+   "liquid_color": "#B5651D",
+   "servings": [
+    {
+     "id": "tw-kebuke:熟成紅茶:both:中杯",
+     "size_label": "中杯",
+     "volume_ml": 500,
+     "sugar_g": 45.0,
+     "caffeine_mg": 200.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 101.0,
+      "max_mg": 200.0
+     }
+    },
+    {
+     "id": "tw-kebuke:熟成紅茶:both:大杯",
+     "size_label": "大杯",
+     "volume_ml": 700,
+     "sugar_g": 50.0,
+     "caffeine_mg": 201.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 201.0,
+      "max_mg": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "tw-kebuke:熟檸紅茶:both",
+   "brand_id": "tw-kebuke",
+   "name": "熟檸紅茶",
+   "name_en": null,
+   "category": "乎乾 手作 Mix tea",
+   "temperature": "both",
+   "liquid_color": "#F3D34A",
+   "servings": [
+    {
+     "id": "tw-kebuke:熟檸紅茶:both:中杯",
+     "size_label": "中杯",
+     "volume_ml": 500,
+     "sugar_g": 49.4,
+     "caffeine_mg": 200.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 101.0,
+      "max_mg": 200.0
+     }
+    },
+    {
+     "id": "tw-kebuke:熟檸紅茶:both:大杯",
+     "size_label": "大杯",
+     "volume_ml": 700,
+     "sugar_g": 59.3,
+     "caffeine_mg": 200.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 101.0,
+      "max_mg": 200.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "tw-kebuke:白玉奶茶:both",
+   "brand_id": "tw-kebuke",
+   "name": "白玉奶茶",
+   "name_en": null,
+   "category": "乎乾 奶茶 Milk Tea",
+   "temperature": "both",
+   "liquid_color": "#C8A27C",
+   "servings": [
+    {
+     "id": "tw-kebuke:白玉奶茶:both:中杯",
+     "size_label": "中杯",
+     "volume_ml": 500,
+     "sugar_g": 53.3,
+     "caffeine_mg": 100.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 0.0,
+      "max_mg": 100.0
+     }
+    },
+    {
+     "id": "tw-kebuke:白玉奶茶:both:大杯",
+     "size_label": "大杯",
+     "volume_ml": 700,
+     "sugar_g": 65.3,
+     "caffeine_mg": 200.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 101.0,
+      "max_mg": 200.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "tw-kebuke:白玉奶茶-＋酷涼配方:both",
+   "brand_id": "tw-kebuke",
+   "name": "白玉奶茶(＋酷涼配方)",
+   "name_en": null,
+   "category": "乎乾 奶茶 Milk Tea",
+   "temperature": "both",
+   "liquid_color": "#C8A27C",
+   "servings": [
+    {
+     "id": "tw-kebuke:白玉奶茶-＋酷涼配方:both:中杯",
+     "size_label": "中杯",
+     "volume_ml": 500,
+     "sugar_g": 58.3,
+     "caffeine_mg": 100.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 0.0,
+      "max_mg": 100.0
+     }
+    },
+    {
+     "id": "tw-kebuke:白玉奶茶-＋酷涼配方:both:大杯",
+     "size_label": "大杯",
+     "volume_ml": 700,
+     "sugar_g": 71.0,
+     "caffeine_mg": 200.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 101.0,
+      "max_mg": 200.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "tw-kebuke:白玉歐蕾:both",
+   "brand_id": "tw-kebuke",
+   "name": "白玉歐蕾",
+   "name_en": null,
+   "category": "乎乾 鮮奶茶 Tea Latte",
+   "temperature": "both",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "tw-kebuke:白玉歐蕾:both:中杯",
+     "size_label": "中杯",
+     "volume_ml": 500,
+     "sugar_g": 42.0,
+     "caffeine_mg": 200.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 101.0,
+      "max_mg": 200.0
+     }
+    },
+    {
+     "id": "tw-kebuke:白玉歐蕾:both:大杯",
+     "size_label": "大杯",
+     "volume_ml": 700,
+     "sugar_g": 50.0,
+     "caffeine_mg": 200.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 101.0,
+      "max_mg": 200.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "tw-kebuke:胭脂冷露:both",
+   "brand_id": "tw-kebuke",
+   "name": "胭脂冷露",
+   "name_en": null,
+   "category": "乎乾 冬瓜 White gourd",
+   "temperature": "both",
+   "liquid_color": "#C98B3A",
+   "servings": [
+    {
+     "id": "tw-kebuke:胭脂冷露:both:中杯",
+     "size_label": "中杯",
+     "volume_ml": 500,
+     "sugar_g": 37.6,
+     "caffeine_mg": 200.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 101.0,
+      "max_mg": 200.0
+     }
+    },
+    {
+     "id": "tw-kebuke:胭脂冷露:both:大杯",
+     "size_label": "大杯",
+     "volume_ml": 700,
+     "sugar_g": 52.4,
+     "caffeine_mg": 200.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 101.0,
+      "max_mg": 200.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "tw-kebuke:胭脂多多:both",
+   "brand_id": "tw-kebuke",
+   "name": "胭脂多多",
+   "name_en": null,
+   "category": "乎乾 手作 Mix tea",
+   "temperature": "both",
+   "liquid_color": "#F7F3EA",
+   "servings": [
+    {
+     "id": "tw-kebuke:胭脂多多:both:中杯",
+     "size_label": "中杯",
+     "volume_ml": 500,
+     "sugar_g": 84.0,
+     "caffeine_mg": 200.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 101.0,
+      "max_mg": 200.0
+     }
+    },
+    {
+     "id": "tw-kebuke:胭脂多多:both:大杯",
+     "size_label": "大杯",
+     "volume_ml": 700,
+     "sugar_g": 105.0,
+     "caffeine_mg": 200.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 101.0,
+      "max_mg": 200.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "tw-kebuke:胭脂奶茶:both",
+   "brand_id": "tw-kebuke",
+   "name": "胭脂奶茶",
+   "name_en": null,
+   "category": "乎乾 奶茶 Milk Tea",
+   "temperature": "both",
+   "liquid_color": "#C8A27C",
+   "servings": [
+    {
+     "id": "tw-kebuke:胭脂奶茶:both:中杯",
+     "size_label": "中杯",
+     "volume_ml": 500,
+     "sugar_g": 49.9,
+     "caffeine_mg": 100.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 0.0,
+      "max_mg": 100.0
+     }
+    },
+    {
+     "id": "tw-kebuke:胭脂奶茶:both:大杯",
+     "size_label": "大杯",
+     "volume_ml": 700,
+     "sugar_g": 61.9,
+     "caffeine_mg": 200.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 101.0,
+      "max_mg": 200.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "tw-kebuke:胭脂奶茶-＋酷涼配方:both",
+   "brand_id": "tw-kebuke",
+   "name": "胭脂奶茶(＋酷涼配方)",
+   "name_en": null,
+   "category": "乎乾 奶茶 Milk Tea",
+   "temperature": "both",
+   "liquid_color": "#C8A27C",
+   "servings": [
+    {
+     "id": "tw-kebuke:胭脂奶茶-＋酷涼配方:both:中杯",
+     "size_label": "中杯",
+     "volume_ml": 500,
+     "sugar_g": 48.4,
+     "caffeine_mg": 100.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 0.0,
+      "max_mg": 100.0
+     }
+    },
+    {
+     "id": "tw-kebuke:胭脂奶茶-＋酷涼配方:both:大杯",
+     "size_label": "大杯",
+     "volume_ml": 700,
+     "sugar_g": 64.3,
+     "caffeine_mg": 200.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 101.0,
+      "max_mg": 200.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "tw-kebuke:胭脂歐蕾:both",
+   "brand_id": "tw-kebuke",
+   "name": "胭脂歐蕾",
+   "name_en": null,
+   "category": "乎乾 鮮奶茶 Tea Latte",
+   "temperature": "both",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "tw-kebuke:胭脂歐蕾:both:中杯",
+     "size_label": "中杯",
+     "volume_ml": 500,
+     "sugar_g": 46.4,
+     "caffeine_mg": 200.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 101.0,
+      "max_mg": 200.0
+     }
+    },
+    {
+     "id": "tw-kebuke:胭脂歐蕾:both:大杯",
+     "size_label": "大杯",
+     "volume_ml": 700,
+     "sugar_g": 55.3,
+     "caffeine_mg": 200.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 101.0,
+      "max_mg": 200.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "tw-kebuke:胭脂紅茶:both",
+   "brand_id": "tw-kebuke",
+   "name": "胭脂紅茶",
+   "name_en": null,
+   "category": "乎乾 好茶 Classic",
+   "temperature": "both",
+   "liquid_color": "#B5651D",
+   "servings": [
+    {
+     "id": "tw-kebuke:胭脂紅茶:both:中杯",
+     "size_label": "中杯",
+     "volume_ml": 500,
+     "sugar_g": 45.0,
+     "caffeine_mg": 200.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 101.0,
+      "max_mg": 200.0
+     }
+    },
+    {
+     "id": "tw-kebuke:胭脂紅茶:both:大杯",
+     "size_label": "大杯",
+     "volume_ml": 700,
+     "sugar_g": 50.0,
+     "caffeine_mg": 201.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 201.0,
+      "max_mg": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "tw-kebuke:茶花烏龍厚乳:both",
+   "brand_id": "tw-kebuke",
+   "name": "茶花烏龍厚乳",
+   "name_en": null,
+   "category": "乎乾 厚乳 Rich Latte",
+   "temperature": "both",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "tw-kebuke:茶花烏龍厚乳:both:中杯",
+     "size_label": "中杯",
+     "volume_ml": 500,
+     "sugar_g": 44.5,
+     "caffeine_mg": 200.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 101.0,
+      "max_mg": 200.0
+     }
+    },
+    {
+     "id": "tw-kebuke:茶花烏龍厚乳:both:大杯",
+     "size_label": "大杯",
+     "volume_ml": 700,
+     "sugar_g": 54.3,
+     "caffeine_mg": 200.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 101.0,
+      "max_mg": 200.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "tw-kebuke:茶花烏龍多多:both",
+   "brand_id": "tw-kebuke",
+   "name": "茶花烏龍多多",
+   "name_en": null,
+   "category": "乎乾 手作 Mix tea",
+   "temperature": "both",
+   "liquid_color": "#B5651D",
+   "servings": [
+    {
+     "id": "tw-kebuke:茶花烏龍多多:both:中杯",
+     "size_label": "中杯",
+     "volume_ml": 500,
+     "sugar_g": 55.4,
+     "caffeine_mg": 200.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 101.0,
+      "max_mg": 200.0
+     }
+    },
+    {
+     "id": "tw-kebuke:茶花烏龍多多:both:大杯",
+     "size_label": "大杯",
+     "volume_ml": 700,
+     "sugar_g": 70.1,
+     "caffeine_mg": 200.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 101.0,
+      "max_mg": 200.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "tw-kebuke:茶花烏龍梅:both",
+   "brand_id": "tw-kebuke",
+   "name": "茶花烏龍梅",
+   "name_en": null,
+   "category": "乎乾 手作 Mix tea",
+   "temperature": "both",
+   "liquid_color": "#E2B65A",
+   "servings": [
+    {
+     "id": "tw-kebuke:茶花烏龍梅:both:中杯",
+     "size_label": "中杯",
+     "volume_ml": 500,
+     "sugar_g": 60.6,
+     "caffeine_mg": 200.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 101.0,
+      "max_mg": 200.0
+     }
+    },
+    {
+     "id": "tw-kebuke:茶花烏龍梅:both:大杯",
+     "size_label": "大杯",
+     "volume_ml": 700,
+     "sugar_g": 72.6,
+     "caffeine_mg": 200.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 101.0,
+      "max_mg": 200.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "tw-kebuke:茶花輕焙烏龍:both",
+   "brand_id": "tw-kebuke",
+   "name": "茶花輕焙烏龍",
+   "name_en": null,
+   "category": "乎乾 好茶 Classic",
+   "temperature": "both",
+   "liquid_color": "#B5651D",
+   "servings": [
+    {
+     "id": "tw-kebuke:茶花輕焙烏龍:both:中杯",
+     "size_label": "中杯",
+     "volume_ml": 500,
+     "sugar_g": 39.0,
+     "caffeine_mg": 200.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 101.0,
+      "max_mg": 200.0
+     }
+    },
+    {
+     "id": "tw-kebuke:茶花輕焙烏龍:both:大杯",
+     "size_label": "大杯",
+     "volume_ml": 700,
+     "sugar_g": 45.5,
+     "caffeine_mg": 200.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 101.0,
+      "max_mg": 200.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "tw-kebuke:蘋果春芽:both",
+   "brand_id": "tw-kebuke",
+   "name": "蘋果春芽",
+   "name_en": null,
+   "category": "乎乾 手作 Mix tea",
+   "temperature": "both",
+   "liquid_color": "#E2B65A",
+   "servings": [
+    {
+     "id": "tw-kebuke:蘋果春芽:both:中杯",
+     "size_label": "中杯",
+     "volume_ml": 500,
+     "sugar_g": 53.5,
+     "caffeine_mg": 200.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 101.0,
+      "max_mg": 200.0
+     }
+    },
+    {
+     "id": "tw-kebuke:蘋果春芽:both:大杯",
+     "size_label": "大杯",
+     "volume_ml": 700,
+     "sugar_g": 69.6,
+     "caffeine_mg": 200.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 101.0,
+      "max_mg": 200.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "tw-kebuke:蘋果春芽厚乳:both",
+   "brand_id": "tw-kebuke",
+   "name": "蘋果春芽厚乳",
+   "name_en": null,
+   "category": "乎乾 厚乳 Rich Latte",
+   "temperature": "both",
+   "liquid_color": "#E2B65A",
+   "servings": [
+    {
+     "id": "tw-kebuke:蘋果春芽厚乳:both:中杯",
+     "size_label": "中杯",
+     "volume_ml": 500,
+     "sugar_g": 57.5,
+     "caffeine_mg": 100.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 0.0,
+      "max_mg": 100.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "tw-kebuke:蘋果茶花烏龍:both",
+   "brand_id": "tw-kebuke",
+   "name": "蘋果茶花烏龍",
+   "name_en": null,
+   "category": "乎乾 手作 Mix tea",
+   "temperature": "both",
+   "liquid_color": "#E2B65A",
+   "servings": [
+    {
+     "id": "tw-kebuke:蘋果茶花烏龍:both:中杯",
+     "size_label": "中杯",
+     "volume_ml": 500,
+     "sugar_g": 53.5,
+     "caffeine_mg": 200.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 101.0,
+      "max_mg": 200.0
+     }
+    },
+    {
+     "id": "tw-kebuke:蘋果茶花烏龍:both:大杯",
+     "size_label": "大杯",
+     "volume_ml": 700,
+     "sugar_g": 69.6,
+     "caffeine_mg": 200.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 101.0,
+      "max_mg": 200.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "tw-kebuke:蘋果麗春:both",
+   "brand_id": "tw-kebuke",
+   "name": "蘋果麗春",
+   "name_en": null,
+   "category": "乎乾 手作 Mix tea",
+   "temperature": "both",
+   "liquid_color": "#E2B65A",
+   "servings": [
+    {
+     "id": "tw-kebuke:蘋果麗春:both:中杯",
+     "size_label": "中杯",
+     "volume_ml": 500,
+     "sugar_g": 53.5,
+     "caffeine_mg": 100.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 0.0,
+      "max_mg": 100.0
+     }
+    },
+    {
+     "id": "tw-kebuke:蘋果麗春:both:大杯",
+     "size_label": "大杯",
+     "volume_ml": 700,
+     "sugar_g": 69.6,
+     "caffeine_mg": 200.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 101.0,
+      "max_mg": 200.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "tw-kebuke:金蜜檸檬:both",
+   "brand_id": "tw-kebuke",
+   "name": "金蜜檸檬",
+   "name_en": null,
+   "category": "乎乾 手作 Mix tea",
+   "temperature": "both",
+   "liquid_color": "#F3D34A",
+   "servings": [
+    {
+     "id": "tw-kebuke:金蜜檸檬:both:中杯",
+     "size_label": "中杯",
+     "volume_ml": 500,
+     "sugar_g": 42.1,
+     "caffeine_mg": 100.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 0.0,
+      "max_mg": 100.0
+     }
+    },
+    {
+     "id": "tw-kebuke:金蜜檸檬:both:大杯",
+     "size_label": "大杯",
+     "volume_ml": 700,
+     "sugar_g": 53.3,
+     "caffeine_mg": 100.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 0.0,
+      "max_mg": 100.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "tw-kebuke:金蜜歐蕾:both",
+   "brand_id": "tw-kebuke",
+   "name": "金蜜歐蕾",
+   "name_en": null,
+   "category": "乎乾 鮮奶茶 Tea Latte",
+   "temperature": "both",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "tw-kebuke:金蜜歐蕾:both:中杯",
+     "size_label": "中杯",
+     "volume_ml": 500,
+     "sugar_g": 36.0,
+     "caffeine_mg": 200.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 101.0,
+      "max_mg": 200.0
+     }
+    },
+    {
+     "id": "tw-kebuke:金蜜歐蕾:both:大杯",
+     "size_label": "大杯",
+     "volume_ml": 700,
+     "sugar_g": 56.0,
+     "caffeine_mg": 201.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 201.0,
+      "max_mg": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "tw-kebuke:金蜜熟成:both",
+   "brand_id": "tw-kebuke",
+   "name": "金蜜熟成",
+   "name_en": null,
+   "category": "乎乾 手作 Mix tea",
+   "temperature": "both",
+   "liquid_color": "#B5651D",
+   "servings": [
+    {
+     "id": "tw-kebuke:金蜜熟成:both:中杯",
+     "size_label": "中杯",
+     "volume_ml": 500,
+     "sugar_g": 38.0,
+     "caffeine_mg": 200.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 101.0,
+      "max_mg": 200.0
+     }
+    },
+    {
+     "id": "tw-kebuke:金蜜熟成:both:大杯",
+     "size_label": "大杯",
+     "volume_ml": 700,
+     "sugar_g": 49.0,
+     "caffeine_mg": 201.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 201.0,
+      "max_mg": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "tw-kebuke:雪花冷露:both",
+   "brand_id": "tw-kebuke",
+   "name": "雪花冷露",
+   "name_en": null,
+   "category": "乎乾 冬瓜 White gourd",
+   "temperature": "both",
+   "liquid_color": "#C98B3A",
+   "servings": [
+    {
+     "id": "tw-kebuke:雪花冷露:both:中杯",
+     "size_label": "中杯",
+     "volume_ml": 500,
+     "sugar_g": 40.0,
+     "caffeine_mg": 0.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "tw-kebuke:雪花冷露:both:大杯",
+     "size_label": "大杯",
+     "volume_ml": 700,
+     "sugar_g": 55.0,
+     "caffeine_mg": 0.0,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "tw-kebuke:雪藏奶茶:both",
+   "brand_id": "tw-kebuke",
+   "name": "雪藏奶茶",
+   "name_en": null,
+   "category": "乎乾 冰淇淋 Ice Cream",
+   "temperature": "both",
+   "liquid_color": "#C8A27C",
+   "servings": [
+    {
+     "id": "tw-kebuke:雪藏奶茶:both:大杯",
+     "size_label": "大杯",
+     "volume_ml": 700,
+     "sugar_g": 72.2,
+     "caffeine_mg": 200.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 101.0,
+      "max_mg": 200.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "tw-kebuke:雪藏紅茶:both",
+   "brand_id": "tw-kebuke",
+   "name": "雪藏紅茶",
+   "name_en": null,
+   "category": "乎乾 冰淇淋 Ice Cream",
+   "temperature": "both",
+   "liquid_color": "#B5651D",
+   "servings": [
+    {
+     "id": "tw-kebuke:雪藏紅茶:both:大杯",
+     "size_label": "大杯",
+     "volume_ml": 700,
+     "sugar_g": 68.8,
+     "caffeine_mg": 201.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 201.0,
+      "max_mg": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "tw-kebuke:麗春紅茶:both",
+   "brand_id": "tw-kebuke",
+   "name": "麗春紅茶",
+   "name_en": null,
+   "category": "乎乾 好茶 Classic",
+   "temperature": "both",
+   "liquid_color": "#B5651D",
+   "servings": [
+    {
+     "id": "tw-kebuke:麗春紅茶:both:中杯",
+     "size_label": "中杯",
+     "volume_ml": 500,
+     "sugar_g": 45.0,
+     "caffeine_mg": 200.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 101.0,
+      "max_mg": 200.0
+     }
+    },
+    {
+     "id": "tw-kebuke:麗春紅茶:both:大杯",
+     "size_label": "大杯",
+     "volume_ml": 700,
+     "sugar_g": 50.0,
+     "caffeine_mg": 200.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 101.0,
+      "max_mg": 200.0
+     }
+    }
+   ]
+  },
   {
    "id": "tw-basic:卡布奇諾:both",
    "brand_id": "tw-basic",
@@ -3032,46 +4401,6 @@
    ]
   },
   {
-   "id": "tw-cama:西班牙拿鐵:hot",
-   "brand_id": "tw-cama",
-   "name": "西班牙拿鐵",
-   "name_en": "Spanish Latte",
-   "category": "奶咖 Milk Coffee",
-   "temperature": "hot",
-   "liquid_color": "#C49A6C",
-   "servings": [
-    {
-     "id": "tw-cama:西班牙拿鐵:hot:l",
-     "size_label": "L",
-     "volume_ml": null,
-     "sugar_g": 20.8,
-     "caffeine_mg": 207.8,
-     "caffeine_variants": [],
-     "caffeine_range": null
-    }
-   ]
-  },
-  {
-   "id": "tw-cama:西班牙拿鐵:iced",
-   "brand_id": "tw-cama",
-   "name": "西班牙拿鐵",
-   "name_en": "Spanish Latte",
-   "category": "奶咖 Milk Coffee",
-   "temperature": "iced",
-   "liquid_color": "#C49A6C",
-   "servings": [
-    {
-     "id": "tw-cama:西班牙拿鐵:iced:l",
-     "size_label": "L",
-     "volume_ml": null,
-     "sugar_g": 29.2,
-     "caffeine_mg": 207.8,
-     "caffeine_variants": [],
-     "caffeine_range": null
-    }
-   ]
-  },
-  {
    "id": "tw-cama:西西里咖啡:iced",
    "brand_id": "tw-cama",
    "name": "西西里咖啡",
@@ -3347,52 +4676,6 @@
      "caffeine_mg": 350.4,
      "caffeine_variants": [],
      "caffeine_range": null
-    }
-   ]
-  },
-  {
-   "id": "tw-cama:青夢燕麥歐蕾:hot",
-   "brand_id": "tw-cama",
-   "name": "青夢燕麥歐蕾",
-   "name_en": null,
-   "category": "純茶、奶茶 Others",
-   "temperature": "hot",
-   "liquid_color": "#C49A6C",
-   "servings": [
-    {
-     "id": "tw-cama:青夢燕麥歐蕾:hot:l",
-     "size_label": "L",
-     "volume_ml": null,
-     "sugar_g": 18.3,
-     "caffeine_mg": 100.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 0.0,
-      "max_mg": 100.0
-     }
-    }
-   ]
-  },
-  {
-   "id": "tw-cama:青夢燕麥歐蕾:iced",
-   "brand_id": "tw-cama",
-   "name": "青夢燕麥歐蕾",
-   "name_en": null,
-   "category": "純茶、奶茶 Others",
-   "temperature": "iced",
-   "liquid_color": "#C49A6C",
-   "servings": [
-    {
-     "id": "tw-cama:青夢燕麥歐蕾:iced:l",
-     "size_label": "L",
-     "volume_ml": null,
-     "sugar_g": 22.1,
-     "caffeine_mg": 100.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 0.0,
-      "max_mg": 100.0
-     }
     }
    ]
   },
@@ -3894,1375 +5177,6 @@
      "caffeine_mg": 365.2,
      "caffeine_variants": [],
      "caffeine_range": null
-    }
-   ]
-  },
-  {
-   "id": "tw-kebuke:冷露歐蕾:both",
-   "brand_id": "tw-kebuke",
-   "name": "冷露歐蕾",
-   "name_en": null,
-   "category": "乎乾 鮮奶茶 Tea Latte",
-   "temperature": "both",
-   "liquid_color": "#C98B3A",
-   "servings": [
-    {
-     "id": "tw-kebuke:冷露歐蕾:both:中杯",
-     "size_label": "中杯",
-     "volume_ml": 500,
-     "sugar_g": 35.0,
-     "caffeine_mg": 0.0,
-     "caffeine_variants": [],
-     "caffeine_range": null
-    },
-    {
-     "id": "tw-kebuke:冷露歐蕾:both:大杯",
-     "size_label": "大杯",
-     "volume_ml": 700,
-     "sugar_g": 48.0,
-     "caffeine_mg": 0.0,
-     "caffeine_variants": [],
-     "caffeine_range": null
-    }
-   ]
-  },
-  {
-   "id": "tw-kebuke:春梅冰茶:both",
-   "brand_id": "tw-kebuke",
-   "name": "春梅冰茶",
-   "name_en": null,
-   "category": "乎乾 手作 Mix tea",
-   "temperature": "both",
-   "liquid_color": "#E2B65A",
-   "servings": [
-    {
-     "id": "tw-kebuke:春梅冰茶:both:中杯",
-     "size_label": "中杯",
-     "volume_ml": 500,
-     "sugar_g": 59.3,
-     "caffeine_mg": 100.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 0.0,
-      "max_mg": 100.0
-     }
-    },
-    {
-     "id": "tw-kebuke:春梅冰茶:both:大杯",
-     "size_label": "大杯",
-     "volume_ml": 700,
-     "sugar_g": 85.9,
-     "caffeine_mg": 100.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 0.0,
-      "max_mg": 100.0
-     }
-    }
-   ]
-  },
-  {
-   "id": "tw-kebuke:春檸綠茶:both",
-   "brand_id": "tw-kebuke",
-   "name": "春檸綠茶",
-   "name_en": null,
-   "category": "乎乾 手作 Mix tea",
-   "temperature": "both",
-   "liquid_color": "#F3D34A",
-   "servings": [
-    {
-     "id": "tw-kebuke:春檸綠茶:both:中杯",
-     "size_label": "中杯",
-     "volume_ml": 500,
-     "sugar_g": 49.4,
-     "caffeine_mg": 200.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 101.0,
-      "max_mg": 200.0
-     }
-    },
-    {
-     "id": "tw-kebuke:春檸綠茶:both:大杯",
-     "size_label": "大杯",
-     "volume_ml": 700,
-     "sugar_g": 59.3,
-     "caffeine_mg": 200.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 101.0,
-      "max_mg": 200.0
-     }
-    }
-   ]
-  },
-  {
-   "id": "tw-kebuke:春芽冷露:both",
-   "brand_id": "tw-kebuke",
-   "name": "春芽冷露",
-   "name_en": null,
-   "category": "乎乾 冬瓜 White gourd",
-   "temperature": "both",
-   "liquid_color": "#C98B3A",
-   "servings": [
-    {
-     "id": "tw-kebuke:春芽冷露:both:中杯",
-     "size_label": "中杯",
-     "volume_ml": 500,
-     "sugar_g": 33.0,
-     "caffeine_mg": 200.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 101.0,
-      "max_mg": 200.0
-     }
-    },
-    {
-     "id": "tw-kebuke:春芽冷露:both:大杯",
-     "size_label": "大杯",
-     "volume_ml": 700,
-     "sugar_g": 52.0,
-     "caffeine_mg": 200.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 101.0,
-      "max_mg": 200.0
-     }
-    }
-   ]
-  },
-  {
-   "id": "tw-kebuke:春芽奶茶:both",
-   "brand_id": "tw-kebuke",
-   "name": "春芽奶茶",
-   "name_en": null,
-   "category": "乎乾 奶茶 Milk Tea",
-   "temperature": "both",
-   "liquid_color": "#C8A27C",
-   "servings": [
-    {
-     "id": "tw-kebuke:春芽奶茶:both:中杯",
-     "size_label": "中杯",
-     "volume_ml": 500,
-     "sugar_g": 49.9,
-     "caffeine_mg": 100.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 0.0,
-      "max_mg": 100.0
-     }
-    },
-    {
-     "id": "tw-kebuke:春芽奶茶:both:大杯",
-     "size_label": "大杯",
-     "volume_ml": 700,
-     "sugar_g": 61.9,
-     "caffeine_mg": 200.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 101.0,
-      "max_mg": 200.0
-     }
-    }
-   ]
-  },
-  {
-   "id": "tw-kebuke:春芽奶茶-＋酷涼配方:both",
-   "brand_id": "tw-kebuke",
-   "name": "春芽奶茶(＋酷涼配方)",
-   "name_en": null,
-   "category": "乎乾 奶茶 Milk Tea",
-   "temperature": "both",
-   "liquid_color": "#C8A27C",
-   "servings": [
-    {
-     "id": "tw-kebuke:春芽奶茶-＋酷涼配方:both:中杯",
-     "size_label": "中杯",
-     "volume_ml": 500,
-     "sugar_g": 48.4,
-     "caffeine_mg": 100.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 0.0,
-      "max_mg": 100.0
-     }
-    },
-    {
-     "id": "tw-kebuke:春芽奶茶-＋酷涼配方:both:大杯",
-     "size_label": "大杯",
-     "volume_ml": 700,
-     "sugar_g": 64.3,
-     "caffeine_mg": 200.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 101.0,
-      "max_mg": 200.0
-     }
-    }
-   ]
-  },
-  {
-   "id": "tw-kebuke:春芽綠茶:both",
-   "brand_id": "tw-kebuke",
-   "name": "春芽綠茶",
-   "name_en": null,
-   "category": "乎乾 好茶 Classic",
-   "temperature": "both",
-   "liquid_color": "#8DB255",
-   "servings": [
-    {
-     "id": "tw-kebuke:春芽綠茶:both:中杯",
-     "size_label": "中杯",
-     "volume_ml": 500,
-     "sugar_g": 40.0,
-     "caffeine_mg": 200.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 101.0,
-      "max_mg": 200.0
-     }
-    },
-    {
-     "id": "tw-kebuke:春芽綠茶:both:大杯",
-     "size_label": "大杯",
-     "volume_ml": 700,
-     "sugar_g": 45.0,
-     "caffeine_mg": 201.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 201.0,
-      "max_mg": null
-     }
-    }
-   ]
-  },
-  {
-   "id": "tw-kebuke:檸檬冷露:both",
-   "brand_id": "tw-kebuke",
-   "name": "檸檬冷露",
-   "name_en": null,
-   "category": "乎乾 冬瓜 White gourd",
-   "temperature": "both",
-   "liquid_color": "#F3D34A",
-   "servings": [
-    {
-     "id": "tw-kebuke:檸檬冷露:both:中杯",
-     "size_label": "中杯",
-     "volume_ml": 500,
-     "sugar_g": 38.8,
-     "caffeine_mg": 100.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 0.0,
-      "max_mg": 100.0
-     }
-    },
-    {
-     "id": "tw-kebuke:檸檬冷露:both:大杯",
-     "size_label": "大杯",
-     "volume_ml": 700,
-     "sugar_g": 54.4,
-     "caffeine_mg": 100.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 0.0,
-      "max_mg": 100.0
-     }
-    }
-   ]
-  },
-  {
-   "id": "tw-kebuke:焙茶入魂・冬季烏龍茶作｜極上焙茶烏龍奶:both",
-   "brand_id": "tw-kebuke",
-   "name": "焙茶入魂・冬季烏龍茶作｜極上焙茶烏龍奶",
-   "name_en": null,
-   "category": "季節限定",
-   "temperature": "both",
-   "liquid_color": "#B5651D",
-   "servings": [
-    {
-     "id": "tw-kebuke:焙茶入魂・冬季烏龍茶作｜極上焙茶烏龍奶:both:中杯",
-     "size_label": "中杯",
-     "volume_ml": 500,
-     "sugar_g": 56.1,
-     "caffeine_mg": 133.9,
-     "caffeine_variants": [],
-     "caffeine_range": null
-    },
-    {
-     "id": "tw-kebuke:焙茶入魂・冬季烏龍茶作｜極上焙茶烏龍奶:both:大杯",
-     "size_label": "大杯",
-     "volume_ml": 700,
-     "sugar_g": 70.4,
-     "caffeine_mg": 204.6,
-     "caffeine_variants": [],
-     "caffeine_range": null
-    }
-   ]
-  },
-  {
-   "id": "tw-kebuke:焙茶入魂・冬季烏龍茶作｜白玉紅豆烏龍歐蕾:both",
-   "brand_id": "tw-kebuke",
-   "name": "焙茶入魂・冬季烏龍茶作｜白玉紅豆烏龍歐蕾",
-   "name_en": null,
-   "category": "季節限定",
-   "temperature": "both",
-   "liquid_color": "#C49A6C",
-   "servings": [
-    {
-     "id": "tw-kebuke:焙茶入魂・冬季烏龍茶作｜白玉紅豆烏龍歐蕾:both:中杯",
-     "size_label": "中杯",
-     "volume_ml": 500,
-     "sugar_g": 81.6,
-     "caffeine_mg": 25.5,
-     "caffeine_variants": [],
-     "caffeine_range": null
-    },
-    {
-     "id": "tw-kebuke:焙茶入魂・冬季烏龍茶作｜白玉紅豆烏龍歐蕾:both:大杯",
-     "size_label": "大杯",
-     "volume_ml": 700,
-     "sugar_g": 91.1,
-     "caffeine_mg": 56.2,
-     "caffeine_variants": [],
-     "caffeine_range": null
-    }
-   ]
-  },
-  {
-   "id": "tw-kebuke:焙茶入魂・冬季烏龍茶作｜黑葉荔枝烏龍:both",
-   "brand_id": "tw-kebuke",
-   "name": "焙茶入魂・冬季烏龍茶作｜黑葉荔枝烏龍",
-   "name_en": null,
-   "category": "季節限定",
-   "temperature": "both",
-   "liquid_color": "#B5651D",
-   "servings": [
-    {
-     "id": "tw-kebuke:焙茶入魂・冬季烏龍茶作｜黑葉荔枝烏龍:both:中杯",
-     "size_label": "中杯",
-     "volume_ml": 500,
-     "sugar_g": 51.2,
-     "caffeine_mg": 73.4,
-     "caffeine_variants": [],
-     "caffeine_range": null
-    },
-    {
-     "id": "tw-kebuke:焙茶入魂・冬季烏龍茶作｜黑葉荔枝烏龍:both:大杯",
-     "size_label": "大杯",
-     "volume_ml": 700,
-     "sugar_g": 63.6,
-     "caffeine_mg": 123.9,
-     "caffeine_variants": [],
-     "caffeine_range": null
-    }
-   ]
-  },
-  {
-   "id": "tw-kebuke:熟成冷露:both",
-   "brand_id": "tw-kebuke",
-   "name": "熟成冷露",
-   "name_en": null,
-   "category": "乎乾 冬瓜 White gourd",
-   "temperature": "both",
-   "liquid_color": "#C98B3A",
-   "servings": [
-    {
-     "id": "tw-kebuke:熟成冷露:both:中杯",
-     "size_label": "中杯",
-     "volume_ml": 500,
-     "sugar_g": 33.0,
-     "caffeine_mg": 200.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 101.0,
-      "max_mg": 200.0
-     }
-    },
-    {
-     "id": "tw-kebuke:熟成冷露:both:大杯",
-     "size_label": "大杯",
-     "volume_ml": 700,
-     "sugar_g": 52.0,
-     "caffeine_mg": 200.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 101.0,
-      "max_mg": 200.0
-     }
-    }
-   ]
-  },
-  {
-   "id": "tw-kebuke:熟成奶茶:both",
-   "brand_id": "tw-kebuke",
-   "name": "熟成奶茶",
-   "name_en": null,
-   "category": "乎乾 奶茶 Milk Tea",
-   "temperature": "both",
-   "liquid_color": "#C8A27C",
-   "servings": [
-    {
-     "id": "tw-kebuke:熟成奶茶:both:中杯",
-     "size_label": "中杯",
-     "volume_ml": 500,
-     "sugar_g": 55.4,
-     "caffeine_mg": 200.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 101.0,
-      "max_mg": 200.0
-     }
-    },
-    {
-     "id": "tw-kebuke:熟成奶茶:both:大杯",
-     "size_label": "大杯",
-     "volume_ml": 700,
-     "sugar_g": 68.3,
-     "caffeine_mg": 200.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 101.0,
-      "max_mg": 200.0
-     }
-    }
-   ]
-  },
-  {
-   "id": "tw-kebuke:熟成奶茶-＋酷涼配方:both",
-   "brand_id": "tw-kebuke",
-   "name": "熟成奶茶(＋酷涼配方)",
-   "name_en": null,
-   "category": "乎乾 奶茶 Milk Tea",
-   "temperature": "both",
-   "liquid_color": "#C8A27C",
-   "servings": [
-    {
-     "id": "tw-kebuke:熟成奶茶-＋酷涼配方:both:中杯",
-     "size_label": "中杯",
-     "volume_ml": 500,
-     "sugar_g": 53.9,
-     "caffeine_mg": 200.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 101.0,
-      "max_mg": 200.0
-     }
-    },
-    {
-     "id": "tw-kebuke:熟成奶茶-＋酷涼配方:both:大杯",
-     "size_label": "大杯",
-     "volume_ml": 700,
-     "sugar_g": 70.7,
-     "caffeine_mg": 200.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 101.0,
-      "max_mg": 200.0
-     }
-    }
-   ]
-  },
-  {
-   "id": "tw-kebuke:熟成歐蕾:both",
-   "brand_id": "tw-kebuke",
-   "name": "熟成歐蕾",
-   "name_en": null,
-   "category": "乎乾 鮮奶茶 Tea Latte",
-   "temperature": "both",
-   "liquid_color": "#C49A6C",
-   "servings": [
-    {
-     "id": "tw-kebuke:熟成歐蕾:both:中杯",
-     "size_label": "中杯",
-     "volume_ml": 500,
-     "sugar_g": 47.0,
-     "caffeine_mg": 201.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 201.0,
-      "max_mg": null
-     }
-    },
-    {
-     "id": "tw-kebuke:熟成歐蕾:both:大杯",
-     "size_label": "大杯",
-     "volume_ml": 700,
-     "sugar_g": 55.0,
-     "caffeine_mg": 201.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 201.0,
-      "max_mg": null
-     }
-    }
-   ]
-  },
-  {
-   "id": "tw-kebuke:熟成紅茶:both",
-   "brand_id": "tw-kebuke",
-   "name": "熟成紅茶",
-   "name_en": null,
-   "category": "乎乾 好茶 Classic",
-   "temperature": "both",
-   "liquid_color": "#B5651D",
-   "servings": [
-    {
-     "id": "tw-kebuke:熟成紅茶:both:中杯",
-     "size_label": "中杯",
-     "volume_ml": 500,
-     "sugar_g": 45.0,
-     "caffeine_mg": 200.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 101.0,
-      "max_mg": 200.0
-     }
-    },
-    {
-     "id": "tw-kebuke:熟成紅茶:both:大杯",
-     "size_label": "大杯",
-     "volume_ml": 700,
-     "sugar_g": 50.0,
-     "caffeine_mg": 201.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 201.0,
-      "max_mg": null
-     }
-    }
-   ]
-  },
-  {
-   "id": "tw-kebuke:熟檸紅茶:both",
-   "brand_id": "tw-kebuke",
-   "name": "熟檸紅茶",
-   "name_en": null,
-   "category": "乎乾 手作 Mix tea",
-   "temperature": "both",
-   "liquid_color": "#F3D34A",
-   "servings": [
-    {
-     "id": "tw-kebuke:熟檸紅茶:both:中杯",
-     "size_label": "中杯",
-     "volume_ml": 500,
-     "sugar_g": 49.4,
-     "caffeine_mg": 200.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 101.0,
-      "max_mg": 200.0
-     }
-    },
-    {
-     "id": "tw-kebuke:熟檸紅茶:both:大杯",
-     "size_label": "大杯",
-     "volume_ml": 700,
-     "sugar_g": 59.3,
-     "caffeine_mg": 200.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 101.0,
-      "max_mg": 200.0
-     }
-    }
-   ]
-  },
-  {
-   "id": "tw-kebuke:白玉奶茶:both",
-   "brand_id": "tw-kebuke",
-   "name": "白玉奶茶",
-   "name_en": null,
-   "category": "乎乾 奶茶 Milk Tea",
-   "temperature": "both",
-   "liquid_color": "#C8A27C",
-   "servings": [
-    {
-     "id": "tw-kebuke:白玉奶茶:both:中杯",
-     "size_label": "中杯",
-     "volume_ml": 500,
-     "sugar_g": 53.3,
-     "caffeine_mg": 100.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 0.0,
-      "max_mg": 100.0
-     }
-    },
-    {
-     "id": "tw-kebuke:白玉奶茶:both:大杯",
-     "size_label": "大杯",
-     "volume_ml": 700,
-     "sugar_g": 65.3,
-     "caffeine_mg": 200.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 101.0,
-      "max_mg": 200.0
-     }
-    }
-   ]
-  },
-  {
-   "id": "tw-kebuke:白玉奶茶-＋酷涼配方:both",
-   "brand_id": "tw-kebuke",
-   "name": "白玉奶茶(＋酷涼配方)",
-   "name_en": null,
-   "category": "乎乾 奶茶 Milk Tea",
-   "temperature": "both",
-   "liquid_color": "#C8A27C",
-   "servings": [
-    {
-     "id": "tw-kebuke:白玉奶茶-＋酷涼配方:both:中杯",
-     "size_label": "中杯",
-     "volume_ml": 500,
-     "sugar_g": 58.3,
-     "caffeine_mg": 100.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 0.0,
-      "max_mg": 100.0
-     }
-    },
-    {
-     "id": "tw-kebuke:白玉奶茶-＋酷涼配方:both:大杯",
-     "size_label": "大杯",
-     "volume_ml": 700,
-     "sugar_g": 71.0,
-     "caffeine_mg": 200.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 101.0,
-      "max_mg": 200.0
-     }
-    }
-   ]
-  },
-  {
-   "id": "tw-kebuke:白玉歐蕾:both",
-   "brand_id": "tw-kebuke",
-   "name": "白玉歐蕾",
-   "name_en": null,
-   "category": "乎乾 鮮奶茶 Tea Latte",
-   "temperature": "both",
-   "liquid_color": "#C49A6C",
-   "servings": [
-    {
-     "id": "tw-kebuke:白玉歐蕾:both:中杯",
-     "size_label": "中杯",
-     "volume_ml": 500,
-     "sugar_g": 42.0,
-     "caffeine_mg": 200.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 101.0,
-      "max_mg": 200.0
-     }
-    },
-    {
-     "id": "tw-kebuke:白玉歐蕾:both:大杯",
-     "size_label": "大杯",
-     "volume_ml": 700,
-     "sugar_g": 50.0,
-     "caffeine_mg": 200.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 101.0,
-      "max_mg": 200.0
-     }
-    }
-   ]
-  },
-  {
-   "id": "tw-kebuke:胭脂冷露:both",
-   "brand_id": "tw-kebuke",
-   "name": "胭脂冷露",
-   "name_en": null,
-   "category": "乎乾 冬瓜 White gourd",
-   "temperature": "both",
-   "liquid_color": "#C98B3A",
-   "servings": [
-    {
-     "id": "tw-kebuke:胭脂冷露:both:中杯",
-     "size_label": "中杯",
-     "volume_ml": 500,
-     "sugar_g": 37.6,
-     "caffeine_mg": 200.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 101.0,
-      "max_mg": 200.0
-     }
-    },
-    {
-     "id": "tw-kebuke:胭脂冷露:both:大杯",
-     "size_label": "大杯",
-     "volume_ml": 700,
-     "sugar_g": 52.4,
-     "caffeine_mg": 200.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 101.0,
-      "max_mg": 200.0
-     }
-    }
-   ]
-  },
-  {
-   "id": "tw-kebuke:胭脂多多:both",
-   "brand_id": "tw-kebuke",
-   "name": "胭脂多多",
-   "name_en": null,
-   "category": "乎乾 手作 Mix tea",
-   "temperature": "both",
-   "liquid_color": "#F7F3EA",
-   "servings": [
-    {
-     "id": "tw-kebuke:胭脂多多:both:中杯",
-     "size_label": "中杯",
-     "volume_ml": 500,
-     "sugar_g": 84.0,
-     "caffeine_mg": 200.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 101.0,
-      "max_mg": 200.0
-     }
-    },
-    {
-     "id": "tw-kebuke:胭脂多多:both:大杯",
-     "size_label": "大杯",
-     "volume_ml": 700,
-     "sugar_g": 105.0,
-     "caffeine_mg": 200.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 101.0,
-      "max_mg": 200.0
-     }
-    }
-   ]
-  },
-  {
-   "id": "tw-kebuke:胭脂奶茶:both",
-   "brand_id": "tw-kebuke",
-   "name": "胭脂奶茶",
-   "name_en": null,
-   "category": "乎乾 奶茶 Milk Tea",
-   "temperature": "both",
-   "liquid_color": "#C8A27C",
-   "servings": [
-    {
-     "id": "tw-kebuke:胭脂奶茶:both:中杯",
-     "size_label": "中杯",
-     "volume_ml": 500,
-     "sugar_g": 49.9,
-     "caffeine_mg": 100.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 0.0,
-      "max_mg": 100.0
-     }
-    },
-    {
-     "id": "tw-kebuke:胭脂奶茶:both:大杯",
-     "size_label": "大杯",
-     "volume_ml": 700,
-     "sugar_g": 61.9,
-     "caffeine_mg": 200.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 101.0,
-      "max_mg": 200.0
-     }
-    }
-   ]
-  },
-  {
-   "id": "tw-kebuke:胭脂奶茶-＋酷涼配方:both",
-   "brand_id": "tw-kebuke",
-   "name": "胭脂奶茶(＋酷涼配方)",
-   "name_en": null,
-   "category": "乎乾 奶茶 Milk Tea",
-   "temperature": "both",
-   "liquid_color": "#C8A27C",
-   "servings": [
-    {
-     "id": "tw-kebuke:胭脂奶茶-＋酷涼配方:both:中杯",
-     "size_label": "中杯",
-     "volume_ml": 500,
-     "sugar_g": 48.4,
-     "caffeine_mg": 100.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 0.0,
-      "max_mg": 100.0
-     }
-    },
-    {
-     "id": "tw-kebuke:胭脂奶茶-＋酷涼配方:both:大杯",
-     "size_label": "大杯",
-     "volume_ml": 700,
-     "sugar_g": 64.3,
-     "caffeine_mg": 200.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 101.0,
-      "max_mg": 200.0
-     }
-    }
-   ]
-  },
-  {
-   "id": "tw-kebuke:胭脂歐蕾:both",
-   "brand_id": "tw-kebuke",
-   "name": "胭脂歐蕾",
-   "name_en": null,
-   "category": "乎乾 鮮奶茶 Tea Latte",
-   "temperature": "both",
-   "liquid_color": "#C49A6C",
-   "servings": [
-    {
-     "id": "tw-kebuke:胭脂歐蕾:both:中杯",
-     "size_label": "中杯",
-     "volume_ml": 500,
-     "sugar_g": 46.4,
-     "caffeine_mg": 200.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 101.0,
-      "max_mg": 200.0
-     }
-    },
-    {
-     "id": "tw-kebuke:胭脂歐蕾:both:大杯",
-     "size_label": "大杯",
-     "volume_ml": 700,
-     "sugar_g": 55.3,
-     "caffeine_mg": 200.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 101.0,
-      "max_mg": 200.0
-     }
-    }
-   ]
-  },
-  {
-   "id": "tw-kebuke:胭脂紅茶:both",
-   "brand_id": "tw-kebuke",
-   "name": "胭脂紅茶",
-   "name_en": null,
-   "category": "乎乾 好茶 Classic",
-   "temperature": "both",
-   "liquid_color": "#B5651D",
-   "servings": [
-    {
-     "id": "tw-kebuke:胭脂紅茶:both:中杯",
-     "size_label": "中杯",
-     "volume_ml": 500,
-     "sugar_g": 45.0,
-     "caffeine_mg": 200.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 101.0,
-      "max_mg": 200.0
-     }
-    },
-    {
-     "id": "tw-kebuke:胭脂紅茶:both:大杯",
-     "size_label": "大杯",
-     "volume_ml": 700,
-     "sugar_g": 50.0,
-     "caffeine_mg": 201.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 201.0,
-      "max_mg": null
-     }
-    }
-   ]
-  },
-  {
-   "id": "tw-kebuke:茶花烏龍厚乳:both",
-   "brand_id": "tw-kebuke",
-   "name": "茶花烏龍厚乳",
-   "name_en": null,
-   "category": "乎乾 厚乳 Rich Latte",
-   "temperature": "both",
-   "liquid_color": "#C49A6C",
-   "servings": [
-    {
-     "id": "tw-kebuke:茶花烏龍厚乳:both:中杯",
-     "size_label": "中杯",
-     "volume_ml": 500,
-     "sugar_g": 44.5,
-     "caffeine_mg": 200.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 101.0,
-      "max_mg": 200.0
-     }
-    },
-    {
-     "id": "tw-kebuke:茶花烏龍厚乳:both:大杯",
-     "size_label": "大杯",
-     "volume_ml": 700,
-     "sugar_g": 54.3,
-     "caffeine_mg": 200.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 101.0,
-      "max_mg": 200.0
-     }
-    }
-   ]
-  },
-  {
-   "id": "tw-kebuke:茶花烏龍多多:both",
-   "brand_id": "tw-kebuke",
-   "name": "茶花烏龍多多",
-   "name_en": null,
-   "category": "乎乾 手作 Mix tea",
-   "temperature": "both",
-   "liquid_color": "#B5651D",
-   "servings": [
-    {
-     "id": "tw-kebuke:茶花烏龍多多:both:中杯",
-     "size_label": "中杯",
-     "volume_ml": 500,
-     "sugar_g": 55.4,
-     "caffeine_mg": 200.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 101.0,
-      "max_mg": 200.0
-     }
-    },
-    {
-     "id": "tw-kebuke:茶花烏龍多多:both:大杯",
-     "size_label": "大杯",
-     "volume_ml": 700,
-     "sugar_g": 70.1,
-     "caffeine_mg": 200.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 101.0,
-      "max_mg": 200.0
-     }
-    }
-   ]
-  },
-  {
-   "id": "tw-kebuke:茶花烏龍梅:both",
-   "brand_id": "tw-kebuke",
-   "name": "茶花烏龍梅",
-   "name_en": null,
-   "category": "乎乾 手作 Mix tea",
-   "temperature": "both",
-   "liquid_color": "#E2B65A",
-   "servings": [
-    {
-     "id": "tw-kebuke:茶花烏龍梅:both:中杯",
-     "size_label": "中杯",
-     "volume_ml": 500,
-     "sugar_g": 60.6,
-     "caffeine_mg": 200.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 101.0,
-      "max_mg": 200.0
-     }
-    },
-    {
-     "id": "tw-kebuke:茶花烏龍梅:both:大杯",
-     "size_label": "大杯",
-     "volume_ml": 700,
-     "sugar_g": 72.6,
-     "caffeine_mg": 200.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 101.0,
-      "max_mg": 200.0
-     }
-    }
-   ]
-  },
-  {
-   "id": "tw-kebuke:茶花輕焙烏龍:both",
-   "brand_id": "tw-kebuke",
-   "name": "茶花輕焙烏龍",
-   "name_en": null,
-   "category": "乎乾 好茶 Classic",
-   "temperature": "both",
-   "liquid_color": "#B5651D",
-   "servings": [
-    {
-     "id": "tw-kebuke:茶花輕焙烏龍:both:中杯",
-     "size_label": "中杯",
-     "volume_ml": 500,
-     "sugar_g": 39.0,
-     "caffeine_mg": 200.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 101.0,
-      "max_mg": 200.0
-     }
-    },
-    {
-     "id": "tw-kebuke:茶花輕焙烏龍:both:大杯",
-     "size_label": "大杯",
-     "volume_ml": 700,
-     "sugar_g": 45.5,
-     "caffeine_mg": 200.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 101.0,
-      "max_mg": 200.0
-     }
-    }
-   ]
-  },
-  {
-   "id": "tw-kebuke:蘋果春芽:both",
-   "brand_id": "tw-kebuke",
-   "name": "蘋果春芽",
-   "name_en": null,
-   "category": "乎乾 手作 Mix tea",
-   "temperature": "both",
-   "liquid_color": "#E2B65A",
-   "servings": [
-    {
-     "id": "tw-kebuke:蘋果春芽:both:中杯",
-     "size_label": "中杯",
-     "volume_ml": 500,
-     "sugar_g": 53.5,
-     "caffeine_mg": 200.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 101.0,
-      "max_mg": 200.0
-     }
-    },
-    {
-     "id": "tw-kebuke:蘋果春芽:both:大杯",
-     "size_label": "大杯",
-     "volume_ml": 700,
-     "sugar_g": 69.6,
-     "caffeine_mg": 200.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 101.0,
-      "max_mg": 200.0
-     }
-    }
-   ]
-  },
-  {
-   "id": "tw-kebuke:蘋果春芽厚乳:both",
-   "brand_id": "tw-kebuke",
-   "name": "蘋果春芽厚乳",
-   "name_en": null,
-   "category": "乎乾 厚乳 Rich Latte",
-   "temperature": "both",
-   "liquid_color": "#E2B65A",
-   "servings": [
-    {
-     "id": "tw-kebuke:蘋果春芽厚乳:both:中杯",
-     "size_label": "中杯",
-     "volume_ml": 500,
-     "sugar_g": 57.5,
-     "caffeine_mg": 100.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 0.0,
-      "max_mg": 100.0
-     }
-    }
-   ]
-  },
-  {
-   "id": "tw-kebuke:蘋果茶花烏龍:both",
-   "brand_id": "tw-kebuke",
-   "name": "蘋果茶花烏龍",
-   "name_en": null,
-   "category": "乎乾 手作 Mix tea",
-   "temperature": "both",
-   "liquid_color": "#E2B65A",
-   "servings": [
-    {
-     "id": "tw-kebuke:蘋果茶花烏龍:both:中杯",
-     "size_label": "中杯",
-     "volume_ml": 500,
-     "sugar_g": 53.5,
-     "caffeine_mg": 200.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 101.0,
-      "max_mg": 200.0
-     }
-    },
-    {
-     "id": "tw-kebuke:蘋果茶花烏龍:both:大杯",
-     "size_label": "大杯",
-     "volume_ml": 700,
-     "sugar_g": 69.6,
-     "caffeine_mg": 200.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 101.0,
-      "max_mg": 200.0
-     }
-    }
-   ]
-  },
-  {
-   "id": "tw-kebuke:蘋果麗春:both",
-   "brand_id": "tw-kebuke",
-   "name": "蘋果麗春",
-   "name_en": null,
-   "category": "乎乾 手作 Mix tea",
-   "temperature": "both",
-   "liquid_color": "#E2B65A",
-   "servings": [
-    {
-     "id": "tw-kebuke:蘋果麗春:both:中杯",
-     "size_label": "中杯",
-     "volume_ml": 500,
-     "sugar_g": 53.5,
-     "caffeine_mg": 100.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 0.0,
-      "max_mg": 100.0
-     }
-    },
-    {
-     "id": "tw-kebuke:蘋果麗春:both:大杯",
-     "size_label": "大杯",
-     "volume_ml": 700,
-     "sugar_g": 69.6,
-     "caffeine_mg": 200.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 101.0,
-      "max_mg": 200.0
-     }
-    }
-   ]
-  },
-  {
-   "id": "tw-kebuke:金蜜檸檬:both",
-   "brand_id": "tw-kebuke",
-   "name": "金蜜檸檬",
-   "name_en": null,
-   "category": "乎乾 手作 Mix tea",
-   "temperature": "both",
-   "liquid_color": "#F3D34A",
-   "servings": [
-    {
-     "id": "tw-kebuke:金蜜檸檬:both:中杯",
-     "size_label": "中杯",
-     "volume_ml": 500,
-     "sugar_g": 42.1,
-     "caffeine_mg": 100.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 0.0,
-      "max_mg": 100.0
-     }
-    },
-    {
-     "id": "tw-kebuke:金蜜檸檬:both:大杯",
-     "size_label": "大杯",
-     "volume_ml": 700,
-     "sugar_g": 53.3,
-     "caffeine_mg": 100.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 0.0,
-      "max_mg": 100.0
-     }
-    }
-   ]
-  },
-  {
-   "id": "tw-kebuke:金蜜歐蕾:both",
-   "brand_id": "tw-kebuke",
-   "name": "金蜜歐蕾",
-   "name_en": null,
-   "category": "乎乾 鮮奶茶 Tea Latte",
-   "temperature": "both",
-   "liquid_color": "#C49A6C",
-   "servings": [
-    {
-     "id": "tw-kebuke:金蜜歐蕾:both:中杯",
-     "size_label": "中杯",
-     "volume_ml": 500,
-     "sugar_g": 36.0,
-     "caffeine_mg": 200.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 101.0,
-      "max_mg": 200.0
-     }
-    },
-    {
-     "id": "tw-kebuke:金蜜歐蕾:both:大杯",
-     "size_label": "大杯",
-     "volume_ml": 700,
-     "sugar_g": 56.0,
-     "caffeine_mg": 201.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 201.0,
-      "max_mg": null
-     }
-    }
-   ]
-  },
-  {
-   "id": "tw-kebuke:金蜜熟成:both",
-   "brand_id": "tw-kebuke",
-   "name": "金蜜熟成",
-   "name_en": null,
-   "category": "乎乾 手作 Mix tea",
-   "temperature": "both",
-   "liquid_color": "#B5651D",
-   "servings": [
-    {
-     "id": "tw-kebuke:金蜜熟成:both:中杯",
-     "size_label": "中杯",
-     "volume_ml": 500,
-     "sugar_g": 38.0,
-     "caffeine_mg": 200.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 101.0,
-      "max_mg": 200.0
-     }
-    },
-    {
-     "id": "tw-kebuke:金蜜熟成:both:大杯",
-     "size_label": "大杯",
-     "volume_ml": 700,
-     "sugar_g": 49.0,
-     "caffeine_mg": 201.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 201.0,
-      "max_mg": null
-     }
-    }
-   ]
-  },
-  {
-   "id": "tw-kebuke:雪花冷露:both",
-   "brand_id": "tw-kebuke",
-   "name": "雪花冷露",
-   "name_en": null,
-   "category": "乎乾 冬瓜 White gourd",
-   "temperature": "both",
-   "liquid_color": "#C98B3A",
-   "servings": [
-    {
-     "id": "tw-kebuke:雪花冷露:both:中杯",
-     "size_label": "中杯",
-     "volume_ml": 500,
-     "sugar_g": 40.0,
-     "caffeine_mg": 0.0,
-     "caffeine_variants": [],
-     "caffeine_range": null
-    },
-    {
-     "id": "tw-kebuke:雪花冷露:both:大杯",
-     "size_label": "大杯",
-     "volume_ml": 700,
-     "sugar_g": 55.0,
-     "caffeine_mg": 0.0,
-     "caffeine_variants": [],
-     "caffeine_range": null
-    }
-   ]
-  },
-  {
-   "id": "tw-kebuke:雪藏奶茶:both",
-   "brand_id": "tw-kebuke",
-   "name": "雪藏奶茶",
-   "name_en": null,
-   "category": "乎乾 冰淇淋 Ice Cream",
-   "temperature": "both",
-   "liquid_color": "#C8A27C",
-   "servings": [
-    {
-     "id": "tw-kebuke:雪藏奶茶:both:大杯",
-     "size_label": "大杯",
-     "volume_ml": 700,
-     "sugar_g": 72.2,
-     "caffeine_mg": 200.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 101.0,
-      "max_mg": 200.0
-     }
-    }
-   ]
-  },
-  {
-   "id": "tw-kebuke:雪藏紅茶:both",
-   "brand_id": "tw-kebuke",
-   "name": "雪藏紅茶",
-   "name_en": null,
-   "category": "乎乾 冰淇淋 Ice Cream",
-   "temperature": "both",
-   "liquid_color": "#B5651D",
-   "servings": [
-    {
-     "id": "tw-kebuke:雪藏紅茶:both:大杯",
-     "size_label": "大杯",
-     "volume_ml": 700,
-     "sugar_g": 68.8,
-     "caffeine_mg": 201.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 201.0,
-      "max_mg": null
-     }
-    }
-   ]
-  },
-  {
-   "id": "tw-kebuke:麗春紅茶:both",
-   "brand_id": "tw-kebuke",
-   "name": "麗春紅茶",
-   "name_en": null,
-   "category": "乎乾 好茶 Classic",
-   "temperature": "both",
-   "liquid_color": "#B5651D",
-   "servings": [
-    {
-     "id": "tw-kebuke:麗春紅茶:both:中杯",
-     "size_label": "中杯",
-     "volume_ml": 500,
-     "sugar_g": 45.0,
-     "caffeine_mg": 200.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 101.0,
-      "max_mg": 200.0
-     }
-    },
-    {
-     "id": "tw-kebuke:麗春紅茶:both:大杯",
-     "size_label": "大杯",
-     "volume_ml": 700,
-     "sugar_g": 50.0,
-     "caffeine_mg": 200.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 101.0,
-      "max_mg": 200.0
-     }
     }
    ]
   }

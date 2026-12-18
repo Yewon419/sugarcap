@@ -1,8 +1,9 @@
 """Catalog checks that run before `catalog.json` is written.
 
-Three kinds of problem are caught here:
+Four kinds of problem are caught here:
 
 - structure: unknown brand ids, empty drinks, duplicate or unstable ids
+- taxonomy: a type outside its family, or a decaf/zero link to a missing or foreign drink
 - coverage: a brand that suddenly returns far fewer drinks than it has, which is
   how a silently broken parser shows up
 - outliers: a value outside a range no published cup reaches, which is how a
@@ -21,6 +22,7 @@ from collections import Counter
 
 from sugarcap_scrape.ids import serving_id_parts
 from sugarcap_scrape.models import Catalog, Drink
+from sugarcap_scrape.taxonomy import TYPE_FAMILY
 
 MAX_SUGAR_G = 200.0
 MAX_CAFFEINE_MG = 800.0
@@ -171,10 +173,42 @@ def _check_coverage(catalog: Catalog) -> list[str]:
     return problems
 
 
+def _check_taxonomy(catalog: Catalog) -> list[str]:
+    """Tags are consistent and pair links point at the same brand's regular drink.
+
+    Untagged drinks are not a problem: a new menu the rules miss stays searchable.
+    """
+    problems: list[str] = []
+    by_id = {drink.id: drink for drink in catalog.drinks}
+    for drink in catalog.drinks:
+        tags = drink.taxonomy
+        if tags is None:
+            continue
+        where = f"drink {drink.id}"
+        if TYPE_FAMILY[tags.type] != tags.family:
+            problems.append(f"{where}: type {tags.type} is not in family {tags.family}")
+        if len(set(tags.flavors)) != len(tags.flavors):
+            problems.append(f"{where}: repeated flavors {tags.flavors}")
+        if len(set(tags.components)) != len(tags.components):
+            problems.append(f"{where}: repeated components {tags.components}")
+        for link, target_id in (("decaf_of", tags.decaf_of), ("zero_of", tags.zero_of)):
+            if target_id is None:
+                continue
+            target = by_id.get(target_id)
+            if target is None:
+                problems.append(f"{where}: {link} {target_id} is not in the catalog")
+            elif target_id == drink.id:
+                problems.append(f"{where}: {link} points at itself")
+            elif target.brand_id != drink.brand_id:
+                problems.append(f"{where}: {link} {target_id} is another brand")
+    return problems
+
+
 def validate(catalog: Catalog) -> list[str]:
     """Return every problem found in a built catalog. Empty means it is publishable."""
     problems = _check_ids(catalog)
     for drink in catalog.drinks:
         problems.extend(_check_values(drink))
     problems.extend(_check_coverage(catalog))
+    problems.extend(_check_taxonomy(catalog))
     return problems

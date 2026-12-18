@@ -20,6 +20,7 @@ SSOT = `SPEC.md`. 세션 시작 시 SPEC §0·§8·§9부터 읽는다.
 ..\..\.venv\Scripts\python -m sugarcap_scrape.build --country global --out ..\..\data\catalog-global.json --reference ..\..\data\catalog.json   # 한국 카탈로그를 바꾸면 같이 다시 돌린다
 ..\..\.venv\Scripts\python -m sugarcap_scrape.build --country gb --out ..\..\data\catalog-gb.json --merge ..\..\data\catalog-gb.json --only gb-basic --reference ..\..\data\catalog.json   # ie·ca·au도 같다. 한국 카탈로그를 바꾸면 Basic만 다시 매긴다
 ..\..\.venv\Scripts\python -m sugarcap_scrape.refresh --data ..\..\data --report report.md   # 전 나라 브랜드를 하나씩 merge(편의점 제외), 깨진 브랜드는 실패 목록에 남기고 계속. 서명은 따로
+..\..\.venv\Scripts\python -m sugarcap_scrape.retag --catalog ..\..\data\catalog.json   # 분류 규칙·data\taxonomy_overrides.json을 고친 뒤 태그만 다시 매김(한국 빌드는 자동으로 태깅). 그 뒤 서명
 ..\..\.venv\Scripts\python -m sugarcap_scrape.diff --old <옛 data 폴더> --new ..\..\data   # 새 메뉴·빠진 메뉴·공개값 변경 보고서(Markdown)
 ..\..\.venv\Scripts\python -m sugarcap_scrape.weekly --repo <이 작업 전용 checkout> --key <개인키>   # refresh + 서명 + catalog/weekly-* PR. 작업 스케줄러 「SugarCap catalog weekly」가 월 06:00에 PROJECT\sugarcap-weekly(전용 worktree)에서 돌린다
 # 영어권(us·gb·au·ie·ca) 빌드는 나머지 네 카탈로그를 --neighbor로 하나씩 준다. 빠뜨리면 다른 나라 근거로 채운 빈칸이 지워진다(SPEC §2)

@@ -111,6 +111,163 @@ class Serving(BaseModel):
     estimated_sides: tuple[EstimatedSide, ...] = Field(default=(), exclude_if=_is_empty)
 
 
+Family = Literal[
+    "coffee",
+    "tea",
+    "milk_tea",
+    "non_coffee_latte",
+    "blended",
+    "ade_soda",
+    "juice",
+    "yogurt",
+    "milk",
+    "energy",
+    "other",
+]
+
+DrinkType = Literal[
+    # coffee
+    "americano",
+    "espresso",
+    "brewed",
+    "cold_brew",
+    "cafe_latte",
+    "flat_white",
+    "cappuccino",
+    "flavored_latte",
+    "caramel_macchiato",
+    "mocha",
+    "sweet_milk_latte",
+    "cream_coffee",
+    "cold_brew_latte",
+    "sparkling_coffee",
+    "instant_coffee",
+    # tea
+    "hot_tea",
+    "fruit_tea",
+    "iced_tea",
+    "grain_tea",
+    # milk_tea
+    "milk_tea",
+    "bubble_tea",
+    "chai_latte",
+    "matcha_latte",
+    "tea_latte",
+    # non_coffee_latte
+    "chocolate",
+    "grain_latte",
+    "fruit_latte",
+    "steamed_milk",
+    # blended
+    "coffee_frappe",
+    "non_coffee_frappe",
+    "smoothie",
+    "yogurt_smoothie",
+    "shake",
+    # ade_soda
+    "ade",
+    "refresher",
+    "soda",
+    # juice
+    "fresh_juice",
+    "bottled_juice",
+    # yogurt
+    "drinking_yogurt",
+    "fermented",
+    # milk
+    "milk",
+    "flavored_milk",
+    "soy_milk",
+    # energy
+    "energy_drink",
+    "energy_mix",
+    # other
+    "water",
+    "traditional",
+    "ginseng",
+    "other",
+]
+
+Flavor = Literal[
+    "vanilla",
+    "caramel",
+    "hazelnut",
+    "chocolate",
+    "matcha",
+    "strawberry",
+    "grapefruit",
+    "lemon",
+    "yuzu",
+    "peach",
+    "mango",
+    "blueberry",
+    "grape",
+    "apple",
+    "citron",
+    "orange",
+    "mint",
+    "earl_grey",
+    "chamomile",
+    "honey",
+    "brown_sugar",
+    "sweet_potato",
+    "grain",
+    "coconut",
+    "banana",
+    "plum",
+    "cinnamon",
+    "pistachio",
+    "cherry",
+]
+
+Component = Literal[
+    "espresso",
+    "coffee_base",
+    "tea_base",
+    "milk",
+    "plant_milk",
+    "syrup_or_sauce",
+    "whipped_cream",
+    "cream_foam",
+    "pearl",
+    "ice_blended",
+    "fruit_base",
+    "carbonated",
+    "energy_base",
+]
+
+CaffeineSource = Literal["coffee", "tea", "coffee_and_tea", "energy", "decaf", "none"]
+
+Sweetness = Literal["regular", "less_sugar", "zero", "unsweetened"]
+
+
+def _is_none(value: str | None) -> bool:
+    return value is None
+
+
+class DrinkTaxonomy(BaseModel):
+    """Standard classification across brands (SPEC §9.12, `docs/TAXONOMY.md`).
+
+    `family` follows from `type` (`taxonomy.TYPE_FAMILY`); both are written so the apps
+    need no table. `decaf_of` / `zero_of` point at the same brand's regular drink.
+    """
+
+    model_config = ConfigDict(frozen=True)
+
+    family: Family
+    type: DrinkType
+    flavors: tuple[Flavor, ...] = Field(default=(), exclude_if=_is_empty)
+    components: tuple[Component, ...] = Field(default=(), exclude_if=_is_empty)
+    caffeine_source: CaffeineSource
+    sweetness: Sweetness
+    decaf_of: str | None = Field(default=None, exclude_if=_is_none)
+    zero_of: str | None = Field(default=None, exclude_if=_is_none)
+
+
+def _no_taxonomy(value: DrinkTaxonomy | None) -> bool:
+    return value is None
+
+
 class Drink(BaseModel):
     model_config = ConfigDict(frozen=True)
 
@@ -123,6 +280,8 @@ class Drink(BaseModel):
     # Thumbnail liquid colour guessed from the name (`colors.py`), not brand data.
     liquid_color: str = Field(pattern=r"^#[0-9A-F]{6}$")
     servings: tuple[Serving, ...]
+    # Written only when tagged (`taxonomy.py`), so untagged catalogs keep their bytes.
+    taxonomy: DrinkTaxonomy | None = Field(default=None, exclude_if=_no_taxonomy)
 
 
 class Catalog(BaseModel):

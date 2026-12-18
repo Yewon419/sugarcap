@@ -666,7 +666,7 @@ Entry는 기록 시점 값을 스냅샷한다. 카탈로그 갱신으로 과거 
 
 ### 9.12 확정 (2026-12-17 승인) — 음료 분류
 기록 탭 검색 개편·더 가벼운 대안 추천·기록 기반 맞춤 추천의 바닥이 되는 표준 분류. 전문은 `docs/TAXONOMY.md`.
-- **여러 축으로 단다:** 대분류 `family`(11개)·표준 유형 `type`(40개 남짓)은 하나, `flavors`·`components`는 여럿, `caffeine_source`·`sweetness`는 하나. 기존 `category`·ID는 바꾸지 않고 `Drink`에 새 필드로 붙인다(schema 4).
+- **여러 축으로 단다:** 대분류 `family`(11개)·표준 유형 `type`(40개 남짓)은 하나, `flavors`·`components`는 여럿, `caffeine_source`·`sweetness`는 하나. 기존 `category`·ID는 바꾸지 않고 `Drink`에 선택 키 `taxonomy`로 붙이고 schema_version은 3을 유지한다(대표님 2026-12-17). 4로 올리면 이미 깔린 앱(지원 1...3)이 원격 카탈로그를 버리고 번들로 돌아가 갱신이 끊긴다. 두 앱 디코더는 모르는 키를 무시한다.
 - **향 라떼는 `flavored_latte` 한 유형**, 맛은 `flavors`로만 구분.
 - **범위: 한국 카페 메뉴(`cvs` 제외) 먼저**, 해외 카탈로그는 그다음. `cvs`는 시점 미정.
 - **관계:** 같은 유형·비슷한 유형은 태그에서 계산하고, 디카페인 짝 `decaf_of`·제로 짝 `zero_of`만 저장한다. 그래프 DB·서버는 두지 않는다.

@@ -22,6 +22,9 @@ the published cups of each `--neighbor` catalog (the other English-menu countrie
 `--country global` (countries without a catalog) has only estimated drinks; their reference
 cups come from the Korean catalog given as `--reference`.
 
+Korean cafe drinks (every brand but `cvs`) are tagged by `taxonomy.py` before validation,
+with the reviewed tags of `data/taxonomy_overrides.json` taking precedence.
+
 `--merge` re-scrapes only the `--only` brands and swaps them into an existing catalog,
 leaving every other brand's drinks untouched. Used when an unrelated brand site broke
 and a full rebuild cannot pass. The merged catalog is validated like a full build.
@@ -62,6 +65,7 @@ from sugarcap_scrape.estimate import fill_estimates, fill_estimates_from, fill_g
 from sugarcap_scrape.http import make_client
 from sugarcap_scrape.ids import drink_id, serving_id, slugify
 from sugarcap_scrape.models import Brand, Catalog, Drink, RawServing, Serving
+from sugarcap_scrape.taxonomy import OVERRIDES, apply_taxonomy, load_overrides
 from sugarcap_scrape.validate import validate
 
 # 2: `caffeine_range` on servings (Taiwan caffeine bands, SPEC §9.9).
@@ -205,6 +209,12 @@ def whole_estimated(catalog: Catalog) -> frozenset[str]:
     )
 
 
+def tag_cafes(catalog: Catalog) -> Catalog:
+    """Korean `catalog` with every cafe drink tagged (the convenience store is left out)."""
+    cafes = frozenset(brand.id for brand in catalog.brands if brand.id != cvs.BRAND.id)
+    return apply_taxonomy(catalog, cafes, load_overrides(OVERRIDES))
+
+
 def write_catalog(catalog: Catalog, out: Path) -> None:
     out.parent.mkdir(parents=True, exist_ok=True)
     payload = catalog.model_dump(mode="json")
@@ -286,6 +296,8 @@ def main(argv: list[str]) -> int:
         catalog = fill_gaps(
             catalog, frozenset(likes), references(catalog, frozenset(likes)), foreign
         )
+    if args.country == "kr":
+        catalog = tag_cafes(catalog)
     problems = validate(catalog) if only is None or args.merge is not None else []
     if problems:
         for problem in problems:

@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from sugarcap_scrape.build import tag_cafes
 from sugarcap_scrape.diff import diff_catalogs, diff_dirs, render_markdown
 from sugarcap_scrape.models import Catalog, Drink
 
@@ -70,3 +71,26 @@ def test_missing_file_counts_every_drink(tmp_path: Path) -> None:
     assert diff.old_drinks == 0
     assert diff.new_drinks == len(_taiwan().drinks)
     assert sum(len(b.added) for b in diff.brands) == diff.new_drinks
+
+
+def test_untagged_new_drink_of_a_tagged_brand_is_listed() -> None:
+    old = Catalog.model_validate(json.loads((DATA / "catalog.json").read_text(encoding="utf-8")))
+    tagged = tag_cafes(old)
+    kept = next(d for d in tagged.drinks if d.taxonomy is not None)
+    fresh = kept.model_copy(
+        update={"id": kept.id + "-new", "name": "사하라 오아시스", "taxonomy": None}
+    )
+    new = tagged.model_copy(update={"drinks": (*tagged.drinks, fresh)})
+
+    diff = diff_catalogs("catalog.json", tagged, new)
+    [brand] = diff.brands
+    assert [d.id for d in brand.untagged_added] == [fresh.id]
+    assert "분류 못 한 새 메뉴 1개" in render_markdown([diff])
+
+
+def test_untagged_brand_reports_no_untagged_section() -> None:
+    old = _taiwan()
+    kept = _published(old)
+    fresh = kept.model_copy(update={"id": kept.id + "-new", "name": kept.name + " 新"})
+    new = old.model_copy(update={"drinks": (*old.drinks, fresh)})
+    assert all(not b.untagged_added for b in diff_catalogs("tw", old, new).brands)

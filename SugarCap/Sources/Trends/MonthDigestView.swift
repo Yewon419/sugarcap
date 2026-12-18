@@ -108,7 +108,9 @@ struct MonthDigestView: View {
     ) -> some View {
         ViewThatFits(in: .horizontal) {
             HStack(alignment: .lastTextBaseline, spacing: 6) {
+                // 숫자·단위는 눌리지 않게 고정한다. 아슬하게 맞으면 단위가 대신 눌려 세로로 찌그러졌다(카페인 "1,192 mg").
                 heroFigure(number, unit: unit, of: total)
+                    .fixedSize()
                 Spacer(minLength: 8)
                 heroLabel(title: title, detail: detail, alignment: .trailing)
                     .padding(.bottom, 8)

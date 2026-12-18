@@ -28,6 +28,14 @@ PAGE = """
 <p class="menu-item__sugar"> 【中杯】<br /> 糖量：45 g；熱量：180 kcal<br /> 【大杯】<br /> 糖量：50 g；熱量：200 kcal<br /> 咖啡因總含量 101-200 mg；全素者可食用 </p></div>
 <div class="menu-item"><p class="menu-item__name"> 雪花冷露 </p>
 <p class="menu-item__sugar"> 【中杯】<br /> 糖量：40 g；熱量：169 kcal<br /> 【大杯】<br /> 糖量：55 g；熱量：233 kcal<br /> 無含咖啡因；全素者可食用 </p></div>
+<div class="menu-item"><p class="menu-item__name">半熟烏龍</p>
+<p class="menu-item__sugar">
+            中：總糖量 39.0 g - 熱量 156.0 Kcal<br/>
+每杯咖啡因總量 101~200mg<br/>
+<br/>
+大：總糖量 45.5 g -熱量 182.0 Kcal<br/>
+每杯咖啡因總量 101~200 mg
+        </p></div>
 </div>
 <div class="page-menu__product"><p class="page-menu__product-title">乎乾 奶茶 Milk Tea</p>
 <div class="menu-item"><p class="menu-item__name"> 春芽奶茶 <icon name="hot"></icon> </p>
@@ -65,6 +73,15 @@ def test_size_and_sugar_on_one_line() -> None:
     medium, large = _row(rows, name, "中杯"), _row(rows, name, "大杯")
     assert (medium.sugar_g, medium.caffeine_mg, medium.volume_ml) == (56.1, 133.9, 500)
     assert (large.sugar_g, large.caffeine_mg, large.volume_ml) == (70.4, 204.6, 700)
+
+
+def test_short_size_names() -> None:
+    # 半熟烏龍 items (2026-12-18) print "中：" / "大：" for the cup.
+    rows = parse_menu(PAGE)
+    medium, large = _row(rows, "半熟烏龍", "中杯"), _row(rows, "半熟烏龍", "大杯")
+    band = CaffeineRange(min_mg=101, max_mg=200)
+    assert (medium.sugar_g, medium.caffeine_range, medium.volume_ml) == (39.0, band, 500)
+    assert (large.sugar_g, large.caffeine_range, large.volume_ml) == (45.5, band, 700)
 
 
 def test_bands_carry_their_bound() -> None:

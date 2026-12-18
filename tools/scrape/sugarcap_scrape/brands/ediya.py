@@ -10,10 +10,16 @@ Names look like "(L) HOT 카페 아메리카노": size in parentheses, then an o
 HOT/ICED token. Items without the token (콜드브루, 주스...) are recorded as
 `Temperature.BOTH` because the brand does not state it. Volume is the item's
 "컵용량 : 520ml" line; a gram value (food-like items) yields `volume_ml=None`.
+
+Sugar must be printed in g and caffeine in mg. A cell in another unit is a misprint of the
+site and is read as unpublished (2026-12-18: "(486kcal)" as the sugar of (EX) ICED 바닐라빈
+딥라떼, "(77kcal)" as the caffeine of (EX) ICED 메리베리 말차), so a corrected page is read
+again as published.
 """
 
 from __future__ import annotations
 
+import logging
 import re
 import time
 from typing import NamedTuple
@@ -44,6 +50,8 @@ _SIZE_PREFIX = re.compile(r"^\((L|EX)\)\s*")
 _TEMPERATURE_TOKEN = re.compile(r"^(HOT|ICED)\b\s*", re.IGNORECASE)
 _TOKEN_TO_TEMPERATURE = {"HOT": Temperature.HOT, "ICED": Temperature.ICED}
 _VOLUME_ML = re.compile(r"(\d+)\s*ml", re.IGNORECASE)
+_UNIT = re.compile(r"[a-z]+", re.IGNORECASE)
+log = logging.getLogger(__name__)
 
 
 class Category(NamedTuple):
@@ -122,6 +130,17 @@ def _nutrition_table(item: Tag) -> dict[str, str]:
     return table
 
 
+def published_amount(text: str | None, unit: str) -> float | None:
+    """The number of a nutrition cell, or None when it is blank or printed in another unit."""
+    if text is None:
+        return None
+    printed = _UNIT.search(text)
+    if printed is not None and printed.group(0).lower() != unit:
+        log.warning("%s: %r is not in %s, read as unpublished", BRAND.id, text, unit)
+        return None
+    return optional_number(text)
+
+
 def _volume_ml(item: Tag) -> int | None:
     size_node = item.select_one(".pro_size")
     if not isinstance(size_node, Tag):
@@ -150,8 +169,8 @@ def parse_page(html: str, *, category: str, source_url: str) -> list[RawServing]
                 temperature=parsed.temperature,
                 size_label=parsed.size_label,
                 volume_ml=_volume_ml(item),
-                sugar_g=optional_number(table.get("당류")),
-                caffeine_mg=optional_number(table.get("카페인")),
+                sugar_g=published_amount(table.get("당류"), "g"),
+                caffeine_mg=published_amount(table.get("카페인"), "mg"),
                 source_url=source_url,
             )
         )

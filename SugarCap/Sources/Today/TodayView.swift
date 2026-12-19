@@ -1193,15 +1193,17 @@ struct TodayView: View {
         }
     }
 
-    /// 본 칸 수를 올린다. 14칸을 처음 본 순간(받기) 룰렛 잔을 적용 대기열에 넣고 판이 닫히면 적용한다(대표님 2026-12-04).
+    /// 본 칸 수를 올린다. 판마다 14칸(14, 28, 42…)을 처음 본 순간(받기) 룰렛 잔을 적용 대기열에 넣고 판이 닫히면 적용한다(대표님 2026-12-04).
     /// 대기열에 먼저 넣고 본 칸을 저장한다(그 사이 앱이 꺼져도 잔이 빠지지 않게).
     private func markStampsSeen(_ count: Int) {
-        let crossesFinal = stampSeen < StampMath.cells && count >= StampMath.cells
-        if crossesFinal,
-           let final = stamps.first(where: { $0.level == StampMath.cells }),
-           let setID = GiftContent.wonSets(in: [final]).first,
-           let item = TradeCatalog.item(setID), trackedSides.contains(item.side) {
-            pendingCupApply = PendingCupApply.adding(item.id, to: pendingCupApply)
+        if count > stampSeen {
+            for cell in (stampSeen + 1) ... count where StampMath.cellInBoard(cell) == StampMath.cells {
+                guard let final = stamps.first(where: { $0.level == cell }),
+                      let setID = GiftContent.wonSets(in: [final]).first,
+                      let item = TradeCatalog.item(setID), trackedSides.contains(item.side)
+                else { continue }
+                pendingCupApply = PendingCupApply.adding(item.id, to: pendingCupApply)
+            }
         }
         stampSeen = max(stampSeen, count)
     }

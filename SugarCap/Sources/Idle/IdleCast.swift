@@ -123,6 +123,11 @@ struct CupSetGeometry: Sendable {
         case "grape": return .grape
         case "glass-soda": return .glassSoda
         case "glass-beans": return .glassBeans
+        case "peach-tea": return .peachTea
+        case "grapefruit": return .grapefruit
+        case "blue-lemonade": return .blueLemonade
+        case "brown-sugar": return .brownSugar
+        case "caramel-macchiato": return .caramelMacchiato
         default: return nil
         }
     }
@@ -130,7 +135,8 @@ struct CupSetGeometry: Sendable {
     /// 이 잔에서 뽑지 않는 대기 자세. 음료가 불투명하면 음료 속 헤엄(`swim`·앞모습 `swim-front`)이 안 비쳐 뺀다(대표님 2026-10-25, 카페라떼).
     static func hiddenPoses(_ setID: String) -> Set<String> {
         // 유리 원두는 음료 없이 원두만 담겨 헤엄칠 곳이 없다(2026-11-05).
-        ["cafe-latte", "matcha", "einspanner", "glass-beans"].contains(setID) ? ["swim", "swim-front"] : []
+        ["cafe-latte", "matcha", "einspanner", "glass-beans", "brown-sugar", "caramel-macchiato"].contains(setID)
+            ? ["swim", "swim-front"] : []
     }
 }
 
@@ -221,6 +227,15 @@ extension CupSetGeometry {
     // 소다는 2026-11-26 v2 사진으로 바꾸며 다시 쟀다(수면 타원 가운데, 민트 줄기가 닿는 점과 앞 가장자리 사이).
     static let glassSoda = americanoGlass(liquid: [0: 0.87, 30: 0.665, 50: 0.549, 80: 0.435, 100: 0.351])
     static let glassBeans = americanoGlass(liquid: [0: 0.87, 30: 0.701, 50: 0.594, 80: 0.471, 100: 0.314])
+
+    // 새 컵 스킨 5종(2026-12-19)도 아메리카노 빈 잔을 참조로 뽑아 잔 윤곽에 맞췄다(`regen/prep_skins5.py`).
+    // 음료 윗면은 9x16 가운데 열에서 눈으로 잰 수면 타원 가운데. 카라멜 마키아또는 거품 윗면(100%는 입구 위로 솟은 거품 꼭대기).
+    // 흑당 라떼·카라멜 마키아또는 우유가 불투명해 헤엄을 뺀다(`hiddenPoses`).
+    static let peachTea = americanoGlass(liquid: [0: 0.87, 30: 0.663, 50: 0.542, 80: 0.428, 100: 0.336])
+    static let grapefruit = americanoGlass(liquid: [0: 0.87, 30: 0.668, 50: 0.542, 80: 0.455, 100: 0.34])
+    static let blueLemonade = americanoGlass(liquid: [0: 0.87, 30: 0.692, 50: 0.545, 80: 0.478, 100: 0.336])
+    static let brownSugar = americanoGlass(liquid: [0: 0.87, 30: 0.657, 50: 0.526, 80: 0.428, 100: 0.33])
+    static let caramelMacchiato = americanoGlass(liquid: [0: 0.87, 30: 0.692, 50: 0.555, 80: 0.463, 100: 0.27])
 
     private static func americanoGlass(liquid: [Int: Double]) -> CupSetGeometry {
         CupSetGeometry(bottom: icedAmericano.bottom, rim: icedAmericano.rim, liquid: liquid, axis: icedAmericano.axis)

@@ -7204,6 +7204,86 @@
         }
       }
     },
+    "복숭아 아이스티" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peach Iced Tea"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "蜜桃冰茶"
+          }
+        }
+      }
+    },
+    "자몽 에이드" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grapefruit Ade"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "葡萄柚氣泡飲"
+          }
+        }
+      }
+    },
+    "블루 레몬에이드" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blue Lemonade"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "藍色檸檬氣泡飲"
+          }
+        }
+      }
+    },
+    "흑당 라떼" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brown Sugar Latte"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "黑糖拿鐵"
+          }
+        }
+      }
+    },
+    "카라멜 마키아또" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caramel Macchiato"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "焦糖瑪奇朵"
+          }
+        }
+      }
+    },
     "얼리버드 선물" : {
       "localizations" : {
         "en" : {

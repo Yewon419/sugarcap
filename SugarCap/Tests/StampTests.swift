@@ -98,7 +98,7 @@ final class StampTests: XCTestCase {
         XCTAssertFalse(offered.contains("cafe-latte"), "가진 잔은 룰렛에 없다")
         XCTAssertEqual(offered.count, TradeCatalog.items.count - 1)
         let won = GiftContent.wonSets(in: try GiftStore.all(in: context))
-        XCTAssertEqual(won, ["grape"])
+        XCTAssertEqual(won, ["blue-lemonade"])
     }
 
     /// 14칸 다음 마감은 둘째 판 1칸(15). 둘째 판도 배치대로 주고, 28칸 룰렛은 첫 판에서 받은 잔을 뺀다.
@@ -147,8 +147,8 @@ final class StampTests: XCTestCase {
         for cell in 1 ... 13 {
             context.insert(GiftEvent(kind: .stamp, side: .sugar, level: cell, payload: GiftContent.heart, createdAt: .now, openedAt: .now))
         }
-        // 당만 기록: 로슈 잔(초코 프라페·망고·청포도)만 후보인데 다 가졌다.
-        for id in ["choco-frappe", "mango", "grape"] {
+        // 당만 기록: 로슈 잔(초코 프라페·망고·청포도·복숭아·자몽·블루 레몬)만 후보인데 다 가졌다.
+        for id in ["choco-frappe", "mango", "grape", "peach-tea", "grapefruit", "blue-lemonade"] {
             let offer = TradeOffer(itemID: id, side: .sugar, price: 5, offeredAt: .now)
             offer.accepted = true
             context.insert(offer)

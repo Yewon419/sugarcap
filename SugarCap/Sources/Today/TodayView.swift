@@ -122,6 +122,8 @@ struct TodayView: View {
     @State private var screenshotStamps: [GiftEvent]?
     @State private var screenshotStampSeen = 0
     @AppStorage(StampProgress.seenKey) private var stampSeen = 0
+    /// 판에서 본 14일 룰렛 잔. 판을 닫으면 적용 연출로 쓴다.
+    @State private var rouletteApply: TradeItem?
     @AppStorage(EarlyBird.seenKey) private var earlyBirdSeen = false
     /// 이용 기록 동의 카드(SPEC §9.10). 마감하면 `consentDue`가 켜지고, 답하면 `consentAnswer`가 생겨 다시 안 뜬다.
     @AppStorage(ConsentPrompt.dueKey) private var consentDue = false
@@ -1980,19 +1982,47 @@ struct TodayView: View {
                 isEarlyBird: EarlyBird.known() == true,
                 // 스크린샷은 7칸을 이미 본 판이면 무대도 본 것으로 둔다.
                 earlyBirdSeen: isScreenshot ? screenshotStampSeen >= StampMath.earlyBirdCell : earlyBirdSeen,
-                onSeen: { if !isScreenshot { stampSeen = max(stampSeen, $0) } },
+                onSeen: { if !isScreenshot { markStampsSeen($0) } },
                 onEarlyBirdSeen: { if !isScreenshot { earlyBirdSeen = true } },
                 onClose: {
                     // 연출 중에 닫아도 찍은 칸은 본 것으로 둔다(다시 열면 찍힌 채로 보인다). 얼리버드 무대도 같다.
                     if !isScreenshot {
-                        stampSeen = max(stampSeen, StampMath.stamped(cellNumbers: stamps.compactMap(\.level)))
+                        markStampsSeen(StampMath.stamped(cellNumbers: stamps.compactMap(\.level)))
                         if hasUnseenEarlyBird { earlyBirdSeen = true }
                     }
                     screenshotStamps = nil
                     isStampCardPresented = false
+                    if let item = rouletteApply {
+                        rouletteApply = nil
+                        startRouletteApply(item)
+                    }
                 }
             )
             .transition(.opacity.combined(with: .scale(scale: 0.97)))
+        }
+    }
+
+    /// 본 칸 수를 올린다. 14일 룰렛 잔은 처음 본 순간(받기·받기 뒤 닫기) 그 면에 바로 쓴다(대표님 2026-12-04).
+    /// 판이 떠 있으면 연출이 안 보이니 판을 닫을 때 교환 적용 연출로 바꾼다(`startRouletteApply`).
+    private func markStampsSeen(_ count: Int) {
+        let before = stampSeen
+        stampSeen = max(stampSeen, count)
+        guard before < StampMath.cells, stampSeen >= StampMath.cells,
+              let final = stamps.first(where: { $0.level == StampMath.cells }),
+              let setID = GiftContent.wonSets(in: [final]).first,
+              let item = TradeCatalog.item(setID)
+        else { return }
+        rouletteApply = item
+    }
+
+    /// 잔의 면으로 넘긴 뒤 거래와 같은 적용 연출(방울이 잔에 떨어지며 바뀜). 동작 줄이기면 잔만 바꾼다.
+    private func startRouletteApply(_ item: TradeItem) {
+        pickedSide = item.side
+        if reduceMotion {
+            tradesAccepted += 1
+            applyCupSet(item)
+        } else {
+            tradeApply = TradeApply(item: item, startedAt: Date())
         }
     }
 

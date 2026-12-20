@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>슈가캡 · 로슈·카인 애니메이션 미리보기</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --bg: #E4E4E7;
+    --card: #FFFFFF;
+    --ink: #18181B;
+    --grey: #71717A;
+    --line: #D4D4D8;
+    --font: "Pretendard", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    --w: 220px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); }
+  header { position: sticky; top: 0; z-index: 2; background: var(--bg); padding: 24px 32px 16px; display: grid; gap: 14px; border-bottom: 1px solid var(--line); }
+  h1 { margin: 0; font-size: 22px; letter-spacing: -.01em; }
+  .bar { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; }
+  .group { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .group > span { font-size: 13px; color: var(--grey); font-weight: 600; margin-right: 4px; }
+  button, .open { font: inherit; font-size: 14px; border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 8px; padding: 7px 12px; cursor: pointer; text-decoration: none; }
+  button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .group[hidden] { display: none; }
+  .note { margin: 0; font-size: 13px; color: #52525B; line-height: 1.6; }
+
+  main { padding: 24px 32px 48px; display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--w), 1fr)); gap: 24px 20px; }
+  .card { display: grid; gap: 8px; align-content: start; }
+  .card h2 { margin: 0; font-size: 15px; font-weight: 700; }
+  .meta { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; font-size: 12px; color: var(--grey); }
+  .meta b { font-weight: 600; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; }
+  .meta .off { color: #B91C1C; border-color: #FCA5A5; }
+  .frame { position: relative; width: var(--w); overflow: hidden; border-radius: 26px; background: #F3F5F8; }
+  .frame iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; pointer-events: none; }
+  .frame .wait { position: absolute; inset: 0; display: grid; place-items: center; font-size: 13px; color: var(--grey); }
+  .actions { display: flex; gap: 6px; }
+  .actions button, .actions .open { font-size: 13px; padding: 5px 10px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>로슈·카인 애니메이션 미리보기</h1>
+  <div class="bar">
+    <div class="group" id="tabs"><span>보기</span></div>
+    <div class="group" id="steps"><span>컵 남은 양</span></div>
+    <div class="group"><button id="replay-all">전부 처음부터</button></div>
+  </div>
+  <p class="note" id="note"></p>
+</header>
+<main id="grid"></main>
+
+<script>
+// 대기 자세는 characters.html(앱과 같은 poses.json·parts.json을 읽는 실험 페이지)을, 연출은 각 시안 페이지를 그대로 띄운다.
+// 이 페이지는 고르고 늘어놓기만 한다. 동작 값은 여기서 바꾸지 않는다.
+const CHAR_DIR = '../assets/characters';
+// 브라우저가 옛 poses.json·시안 페이지를 캐시해 새 자세가 안 보였다(2026-10-27). 열 때마다 새로 받는다.
+const V = `v=${Date.now()}`;
+const STEPS = [0, 30, 50, 80, 100];
+const CHARS = { roshu: '로슈', kain: '카인' };
+// 물건 자세(poses.json item): 그 선물을 열어 받아야 나온다(GiftContent.items).
+const ITEMS = { strawberry: '딸기', 'coffee-bean': '커피콩' };
+
+// characters.html: body 여백 32px 안에 393×852 폰, 오른쪽에 조작 패널. 폰만 잘라 보여준다.
+const IDLE = { w: 393, h: 852, offset: 32, viewW: 800, viewH: 916 };
+
+// 연출 시안. w×h = 페이지 크기, loops = 페이지가 스스로 반복하는지(아니면 다시 재생 버튼으로 처음부터).
+const EVENTS = [
+  { title: '첫 선물 열림 · 당', src: 'gift-open.html?s=1&side=sugar', w: 402, h: 874, loops: false },
+  { title: '첫 선물 열림 · 카페인', src: 'gift-open.html?s=1&side=caffeine', w: 402, h: 874, loops: false },
+  { title: '단계 상승 · 당', src: 'levelup-stage.html?s=1&side=sugar', w: 402, h: 874, loops: false },
+  { title: '단계 상승 · 카페인', src: 'levelup-stage.html?s=1&side=caffeine', w: 402, h: 874, loops: false },
+  { title: '로슈·카인 소개', src: 'intro-v2.html', w: 1080, h: 1920, loops: true },
+  { title: '먹이기', src: 'feeding-v2.html', w: 1206, h: 2622, loops: true },
+  { title: '먹일 게 없는 날', src: 'feeding-empty.html', w: 1206, h: 2622, loops: true },
+];
+
+const NOTES = {
+  idle: '자세별 자동 = 0%에서 나오는 자세는 0%, 나머지는 뽑힐 수 있는 가장 많은 단계. 단계를 고르면 그 단계에서 안 뽑히는 자세에도 빨간 표시를 붙여 그대로 보여준다. 카드는 화면에 보일 때만 돌아간다.',
+  events: '선물·단계 상승은 한 번 재생하고 멈춘다(다시 재생). 소개·먹이기는 페이지가 스스로 반복한다. 따로 열면 원래 크기로 본다.',
+};
+
+const state = { tab: 'roshu', step: 'auto', books: {}, side: {} };
+
+const allowed = (pose, step) =>
+  !((pose.maxStep !== undefined && step > pose.maxStep) || (pose.minStep !== undefined && step < pose.minStep));
+
+function autoStep(book, key) {
+  if (key === book.zero) return 0;
+  const ok = STEPS.filter(s => s > 0 && allowed(book.poses[key], s));
+  return ok.length ? ok[ok.length - 1] : 100;
+}
+
+// ── 카드 ────────────────────────────────────────────────
+const W = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--w'));
+
+// 프레임: 보일 때만 iframe을 붙이고, 화면에서 멀어지면 떼어 WebGL·rAF를 놓는다.
+const live = new Map();
+const io = new IntersectionObserver(entries => {
+  for (const e of entries) {
+    const f = live.get(e.target);
+    if (!f) continue;
+    if (e.isIntersecting) f.mount(); else f.unmount();
+  }
+}, { rootMargin: '200px 0px' });
+
+function makeFrame({ src, pageW, pageH, viewW = pageW, viewH = pageH, cropX = 0, cropY = 0, cropW = pageW, cropH = pageH }) {
+  const box = document.createElement('div');
+  box.className = 'frame';
+  const k = W() / cropW;
+  box.style.height = `${cropH * k}px`;
+  const wait = document.createElement('div');
+  wait.className = 'wait';
+  wait.textContent = '불러오는 중';
+  box.appendChild(wait);
+  let iframe = null;
+  const f = {
+    mount() {
+      if (iframe) return;
+      iframe = document.createElement('iframe');
+      iframe.setAttribute('scrolling', 'no');
+      iframe.title = src;
+      iframe.width = String(viewW);
+      iframe.height = String(viewH);
+      iframe.style.transform = `scale(${k}) translate(${-cropX}px, ${-cropY}px)`;
+      iframe.src = `${src}${src.includes('?') ? '&' : '?'}${V}`;
+      box.appendChild(iframe);
+    },
+    get mounted() { return iframe !== null; },
+    unmount() {
+      if (!iframe) return;
+      iframe.remove();
+      iframe = null;
+    },
+    reload() {
+      this.unmount();
+      this.mount();
+    },
+    // 선물·단계 상승 페이지는 'r' 키로 타임라인을 처음부터 다시 튼다.
+    restart() {
+      const w = iframe?.contentWindow;
+      if (!w) return this.mount();
+      w.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'r' }));
+    },
+  };
+  live.set(box, f);
+  io.observe(box);
+  return { box, f };
+}
+
+function card(title, metaBits, frame, actions) {
+  const el = document.createElement('section');
+  el.className = 'card';
+  const h = document.createElement('h2');
+  h.textContent = title;
+  const meta = document.createElement('div');
+  meta.className = 'meta';
+  for (const [text, cls] of metaBits) {
+    const b = document.createElement('b');
+    b.textContent = text;
+    if (cls) b.className = cls;
+    meta.appendChild(b);
+  }
+  const row = document.createElement('div');
+  row.className = 'actions';
+  for (const a of actions) row.appendChild(a);
+  el.append(h, meta, frame, row);
+  return el;
+}
+
+function button(label, onClick) {
+  const b = document.createElement('button');
+  b.textContent = label;
+  b.onclick = onClick;
+  return b;
+}
+
+function openLink(href) {
+  const a = document.createElement('a');
+  a.className = 'open';
+  a.href = href;
+  a.target = '_blank';
+  a.rel = 'noopener';
+  a.textContent = '따로 열기';
+  return a;
+}
+
+// ── 화면 ────────────────────────────────────────────────
+const frames = [];
+
+// 좌우 쌍(floor-sit / floor-sit-right, lie-left / lie-right …)은 카드 하나로 묶고 카드 안에서 왼쪽·오른쪽을 고른다.
+const SIDE_RE = /-(left|right)$/;
+function poseGroups(book) {
+  const keys = Object.keys(book.poses);
+  const groups = new Map();
+  for (const key of keys) {
+    const m = key.match(SIDE_RE);
+    const base = m && keys.some(k => k !== key && k.replace(SIDE_RE, '') === key.replace(SIDE_RE, '')) ? key.replace(SIDE_RE, '') : key;
+    if (!groups.has(base)) groups.set(base, []);
+    groups.get(base).push(key);
+  }
+  return [...groups].map(([base, members]) => {
+    if (members.length === 1) return { base, label: book.poses[base].label, sides: null };
+    const sideOf = k => k.match(SIDE_RE)?.[1] ?? (members.some(o => o.endsWith('-left')) ? 'right' : 'left');
+    const sides = Object.fromEntries(members.map(k => [sideOf(k), k]));
+    const label = book.poses[base]?.label ?? book.poses[members[0]].label.replace(/(왼|오른)쪽/, '옆');
+    return { base, label, sides };
+  });
+}
+
+function poseCard(char, book, group, key) {
+  const pose = book.poses[key];
+  const step = state.step === 'auto' ? autoStep(book, key) : state.step;
+  const ok = key === book.zero ? step === 0 || allowed(pose, step) : step > 0 && allowed(pose, step);
+  const src = `characters.html?char=${char}&pose=${encodeURIComponent(key)}&step=${step}`;
+  const { box, f } = makeFrame({
+    src, pageW: IDLE.viewW, pageH: IDLE.viewH,
+    cropX: IDLE.offset, cropY: IDLE.offset, cropW: IDLE.w, cropH: IDLE.h,
+  });
+  const entry = { f, loops: true };
+  frames.push(entry);
+  const bits = [[key], [`${step}%`]];
+  if (key === book.zero) bits.push(['0% 고정']);
+  if (pose.item) bits.push([`${ITEMS[pose.item] ?? pose.item} 받으면 해금`]);
+  if (!ok) bits.push(['이 단계엔 안 뽑힘', 'off']);
+  const el = card(group.label, bits, box, [button('처음부터', () => f.reload()), openLink(src)]);
+  if (group.sides) {
+    const row = document.createElement('div');
+    row.className = 'actions';
+    for (const [side, label] of [['left', '왼쪽'], ['right', '오른쪽']]) {
+      const b = button(label, () => {
+        if (group.sides[side] === key) return;
+        state.side[group.base] = side;
+        io.unobserve(box);
+        f.unmount();
+        live.delete(box);
+        frames.splice(frames.indexOf(entry), 1);
+        el.replaceWith(poseCard(char, book, group, group.sides[side]));
+      });
+      b.setAttribute('aria-pressed', String(group.sides[side] === key));
+      row.appendChild(b);
+    }
+    el.insertBefore(row, box);
+  }
+  return el;
+}
+
+function renderIdle(char) {
+  const book = state.books[char];
+  for (const group of poseGroups(book)) {
+    const key = group.sides ? group.sides[state.side[group.base] ?? 'left'] : group.base;
+    grid.appendChild(poseCard(char, book, group, key));
+  }
+}
+
+function renderEvents() {
+  for (const ev of EVENTS) {
+    const { box, f } = makeFrame({ src: ev.src, pageW: ev.w, pageH: ev.h });
+    frames.push({ f, loops: ev.loops });
+    const again = ev.loops ? button('처음부터', () => f.reload()) : button('다시 재생', () => f.restart());
+    grid.appendChild(card(ev.title, [[ev.src.split('?')[0]], [ev.loops ? '반복' : '한 번']], box, [again, openLink(ev.src)]));
+  }
+}
+
+const grid = document.getElementById('grid');
+function render() {
+  for (const box of live.keys()) io.unobserve(box);
+  for (const f of live.values()) f.unmount();
+  live.clear();
+  frames.length = 0;
+  grid.replaceChildren();
+  if (state.tab === 'events') renderEvents(); else renderIdle(state.tab);
+  document.getElementById('steps').hidden = state.tab === 'events';
+  document.getElementById('note').textContent = state.tab === 'events' ? NOTES.events : NOTES.idle;
+  for (const b of document.querySelectorAll('#tabs button')) b.setAttribute('aria-pressed', String(b.dataset.v === state.tab));
+  for (const b of document.querySelectorAll('#steps button')) b.setAttribute('aria-pressed', String(b.dataset.v === String(state.step)));
+  const q = new URLSearchParams({ tab: state.tab, step: String(state.step) });
+  history.replaceState(null, '', `?${q}`);
+}
+
+function choices(id, items, onPick) {
+  const row = document.getElementById(id);
+  for (const [v, label] of items) {
+    const b = document.createElement('button');
+    b.dataset.v = v;
+    b.textContent = label;
+    b.onclick = () => onPick(v);
+    row.appendChild(b);
+  }
+}
+
+// 주소로 바로 열기: ?tab=kain&step=50
+const q = new URLSearchParams(location.search);
+Promise.all(Object.keys(CHARS).map(c =>
+  fetch(`${CHAR_DIR}/${c}/poses.json`, { cache: 'no-store' }).then(r => {
+    if (!r.ok) throw new Error(`${c}/poses.json ${r.status}`);
+    return r.json();
+  }).then(book => { state.books[c] = book; })
+)).then(() => {
+  const tabs = [...Object.entries(CHARS).map(([k, label]) => [k, `대기 자세 · ${label} (${poseGroups(state.books[k]).length})`]), ['events', `연출 (${EVENTS.length})`]];
+  choices('tabs', tabs, v => { state.tab = v; render(); });
+  choices('steps', [['auto', '자세별 자동'], ...STEPS.map(s => [String(s), `${s}%`])], v => { state.step = v === 'auto' ? 'auto' : Number(v); render(); });
+  document.getElementById('replay-all').onclick = () => { for (const { f, loops } of frames) if (f.mounted) loops ? f.reload() : f.restart(); };
+  if (q.has('tab') && tabs.some(([k]) => k === q.get('tab'))) state.tab = q.get('tab');
+  if (q.has('step') && q.get('step') !== 'auto' && STEPS.includes(Number(q.get('step')))) state.step = Number(q.get('step'));
+  render();
+}).catch(err => {
+  grid.textContent = `poses.json을 못 읽었어요: ${err.message}. 리포 루트에서 http 서버로 열어야 해요(file:// 불가).`;
+  throw err;
+});
+</script>
+</body>
+</html>

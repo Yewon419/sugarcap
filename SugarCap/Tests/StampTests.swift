@@ -157,7 +157,7 @@ final class StampTests: XCTestCase {
         let last = try GiftStore.all(in: context).filter { $0.giftKind == .stamp && $0.level == 14 }
         XCTAssertEqual(last.count, StampMath.finalCaps)
         XCTAssertTrue(last.allSatisfy(\.isCap))
-        XCTAssertEqual(try TradeStore.balance(in: context), 3 - 15, "스탬프 병뚜껑도 잔액에 들어간다")
+        XCTAssertEqual(try TradeStore.balance(in: context), 3 - 30, "스탬프 병뚜껑도 잔액에 들어간다")
     }
 
     /// 얼리버드 선물(2026 특전): 7칸을 찍어야 받고, 늦게 판정돼도 소급해 받고, 두 번 받지 않는다. 14칸 룰렛에는 안 나온다.

@@ -1,6 +1,6 @@
 {
  "schema_version": 3,
- "built_at": "2026-11-29T12:06:31+00:00",
+ "built_at": "2026-12-20T21:08:59+00:00",
  "brands": [
   {
    "id": "tw-basic",
@@ -56,8 +56,8 @@
      "id": "tw-basic:奶茶:both:標準",
      "size_label": "標準",
      "volume_ml": null,
-     "sugar_g": 49.1,
-     "caffeine_mg": 150.0,
+     "sugar_g": 48.4,
+     "caffeine_mg": 100.0,
      "caffeine_variants": [],
      "caffeine_range": null,
      "estimated": true
@@ -182,7 +182,7 @@
      "id": "tw-basic:紅茶:both:標準",
      "size_label": "標準",
      "volume_ml": null,
-     "sugar_g": 33.6,
+     "sugar_g": 22.3,
      "caffeine_mg": 200.0,
      "caffeine_variants": [],
      "caffeine_range": null,
@@ -3032,46 +3032,6 @@
    ]
   },
   {
-   "id": "tw-cama:西班牙拿鐵:hot",
-   "brand_id": "tw-cama",
-   "name": "西班牙拿鐵",
-   "name_en": "Spanish Latte",
-   "category": "奶咖 Milk Coffee",
-   "temperature": "hot",
-   "liquid_color": "#C49A6C",
-   "servings": [
-    {
-     "id": "tw-cama:西班牙拿鐵:hot:l",
-     "size_label": "L",
-     "volume_ml": null,
-     "sugar_g": 20.8,
-     "caffeine_mg": 207.8,
-     "caffeine_variants": [],
-     "caffeine_range": null
-    }
-   ]
-  },
-  {
-   "id": "tw-cama:西班牙拿鐵:iced",
-   "brand_id": "tw-cama",
-   "name": "西班牙拿鐵",
-   "name_en": "Spanish Latte",
-   "category": "奶咖 Milk Coffee",
-   "temperature": "iced",
-   "liquid_color": "#C49A6C",
-   "servings": [
-    {
-     "id": "tw-cama:西班牙拿鐵:iced:l",
-     "size_label": "L",
-     "volume_ml": null,
-     "sugar_g": 29.2,
-     "caffeine_mg": 207.8,
-     "caffeine_variants": [],
-     "caffeine_range": null
-    }
-   ]
-  },
-  {
    "id": "tw-cama:西西里咖啡:iced",
    "brand_id": "tw-cama",
    "name": "西西里咖啡",
@@ -3347,52 +3307,6 @@
      "caffeine_mg": 350.4,
      "caffeine_variants": [],
      "caffeine_range": null
-    }
-   ]
-  },
-  {
-   "id": "tw-cama:青夢燕麥歐蕾:hot",
-   "brand_id": "tw-cama",
-   "name": "青夢燕麥歐蕾",
-   "name_en": null,
-   "category": "純茶、奶茶 Others",
-   "temperature": "hot",
-   "liquid_color": "#C49A6C",
-   "servings": [
-    {
-     "id": "tw-cama:青夢燕麥歐蕾:hot:l",
-     "size_label": "L",
-     "volume_ml": null,
-     "sugar_g": 18.3,
-     "caffeine_mg": 100.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 0.0,
-      "max_mg": 100.0
-     }
-    }
-   ]
-  },
-  {
-   "id": "tw-cama:青夢燕麥歐蕾:iced",
-   "brand_id": "tw-cama",
-   "name": "青夢燕麥歐蕾",
-   "name_en": null,
-   "category": "純茶、奶茶 Others",
-   "temperature": "iced",
-   "liquid_color": "#C49A6C",
-   "servings": [
-    {
-     "id": "tw-cama:青夢燕麥歐蕾:iced:l",
-     "size_label": "L",
-     "volume_ml": null,
-     "sugar_g": 22.1,
-     "caffeine_mg": 100.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 0.0,
-      "max_mg": 100.0
-     }
     }
    ]
   },
@@ -3898,6 +3812,93 @@
    ]
   },
   {
+   "id": "tw-kebuke:冬季烏龍茶作｜極上焙茶烏龍奶:both",
+   "brand_id": "tw-kebuke",
+   "name": "冬季烏龍茶作｜極上焙茶烏龍奶",
+   "name_en": null,
+   "category": "季節限定",
+   "temperature": "both",
+   "liquid_color": "#B5651D",
+   "servings": [
+    {
+     "id": "tw-kebuke:冬季烏龍茶作｜極上焙茶烏龍奶:both:中杯",
+     "size_label": "中杯",
+     "volume_ml": 500,
+     "sugar_g": 56.1,
+     "caffeine_mg": 133.9,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "tw-kebuke:冬季烏龍茶作｜極上焙茶烏龍奶:both:大杯",
+     "size_label": "大杯",
+     "volume_ml": 700,
+     "sugar_g": 70.4,
+     "caffeine_mg": 204.6,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "tw-kebuke:冬季烏龍茶作｜白玉紅豆烏龍歐蕾:both",
+   "brand_id": "tw-kebuke",
+   "name": "冬季烏龍茶作｜白玉紅豆烏龍歐蕾",
+   "name_en": null,
+   "category": "季節限定",
+   "temperature": "both",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "tw-kebuke:冬季烏龍茶作｜白玉紅豆烏龍歐蕾:both:中杯",
+     "size_label": "中杯",
+     "volume_ml": 500,
+     "sugar_g": 81.6,
+     "caffeine_mg": 25.5,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "tw-kebuke:冬季烏龍茶作｜白玉紅豆烏龍歐蕾:both:大杯",
+     "size_label": "大杯",
+     "volume_ml": 700,
+     "sugar_g": 91.1,
+     "caffeine_mg": 56.2,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "tw-kebuke:冬季烏龍茶作｜黑葉荔枝烏龍:both",
+   "brand_id": "tw-kebuke",
+   "name": "冬季烏龍茶作｜黑葉荔枝烏龍",
+   "name_en": null,
+   "category": "季節限定",
+   "temperature": "both",
+   "liquid_color": "#B5651D",
+   "servings": [
+    {
+     "id": "tw-kebuke:冬季烏龍茶作｜黑葉荔枝烏龍:both:中杯",
+     "size_label": "中杯",
+     "volume_ml": 500,
+     "sugar_g": 51.2,
+     "caffeine_mg": 73.4,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "tw-kebuke:冬季烏龍茶作｜黑葉荔枝烏龍:both:大杯",
+     "size_label": "大杯",
+     "volume_ml": 700,
+     "sugar_g": 63.6,
+     "caffeine_mg": 123.9,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
    "id": "tw-kebuke:冷露歐蕾:both",
    "brand_id": "tw-kebuke",
    "name": "冷露歐蕾",
@@ -3923,6 +3924,146 @@
      "caffeine_mg": 0.0,
      "caffeine_variants": [],
      "caffeine_range": null
+    }
+   ]
+  },
+  {
+   "id": "tw-kebuke:半熟烏龍:both",
+   "brand_id": "tw-kebuke",
+   "name": "半熟烏龍",
+   "name_en": null,
+   "category": "乎乾 好茶 Classic",
+   "temperature": "both",
+   "liquid_color": "#B5651D",
+   "servings": [
+    {
+     "id": "tw-kebuke:半熟烏龍:both:中杯",
+     "size_label": "中杯",
+     "volume_ml": 500,
+     "sugar_g": 39.0,
+     "caffeine_mg": 200.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 101.0,
+      "max_mg": 200.0
+     }
+    },
+    {
+     "id": "tw-kebuke:半熟烏龍:both:大杯",
+     "size_label": "大杯",
+     "volume_ml": 700,
+     "sugar_g": 45.5,
+     "caffeine_mg": 200.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 101.0,
+      "max_mg": 200.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "tw-kebuke:半熟烏龍冷露:both",
+   "brand_id": "tw-kebuke",
+   "name": "半熟烏龍冷露",
+   "name_en": null,
+   "category": "乎乾 冬瓜 White gourd",
+   "temperature": "both",
+   "liquid_color": "#C98B3A",
+   "servings": [
+    {
+     "id": "tw-kebuke:半熟烏龍冷露:both:中杯",
+     "size_label": "中杯",
+     "volume_ml": 500,
+     "sugar_g": 34.3,
+     "caffeine_mg": 200.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 101.0,
+      "max_mg": 200.0
+     }
+    },
+    {
+     "id": "tw-kebuke:半熟烏龍冷露:both:大杯",
+     "size_label": "大杯",
+     "volume_ml": 700,
+     "sugar_g": 53.0,
+     "caffeine_mg": 200.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 101.0,
+      "max_mg": 200.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "tw-kebuke:半熟烏龍厚乳:both",
+   "brand_id": "tw-kebuke",
+   "name": "半熟烏龍厚乳",
+   "name_en": null,
+   "category": "乎乾 厚乳 Rich Latte",
+   "temperature": "both",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "tw-kebuke:半熟烏龍厚乳:both:中杯",
+     "size_label": "中杯",
+     "volume_ml": 500,
+     "sugar_g": 38.0,
+     "caffeine_mg": 200.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 101.0,
+      "max_mg": 200.0
+     }
+    },
+    {
+     "id": "tw-kebuke:半熟烏龍厚乳:both:大杯",
+     "size_label": "大杯",
+     "volume_ml": 700,
+     "sugar_g": 47.8,
+     "caffeine_mg": 200.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 101.0,
+      "max_mg": 200.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "tw-kebuke:半熟烏龍歐蕾:both",
+   "brand_id": "tw-kebuke",
+   "name": "半熟烏龍歐蕾",
+   "name_en": null,
+   "category": "乎乾 鮮奶茶 Tea Latte",
+   "temperature": "both",
+   "liquid_color": "#C49A6C",
+   "servings": [
+    {
+     "id": "tw-kebuke:半熟烏龍歐蕾:both:中杯",
+     "size_label": "中杯",
+     "volume_ml": 500,
+     "sugar_g": 46.4,
+     "caffeine_mg": 200.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 101.0,
+      "max_mg": 200.0
+     }
+    },
+    {
+     "id": "tw-kebuke:半熟烏龍歐蕾:both:大杯",
+     "size_label": "大杯",
+     "volume_ml": 700,
+     "sugar_g": 68.3,
+     "caffeine_mg": 200.0,
+     "caffeine_variants": [],
+     "caffeine_range": {
+      "min_mg": 101.0,
+      "max_mg": 200.0
+     }
     }
    ]
   },
@@ -4168,93 +4309,6 @@
       "min_mg": 0.0,
       "max_mg": 100.0
      }
-    }
-   ]
-  },
-  {
-   "id": "tw-kebuke:焙茶入魂・冬季烏龍茶作｜極上焙茶烏龍奶:both",
-   "brand_id": "tw-kebuke",
-   "name": "焙茶入魂・冬季烏龍茶作｜極上焙茶烏龍奶",
-   "name_en": null,
-   "category": "季節限定",
-   "temperature": "both",
-   "liquid_color": "#B5651D",
-   "servings": [
-    {
-     "id": "tw-kebuke:焙茶入魂・冬季烏龍茶作｜極上焙茶烏龍奶:both:中杯",
-     "size_label": "中杯",
-     "volume_ml": 500,
-     "sugar_g": 56.1,
-     "caffeine_mg": 133.9,
-     "caffeine_variants": [],
-     "caffeine_range": null
-    },
-    {
-     "id": "tw-kebuke:焙茶入魂・冬季烏龍茶作｜極上焙茶烏龍奶:both:大杯",
-     "size_label": "大杯",
-     "volume_ml": 700,
-     "sugar_g": 70.4,
-     "caffeine_mg": 204.6,
-     "caffeine_variants": [],
-     "caffeine_range": null
-    }
-   ]
-  },
-  {
-   "id": "tw-kebuke:焙茶入魂・冬季烏龍茶作｜白玉紅豆烏龍歐蕾:both",
-   "brand_id": "tw-kebuke",
-   "name": "焙茶入魂・冬季烏龍茶作｜白玉紅豆烏龍歐蕾",
-   "name_en": null,
-   "category": "季節限定",
-   "temperature": "both",
-   "liquid_color": "#C49A6C",
-   "servings": [
-    {
-     "id": "tw-kebuke:焙茶入魂・冬季烏龍茶作｜白玉紅豆烏龍歐蕾:both:中杯",
-     "size_label": "中杯",
-     "volume_ml": 500,
-     "sugar_g": 81.6,
-     "caffeine_mg": 25.5,
-     "caffeine_variants": [],
-     "caffeine_range": null
-    },
-    {
-     "id": "tw-kebuke:焙茶入魂・冬季烏龍茶作｜白玉紅豆烏龍歐蕾:both:大杯",
-     "size_label": "大杯",
-     "volume_ml": 700,
-     "sugar_g": 91.1,
-     "caffeine_mg": 56.2,
-     "caffeine_variants": [],
-     "caffeine_range": null
-    }
-   ]
-  },
-  {
-   "id": "tw-kebuke:焙茶入魂・冬季烏龍茶作｜黑葉荔枝烏龍:both",
-   "brand_id": "tw-kebuke",
-   "name": "焙茶入魂・冬季烏龍茶作｜黑葉荔枝烏龍",
-   "name_en": null,
-   "category": "季節限定",
-   "temperature": "both",
-   "liquid_color": "#B5651D",
-   "servings": [
-    {
-     "id": "tw-kebuke:焙茶入魂・冬季烏龍茶作｜黑葉荔枝烏龍:both:中杯",
-     "size_label": "中杯",
-     "volume_ml": 500,
-     "sugar_g": 51.2,
-     "caffeine_mg": 73.4,
-     "caffeine_variants": [],
-     "caffeine_range": null
-    },
-    {
-     "id": "tw-kebuke:焙茶入魂・冬季烏龍茶作｜黑葉荔枝烏龍:both:大杯",
-     "size_label": "大杯",
-     "volume_ml": 700,
-     "sugar_g": 63.6,
-     "caffeine_mg": 123.9,
-     "caffeine_variants": [],
-     "caffeine_range": null
     }
    ]
   },
@@ -5122,6 +5176,35 @@
    ]
   },
   {
+   "id": "tw-kebuke:金蜜烏龍:both",
+   "brand_id": "tw-kebuke",
+   "name": "金蜜烏龍",
+   "name_en": null,
+   "category": "乎乾 手作 Mix tea",
+   "temperature": "both",
+   "liquid_color": "#B5651D",
+   "servings": [
+    {
+     "id": "tw-kebuke:金蜜烏龍:both:中杯",
+     "size_label": "中杯",
+     "volume_ml": 500,
+     "sugar_g": 47.2,
+     "caffeine_mg": 77.7,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    },
+    {
+     "id": "tw-kebuke:金蜜烏龍:both:大杯",
+     "size_label": "大杯",
+     "volume_ml": 700,
+     "sugar_g": 59.4,
+     "caffeine_mg": 122.1,
+     "caffeine_variants": [],
+     "caffeine_range": null
+    }
+   ]
+  },
+  {
    "id": "tw-kebuke:金蜜熟成:both",
    "brand_id": "tw-kebuke",
    "name": "金蜜熟成",
@@ -5182,52 +5265,6 @@
      "caffeine_mg": 0.0,
      "caffeine_variants": [],
      "caffeine_range": null
-    }
-   ]
-  },
-  {
-   "id": "tw-kebuke:雪藏奶茶:both",
-   "brand_id": "tw-kebuke",
-   "name": "雪藏奶茶",
-   "name_en": null,
-   "category": "乎乾 冰淇淋 Ice Cream",
-   "temperature": "both",
-   "liquid_color": "#C8A27C",
-   "servings": [
-    {
-     "id": "tw-kebuke:雪藏奶茶:both:大杯",
-     "size_label": "大杯",
-     "volume_ml": 700,
-     "sugar_g": 72.2,
-     "caffeine_mg": 200.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 101.0,
-      "max_mg": 200.0
-     }
-    }
-   ]
-  },
-  {
-   "id": "tw-kebuke:雪藏紅茶:both",
-   "brand_id": "tw-kebuke",
-   "name": "雪藏紅茶",
-   "name_en": null,
-   "category": "乎乾 冰淇淋 Ice Cream",
-   "temperature": "both",
-   "liquid_color": "#B5651D",
-   "servings": [
-    {
-     "id": "tw-kebuke:雪藏紅茶:both:大杯",
-     "size_label": "大杯",
-     "volume_ml": 700,
-     "sugar_g": 68.8,
-     "caffeine_mg": 201.0,
-     "caffeine_variants": [],
-     "caffeine_range": {
-      "min_mg": 201.0,
-      "max_mg": null
-     }
     }
    ]
   },

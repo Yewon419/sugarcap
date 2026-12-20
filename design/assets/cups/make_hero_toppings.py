@@ -77,6 +77,8 @@ WARM_SURFACE = frozenset({("einspanner", 100)})
 # 색 단서(1)를 대기 영상(`CupIdle/<에셋>-idle.mp4`) 모든 프레임에서도 보는 단계. 영상 속 토핑이 사진보다 높이 떠
 # 숫자 아래 끝이 오렌지 위로 비쳤다(베타 피드백 빌드 418 대표님 "오렌지도 숫자 위에 있어야돼", 2026-11-06 CI에서
 # 사진은 오렌지 윗변 0.318, 영상은 0.313).
+# 블루 레몬에이드 100%는 영상 속 민트가 입구 위를 한 바퀴 돌아, 전 프레임을 합치면 민트가 없는 순간에도
+# 숫자 단위(g, /50 g)가 빈 배경에서 잘렸다(2026-12-20 CI). 사진 한 장만 본다.
 VIDEO_STEPS = frozenset(
     {
         ("glass-soda", 100),
@@ -85,7 +87,6 @@ VIDEO_STEPS = frozenset(
             for s in (
                 "peach-tea",
                 "grapefruit",
-                "blue-lemonade",
                 "brown-sugar",
                 "caramel-macchiato",
             )

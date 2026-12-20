@@ -78,6 +78,9 @@ struct BrandBadgeDesign {
         "baskin": make("#FFFFFF", "#F25C9A", [.text("BR", .archivo, 44)]),
         "coffeebean": make("#5E2C82", "#FFFFFF", [.bean]),
         "parisbaguette": make("#0D2F7A", "#FFFFFF", [.frame(x: 27, y: 27, width: 46, height: 46, corner: 6, lineWidth: 3), .text("B", .archivo, 40, dy: 1)]),
+        // 2026-12-20: 파스쿠찌는 한국 앱이 없어(해피오더) 본사 앱 아이콘의 빨간 원·P, 바나프레소는 앱 아이콘(BANA COFFEE)의 와인색.
+        "pascucci": make("#D72533", "#FFFFFF", [.text("P", .archivo, 52, dy: 1)]),
+        "banapresso": make("#802F42", "#F7E4EB", [.text("BANA", .archivo, 26)]),
         "bluebottle": make("#FFFFFF", "#00A6E0", [.bottle]),
         "amasvin": make("#1E86C8", "#1A1A1A", [
             .disc(x: 50, y: 64, radius: 32),

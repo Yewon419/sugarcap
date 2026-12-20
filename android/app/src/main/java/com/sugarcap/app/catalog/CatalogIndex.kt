@@ -188,6 +188,9 @@ class CatalogIndex(val catalog: Catalog) {
             "baskin" to listOf("배라", "베라", "베스킨라빈스"),
             "coffeebean" to listOf("커빈"),
             "parisbaguette" to listOf("파바", "파리바게트"),
+            "pascucci" to listOf("파스쿠치"),
+            // 2026-12-20 사이트·앱 이름이 바나커피로 바뀌었다(상품은 아직 바나프레소).
+            "banapresso" to listOf("바나커피"),
         )
 
         /** 원래 글에서 접은 브랜드 이름만큼 걷어 낸 나머지. 메뉴 검색어의 띄어쓰기를 그대로 둔다. */

@@ -38,21 +38,39 @@ ASC 1.1.5 ko에 들어간 값(2026-12-14 대표님 선택). 얼리버드가 끝�
 
 ## 4. 설명 (4,000자)
 
+2026-12-20 ASC 1.1.6 버전(미제출)에 입력, 다시 읽어 일치 확인. 사용자 상황 → 한 줄 정의 → 할 수 있는 일 순서(대표님 2026-12-19 레퍼런스). 1.1.5 화면과 1.1.6 화면 모두에 맞게 추정 표시는 "앱에서 따로 표시"로만 쓴다.
+
 ```
+출근길 아아, 오후의 달달한 라떼, 편의점에서 집어 든 음료 한 병.
+하루에 당과 카페인을 얼마나 마셨는지는 생각보다 모르고 지나가기 쉬워요.
+
+슈가캡은 마신 메뉴만 고르면 오늘 남은 당과 카페인을 컵 하나로 보여 주는 음료 기록 앱이에요.
+커피를 끊으라고 하지 않아요. 지금 얼마나 남았는지 보고, 다음 한 잔을 고를 때 참고하면 돼요.
+
+◆ 메뉴만 고르면 기록 끝
+• 자주 가는 카페와 편의점 음료를 검색해서 고르면 당과 카페인이 바로 들어가요.
+• 메뉴에 없는 음료는 직접 입력할 수 있어요.
+• 브랜드가 공개하지 않아 추정한 수치는 앱에서 따로 표시해요.
+
+◆ 남은 양이 한눈에 보이는 컵
+• 아침에는 컵이 하루치 당과 카페인으로 가득 차 있어요.
+• 마실 때마다 컵이 줄어서 오늘 얼마나 남았는지 바로 알 수 있어요.
+• 하루 기준은 직접 정할 수 있어요. 기본값은 당 50g, 카페인 400mg이에요.
+• 홈 화면 위젯으로 앱을 열지 않고도 남은 양을 볼 수 있어요.
+
+◆ 남긴 만큼 친해지는 두 친구
+• 하루를 마감하면 남은 당은 로슈가, 남은 카페인은 카인이 먹어요.
+• 남겨 줄수록 둘과 가까워져요.
+• 많이 마신 날에도 혼내지 않아요. 다음 날 아침이면 컵은 다시 가득 차 있어요.
+
+◆ 천천히 줄이는 기록
+• 주간·월간 추이로 마신 양이 어떻게 달라졌는지 볼 수 있어요.
+• 원하면 하루 기준을 몇 주에 걸쳐 조금씩 낮출 수 있어요.
+
+지금은 모든 기능을 무료로 쓸 수 있어요.
+
 음료 줄이기는 즐거워야 하니까.
 건강 관리를 트렌디하게, 당신을 위한 음료 기록 앱 슈가캡.
-
-■ 마실수록 줄어드는 컵
-하루 기준만큼 채워진 컵에서 시작해 마실 때마다 컵이 줄어듭니다. 그날 남은 허용량을 한눈에 확인할 수 있습니다.
-
-■ 메뉴 선택만으로 기록
-스타벅스, 메가MGC커피, 컴포즈커피, 빽다방, 이디야커피, 투썸플레이스 등 카페 16곳 메뉴 2,000여 개와 편의점 음료 1만 7천여 개가 들어 있습니다. 수치는 각 브랜드가 공개한 공식 영양 정보를 따르고, 공개되지 않은 값은 비슷한 메뉴로 추정했고, 메뉴마다 공식값인지 추정값인지는 설정 > 메뉴 상세정보에서 볼 수 있습니다. 메뉴에 없는 음료는 직접 입력할 수 있습니다.
-
-■ 컵 곁의 두 친구
-하루를 마감하면 그날 남긴 당과 카페인을 친구들에게 줄 수 있습니다. 음료를 많이 남겨줄수록 가까워질 수 있습니다.
-
-■ 단계적인 감량
-하루 기준은 직접 설정할 수 있으며(기본 당 50 g, 카페인 400 mg), 몇 주에 걸쳐 단계적으로 낮출 수도 있습니다. 감소 추이는 주간·월간 통계와 홈 화면 위젯에서 확인할 수 있습니다.
 ```
 
 자동 갱신 구독을 팔면 설명에 갱신·해지 안내와 약관·개인정보 링크가 있어야 심사에서 걸리지 않는다. 출시 무료 기간에는 구매가 없어 빼 두었다. 유료로 바꿀 때 "구입 정보"·이용약관 줄을 다시 넣는다(2026-11-03 이전 판은 git 이력).
@@ -160,53 +178,44 @@ sugar,caffeine,coffee,drink,tracker,log,diet,cut back,limit,starbucks,dutch bros
 ```
 브랜드명은 한국어 키워드와 같은 이유로 심사에서 걸릴 수 있다. 걸리면 빼고 일반 단어로 채운다.
 
-ASC 1.1.5 en-US·en-GB·en-AU·en-CA에 들어간 값(2026-12-15 대표님 선택). 얼리버드가 끝나면(2027-02-28) 뒤 문장을 뺀다.
+프로모션은 ASC 1.1.5 en-US·en-GB·en-AU·en-CA에 들어간 값(2026-12-15 대표님 선택). 얼리버드가 끝나면(2027-02-28) 뒤 문장을 뺀다.
 
 프로모션 텍스트:
 ```
 Cutting back should be fun. Healthy, made trendy. SugarCap, the drink tracker made for you. Start by Feb 28, 2027 for an early bird exclusive cup skin.
 ```
 
-설명:
+설명(2026-12-21 ASC 1.1.6 en-US·en-GB·en-AU·en-CA에 입력, 미제출, 다시 읽어 일치 확인). 아래는 en-US. 영국·호주·캐나다는 두 줄만 다르다: 메뉴 줄(GB "Search menus from Caffè Nero, Pret, Greggs and Tim Hortons in the UK, or Insomnia in Ireland", AU "Search Starbucks and Zarraffa's Coffee menus", CA "Search Starbucks and Booster Juice menus")과 카페인 근거("EFSA and FDA guidance"). 출시 무료 기간이라 구매 정보·약관 줄은 뺐다:
 ```
-Cutting back should be fun.
-Healthy, made trendy. SugarCap, the drink tracker made for you.
+An iced coffee on the way to work, a sweet latte in the afternoon, one more drink on the way home.
+It's easy to lose track of how much sugar and caffeine you've had.
 
-■ A cup that empties as you drink
-Your day starts with a cup filled to your daily limit. Every drink you log takes its share out of the cup.
-You see how much you have left, not just a number.
+SugarCap is a drink log that shows how much sugar and caffeine you have left today, all in one cup. Just pick what you drank.
+It never asks you to quit coffee. See what's left, and let it guide your next drink.
 
-■ Feed what's left at night
-When you close the day, Roshu eats the sugar you have left and Kain eats the caffeine.
-The less you drink, the more they eat, and the closer you become. No scolding on the days you drink more.
+◆ Pick a drink, and it's logged
+• Search Starbucks and Dutch Bros menus by cup size, and the sugar and caffeine go straight in.
+• Not on the menu? Type it in yourself.
 
-■ 460+ cafe drinks
-Starbucks and Dutch Bros, by cup size.
-Pick a brand and a drink, and the sugar and caffeine go straight in.
-Values follow each brand's published nutrition info. Anything a brand doesn't publish is estimated from similar drinks; Settings > Menu details shows which values are estimates.
-Sizes published only in fluid ounces are shown in milliliters.
-For drinks that aren't on the menu, use manual entry.
+◆ A cup that shows what's left
+• Each morning the cup starts full with your daily sugar and caffeine.
+• Every drink you log takes its share out, so you always know what's left today.
+• You set the daily limit. Defaults are 50 g of sugar (WHO advice) and 400 mg of caffeine (FDA guidance for healthy adults).
+• A home screen widget shows what's left without opening the app.
 
-■ You set the daily limit
-Defaults are 50 g of sugar (WHO daily advice) and 400 mg of caffeine (FDA guidance for healthy adults).
-Change them in Trends, and move the time your day starts in Settings, for example to 4 AM, to fit your life.
+◆ Two friends who grow closer
+• When you close the day, Roshu eats the sugar you have left and Kain eats the caffeine.
+• The more you leave, the closer you become.
+• No scolding on days you drink more. The next morning, the cup is full again.
 
-■ Trends
-See how much you left each day of the week, cup by cup.
+◆ Cutting back, slowly
+• Weekly and monthly trends show how your drinking changes.
+• If you like, lower your daily limit a little at a time over several weeks.
 
-■ SugarCap Pro
-- Monthly trends
-- Cut-back goal: lowers your daily limit a little at a time over several weeks. Keep to it 5 or more days in a week and next week's limit goes down. Weeks you miss keep the same limit.
-- Widget
+Everything is free right now.
 
-■ No account, no server
-There's nothing to sign up for. Your entries are stored on this device. Usage data is shared only if you agree, and you can turn it off anytime in Settings.
+Cutting back should be fun. Healthy, made trendy. SugarCap, the drink tracker made for you.
 
-Purchase information
-- SugarCap Pro Yearly: auto-renewing subscription. It renews automatically unless canceled at least 24 hours before the end of the current period. Manage or cancel it in your App Store account settings.
-- SugarCap Pro Lifetime: a one-time, non-consumable purchase.
-
-Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Privacy Policy: https://sugarcap.vercel.app/en/privacy/
 ```
 
@@ -247,45 +256,36 @@ ASC에서 "Chinese (Traditional)" 현지화를 추가하고 아래를 넣는다.
 每天一杯糖和咖啡因，每喝一杯就少一點。晚上把剩下的餵給羅秀和卡因。收錄 cama café 與可不可熟成紅茶 140 多款飲料，點兩下就記好。
 ```
 
-설명:
+설명(2026-12-21 ASC 1.1.6 zh-Hant에 입력, 미제출, 다시 읽어 일치 확인. 번체 문장은 원어민 확인 전. 구매 정보·약관 줄은 영어판과 같은 이유로 뺐다):
 ```
-SugarCap 是幫你減少糖和咖啡因的飲料記錄 App。
+早上一杯拿鐵、下午一杯手搖，晚上再來一瓶便利商店的飲料。
+一天到底喝了多少糖和咖啡因，常常喝完才想到。
 
-■ 喝一杯，杯子就少一點
-每天從一杯裝滿每日上限的杯子開始。每記錄一杯飲料，就從杯子裡扣掉那一份。
-你看到的是還剩多少，而不只是一個數字。
+SugarCap 是一個只要選喝了什麼，就用一個杯子告訴你今天還剩多少糖和咖啡因的飲料記錄 App。
+它不會叫你戒掉，只是讓你看看還剩多少，下一杯再決定要不要少糖。
 
-■ 晚上把剩下的餵掉
-結算今天時，羅秀吃掉剩下的糖，卡因吃掉剩下的咖啡因。
-喝得越少，牠們吃得越多，也跟你越親近。喝多的日子也不會被責備。
+◆ 選飲料就記好了
+• 選 cama café 或可不可熟成紅茶的品項，糖和咖啡因就直接記上。
+• cama café 的數值是品牌公開的全糖最高值。
+• 菜單上沒有的飲料，可以自己輸入。
 
-■ 140 多款連鎖飲料
-cama café 與可不可熟成紅茶，依杯型分開。
-選品牌和飲料，糖和咖啡因就直接記上。
-數值依照各品牌公開的營養資訊。品牌沒公開的，以相近飲料估算，可在「設定 > 菜單詳細資訊」查看哪些是估計值。
-cama café 公開的是全糖時的最高值；咖啡因只以區間（≤100、101–200、≥201 mg）公開的飲料，會顯示區間，並以區間上限計算。
-菜單上沒有的飲料，可以手動輸入。
+◆ 一眼看到還剩多少
+• 早上杯子是滿的，裝著一天的份量。
+• 每記一杯就少一點，馬上知道今天還剩多少。
+• 每日上限可以自己設定。預設為糖 50 g（WHO 每日建議）與咖啡因 300 mg（台灣食藥署建議）。
+• 桌面小工具不用打開 App 也看得到還剩多少。
 
-■ 每日上限由你決定
-預設為糖 50 g（WHO 每日建議）與咖啡因 300 mg（台灣食藥署建議）。
-在「趨勢」中修改上限，也可以在「設定」把一天的開始時間移到例如凌晨 4 點，配合你的作息。
+◆ 剩下的給羅秀和卡因
+• 晚上結算今天時，剩下的糖給羅秀，剩下的咖啡因給卡因。
+• 留得越多，跟牠們越親近。
+• 喝多的日子也不會被唸，隔天早上杯子又是滿的。
 
-■ 趨勢
-一杯一杯地看這週每天剩下多少。
+◆ 慢慢減少的記錄
+• 用每週、每月趨勢看喝的量怎麼變化。
+• 想要的話，可以花幾週把每日上限一點一點調低。
 
-■ SugarCap Pro
-- 每月趨勢
-- 減量目標：花幾週時間一點一點降低每日上限。一週內守住 5 天以上，下週的上限就會降低；沒守住的週維持原上限。
-- 小工具
+目前所有功能免費。
 
-■ 不用帳號，沒有伺服器
-不需要註冊。你的記錄儲存在這台裝置上。只有在你同意時才會提供使用紀錄，也可以隨時在設定中關閉。
-
-購買資訊
-- SugarCap Pro 年訂閱：自動續訂。除非在目前期間結束前至少 24 小時取消，否則會自動續訂。可在 App Store 帳號設定中管理或取消。
-- SugarCap Pro 永久版：一次性購買（非消耗性項目）。
-
-使用條款：https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 隱私權政策：https://sugarcap.vercel.app/zh-Hant/privacy/
 ```
 

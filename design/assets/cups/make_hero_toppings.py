@@ -41,7 +41,9 @@ SETS = (
     "einspanner",
     "glass-soda",
     "glass-beans",
-    *("peach-tea", "grapefruit", "blue-lemonade", "brown-sugar", "caramel-macchiato"),
+    # 블루 레몬에이드는 뺀다: 영상 속 민트가 입구 위를 한 바퀴 돌아 고정 마스크는 어느 순간이든 빈 배경에서
+    # 숫자를 자른다(2026-12-20 CI 두 번, 대표님 "블루 가림 빼"). 민트가 숫자 앞으로 오는 순간은 감수한다.
+    *("peach-tea", "grapefruit", "brown-sugar", "caramel-macchiato"),
 )
 # 세트 → 토핑을 보는 단계(없으면 `STEPS`). 유리 공예 잔은 편집 사진이라 입구 테두리 선이 진해 색 단서(1)에
 # 걸리는데, 숫자 자리까지 솟는 건 100%(민트·오렌지, 원두 더미)뿐이다(2026-11-05).
@@ -54,7 +56,6 @@ SET_STEPS: dict[str, tuple[int, ...]] = {
         for s in (
             "peach-tea",
             "grapefruit",
-            "blue-lemonade",
             "brown-sugar",
             "caramel-macchiato",
         )
@@ -77,8 +78,6 @@ WARM_SURFACE = frozenset({("einspanner", 100)})
 # 색 단서(1)를 대기 영상(`CupIdle/<에셋>-idle.mp4`) 모든 프레임에서도 보는 단계. 영상 속 토핑이 사진보다 높이 떠
 # 숫자 아래 끝이 오렌지 위로 비쳤다(베타 피드백 빌드 418 대표님 "오렌지도 숫자 위에 있어야돼", 2026-11-06 CI에서
 # 사진은 오렌지 윗변 0.318, 영상은 0.313).
-# 블루 레몬에이드 100%는 영상 속 민트가 입구 위를 한 바퀴 돌아, 전 프레임을 합치면 민트가 없는 순간에도
-# 숫자 단위(g, /50 g)가 빈 배경에서 잘렸다(2026-12-20 CI). 사진 한 장만 본다.
 VIDEO_STEPS = frozenset(
     {
         ("glass-soda", 100),

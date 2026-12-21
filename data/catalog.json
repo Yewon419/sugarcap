@@ -350474,7 +350474,18 @@
      "caffeine_variants": [],
      "caffeine_range": null
     }
-   ]
+   ],
+   "taxonomy": {
+    "family": "ade_soda",
+    "type": "ade",
+    "components": [
+     "fruit_base",
+     "carbonated",
+     "pearl"
+    ],
+    "caffeine_source": "none",
+    "sweetness": "regular"
+   }
   },
   {
    "id": "oozy:구슬톡톡-자몽펀치:both",
@@ -350495,7 +350506,21 @@
      "caffeine_range": null,
      "estimated": true
     }
-   ]
+   ],
+   "taxonomy": {
+    "family": "ade_soda",
+    "type": "ade",
+    "flavors": [
+     "grapefruit"
+    ],
+    "components": [
+     "fruit_base",
+     "carbonated",
+     "pearl"
+    ],
+    "caffeine_source": "none",
+    "sweetness": "regular"
+   }
   },
   {
    "id": "oozy:구슬톡톡파인슬러시:both",
@@ -350573,7 +350598,20 @@
      "caffeine_variants": [],
      "caffeine_range": null
     }
-   ]
+   ],
+   "taxonomy": {
+    "family": "tea",
+    "type": "fruit_tea",
+    "flavors": [
+     "honey"
+    ],
+    "components": [
+     "fruit_base",
+     "syrup_or_sauce"
+    ],
+    "caffeine_source": "none",
+    "sweetness": "regular"
+   }
   },
   {
    "id": "oozy:꿀배청귤슬러시:both",
@@ -351290,12 +351328,12 @@
    ],
    "taxonomy": {
     "family": "coffee",
-    "type": "cold_brew",
+    "type": "cream_coffee",
     "flavors": [
      "vanilla"
     ],
     "components": [
-     "coffee_base",
+     "espresso",
      "syrup_or_sauce",
      "cream_foam"
     ],
@@ -351359,7 +351397,7 @@
    ],
    "taxonomy": {
     "family": "tea",
-    "type": "grain_tea",
+    "type": "fruit_tea",
     "flavors": [
      "lemon"
     ],
@@ -351783,7 +351821,20 @@
      "caffeine_variants": [],
      "caffeine_range": null
     }
-   ]
+   ],
+   "taxonomy": {
+    "family": "juice",
+    "type": "fresh_juice",
+    "flavors": [
+     "mango",
+     "orange"
+    ],
+    "components": [
+     "fruit_base"
+    ],
+    "caffeine_source": "none",
+    "sweetness": "regular"
+   }
   },
   {
    "id": "oozy:메리크리마스구마:both",
@@ -351803,7 +351854,21 @@
      "caffeine_variants": [],
      "caffeine_range": null
     }
-   ]
+   ],
+   "taxonomy": {
+    "family": "blended",
+    "type": "non_coffee_frappe",
+    "flavors": [
+     "sweet_potato"
+    ],
+    "components": [
+     "milk",
+     "ice_blended",
+     "syrup_or_sauce"
+    ],
+    "caffeine_source": "none",
+    "sweetness": "regular"
+   }
   },
   {
    "id": "oozy:모히또-레몬홍차:both",
@@ -352234,17 +352299,16 @@
     }
    ],
    "taxonomy": {
-    "family": "coffee",
-    "type": "flavored_latte",
+    "family": "non_coffee_latte",
+    "type": "steamed_milk",
     "flavors": [
      "brown_sugar"
     ],
     "components": [
-     "espresso",
      "milk",
      "syrup_or_sauce"
     ],
-    "caffeine_source": "coffee",
+    "caffeine_source": "none",
     "sweetness": "regular"
    }
   },
@@ -352306,10 +352370,9 @@
     "family": "coffee",
     "type": "cold_brew",
     "components": [
-     "coffee_base",
-     "tea_base"
+     "coffee_base"
     ],
-    "caffeine_source": "coffee_and_tea",
+    "caffeine_source": "coffee",
     "sweetness": "unsweetened"
    }
   },
@@ -352422,7 +352485,16 @@
      "caffeine_variants": [],
      "caffeine_range": null
     }
-   ]
+   ],
+   "taxonomy": {
+    "family": "other",
+    "type": "other",
+    "components": [
+     "fruit_base"
+    ],
+    "caffeine_source": "none",
+    "sweetness": "regular"
+   }
   },
   {
    "id": "oozy:솔티카라멜-쉐이크:both",
@@ -352731,7 +352803,7 @@
    ],
    "taxonomy": {
     "family": "tea",
-    "type": "fruit_tea",
+    "type": "iced_tea",
     "flavors": [
      "lemon",
      "earl_grey"
@@ -353093,7 +353165,7 @@
    ],
    "taxonomy": {
     "family": "tea",
-    "type": "fruit_tea",
+    "type": "iced_tea",
     "flavors": [
      "matcha",
      "yuzu"
@@ -353260,16 +353332,16 @@
    ],
    "taxonomy": {
     "family": "coffee",
-    "type": "cold_brew",
+    "type": "cream_coffee",
     "flavors": [
      "grain"
     ],
     "components": [
-     "coffee_base",
+     "espresso",
      "cream_foam"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {
@@ -353361,7 +353433,7 @@
    ],
    "taxonomy": {
     "family": "tea",
-    "type": "fruit_tea",
+    "type": "iced_tea",
     "flavors": [
      "grapefruit",
      "honey"
@@ -353767,7 +353839,7 @@
      "chamomile"
     ],
     "caffeine_source": "none",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {
@@ -353817,7 +353889,16 @@
      "caffeine_variants": [],
      "caffeine_range": null
     }
-   ]
+   ],
+   "taxonomy": {
+    "family": "ade_soda",
+    "type": "soda",
+    "components": [
+     "carbonated"
+    ],
+    "caffeine_source": "none",
+    "sweetness": "regular"
+   }
   },
   {
    "id": "oozy:콜드브루-라떼:both",
@@ -353847,7 +353928,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -353877,7 +353958,7 @@
      "coffee_base"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {
@@ -354057,7 +354138,16 @@
      "caffeine_variants": [],
      "caffeine_range": null
     }
-   ]
+   ],
+   "taxonomy": {
+    "family": "blended",
+    "type": "shake",
+    "components": [
+     "milk"
+    ],
+    "caffeine_source": "none",
+    "sweetness": "regular"
+   }
   },
   {
    "id": "oozy:하망추:both",
@@ -354301,7 +354391,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -354362,7 +354452,7 @@
     "family": "tea",
     "type": "hot_tea",
     "caffeine_source": "none",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {
@@ -355259,7 +355349,7 @@
      "milk"
     ],
     "caffeine_source": "decaf",
-    "sweetness": "regular",
+    "sweetness": "unsweetened",
     "decaf_of": "compose:카페라떼:hot"
    }
   },
@@ -355290,7 +355380,7 @@
      "milk"
     ],
     "caffeine_source": "decaf",
-    "sweetness": "regular",
+    "sweetness": "unsweetened",
     "decaf_of": "compose:카페라떼:iced"
    }
   },
@@ -355459,7 +355549,7 @@
      "milk"
     ],
     "caffeine_source": "decaf",
-    "sweetness": "regular",
+    "sweetness": "unsweetened",
     "decaf_of": "compose:콜드브루라떼:hot"
    }
   },
@@ -355490,7 +355580,7 @@
      "milk"
     ],
     "caffeine_source": "decaf",
-    "sweetness": "regular",
+    "sweetness": "unsweetened",
     "decaf_of": "compose:콜드브루라떼:iced"
    }
   },
@@ -356104,7 +356194,21 @@
       "caffeine"
      ]
     }
-   ]
+   ],
+   "taxonomy": {
+    "family": "blended",
+    "type": "shake",
+    "flavors": [
+     "mango"
+    ],
+    "components": [
+     "milk",
+     "ice_blended",
+     "fruit_base"
+    ],
+    "caffeine_source": "none",
+    "sweetness": "regular"
+   }
   },
   {
    "id": "compose:매샷추:iced",
@@ -356823,7 +356927,7 @@
      "milk"
     ],
     "caffeine_source": "decaf",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -357037,7 +357141,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -357573,7 +357677,17 @@
      "caffeine_variants": [],
      "caffeine_range": null
     }
-   ]
+   ],
+   "taxonomy": {
+    "family": "coffee",
+    "type": "cafe_latte",
+    "components": [
+     "espresso",
+     "plant_milk"
+    ],
+    "caffeine_source": "decaf",
+    "sweetness": "unsweetened"
+   }
   },
   {
    "id": "compose:올데이-오트:iced",
@@ -357593,7 +357707,17 @@
      "caffeine_variants": [],
      "caffeine_range": null
     }
-   ]
+   ],
+   "taxonomy": {
+    "family": "coffee",
+    "type": "cafe_latte",
+    "components": [
+     "espresso",
+     "plant_milk"
+    ],
+    "caffeine_source": "decaf",
+    "sweetness": "unsweetened"
+   }
   },
   {
    "id": "compose:요거폼-포도자스민-티브리즈:both",
@@ -357760,7 +357884,7 @@
    ],
    "taxonomy": {
     "family": "tea",
-    "type": "fruit_tea",
+    "type": "hot_tea",
     "flavors": [
      "grapefruit",
      "honey"
@@ -357795,7 +357919,7 @@
    ],
    "taxonomy": {
     "family": "tea",
-    "type": "fruit_tea",
+    "type": "iced_tea",
     "flavors": [
      "grapefruit",
      "honey"
@@ -357864,7 +357988,7 @@
      "espresso"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {
@@ -357892,7 +358016,7 @@
    ],
    "taxonomy": {
     "family": "tea",
-    "type": "grain_tea",
+    "type": "fruit_tea",
     "flavors": [
      "citron"
     ],
@@ -358176,7 +358300,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -358206,7 +358330,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -358304,7 +358428,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -358498,10 +358622,11 @@
     "family": "blended",
     "type": "shake",
     "components": [
+     "espresso",
      "milk",
      "ice_blended"
     ],
-    "caffeine_source": "none",
+    "caffeine_source": "coffee",
     "sweetness": "regular"
    }
   },
@@ -358571,7 +358696,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -358592,7 +358717,18 @@
      "caffeine_variants": [],
      "caffeine_range": null
     }
-   ]
+   ],
+   "taxonomy": {
+    "family": "coffee",
+    "type": "cream_coffee",
+    "components": [
+     "espresso",
+     "cream_foam",
+     "syrup_or_sauce"
+    ],
+    "caffeine_source": "coffee",
+    "sweetness": "regular"
+   }
   },
   {
    "id": "compose:컴포즈믹스커피:iced",
@@ -358716,7 +358852,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -358746,7 +358882,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -359401,7 +359537,7 @@
     "family": "tea",
     "type": "hot_tea",
     "caffeine_source": "none",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {
@@ -359428,17 +359564,16 @@
     }
    ],
    "taxonomy": {
-    "family": "coffee",
-    "type": "flavored_latte",
+    "family": "non_coffee_latte",
+    "type": "steamed_milk",
     "flavors": [
      "brown_sugar"
     ],
     "components": [
-     "espresso",
      "milk",
      "syrup_or_sauce"
     ],
-    "caffeine_source": "coffee",
+    "caffeine_source": "none",
     "sweetness": "regular"
    }
   },
@@ -359770,7 +359905,7 @@
      "milk"
     ],
     "caffeine_source": "decaf",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -360423,7 +360558,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -360489,7 +360624,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -360580,7 +360715,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -360673,7 +360808,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -360797,7 +360932,7 @@
      "cream_foam"
     ],
     "caffeine_source": "tea",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {
@@ -361020,7 +361155,7 @@
      "fruit_base"
     ],
     "caffeine_source": "none",
-    "sweetness": "less_sugar"
+    "sweetness": "regular"
    }
   },
   {
@@ -361366,13 +361501,13 @@
    ],
    "taxonomy": {
     "family": "coffee",
-    "type": "cold_brew",
+    "type": "cream_coffee",
     "components": [
-     "coffee_base",
+     "espresso",
      "cream_foam"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {
@@ -361633,7 +361768,7 @@
      "coffee_base"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {
@@ -361826,12 +361961,12 @@
    ],
    "taxonomy": {
     "family": "coffee",
-    "type": "cold_brew",
+    "type": "cream_coffee",
     "flavors": [
      "vanilla"
     ],
     "components": [
-     "coffee_base",
+     "espresso",
      "syrup_or_sauce",
      "cream_foam"
     ],
@@ -361967,7 +362102,7 @@
      "coffee_base"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {
@@ -362122,11 +362257,10 @@
     "family": "coffee",
     "type": "cold_brew",
     "components": [
-     "coffee_base",
-     "tea_base"
+     "coffee_base"
     ],
-    "caffeine_source": "coffee_and_tea",
-    "sweetness": "unsweetened"
+    "caffeine_source": "coffee",
+    "sweetness": "regular"
    }
   },
   {
@@ -362153,10 +362287,9 @@
     "type": "cafe_latte",
     "components": [
      "espresso",
-     "tea_base",
      "milk"
     ],
-    "caffeine_source": "coffee_and_tea",
+    "caffeine_source": "coffee",
     "sweetness": "regular"
    }
   },
@@ -362184,10 +362317,9 @@
     "type": "coffee_frappe",
     "components": [
      "espresso",
-     "tea_base",
      "ice_blended"
     ],
-    "caffeine_source": "coffee_and_tea",
+    "caffeine_source": "coffee",
     "sweetness": "regular"
    }
   },
@@ -362221,7 +362353,7 @@
      "fruit_base"
     ],
     "caffeine_source": "none",
-    "sweetness": "less_sugar"
+    "sweetness": "regular"
    }
   },
   {
@@ -362282,7 +362414,7 @@
      "espresso"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {
@@ -362311,7 +362443,7 @@
      "espresso"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {
@@ -362340,7 +362472,7 @@
      "coffee_base"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {
@@ -362428,7 +362560,7 @@
      "coffee_base"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {
@@ -362457,7 +362589,7 @@
      "coffee_base"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {
@@ -362519,7 +362651,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -362881,7 +363013,7 @@
      "milk"
     ],
     "caffeine_source": "none",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -362937,10 +363069,9 @@
     "family": "coffee",
     "type": "cold_brew",
     "components": [
-     "coffee_base",
-     "tea_base"
+     "coffee_base"
     ],
-    "caffeine_source": "coffee_and_tea",
+    "caffeine_source": "coffee",
     "sweetness": "unsweetened"
    }
   },
@@ -363003,7 +363134,7 @@
      "mint"
     ],
     "caffeine_source": "none",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {
@@ -363319,10 +363450,9 @@
     "type": "cafe_latte",
     "components": [
      "espresso",
-     "tea_base",
      "milk"
     ],
-    "caffeine_source": "coffee_and_tea",
+    "caffeine_source": "coffee",
     "sweetness": "regular"
    }
   },
@@ -363353,7 +363483,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -363638,7 +363768,7 @@
      "espresso"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {
@@ -363814,7 +363944,7 @@
    ],
    "taxonomy": {
     "family": "tea",
-    "type": "fruit_tea",
+    "type": "iced_tea",
     "flavors": [
      "grapefruit",
      "honey"
@@ -363914,7 +364044,7 @@
    ],
    "taxonomy": {
     "family": "tea",
-    "type": "fruit_tea",
+    "type": "iced_tea",
     "flavors": [
      "grapefruit",
      "citron",
@@ -364022,7 +364152,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -364115,7 +364245,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -364303,7 +364433,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -364739,7 +364869,7 @@
      "plant_milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -364768,7 +364898,7 @@
      "milk"
     ],
     "caffeine_source": "none",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -365113,7 +365243,7 @@
    ],
    "taxonomy": {
     "family": "tea",
-    "type": "fruit_tea",
+    "type": "iced_tea",
     "flavors": [
      "grapefruit",
      "honey"
@@ -365342,7 +365472,7 @@
      "coffee_base"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {
@@ -365457,7 +365587,7 @@
    ],
    "taxonomy": {
     "family": "tea",
-    "type": "fruit_tea",
+    "type": "iced_tea",
     "flavors": [
      "grapefruit",
      "citron",
@@ -365766,7 +365896,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -365859,7 +365989,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -365917,7 +366047,7 @@
      "espresso"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {
@@ -366008,7 +366138,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -366066,7 +366196,7 @@
      "coffee_base"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {
@@ -366095,7 +366225,7 @@
      "coffee_base"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {
@@ -366192,7 +366322,7 @@
      "espresso"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {
@@ -366384,7 +366514,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -368087,7 +368217,7 @@
      "milk"
     ],
     "caffeine_source": "decaf",
-    "sweetness": "regular",
+    "sweetness": "unsweetened",
     "decaf_of": "mega:왕메가카페라떼:iced"
    }
   },
@@ -368218,7 +368348,7 @@
      "milk"
     ],
     "caffeine_source": "decaf",
-    "sweetness": "regular",
+    "sweetness": "unsweetened",
     "decaf_of": "mega:카페라떼:hot"
    }
   },
@@ -368249,7 +368379,7 @@
      "milk"
     ],
     "caffeine_source": "decaf",
-    "sweetness": "regular",
+    "sweetness": "unsweetened",
     "decaf_of": "mega:카페라떼:iced"
    }
   },
@@ -368350,7 +368480,7 @@
      "milk"
     ],
     "caffeine_source": "decaf",
-    "sweetness": "regular",
+    "sweetness": "unsweetened",
     "decaf_of": "mega:카푸치노:hot"
    }
   },
@@ -368381,7 +368511,7 @@
      "milk"
     ],
     "caffeine_source": "decaf",
-    "sweetness": "regular",
+    "sweetness": "unsweetened",
     "decaf_of": "mega:카푸치노:iced"
    }
   },
@@ -369247,14 +369377,13 @@
     }
    ],
    "taxonomy": {
-    "family": "coffee",
-    "type": "cafe_latte",
+    "family": "non_coffee_latte",
+    "type": "steamed_milk",
     "components": [
-     "espresso",
      "milk"
     ],
-    "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "caffeine_source": "none",
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -369277,14 +369406,13 @@
     }
    ],
    "taxonomy": {
-    "family": "coffee",
-    "type": "cafe_latte",
+    "family": "non_coffee_latte",
+    "type": "steamed_milk",
     "components": [
-     "espresso",
      "milk"
     ],
-    "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "caffeine_source": "none",
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -369704,7 +369832,7 @@
     "family": "tea",
     "type": "hot_tea",
     "caffeine_source": "none",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {
@@ -369730,7 +369858,7 @@
     "family": "tea",
     "type": "hot_tea",
     "caffeine_source": "none",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {
@@ -370194,7 +370322,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -370276,7 +370404,7 @@
    ],
    "taxonomy": {
     "family": "tea",
-    "type": "grain_tea",
+    "type": "fruit_tea",
     "flavors": [
      "yuzu"
     ],
@@ -370469,7 +370597,7 @@
    ],
    "taxonomy": {
     "family": "tea",
-    "type": "fruit_tea",
+    "type": "iced_tea",
     "flavors": [
      "apple"
     ],
@@ -370772,7 +370900,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -370802,7 +370930,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -370900,7 +371028,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -370930,7 +371058,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -371139,7 +371267,7 @@
      "milk"
     ],
     "caffeine_source": "decaf",
-    "sweetness": "regular",
+    "sweetness": "unsweetened",
     "decaf_of": "mega:콜드브루라떼:hot"
    }
   },
@@ -371170,7 +371298,7 @@
      "milk"
     ],
     "caffeine_source": "decaf",
-    "sweetness": "regular",
+    "sweetness": "unsweetened",
     "decaf_of": "mega:콜드브루라떼:iced"
    }
   },
@@ -371201,7 +371329,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -371231,7 +371359,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -371556,7 +371684,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -371662,7 +371790,7 @@
    ],
    "taxonomy": {
     "family": "tea",
-    "type": "fruit_tea",
+    "type": "hot_tea",
     "flavors": [
      "grapefruit",
      "honey"
@@ -371697,7 +371825,7 @@
    ],
    "taxonomy": {
     "family": "tea",
-    "type": "fruit_tea",
+    "type": "iced_tea",
     "flavors": [
      "grapefruit",
      "honey"
@@ -371923,17 +372051,16 @@
     }
    ],
    "taxonomy": {
-    "family": "coffee",
-    "type": "flavored_latte",
+    "family": "non_coffee_latte",
+    "type": "steamed_milk",
     "flavors": [
      "brown_sugar"
     ],
     "components": [
-     "espresso",
      "milk",
      "syrup_or_sauce"
     ],
-    "caffeine_source": "coffee",
+    "caffeine_source": "none",
     "sweetness": "regular"
    }
   },
@@ -372690,14 +372817,12 @@
     }
    ],
    "taxonomy": {
-    "family": "coffee",
-    "type": "flavored_latte",
+    "family": "non_coffee_latte",
+    "type": "steamed_milk",
     "components": [
-     "espresso",
-     "milk",
-     "syrup_or_sauce"
+     "milk"
     ],
-    "caffeine_source": "coffee",
+    "caffeine_source": "none",
     "sweetness": "regular"
    }
   },
@@ -372804,7 +372929,20 @@
      "caffeine_variants": [],
      "caffeine_range": null
     }
-   ]
+   ],
+   "taxonomy": {
+    "family": "non_coffee_latte",
+    "type": "grain_latte",
+    "flavors": [
+     "pistachio"
+    ],
+    "components": [
+     "plant_milk",
+     "syrup_or_sauce"
+    ],
+    "caffeine_source": "none",
+    "sweetness": "regular"
+   }
   },
   {
    "id": "ediya:달달퐁당-오트-피스타치오:iced",
@@ -372833,7 +372971,20 @@
      "caffeine_variants": [],
      "caffeine_range": null
     }
-   ]
+   ],
+   "taxonomy": {
+    "family": "non_coffee_latte",
+    "type": "grain_latte",
+    "flavors": [
+     "pistachio"
+    ],
+    "components": [
+     "plant_milk",
+     "syrup_or_sauce"
+    ],
+    "caffeine_source": "none",
+    "sweetness": "regular"
+   }
   },
   {
    "id": "ediya:대추-수정과:hot",
@@ -373186,7 +373337,22 @@
      "caffeine_variants": [],
      "caffeine_range": null
     }
-   ]
+   ],
+   "taxonomy": {
+    "family": "non_coffee_latte",
+    "type": "fruit_latte",
+    "flavors": [
+     "strawberry",
+     "pistachio"
+    ],
+    "components": [
+     "plant_milk",
+     "fruit_base",
+     "syrup_or_sauce"
+    ],
+    "caffeine_source": "none",
+    "sweetness": "regular"
+   }
   },
   {
    "id": "ediya:레몬-아이스티:both",
@@ -373672,7 +373838,7 @@
      "cream_foam"
     ],
     "caffeine_source": "tea",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {
@@ -373884,7 +374050,7 @@
      "tea_base"
     ],
     "caffeine_source": "tea",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {
@@ -374430,14 +374596,13 @@
     }
    ],
    "taxonomy": {
-    "family": "coffee",
-    "type": "cafe_latte",
+    "family": "non_coffee_latte",
+    "type": "steamed_milk",
     "components": [
-     "espresso",
      "milk",
      "cream_foam"
     ],
-    "caffeine_source": "coffee",
+    "caffeine_source": "none",
     "sweetness": "regular"
    }
   },
@@ -374470,14 +374635,13 @@
     }
    ],
    "taxonomy": {
-    "family": "coffee",
-    "type": "cafe_latte",
+    "family": "non_coffee_latte",
+    "type": "steamed_milk",
     "components": [
-     "espresso",
      "milk",
      "cream_foam"
     ],
-    "caffeine_source": "coffee",
+    "caffeine_source": "none",
     "sweetness": "regular"
    }
   },
@@ -374511,9 +374675,9 @@
    ],
    "taxonomy": {
     "family": "tea",
-    "type": "hot_tea",
+    "type": "fruit_tea",
     "caffeine_source": "none",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {
@@ -374546,9 +374710,9 @@
    ],
    "taxonomy": {
     "family": "tea",
-    "type": "hot_tea",
+    "type": "fruit_tea",
     "caffeine_source": "none",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {
@@ -374625,9 +374789,9 @@
    ],
    "taxonomy": {
     "family": "tea",
-    "type": "hot_tea",
+    "type": "fruit_tea",
     "caffeine_source": "none",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {
@@ -374660,9 +374824,9 @@
    ],
    "taxonomy": {
     "family": "tea",
-    "type": "hot_tea",
+    "type": "fruit_tea",
     "caffeine_source": "none",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {
@@ -375088,7 +375252,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -375127,7 +375291,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -375341,7 +375505,7 @@
      "espresso"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {
@@ -375487,10 +375651,11 @@
     "family": "blended",
     "type": "shake",
     "components": [
+     "espresso",
      "milk",
      "ice_blended"
     ],
-    "caffeine_source": "none",
+    "caffeine_source": "coffee",
     "sweetness": "regular"
    }
   },
@@ -375708,7 +375873,7 @@
      "plant_milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -376451,7 +376616,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -376490,7 +376655,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -376691,7 +376856,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -376730,7 +376895,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -376883,7 +377048,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -377268,7 +377433,19 @@
      "caffeine_variants": [],
      "caffeine_range": null
     }
-   ]
+   ],
+   "taxonomy": {
+    "family": "tea",
+    "type": "fruit_tea",
+    "flavors": [
+     "apple"
+    ],
+    "components": [
+     "fruit_base"
+    ],
+    "caffeine_source": "none",
+    "sweetness": "regular"
+   }
   },
   {
    "id": "ediya:홀리데이-애플뱅쇼:iced",
@@ -377297,7 +377474,19 @@
      "caffeine_variants": [],
      "caffeine_range": null
     }
-   ]
+   ],
+   "taxonomy": {
+    "family": "tea",
+    "type": "fruit_tea",
+    "flavors": [
+     "apple"
+    ],
+    "components": [
+     "fruit_base"
+    ],
+    "caffeine_source": "none",
+    "sweetness": "regular"
+   }
   },
   {
    "id": "ediya:화이트-초콜릿:hot",
@@ -377498,17 +377687,16 @@
     }
    ],
    "taxonomy": {
-    "family": "coffee",
-    "type": "flavored_latte",
+    "family": "non_coffee_latte",
+    "type": "steamed_milk",
     "flavors": [
      "brown_sugar"
     ],
     "components": [
-     "espresso",
      "milk",
      "syrup_or_sauce"
     ],
-    "caffeine_source": "coffee",
+    "caffeine_source": "none",
     "sweetness": "regular"
    }
   },
@@ -377997,17 +378185,16 @@
     }
    ],
    "taxonomy": {
-    "family": "coffee",
-    "type": "flavored_latte",
+    "family": "non_coffee_latte",
+    "type": "grain_latte",
     "flavors": [
      "honey"
     ],
     "components": [
-     "espresso",
      "milk",
      "syrup_or_sauce"
     ],
-    "caffeine_source": "coffee",
+    "caffeine_source": "none",
     "sweetness": "regular"
    }
   },
@@ -378031,17 +378218,16 @@
     }
    ],
    "taxonomy": {
-    "family": "coffee",
-    "type": "flavored_latte",
+    "family": "non_coffee_latte",
+    "type": "grain_latte",
     "flavors": [
      "honey"
     ],
     "components": [
-     "espresso",
      "milk",
      "syrup_or_sauce"
     ],
-    "caffeine_source": "coffee",
+    "caffeine_source": "none",
     "sweetness": "regular"
    }
   },
@@ -378226,13 +378412,12 @@
     }
    ],
    "taxonomy": {
-    "family": "coffee",
-    "type": "cafe_latte",
+    "family": "non_coffee_latte",
+    "type": "steamed_milk",
     "components": [
-     "espresso",
      "milk"
     ],
-    "caffeine_source": "coffee",
+    "caffeine_source": "none",
     "sweetness": "regular"
    }
   },
@@ -378256,13 +378441,12 @@
     }
    ],
    "taxonomy": {
-    "family": "coffee",
-    "type": "cafe_latte",
+    "family": "non_coffee_latte",
+    "type": "steamed_milk",
     "components": [
-     "espresso",
      "milk"
     ],
-    "caffeine_source": "coffee",
+    "caffeine_source": "none",
     "sweetness": "regular"
    }
   },
@@ -378615,6 +378799,7 @@
      "banana"
     ],
     "components": [
+     "espresso",
      "milk",
      "ice_blended",
      "fruit_base"
@@ -378718,7 +378903,6 @@
     "type": "coffee_frappe",
     "components": [
      "espresso",
-     "tea_base",
      "ice_blended"
     ],
     "caffeine_source": "decaf",
@@ -378750,7 +378934,6 @@
     "type": "coffee_frappe",
     "components": [
      "espresso",
-     "tea_base",
      "ice_blended"
     ],
     "caffeine_source": "decaf",
@@ -378849,7 +379032,7 @@
      "espresso",
      "tea_base"
     ],
-    "caffeine_source": "decaf",
+    "caffeine_source": "tea",
     "sweetness": "regular",
     "decaf_of": "paik:빽사이즈-아이스티샷추가:iced"
    }
@@ -378881,7 +379064,7 @@
      "milk"
     ],
     "caffeine_source": "decaf",
-    "sweetness": "regular",
+    "sweetness": "unsweetened",
     "decaf_of": "paik:빽사이즈-카페라떼:iced"
    }
   },
@@ -379133,7 +379316,7 @@
      "espresso",
      "tea_base"
     ],
-    "caffeine_source": "decaf",
+    "caffeine_source": "tea",
     "sweetness": "regular",
     "decaf_of": "paik:아이스티샷추가-아샷추:both"
    }
@@ -379162,7 +379345,6 @@
     "type": "cafe_latte",
     "components": [
      "espresso",
-     "tea_base",
      "milk"
     ],
     "caffeine_source": "decaf",
@@ -379194,11 +379376,10 @@
     "type": "cafe_latte",
     "components": [
      "espresso",
-     "tea_base",
      "milk"
     ],
     "caffeine_source": "decaf",
-    "sweetness": "regular",
+    "sweetness": "unsweetened",
     "decaf_of": "paik:챔피언스-블랙-벨벳-라떼:iced"
    }
   },
@@ -379299,7 +379480,7 @@
      "milk"
     ],
     "caffeine_source": "decaf",
-    "sweetness": "regular",
+    "sweetness": "unsweetened",
     "decaf_of": "paik:카페라떼:hot"
    }
   },
@@ -379330,7 +379511,7 @@
      "milk"
     ],
     "caffeine_source": "decaf",
-    "sweetness": "regular",
+    "sweetness": "unsweetened",
     "decaf_of": "paik:카페라떼:iced"
    }
   },
@@ -379659,7 +379840,7 @@
      "milk"
     ],
     "caffeine_source": "decaf",
-    "sweetness": "regular",
+    "sweetness": "unsweetened",
     "decaf_of": "paik:콜드브루라떼:hot"
    }
   },
@@ -379690,7 +379871,7 @@
      "milk"
     ],
     "caffeine_source": "decaf",
-    "sweetness": "regular",
+    "sweetness": "unsweetened",
     "decaf_of": "paik:콜드브루라떼:iced"
    }
   },
@@ -380263,7 +380444,7 @@
    ],
    "taxonomy": {
     "family": "tea",
-    "type": "fruit_tea",
+    "type": "hot_tea",
     "flavors": [
      "lemon"
     ],
@@ -380296,7 +380477,7 @@
    ],
    "taxonomy": {
     "family": "tea",
-    "type": "fruit_tea",
+    "type": "iced_tea",
     "flavors": [
      "lemon"
     ],
@@ -380395,7 +380576,7 @@
     "family": "tea",
     "type": "hot_tea",
     "caffeine_source": "none",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {
@@ -380421,7 +380602,7 @@
     "family": "tea",
     "type": "hot_tea",
     "caffeine_source": "none",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {
@@ -381193,11 +381374,12 @@
      "banana"
     ],
     "components": [
+     "espresso",
      "milk",
      "ice_blended",
      "fruit_base"
     ],
-    "caffeine_source": "none",
+    "caffeine_source": "coffee",
     "sweetness": "regular"
    }
   },
@@ -381287,7 +381469,13 @@
      "caffeine_variants": [],
      "caffeine_range": null
     }
-   ]
+   ],
+   "taxonomy": {
+    "family": "tea",
+    "type": "fruit_tea",
+    "caffeine_source": "none",
+    "sweetness": "regular"
+   }
   },
   {
    "id": "paik:뱅쇼:iced",
@@ -381307,7 +381495,13 @@
      "caffeine_variants": [],
      "caffeine_range": null
     }
-   ]
+   ],
+   "taxonomy": {
+    "family": "tea",
+    "type": "fruit_tea",
+    "caffeine_source": "none",
+    "sweetness": "regular"
+   }
   },
   {
    "id": "paik:복숭아-아이스티:both",
@@ -381501,10 +381695,9 @@
     "type": "coffee_frappe",
     "components": [
      "espresso",
-     "tea_base",
      "ice_blended"
     ],
-    "caffeine_source": "coffee_and_tea",
+    "caffeine_source": "coffee",
     "sweetness": "regular"
    }
   },
@@ -381532,10 +381725,9 @@
     "type": "coffee_frappe",
     "components": [
      "espresso",
-     "tea_base",
      "ice_blended"
     ],
-    "caffeine_source": "coffee_and_tea",
+    "caffeine_source": "coffee",
     "sweetness": "regular"
    }
   },
@@ -382010,7 +382202,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -382472,13 +382664,12 @@
     }
    ],
    "taxonomy": {
-    "family": "coffee",
-    "type": "cafe_latte",
+    "family": "non_coffee_latte",
+    "type": "steamed_milk",
     "components": [
-     "espresso",
      "milk"
     ],
-    "caffeine_source": "coffee",
+    "caffeine_source": "none",
     "sweetness": "regular"
    }
   },
@@ -382502,14 +382693,13 @@
     }
    ],
    "taxonomy": {
-    "family": "coffee",
-    "type": "cafe_latte",
+    "family": "non_coffee_latte",
+    "type": "steamed_milk",
     "components": [
-     "espresso",
      "milk"
     ],
-    "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "caffeine_source": "none",
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -382807,7 +382997,19 @@
      "caffeine_variants": [],
      "caffeine_range": null
     }
-   ]
+   ],
+   "taxonomy": {
+    "family": "yogurt",
+    "type": "fermented",
+    "flavors": [
+     "apple"
+    ],
+    "components": [
+     "fruit_base"
+    ],
+    "caffeine_source": "none",
+    "sweetness": "unsweetened"
+   }
   },
   {
    "id": "paik:애플스무디:both",
@@ -383056,7 +383258,7 @@
      "tea_base"
     ],
     "caffeine_source": "tea",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {
@@ -383089,7 +383291,7 @@
      "tea_base"
     ],
     "caffeine_source": "tea",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {
@@ -383501,7 +383703,7 @@
    ],
    "taxonomy": {
     "family": "tea",
-    "type": "fruit_tea",
+    "type": "hot_tea",
     "flavors": [
      "grapefruit"
     ],
@@ -383534,7 +383736,7 @@
    ],
    "taxonomy": {
     "family": "tea",
-    "type": "fruit_tea",
+    "type": "iced_tea",
     "flavors": [
      "grapefruit"
     ],
@@ -384127,10 +384329,9 @@
     "type": "cafe_latte",
     "components": [
      "espresso",
-     "tea_base",
      "milk"
     ],
-    "caffeine_source": "coffee_and_tea",
+    "caffeine_source": "coffee",
     "sweetness": "regular"
    }
   },
@@ -384158,11 +384359,10 @@
     "type": "cafe_latte",
     "components": [
      "espresso",
-     "tea_base",
      "milk"
     ],
-    "caffeine_source": "coffee_and_tea",
-    "sweetness": "regular"
+    "caffeine_source": "coffee",
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -384528,7 +384728,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -384558,7 +384758,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -384945,7 +385145,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -384975,7 +385175,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -385493,7 +385693,7 @@
    ],
    "taxonomy": {
     "family": "tea",
-    "type": "fruit_tea",
+    "type": "hot_tea",
     "flavors": [
      "peach"
     ],
@@ -385526,7 +385726,7 @@
    ],
    "taxonomy": {
     "family": "tea",
-    "type": "fruit_tea",
+    "type": "iced_tea",
     "flavors": [
      "peach"
     ],
@@ -385987,13 +386187,12 @@
     }
    ],
    "taxonomy": {
-    "family": "coffee",
-    "type": "cafe_latte",
+    "family": "non_coffee_latte",
+    "type": "grain_latte",
     "components": [
-     "espresso",
      "milk"
     ],
-    "caffeine_source": "coffee",
+    "caffeine_source": "none",
     "sweetness": "regular"
    }
   },
@@ -386047,13 +386246,12 @@
     }
    ],
    "taxonomy": {
-    "family": "coffee",
-    "type": "cafe_latte",
+    "family": "non_coffee_latte",
+    "type": "grain_latte",
     "components": [
-     "espresso",
      "milk"
     ],
-    "caffeine_source": "coffee",
+    "caffeine_source": "none",
     "sweetness": "regular"
    }
   },
@@ -386255,7 +386453,7 @@
      "espresso",
      "tea_base"
     ],
-    "caffeine_source": "decaf",
+    "caffeine_source": "tea",
     "sweetness": "regular"
    }
   },
@@ -386303,7 +386501,7 @@
      "espresso",
      "tea_base"
     ],
-    "caffeine_source": "decaf",
+    "caffeine_source": "tea",
     "sweetness": "regular"
    }
   },
@@ -386400,7 +386598,7 @@
      "milk"
     ],
     "caffeine_source": "decaf",
-    "sweetness": "regular",
+    "sweetness": "unsweetened",
     "decaf_of": "twosome:콜드브루-라떼:iced"
    }
   },
@@ -386658,7 +386856,21 @@
      "caffeine_variants": [],
      "caffeine_range": null
     }
-   ]
+   ],
+   "taxonomy": {
+    "family": "coffee",
+    "type": "americano",
+    "flavors": [
+     "lemon"
+    ],
+    "components": [
+     "espresso",
+     "fruit_base",
+     "syrup_or_sauce"
+    ],
+    "caffeine_source": "coffee",
+    "sweetness": "regular"
+   }
   },
   {
    "id": "twosome:로얄-밀크티:hot",
@@ -386800,10 +387012,9 @@
     "family": "coffee",
     "type": "americano",
     "components": [
-     "espresso",
-     "tea_base"
+     "espresso"
     ],
-    "caffeine_source": "coffee_and_tea",
+    "caffeine_source": "coffee",
     "sweetness": "unsweetened"
    }
   },
@@ -386830,10 +387041,9 @@
     "family": "coffee",
     "type": "americano",
     "components": [
-     "espresso",
-     "tea_base"
+     "espresso"
     ],
-    "caffeine_source": "coffee_and_tea",
+    "caffeine_source": "coffee",
     "sweetness": "unsweetened"
    }
   },
@@ -387357,7 +387567,13 @@
      "caffeine_variants": [],
      "caffeine_range": null
     }
-   ]
+   ],
+   "taxonomy": {
+    "family": "tea",
+    "type": "fruit_tea",
+    "caffeine_source": "none",
+    "sweetness": "regular"
+   }
   },
   {
    "id": "twosome:뱅쇼-로우-슈거:iced",
@@ -387395,7 +387611,13 @@
      "caffeine_variants": [],
      "caffeine_range": null
     }
-   ]
+   ],
+   "taxonomy": {
+    "family": "tea",
+    "type": "fruit_tea",
+    "caffeine_source": "none",
+    "sweetness": "regular"
+   }
   },
   {
    "id": "twosome:블랙-치즈폼-라떼:hot",
@@ -387430,11 +387652,10 @@
     "type": "cafe_latte",
     "components": [
      "espresso",
-     "tea_base",
      "milk",
      "cream_foam"
     ],
-    "caffeine_source": "coffee_and_tea",
+    "caffeine_source": "coffee",
     "sweetness": "regular"
    }
   },
@@ -387480,11 +387701,10 @@
     "type": "cafe_latte",
     "components": [
      "espresso",
-     "tea_base",
      "milk",
      "cream_foam"
     ],
-    "caffeine_source": "coffee_and_tea",
+    "caffeine_source": "coffee",
     "sweetness": "regular"
    }
   },
@@ -387681,7 +387901,7 @@
      "cream_foam"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {
@@ -387729,7 +387949,7 @@
      "cream_foam"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {
@@ -388005,7 +388225,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -388035,7 +388255,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -388924,7 +389144,7 @@
      "plant_milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -388972,7 +389192,7 @@
      "plant_milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -389172,7 +389392,13 @@
      "caffeine_variants": [],
      "caffeine_range": null
     }
-   ]
+   ],
+   "taxonomy": {
+    "family": "tea",
+    "type": "fruit_tea",
+    "caffeine_source": "none",
+    "sweetness": "regular"
+   }
   },
   {
    "id": "twosome:윈터-뱅쇼:iced",
@@ -389210,7 +389436,13 @@
      "caffeine_variants": [],
      "caffeine_range": null
     }
-   ]
+   ],
+   "taxonomy": {
+    "family": "tea",
+    "type": "fruit_tea",
+    "caffeine_source": "none",
+    "sweetness": "regular"
+   }
   },
   {
    "id": "twosome:유자-레몬-말차-토닉:iced",
@@ -389404,7 +389636,7 @@
    ],
    "taxonomy": {
     "family": "tea",
-    "type": "grain_tea",
+    "type": "fruit_tea",
     "flavors": [
      "yuzu"
     ],
@@ -389466,7 +389698,7 @@
    ],
    "taxonomy": {
     "family": "tea",
-    "type": "grain_tea",
+    "type": "fruit_tea",
     "flavors": [
      "yuzu"
     ],
@@ -389732,7 +389964,7 @@
    ],
    "taxonomy": {
     "family": "tea",
-    "type": "fruit_tea",
+    "type": "hot_tea",
     "flavors": [
      "grapefruit",
      "honey"
@@ -389785,7 +390017,7 @@
    ],
    "taxonomy": {
     "family": "tea",
-    "type": "fruit_tea",
+    "type": "iced_tea",
     "flavors": [
      "grapefruit",
      "honey"
@@ -390137,7 +390369,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -390185,7 +390417,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -390319,7 +390551,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -390414,7 +390646,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -390483,7 +390715,16 @@
      "caffeine_variants": [],
      "caffeine_range": null
     }
-   ]
+   ],
+   "taxonomy": {
+    "family": "tea",
+    "type": "hot_tea",
+    "flavors": [
+     "caramel"
+    ],
+    "caffeine_source": "none",
+    "sweetness": "unsweetened"
+   }
   },
   {
    "id": "twosome:크림-카라멜:iced",
@@ -390503,7 +390744,16 @@
      "caffeine_variants": [],
      "caffeine_range": null
     }
-   ]
+   ],
+   "taxonomy": {
+    "family": "tea",
+    "type": "iced_tea",
+    "flavors": [
+     "caramel"
+    ],
+    "caffeine_source": "none",
+    "sweetness": "unsweetened"
+   }
   },
   {
    "id": "twosome:키위-바나나-주스:iced",
@@ -390747,7 +390997,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -391259,7 +391509,7 @@
    ],
    "taxonomy": {
     "family": "tea",
-    "type": "hot_tea",
+    "type": "fruit_tea",
     "flavors": [
      "honey"
     ],
@@ -391291,7 +391541,7 @@
    ],
    "taxonomy": {
     "family": "tea",
-    "type": "hot_tea",
+    "type": "fruit_tea",
     "flavors": [
      "honey"
     ],
@@ -391594,7 +391844,7 @@
      "espresso",
      "tea_base"
     ],
-    "caffeine_source": "decaf",
+    "caffeine_source": "tea",
     "sweetness": "regular"
    }
   },
@@ -391628,7 +391878,7 @@
      "syrup_or_sauce"
     ],
     "caffeine_source": "decaf",
-    "sweetness": "less_sugar"
+    "sweetness": "regular"
    }
   },
   {
@@ -391661,7 +391911,7 @@
      "syrup_or_sauce"
     ],
     "caffeine_source": "decaf",
-    "sweetness": "less_sugar"
+    "sweetness": "regular"
    }
   },
   {
@@ -391750,7 +392000,7 @@
      "milk"
     ],
     "caffeine_source": "decaf",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -391780,7 +392030,7 @@
      "milk"
     ],
     "caffeine_source": "decaf",
-    "sweetness": "regular",
+    "sweetness": "unsweetened",
     "decaf_of": "hollys:콜드브루-라떼:iced"
    }
   },
@@ -391913,7 +392163,19 @@
      "caffeine_variants": [],
      "caffeine_range": null
     }
-   ]
+   ],
+   "taxonomy": {
+    "family": "tea",
+    "type": "fruit_tea",
+    "flavors": [
+     "cinnamon"
+    ],
+    "components": [
+     "syrup_or_sauce"
+    ],
+    "caffeine_source": "none",
+    "sweetness": "regular"
+   }
   },
   {
    "id": "hollys:레드-시나몬-뱅쇼:iced",
@@ -391933,7 +392195,19 @@
      "caffeine_variants": [],
      "caffeine_range": null
     }
-   ]
+   ],
+   "taxonomy": {
+    "family": "tea",
+    "type": "fruit_tea",
+    "flavors": [
+     "cinnamon"
+    ],
+    "components": [
+     "syrup_or_sauce"
+    ],
+    "caffeine_source": "none",
+    "sweetness": "regular"
+   }
   },
   {
    "id": "hollys:레드스파클링:iced",
@@ -391988,7 +392262,7 @@
     "family": "tea",
     "type": "hot_tea",
     "caffeine_source": "none",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {
@@ -392014,7 +392288,7 @@
     "family": "tea",
     "type": "hot_tea",
     "caffeine_source": "none",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {
@@ -392038,7 +392312,7 @@
    ],
    "taxonomy": {
     "family": "tea",
-    "type": "grain_tea",
+    "type": "fruit_tea",
     "flavors": [
      "lemon"
     ],
@@ -392070,7 +392344,7 @@
    ],
    "taxonomy": {
     "family": "tea",
-    "type": "grain_tea",
+    "type": "fruit_tea",
     "flavors": [
      "lemon"
     ],
@@ -392230,9 +392504,9 @@
    ],
    "taxonomy": {
     "family": "tea",
-    "type": "hot_tea",
+    "type": "fruit_tea",
     "caffeine_source": "none",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {
@@ -392256,9 +392530,9 @@
    ],
    "taxonomy": {
     "family": "tea",
-    "type": "hot_tea",
+    "type": "fruit_tea",
     "caffeine_source": "none",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {
@@ -392308,7 +392582,21 @@
      "caffeine_variants": [],
      "caffeine_range": null
     }
-   ]
+   ],
+   "taxonomy": {
+    "family": "coffee",
+    "type": "flavored_latte",
+    "flavors": [
+     "vanilla"
+    ],
+    "components": [
+     "espresso",
+     "milk",
+     "syrup_or_sauce"
+    ],
+    "caffeine_source": "coffee",
+    "sweetness": "regular"
+   }
   },
   {
    "id": "hollys:바닐라-딜라이트:iced",
@@ -392328,7 +392616,21 @@
      "caffeine_variants": [],
      "caffeine_range": null
     }
-   ]
+   ],
+   "taxonomy": {
+    "family": "coffee",
+    "type": "flavored_latte",
+    "flavors": [
+     "vanilla"
+    ],
+    "components": [
+     "espresso",
+     "milk",
+     "syrup_or_sauce"
+    ],
+    "caffeine_source": "coffee",
+    "sweetness": "regular"
+   }
   },
   {
    "id": "hollys:바닐라-딜라이트-아인슈페너:iced",
@@ -392361,7 +392663,7 @@
      "cream_foam"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "less_sugar"
+    "sweetness": "regular"
    }
   },
   {
@@ -392554,11 +392856,10 @@
     "type": "cafe_latte",
     "components": [
      "espresso",
-     "tea_base",
      "milk"
     ],
-    "caffeine_source": "coffee_and_tea",
-    "sweetness": "regular"
+    "caffeine_source": "coffee",
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -392585,11 +392886,10 @@
     "type": "cafe_latte",
     "components": [
      "espresso",
-     "tea_base",
      "milk"
     ],
-    "caffeine_source": "coffee_and_tea",
-    "sweetness": "regular"
+    "caffeine_source": "coffee",
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -392615,10 +392915,9 @@
     "family": "coffee",
     "type": "americano",
     "components": [
-     "espresso",
-     "tea_base"
+     "espresso"
     ],
-    "caffeine_source": "coffee_and_tea",
+    "caffeine_source": "coffee",
     "sweetness": "unsweetened"
    }
   },
@@ -392645,10 +392944,9 @@
     "family": "coffee",
     "type": "americano",
     "components": [
-     "espresso",
-     "tea_base"
+     "espresso"
     ],
-    "caffeine_source": "coffee_and_tea",
+    "caffeine_source": "coffee",
     "sweetness": "unsweetened"
    }
   },
@@ -392941,7 +393239,7 @@
      "espresso"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {
@@ -392962,7 +393260,19 @@
      "caffeine_variants": [],
      "caffeine_range": null
     }
-   ]
+   ],
+   "taxonomy": {
+    "family": "yogurt",
+    "type": "fermented",
+    "flavors": [
+     "apple"
+    ],
+    "components": [
+     "fruit_base"
+    ],
+    "caffeine_source": "none",
+    "sweetness": "unsweetened"
+   }
   },
   {
    "id": "hollys:애플망고-스무디:iced",
@@ -393336,7 +393646,19 @@
      "caffeine_variants": [],
      "caffeine_range": null
     }
-   ]
+   ],
+   "taxonomy": {
+    "family": "tea",
+    "type": "fruit_tea",
+    "flavors": [
+     "cinnamon"
+    ],
+    "components": [
+     "syrup_or_sauce"
+    ],
+    "caffeine_source": "none",
+    "sweetness": "less_sugar"
+   }
   },
   {
    "id": "hollys:저당-레드-시나몬-뱅쇼:iced",
@@ -393356,7 +393678,19 @@
      "caffeine_variants": [],
      "caffeine_range": null
     }
-   ]
+   ],
+   "taxonomy": {
+    "family": "tea",
+    "type": "fruit_tea",
+    "flavors": [
+     "cinnamon"
+    ],
+    "components": [
+     "syrup_or_sauce"
+    ],
+    "caffeine_source": "none",
+    "sweetness": "less_sugar"
+   }
   },
   {
    "id": "hollys:저당-바닐라-딜라이트:hot",
@@ -393376,7 +393710,21 @@
      "caffeine_variants": [],
      "caffeine_range": null
     }
-   ]
+   ],
+   "taxonomy": {
+    "family": "coffee",
+    "type": "flavored_latte",
+    "flavors": [
+     "vanilla"
+    ],
+    "components": [
+     "espresso",
+     "milk",
+     "syrup_or_sauce"
+    ],
+    "caffeine_source": "coffee",
+    "sweetness": "less_sugar"
+   }
   },
   {
    "id": "hollys:저당-바닐라-딜라이트:iced",
@@ -393396,7 +393744,21 @@
      "caffeine_variants": [],
      "caffeine_range": null
     }
-   ]
+   ],
+   "taxonomy": {
+    "family": "coffee",
+    "type": "flavored_latte",
+    "flavors": [
+     "vanilla"
+    ],
+    "components": [
+     "espresso",
+     "milk",
+     "syrup_or_sauce"
+    ],
+    "caffeine_source": "coffee",
+    "sweetness": "less_sugar"
+   }
   },
   {
    "id": "hollys:제주-레몬-애플티:hot",
@@ -393873,7 +394235,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -393903,7 +394265,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -394001,7 +394363,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -394031,7 +394393,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -394155,7 +394517,7 @@
      "coffee_base"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "less_sugar"
+    "sweetness": "regular"
    }
   },
   {
@@ -394185,7 +394547,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -394414,7 +394776,7 @@
      "chamomile"
     ],
     "caffeine_source": "none",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {
@@ -394766,13 +395128,12 @@
     }
    ],
    "taxonomy": {
-    "family": "coffee",
-    "type": "cafe_latte",
+    "family": "non_coffee_latte",
+    "type": "grain_latte",
     "components": [
-     "espresso",
      "milk"
     ],
-    "caffeine_source": "coffee",
+    "caffeine_source": "none",
     "sweetness": "regular"
    }
   },
@@ -394800,13 +395161,12 @@
     }
    ],
    "taxonomy": {
-    "family": "coffee",
-    "type": "cafe_latte",
+    "family": "non_coffee_latte",
+    "type": "grain_latte",
     "components": [
-     "espresso",
      "milk"
     ],
-    "caffeine_source": "coffee",
+    "caffeine_source": "none",
     "sweetness": "regular"
    }
   },
@@ -394967,7 +395327,7 @@
      "espresso",
      "tea_base"
     ],
-    "caffeine_source": "decaf",
+    "caffeine_source": "tea",
     "sweetness": "regular",
     "decaf_of": "theventi:레샷추:iced"
    }
@@ -395028,12 +395388,12 @@
    ],
    "taxonomy": {
     "family": "coffee",
-    "type": "cold_brew",
+    "type": "cream_coffee",
     "flavors": [
      "vanilla"
     ],
     "components": [
-     "coffee_base",
+     "espresso",
      "syrup_or_sauce",
      "cream_foam"
     ],
@@ -395069,7 +395429,7 @@
      "milk"
     ],
     "caffeine_source": "decaf",
-    "sweetness": "regular",
+    "sweetness": "unsweetened",
     "decaf_of": "theventi:시그니처딥라떼:both"
    }
   },
@@ -395099,7 +395459,7 @@
      "espresso",
      "tea_base"
     ],
-    "caffeine_source": "decaf",
+    "caffeine_source": "tea",
     "sweetness": "regular",
     "decaf_of": "theventi:아샷추:iced"
    }
@@ -395188,6 +395548,7 @@
     "family": "blended",
     "type": "shake",
     "components": [
+     "espresso",
      "milk",
      "ice_blended"
     ],
@@ -395255,7 +395616,7 @@
      "plant_milk"
     ],
     "caffeine_source": "decaf",
-    "sweetness": "regular",
+    "sweetness": "unsweetened",
     "decaf_of": "theventi:오트카페라떼:both"
    }
   },
@@ -395320,7 +395681,7 @@
      "milk"
     ],
     "caffeine_source": "decaf",
-    "sweetness": "regular",
+    "sweetness": "unsweetened",
     "decaf_of": "theventi:카페라떼:both"
    }
   },
@@ -395485,7 +395846,7 @@
      "milk"
     ],
     "caffeine_source": "decaf",
-    "sweetness": "regular",
+    "sweetness": "unsweetened",
     "decaf_of": "theventi:콜드브루라떼:iced"
    }
   },
@@ -395575,12 +395936,12 @@
    ],
    "taxonomy": {
     "family": "coffee",
-    "type": "cold_brew",
+    "type": "cream_coffee",
     "flavors": [
      "hazelnut"
     ],
     "components": [
-     "coffee_base",
+     "espresso",
      "syrup_or_sauce",
      "cream_foam"
     ],
@@ -396378,7 +396739,13 @@
      "caffeine_variants": [],
      "caffeine_range": null
     }
-   ]
+   ],
+   "taxonomy": {
+    "family": "tea",
+    "type": "fruit_tea",
+    "caffeine_source": "none",
+    "sweetness": "regular"
+   }
   },
   {
    "id": "theventi:미드나잇-퍼플-뱅쇼:iced",
@@ -396398,7 +396765,13 @@
      "caffeine_variants": [],
      "caffeine_range": null
     }
-   ]
+   ],
+   "taxonomy": {
+    "family": "tea",
+    "type": "fruit_tea",
+    "caffeine_source": "none",
+    "sweetness": "regular"
+   }
   },
   {
    "id": "theventi:미숫가루라떼:both",
@@ -396563,12 +396936,12 @@
    ],
    "taxonomy": {
     "family": "coffee",
-    "type": "cold_brew",
+    "type": "cream_coffee",
     "flavors": [
      "vanilla"
     ],
     "components": [
-     "coffee_base",
+     "espresso",
      "syrup_or_sauce",
      "cream_foam"
     ],
@@ -397100,7 +397473,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -397271,7 +397644,21 @@
       "caffeine"
      ]
     }
-   ]
+   ],
+   "taxonomy": {
+    "family": "blended",
+    "type": "shake",
+    "flavors": [
+     "grain"
+    ],
+    "components": [
+     "milk",
+     "ice_blended",
+     "syrup_or_sauce"
+    ],
+    "caffeine_source": "none",
+    "sweetness": "regular"
+   }
   },
   {
    "id": "theventi:알찬-옥수수팝-라떼:hot",
@@ -397297,13 +397684,12 @@
     }
    ],
    "taxonomy": {
-    "family": "coffee",
-    "type": "cafe_latte",
+    "family": "non_coffee_latte",
+    "type": "steamed_milk",
     "components": [
-     "espresso",
      "milk"
     ],
-    "caffeine_source": "coffee",
+    "caffeine_source": "none",
     "sweetness": "regular"
    }
   },
@@ -397331,13 +397717,12 @@
     }
    ],
    "taxonomy": {
-    "family": "coffee",
-    "type": "cafe_latte",
+    "family": "non_coffee_latte",
+    "type": "steamed_milk",
     "components": [
-     "espresso",
      "milk"
     ],
-    "caffeine_source": "coffee",
+    "caffeine_source": "none",
     "sweetness": "regular"
    }
   },
@@ -397589,10 +397974,11 @@
     "family": "blended",
     "type": "shake",
     "components": [
+     "espresso",
      "milk",
      "ice_blended"
     ],
-    "caffeine_source": "none",
+    "caffeine_source": "coffee",
     "sweetness": "regular"
    }
   },
@@ -397765,9 +398151,9 @@
    ],
    "taxonomy": {
     "family": "tea",
-    "type": "hot_tea",
+    "type": "fruit_tea",
     "caffeine_source": "none",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {
@@ -397874,7 +398260,7 @@
      "plant_milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -397940,13 +398326,12 @@
     }
    ],
    "taxonomy": {
-    "family": "coffee",
-    "type": "cafe_latte",
+    "family": "non_coffee_latte",
+    "type": "steamed_milk",
     "components": [
-     "espresso",
      "milk"
     ],
-    "caffeine_source": "coffee",
+    "caffeine_source": "none",
     "sweetness": "regular"
    }
   },
@@ -398220,7 +398605,7 @@
    ],
    "taxonomy": {
     "family": "tea",
-    "type": "fruit_tea",
+    "type": "iced_tea",
     "flavors": [
      "grapefruit",
      "honey"
@@ -398707,7 +399092,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -398909,7 +399294,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -399450,12 +399835,12 @@
    ],
    "taxonomy": {
     "family": "coffee",
-    "type": "cold_brew",
+    "type": "cream_coffee",
     "flavors": [
      "hazelnut"
     ],
     "components": [
-     "coffee_base",
+     "espresso",
      "syrup_or_sauce",
      "cream_foam"
     ],
@@ -400104,7 +400489,7 @@
    ],
    "taxonomy": {
     "family": "tea",
-    "type": "fruit_tea",
+    "type": "hot_tea",
     "flavors": [
      "lemon"
     ],
@@ -400146,7 +400531,7 @@
    ],
    "taxonomy": {
     "family": "tea",
-    "type": "fruit_tea",
+    "type": "iced_tea",
     "flavors": [
      "lemon"
     ],
@@ -400184,7 +400569,7 @@
      "chamomile"
     ],
     "caffeine_source": "none",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {
@@ -401036,7 +401421,7 @@
     "family": "tea",
     "type": "hot_tea",
     "caffeine_source": "none",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {
@@ -401062,7 +401447,7 @@
     "family": "tea",
     "type": "hot_tea",
     "caffeine_source": "none",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {
@@ -402525,7 +402910,7 @@
      "cream_foam"
     ],
     "caffeine_source": "tea",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {
@@ -402567,7 +402952,7 @@
      "cream_foam"
     ],
     "caffeine_source": "tea",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {
@@ -402641,7 +403026,7 @@
    ],
    "taxonomy": {
     "family": "tea",
-    "type": "fruit_tea",
+    "type": "hot_tea",
     "flavors": [
      "grapefruit"
     ],
@@ -402683,7 +403068,7 @@
    ],
    "taxonomy": {
     "family": "tea",
-    "type": "fruit_tea",
+    "type": "iced_tea",
     "flavors": [
      "grapefruit"
     ],
@@ -403629,7 +404014,7 @@
    ],
    "taxonomy": {
     "family": "tea",
-    "type": "fruit_tea",
+    "type": "hot_tea",
     "flavors": [
      "citron"
     ],
@@ -403662,7 +404047,7 @@
    ],
    "taxonomy": {
     "family": "tea",
-    "type": "fruit_tea",
+    "type": "iced_tea",
     "flavors": [
      "citron"
     ],
@@ -403925,7 +404310,7 @@
    ],
    "taxonomy": {
     "family": "tea",
-    "type": "fruit_tea",
+    "type": "hot_tea",
     "flavors": [
      "grape"
     ],
@@ -403967,7 +404352,7 @@
    ],
    "taxonomy": {
     "family": "tea",
-    "type": "fruit_tea",
+    "type": "iced_tea",
     "flavors": [
      "grape"
     ],
@@ -404662,7 +405047,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -404701,7 +405086,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -405021,7 +405406,7 @@
     "family": "tea",
     "type": "hot_tea",
     "caffeine_source": "none",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {
@@ -405056,7 +405441,7 @@
     "family": "tea",
     "type": "hot_tea",
     "caffeine_source": "none",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {
@@ -405301,7 +405686,7 @@
    ],
    "taxonomy": {
     "family": "tea",
-    "type": "hot_tea",
+    "type": "fruit_tea",
     "flavors": [
      "honey"
     ],
@@ -405342,7 +405727,7 @@
    ],
    "taxonomy": {
     "family": "tea",
-    "type": "fruit_tea",
+    "type": "hot_tea",
     "flavors": [
      "grapefruit",
      "honey"
@@ -405386,7 +405771,7 @@
    ],
    "taxonomy": {
     "family": "tea",
-    "type": "fruit_tea",
+    "type": "iced_tea",
     "flavors": [
      "grapefruit",
      "honey"
@@ -405623,7 +406008,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -405701,7 +406086,7 @@
      "milk"
     ],
     "caffeine_source": "decaf",
-    "sweetness": "regular",
+    "sweetness": "unsweetened",
     "decaf_of": "paulbassett:락토프리-카페-라떼:hot"
    }
   },
@@ -405728,13 +406113,14 @@
     }
    ],
    "taxonomy": {
-    "family": "coffee",
-    "type": "espresso",
+    "family": "other",
+    "type": "other",
     "components": [
-     "espresso"
+     "espresso",
+     "milk"
     ],
     "caffeine_source": "decaf",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {
@@ -406008,7 +406394,7 @@
      "milk"
     ],
     "caffeine_source": "decaf",
-    "sweetness": "regular",
+    "sweetness": "unsweetened",
     "decaf_of": "paulbassett:카페라떼:hot"
    }
   },
@@ -406054,7 +406440,7 @@
      "plant_milk"
     ],
     "caffeine_source": "decaf",
-    "sweetness": "regular",
+    "sweetness": "unsweetened",
     "decaf_of": "paulbassett:카페-오트:hot"
    }
   },
@@ -406100,7 +406486,7 @@
      "milk"
     ],
     "caffeine_source": "decaf",
-    "sweetness": "regular",
+    "sweetness": "unsweetened",
     "decaf_of": "paulbassett:카푸치노:hot"
    }
   },
@@ -406181,7 +406567,7 @@
      "milk"
     ],
     "caffeine_source": "decaf",
-    "sweetness": "regular",
+    "sweetness": "unsweetened",
     "decaf_of": "paulbassett:플랫-화이트:hot"
    }
   },
@@ -406287,7 +406673,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -406750,7 +407136,7 @@
      "milk"
     ],
     "caffeine_source": "none",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -406911,7 +407297,7 @@
      "milk"
     ],
     "caffeine_source": "decaf",
-    "sweetness": "regular",
+    "sweetness": "unsweetened",
     "decaf_of": "paulbassett:아이스-락토프리-카페-라떼:iced"
    }
   },
@@ -407193,7 +407579,7 @@
      "milk"
     ],
     "caffeine_source": "decaf",
-    "sweetness": "regular",
+    "sweetness": "unsweetened",
     "decaf_of": "paulbassett:아이스-카페라떼:iced"
    }
   },
@@ -407239,7 +407625,7 @@
      "plant_milk"
     ],
     "caffeine_source": "decaf",
-    "sweetness": "regular",
+    "sweetness": "unsweetened",
     "decaf_of": "paulbassett:아이스-카페-오트:iced"
    }
   },
@@ -407320,7 +407706,7 @@
      "milk"
     ],
     "caffeine_source": "decaf",
-    "sweetness": "regular",
+    "sweetness": "unsweetened",
     "decaf_of": "paulbassett:아이스-플랫화이트:iced"
    }
   },
@@ -407443,7 +407829,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -408070,7 +408456,7 @@
      "plant_milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -408109,7 +408495,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -408246,9 +408632,9 @@
    ],
    "taxonomy": {
     "family": "tea",
-    "type": "hot_tea",
+    "type": "fruit_tea",
     "caffeine_source": "none",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {
@@ -408278,7 +408664,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -408935,7 +409321,7 @@
      "plant_milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -408974,7 +409360,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -409013,7 +409399,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -409151,7 +409537,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -409282,9 +409668,9 @@
    ],
    "taxonomy": {
     "family": "tea",
-    "type": "hot_tea",
+    "type": "fruit_tea",
     "caffeine_source": "none",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {
@@ -409314,7 +409700,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -409542,7 +409928,7 @@
      "tea_base",
      "fruit_base"
     ],
-    "caffeine_source": "decaf",
+    "caffeine_source": "tea",
     "sweetness": "regular",
     "decaf_of": "baskin:납작복숭아아샷추:iced"
    }
@@ -409992,7 +410378,7 @@
      "espresso"
     ],
     "caffeine_source": "decaf",
-    "sweetness": "unsweetened",
+    "sweetness": "regular",
     "decaf_of": "baskin:아포가토:both"
    }
   },
@@ -410023,7 +410409,7 @@
      "plant_milk"
     ],
     "caffeine_source": "decaf",
-    "sweetness": "regular",
+    "sweetness": "unsweetened",
     "decaf_of": "baskin:아포가토-라떼-오트-변경:iced"
    }
   },
@@ -410054,7 +410440,7 @@
      "milk"
     ],
     "caffeine_source": "decaf",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -410281,7 +410667,7 @@
      "plant_milk"
     ],
     "caffeine_source": "decaf",
-    "sweetness": "regular",
+    "sweetness": "unsweetened",
     "decaf_of": "baskin:카페라떼-오트변경:hot"
    }
   },
@@ -410312,7 +410698,7 @@
      "plant_milk"
     ],
     "caffeine_source": "decaf",
-    "sweetness": "regular",
+    "sweetness": "unsweetened",
     "decaf_of": "baskin:카페라떼-오트변경:iced"
    }
   },
@@ -410343,7 +410729,7 @@
      "milk"
     ],
     "caffeine_source": "decaf",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -410373,7 +410759,7 @@
      "milk"
     ],
     "caffeine_source": "decaf",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -410466,7 +410852,7 @@
      "chamomile"
     ],
     "caffeine_source": "none",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {
@@ -410495,7 +410881,7 @@
      "chamomile"
     ],
     "caffeine_source": "none",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {
@@ -410661,7 +411047,7 @@
     "family": "tea",
     "type": "hot_tea",
     "caffeine_source": "none",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {
@@ -411007,7 +411393,7 @@
      "tea_base"
     ],
     "caffeine_source": "tea",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {
@@ -411389,7 +411775,7 @@
      "espresso"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {
@@ -411419,7 +411805,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -411449,7 +411835,7 @@
      "plant_milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -411576,14 +411962,13 @@
     }
    ],
    "taxonomy": {
-    "family": "coffee",
-    "type": "cafe_latte",
+    "family": "non_coffee_latte",
+    "type": "steamed_milk",
     "components": [
-     "espresso",
      "milk",
      "cream_foam"
     ],
-    "caffeine_source": "coffee",
+    "caffeine_source": "none",
     "sweetness": "regular"
    }
   },
@@ -412042,7 +412427,7 @@
      "espresso"
     ],
     "caffeine_source": "decaf",
-    "sweetness": "unsweetened",
+    "sweetness": "regular",
     "decaf_of": "baskin:카페31-아메리카노:iced"
    }
   },
@@ -412169,7 +412554,7 @@
      "espresso"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {
@@ -412260,7 +412645,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -412290,7 +412675,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -412320,7 +412705,7 @@
      "plant_milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -412350,7 +412735,7 @@
      "plant_milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -412735,7 +413120,16 @@
      "caffeine_variants": [],
      "caffeine_range": null
     }
-   ]
+   ],
+   "taxonomy": {
+    "family": "juice",
+    "type": "bottled_juice",
+    "components": [
+     "fruit_base"
+    ],
+    "caffeine_source": "none",
+    "sweetness": "regular"
+   }
   },
   {
    "id": "coffeebean:달고나-크림-ib:both",
@@ -412755,7 +413149,22 @@
      "caffeine_variants": [],
      "caffeine_range": null
     }
-   ]
+   ],
+   "taxonomy": {
+    "family": "blended",
+    "type": "non_coffee_frappe",
+    "flavors": [
+     "caramel"
+    ],
+    "components": [
+     "milk",
+     "syrup_or_sauce",
+     "cream_foam",
+     "ice_blended"
+    ],
+    "caffeine_source": "none",
+    "sweetness": "regular"
+   }
   },
   {
    "id": "coffeebean:달고나-크림-라떼:both",
@@ -412777,15 +413186,13 @@
     }
    ],
    "taxonomy": {
-    "family": "coffee",
-    "type": "flavored_latte",
+    "family": "non_coffee_latte",
+    "type": "steamed_milk",
     "components": [
-     "espresso",
      "milk",
-     "syrup_or_sauce",
      "cream_foam"
     ],
-    "caffeine_source": "coffee",
+    "caffeine_source": "none",
     "sweetness": "regular"
    }
   },
@@ -413125,7 +413532,7 @@
    ],
    "taxonomy": {
     "family": "tea",
-    "type": "fruit_tea",
+    "type": "iced_tea",
     "flavors": [
      "grapefruit"
     ],
@@ -413289,7 +413696,21 @@
      "caffeine_variants": [],
      "caffeine_range": null
     }
-   ]
+   ],
+   "taxonomy": {
+    "family": "coffee",
+    "type": "flavored_latte",
+    "flavors": [
+     "vanilla"
+    ],
+    "components": [
+     "espresso",
+     "plant_milk",
+     "syrup_or_sauce"
+    ],
+    "caffeine_source": "coffee",
+    "sweetness": "regular"
+   }
   },
   {
    "id": "coffeebean:바닐라빈-오트-콜드브루:both",
@@ -413385,7 +413806,7 @@
      "espresso"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {
@@ -413411,10 +413832,9 @@
     "family": "coffee",
     "type": "americano",
     "components": [
-     "espresso",
-     "tea_base"
+     "espresso"
     ],
-    "caffeine_source": "coffee_and_tea",
+    "caffeine_source": "coffee",
     "sweetness": "unsweetened"
    }
   },
@@ -413442,11 +413862,10 @@
     "type": "cafe_latte",
     "components": [
      "espresso",
-     "tea_base",
      "milk"
     ],
-    "caffeine_source": "coffee_and_tea",
-    "sweetness": "regular"
+    "caffeine_source": "coffee",
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -413473,11 +413892,10 @@
     "type": "sweet_milk_latte",
     "components": [
      "espresso",
-     "tea_base",
      "milk",
      "syrup_or_sauce"
     ],
-    "caffeine_source": "coffee_and_tea",
+    "caffeine_source": "coffee",
     "sweetness": "regular"
    }
   },
@@ -413726,7 +414144,7 @@
      "milk"
     ],
     "caffeine_source": "none",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -413979,7 +414397,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -414669,7 +415087,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -414764,7 +415182,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -414793,7 +415211,7 @@
      "espresso"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {
@@ -414823,7 +415241,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -414873,7 +415291,13 @@
      "caffeine_variants": [],
      "caffeine_range": null
     }
-   ]
+   ],
+   "taxonomy": {
+    "family": "tea",
+    "type": "fruit_tea",
+    "caffeine_source": "none",
+    "sweetness": "regular"
+   }
   },
   {
    "id": "coffeebean:아이스-퓨어-드림-티:iced",
@@ -415095,7 +415519,7 @@
      "cream_foam"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {
@@ -415633,7 +416057,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -415762,7 +416186,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -415791,7 +416215,7 @@
      "espresso"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {
@@ -415851,7 +416275,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -415939,7 +416363,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -416052,7 +416476,13 @@
      "caffeine_variants": [],
      "caffeine_range": null
     }
-   ]
+   ],
+   "taxonomy": {
+    "family": "tea",
+    "type": "fruit_tea",
+    "caffeine_source": "none",
+    "sweetness": "regular"
+   }
   },
   {
    "id": "coffeebean:퓨어-드림-티:both",
@@ -416107,7 +416537,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -416411,7 +416841,7 @@
      "milk"
     ],
     "caffeine_source": "none",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -416440,7 +416870,7 @@
      "milk"
     ],
     "caffeine_source": "none",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -416469,7 +416899,7 @@
      "milk"
     ],
     "caffeine_source": "none",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -416773,9 +417203,9 @@
    ],
    "taxonomy": {
     "family": "tea",
-    "type": "hot_tea",
+    "type": "fruit_tea",
     "caffeine_source": "none",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {
@@ -416867,7 +417297,19 @@
       "sugar"
      ]
     }
-   ]
+   ],
+   "taxonomy": {
+    "family": "other",
+    "type": "water",
+    "flavors": [
+     "mint"
+    ],
+    "components": [
+     "carbonated"
+    ],
+    "caffeine_source": "none",
+    "sweetness": "unsweetened"
+   }
   },
   {
    "id": "parisbaguette:비타-크러시:both",
@@ -416916,7 +417358,19 @@
      "caffeine_variants": [],
      "caffeine_range": null
     }
-   ]
+   ],
+   "taxonomy": {
+    "family": "other",
+    "type": "other",
+    "flavors": [
+     "apple"
+    ],
+    "components": [
+     "fruit_base"
+    ],
+    "caffeine_source": "none",
+    "sweetness": "regular"
+   }
   },
   {
    "id": "parisbaguette:비타톤-포도맛:both",
@@ -416936,7 +417390,19 @@
      "caffeine_variants": [],
      "caffeine_range": null
     }
-   ]
+   ],
+   "taxonomy": {
+    "family": "other",
+    "type": "other",
+    "flavors": [
+     "grape"
+    ],
+    "components": [
+     "fruit_base"
+    ],
+    "caffeine_source": "none",
+    "sweetness": "regular"
+   }
   },
   {
    "id": "parisbaguette:빅-아이스-아메리카노:iced",
@@ -416989,7 +417455,19 @@
       "caffeine"
      ]
     }
-   ]
+   ],
+   "taxonomy": {
+    "family": "juice",
+    "type": "bottled_juice",
+    "flavors": [
+     "citron"
+    ],
+    "components": [
+     "fruit_base"
+    ],
+    "caffeine_source": "none",
+    "sweetness": "regular"
+   }
   },
   {
    "id": "parisbaguette:샤인머스캣-그린티-제로:both",
@@ -417264,9 +417742,9 @@
    ],
    "taxonomy": {
     "family": "tea",
-    "type": "hot_tea",
+    "type": "fruit_tea",
     "caffeine_source": "none",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {
@@ -417430,7 +417908,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -417962,13 +418440,12 @@
     }
    ],
    "taxonomy": {
-    "family": "coffee",
-    "type": "cafe_latte",
+    "family": "non_coffee_latte",
+    "type": "steamed_milk",
     "components": [
-     "espresso",
      "milk"
     ],
-    "caffeine_source": "coffee",
+    "caffeine_source": "none",
     "sweetness": "regular"
    }
   },
@@ -417999,7 +418476,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -418032,7 +418509,7 @@
      "coconut"
     ],
     "caffeine_source": "none",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {
@@ -418265,7 +418742,19 @@
      "caffeine_variants": [],
      "caffeine_range": null
     }
-   ]
+   ],
+   "taxonomy": {
+    "family": "juice",
+    "type": "bottled_juice",
+    "flavors": [
+     "grape"
+    ],
+    "components": [
+     "fruit_base"
+    ],
+    "caffeine_source": "none",
+    "sweetness": "regular"
+   }
   },
   {
    "id": "parisbaguette:치키-피치티:both",
@@ -418433,7 +418922,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -418824,7 +419313,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -418854,7 +419343,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -419199,7 +419688,16 @@
      "caffeine_range": null,
      "estimated": true
     }
-   ]
+   ],
+   "taxonomy": {
+    "family": "coffee",
+    "type": "cold_brew",
+    "components": [
+     "coffee_base"
+    ],
+    "caffeine_source": "coffee",
+    "sweetness": "unsweetened"
+   }
   },
   {
    "id": "bluebottle:지브롤터:both",
@@ -419229,7 +419727,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -419366,7 +419864,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -419397,7 +419895,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -420286,7 +420784,7 @@
    ],
    "taxonomy": {
     "family": "tea",
-    "type": "fruit_tea",
+    "type": "iced_tea",
     "flavors": [
      "matcha",
      "grape"
@@ -420681,7 +421179,7 @@
    ],
    "taxonomy": {
     "family": "tea",
-    "type": "fruit_tea",
+    "type": "iced_tea",
     "flavors": [
      "grapefruit"
     ],
@@ -421101,7 +421599,7 @@
      "milk"
     ],
     "caffeine_source": "coffee",
-    "sweetness": "regular"
+    "sweetness": "unsweetened"
    }
   },
   {
@@ -421447,7 +421945,7 @@
    ],
    "taxonomy": {
     "family": "tea",
-    "type": "fruit_tea",
+    "type": "iced_tea",
     "flavors": [
      "peach"
     ],
@@ -421559,7 +422057,7 @@
      "tea_base"
     ],
     "caffeine_source": "tea",
-    "sweetness": "unsweetened"
+    "sweetness": "regular"
    }
   },
   {

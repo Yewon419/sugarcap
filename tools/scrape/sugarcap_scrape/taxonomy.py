@@ -31,6 +31,7 @@ from sugarcap_scrape.models import (
     Family,
     Flavor,
     Sweetness,
+    Temperature,
 )
 
 TYPE_FAMILY: dict[DrinkType, Family] = {
@@ -156,8 +157,11 @@ SYRUP_FLAVORS: frozenset[Flavor] = frozenset(
     {"vanilla", "caramel", "hazelnut", "chocolate", "honey", "brown_sugar", "cinnamon", "pistachio"}
 )
 DECAF = _rx("디카페인", "decaf", "디카프")
-ZERO = _rx("제로", "zero", "슈가프리", "sugarfree", "무설탕", "노슈가", "0kcal")
-LESS_SUGAR = _rx("라이트", "light", "저당", "하프슈가", "덜달", "로우슈가", "스테비아", "알룰로스")
+ZERO = _rx("제로", "zero", "슈가프리", "sugarfree", "무설탕", "노슈가", "0kcal", "알룰로스")
+# Not 딜라이트 (홀리스 "바닐라 딜라이트" is a menu name, not less sugar).
+LESS_SUGAR = _rx(
+    "(?<!딜)라이트", "(?<!de)light", "저당", "하프슈가", "덜달", "로우슈가", "스테비아"
+)
 UNSWEETENED = _rx("무가당", "unsweetened")
 
 # Not 몬스터 alone: 메가 "몬스터 아메리카노" is a cup size, not Monster Energy.
@@ -270,7 +274,7 @@ TEA_LATTE = _rx(
 CREAM_COFFEE = _rx("아인슈페너", "슈페너", "비엔나", "einspanner")
 NEW_ORLEANS = _rx("뉴올리언스", "neworleans")
 COLD_BREW = _rx("콜드브루", "coldbrew", "더치")
-MILKY = _rx("라떼", "라테", "latte", "밀크", "돌체", "연유", "오트", "우유", "수아")
+MILKY = _rx("라떼", "라테", "latte", "밀크", "돌체", "연유", "오트", "우유", "수아", "크리미")
 MOCHA = _rx("모카", "mocha")
 CARAMEL_MACCHIATO = _rx("(카라멜|캬라멜|caramel)(마끼아또|마키아또|마키아토|마끼야또|macchiato)")
 SWEET_MILK = _rx("돌체", "연유", "스페니쉬", "스패니쉬", "spanish", "dolce", "카페수아", "베트남")
@@ -313,12 +317,15 @@ BREWED = _rx(
     "드립", "브루드", "푸어오버", "pourover", "brewed", "오늘의커피", "필터커피", "데일리커피"
 )
 CHOCOLATE = _rx("초코", "초콜릿", "초콜렛", "쇼콜라", "코코아", "chocolate")
-GRAIN_DRINK = _rx("미숫가루", "고구마", "흑임자", "인절미", "오곡", "쑥")
+GRAIN_DRINK = _rx(
+    "미숫가루", "고구마", "흑임자", "인절미", "오곡", "쑥", "꿀밤", "군밤", "보늬밤", "밤라떼"
+)
 STEAMED_MILK = _rx("스팀밀크", "스팀우유", "steamedmilk")
 SOY_MILK = _rx("두유", "소이밀크")
 MILK = _rx("우유", "밀크$")
 ICED_TEA = _rx("아이스티(?!트라)", "icetea", "icedtea")
 HOT_FRUIT_TEA = _rx("^따(유자|자몽|레몬)")
+FRUIT_TEA_WORDS = _rx("뱅쇼", "모과", "복분자", "오미자", "배도라지")
 GRAIN_TEA = _rx(
     "(보리|율무|현미|옥수수|쌍화|대추|생강|헛개|둥굴레|우엉|메밀|결명자)(차|티)",
     "쌍화",
@@ -367,7 +374,8 @@ CATEGORY_TYPES: dict[str, DrinkType] = {
 # Tea leaves (caffeine). Fruit, grain and herbal "teas" (유자차, 생강차, 캐모마일) have none.
 LEAF_TEA = _rx(
     "홍차",
-    "블랙",
+    "블랙[가-힣]{0,6}티",
+    "블랙퍼스트",
     "녹차",
     "말차",
     "그린티",
@@ -381,8 +389,8 @@ LEAF_TEA = _rx(
     "호지",
     "다즐링",
     "실론",
-    "black",
-    "green",
+    "blacktea",
+    "greentea",
     "earlgrey",
     "jasmine",
     "oolong",
@@ -393,6 +401,7 @@ LEAF_TEA_TYPES: frozenset[DrinkType] = frozenset(
 PLANT_MILK = _rx("오트", "oat", "두유", "소이", "soy", "아몬드", "almond")
 WHIPPED = _rx("휘핑", "휩", "whip")
 CREAM_FOAM = _rx("(?<!아이스)크림", "폼", "foam", "슈페너")
+ICE_CREAM = _rx("아이스크림", "젤라또", "소프트")
 SYRUP_WORDS = _rx("시럽", "소스", "돌체", "연유", "syrup", "sauce")
 CARBONATED = _rx("탄산", "스파클링", "소다", "토닉", "에이드", "sparkling", "soda")
 
@@ -429,6 +438,17 @@ SWEETENED_TYPES: frozenset[DrinkType] = frozenset(
 PLAIN_TYPES: frozenset[DrinkType] = frozenset(
     {"americano", "espresso", "brewed", "cold_brew", "hot_tea", "water"}
 )
+# Milk drinks with nothing added are unsweetened too (대표님 2026-12-21); their sugar is lactose.
+PLAIN_MILK_TYPES: frozenset[DrinkType] = frozenset(
+    {"cafe_latte", "flat_white", "cappuccino", "cold_brew_latte", "steamed_milk", "milk"}
+)
+# Published sugar above these means something sweet went in after all (뱅쇼 50 g as hot_tea).
+PLAIN_MAX_SUGAR_G = 5.0
+MILK_SUGAR_G_PER_ML = 0.055
+# Brands that publish no volume serve about a tall (355 ml).
+USUAL_CUP_ML = 355
+# Published caffeine this low is a trace (밤 크림 라떼 1 mg), not a shot.
+NO_COFFEE_MAX_MG = 3.0
 
 # Pairing (`decaf_of`, `zero_of`): the name without these words and temperature words.
 _TEMPERATURE_WORD = re.compile(r"(?:^|\s)(?:아이스|iced|ice|핫|hot)(?=\s|$)", re.IGNORECASE)
@@ -448,11 +468,18 @@ def _first_caffeine(drink: Drink) -> float | None:
     return drink.servings[0].caffeine_mg if drink.servings else None
 
 
+def _caffeine_free(drink: Drink, text: str) -> bool:
+    caffeine = _first_caffeine(drink)
+    return caffeine is not None and caffeine <= NO_COFFEE_MAX_MG and not DECAF.search(text)
+
+
 def _is_coffee(drink: Drink, text: str) -> bool:
     """Coffee is in the cup: a coffee word, a coffee category, or coffee-level caffeine."""
+    if _caffeine_free(drink, text):
+        return False
+    caffeine = _first_caffeine(drink)
     if COFFEE_WORDS.search(text) or COFFEE_CATEGORY.search(compact(drink.category)):
         return True
-    caffeine = _first_caffeine(drink)
     return caffeine is not None and caffeine >= 50 and not TEA_WORDS.search(text)
 
 
@@ -475,6 +502,10 @@ def _latte_type(drink: Drink, text: str, flavors: tuple[Flavor, ...]) -> DrinkTy
             return "grain_latte"
         if any(flavor in FRUIT_FLAVORS for flavor in flavors):
             return "fruit_latte"
+        if GRAIN_DRINK.search(text):
+            return "grain_latte"
+        if _caffeine_free(drink, text):
+            return "steamed_milk"
     if flavors or FLAVORED_EXTRA.search(text) or SYRUP_WORDS.search(text):
         return "flavored_latte"
     return "cafe_latte"
@@ -486,7 +517,9 @@ def _coffee_type(drink: Drink, text: str, flavors: tuple[Flavor, ...]) -> DrinkT
     if NEW_ORLEANS.search(text):
         return "cold_brew_latte"
     if COLD_BREW.search(text):
-        return "cold_brew_latte" if MILKY.search(text) else "cold_brew"
+        if MILKY.search(text):
+            return "cold_brew_latte"
+        return "cream_coffee" if CREAM_FOAM.search(text) else "cold_brew"
     if CARAMEL_MACCHIATO.search(text):
         return "caramel_macchiato"
     if MOCHA.search(text):
@@ -510,15 +543,28 @@ def _coffee_type(drink: Drink, text: str, flavors: tuple[Flavor, ...]) -> DrinkT
     return None
 
 
-def _tea_type(text: str, flavors: tuple[Flavor, ...]) -> DrinkType | None:
+def _sweetened(drink: Drink) -> bool:
+    sugar = drink.servings[0].sugar_g if drink.servings else None
+    return sugar is not None and sugar > PLAIN_MAX_SUGAR_G
+
+
+def _tea_type(drink: Drink, text: str, flavors: tuple[Flavor, ...]) -> DrinkType | None:
+    """Fruit tea is a fruit preserve tea (유자차); fruit-flavoured leaf tea stays leaf tea."""
     if ICED_TEA.search(text):
         return "iced_tea"
+    fruity = any(flavor in FRUIT_FLAVORS for flavor in flavors)
+    if fruity and LEAF_TEA.search(text) and TEA_SUFFIX.search(text):
+        if drink.temperature == Temperature.HOT:
+            return "hot_tea"
+        if drink.temperature == Temperature.ICED or _sweetened(drink):
+            return "iced_tea"
+        return "hot_tea"
+    if HOT_FRUIT_TEA.search(text) or FRUIT_TEA_WORDS.search(text):
+        return "fruit_tea"
+    if TEA_SUFFIX.search(text) and fruity:
+        return "fruit_tea"
     if GRAIN_TEA.search(text):
         return "grain_tea"
-    if HOT_FRUIT_TEA.search(text):
-        return "fruit_tea"
-    if TEA_SUFFIX.search(text) and any(flavor in FRUIT_FLAVORS for flavor in flavors):
-        return "fruit_tea"
     if HOT_TEA.search(text):
         return "hot_tea"
     return None
@@ -562,8 +608,8 @@ def drink_type(drink: Drink) -> DrinkType | None:
         return "matcha_latte"
     if TEA_LATTE.search(text):
         return "tea_latte"
-    if GRAIN_TEA.search(text):
-        return "grain_latte" if LATTE.search(text) else "grain_tea"
+    if GRAIN_TEA.search(text) and LATTE.search(text):
+        return "grain_latte"
     coffee = _coffee_type(drink, text, flavors)
     if coffee is not None:
         return coffee
@@ -577,7 +623,7 @@ def drink_type(drink: Drink) -> DrinkType | None:
         return "soy_milk"
     if MILK.search(text):
         return "flavored_milk" if flavors else "milk"
-    tea = _tea_type(text, flavors)
+    tea = _tea_type(drink, text, flavors)
     if tea is not None:
         return tea
     return CATEGORY_TYPES.get(compact(drink.category))
@@ -589,7 +635,12 @@ def components_of(
     text = compact(drink.name)
     family = TYPE_FAMILY[kind]
     found: list[Component] = []
-    coffee_in_cup = family == "coffee" or kind == "coffee_frappe" or TEA_WITH_SHOT.search(text)
+    coffee_in_cup = (
+        family == "coffee"
+        or kind == "coffee_frappe"
+        or TEA_WITH_SHOT.search(text)
+        or (family == "blended" and _is_coffee(drink, text))
+    )
     if coffee_in_cup and kind not in COFFEE_BASE_TYPES:
         found.append("espresso")
     if kind in COFFEE_BASE_TYPES:
@@ -626,8 +677,10 @@ def components_of(
 
 
 def caffeine_source_of(drink: Drink, components: tuple[Component, ...]) -> CaffeineSource:
-    if DECAF.search(compact(drink.name)) or DECAF.search(compact(drink.category)):
-        return "decaf"
+    text = compact(drink.name)
+    if DECAF.search(text) or DECAF.search(compact(drink.category)):
+        # 디카페인 아샷추: the shot is decaf, the tea is not (대표님 2026-12-21).
+        return "tea" if TEA_WITH_SHOT.search(text) else "decaf"
     if "energy_base" in components:
         return "energy"
     coffee = "espresso" in components or "coffee_base" in components
@@ -649,12 +702,16 @@ def sweetness_of(drink: Drink, kind: DrinkType, components: tuple[Component, ...
         return "less_sugar"
     if UNSWEETENED.search(text):
         return "unsweetened"
-    if (
-        kind in PLAIN_TYPES
-        and "syrup_or_sauce" not in components
-        and "fruit_base" not in components
-    ):
+    if "syrup_or_sauce" in components or "fruit_base" in components:
+        return "regular"
+    sugar = drink.servings[0].sugar_g if drink.servings else None
+    if kind in PLAIN_TYPES and (sugar is None or sugar <= PLAIN_MAX_SUGAR_G):
         return "unsweetened"
+    sweet_topping = "cream_foam" in components or ICE_CREAM.search(text)
+    if kind in PLAIN_MILK_TYPES and not sweet_topping:
+        volume = drink.servings[0].volume_ml
+        if sugar is None or sugar <= MILK_SUGAR_G_PER_ML * (volume or USUAL_CUP_ML):
+            return "unsweetened"
     return "regular"
 
 

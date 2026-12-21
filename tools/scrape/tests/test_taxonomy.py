@@ -45,6 +45,8 @@ def _drink(
     caffeine: float | None = None,
     temperature: Temperature = Temperature.ICED,
     brand_id: str = BRAND.id,
+    sugar: float | None = 10.0,
+    volume: int | None = None,
 ) -> Drink:
     drink_id = f"{brand_id}:{name}:{temperature.value}"
     return Drink(
@@ -59,8 +61,8 @@ def _drink(
             Serving(
                 id=serving_id_parts(drink_id, "기본"),
                 size_label="기본",
-                volume_ml=None,
-                sugar_g=10.0,
+                volume_ml=volume,
+                sugar_g=sugar,
                 caffeine_mg=caffeine,
             ),
         ),
@@ -130,6 +132,19 @@ def _tags(drink: Drink) -> DrinkTaxonomy:
         ("ABC 클렌즈 190ML", "스타벅스 주스(병음료)", None, "bottled_juice"),
         ("따유자", "에이드/TEA", None, "fruit_tea"),
         ("캐모마일", "티", 0.0, "hot_tea"),
+        # Published caffeine 0 means no coffee in the cup, whatever the category says.
+        ("달고나 라떼", "커피", 0.0, "steamed_milk"),
+        ("꿀밤라떼", "커피", 0.0, "grain_latte"),
+        ("밤 크림 라떼", "음료", 1.0, "steamed_milk"),
+        ("토피넛라떼", "음료", 49.3, "flavored_latte"),
+        # 블랙 alone is black coffee, 딜라이트 is a menu name.
+        ("블랙 치즈폼 라떼", "커피", 150.0, "cafe_latte"),
+        ("크리미 콜드브루", "콜드브루", 150.0, "cold_brew_latte"),
+        ("바닐라크림 콜드브루", "콜드브루", 150.0, "cream_coffee"),
+        # Fruit tea is a fruit preserve tea; fruit-flavoured leaf tea stays leaf tea.
+        ("청귤생강차", "티", 0.0, "fruit_tea"),
+        ("뱅쇼", "티", 0.0, "fruit_tea"),
+        ("피치 블랙티", "티", 30.0, "iced_tea"),
         ("저당 꿀배 XO야쿠르트", "에이드&주스", None, "fermented"),
         # A category that names one kind of drink, when the name says nothing.
         ("싱글 오리진", "푸어 오버", 150.0, "brewed"),
@@ -175,6 +190,10 @@ def test_flavors(name: str, expected: tuple[Flavor, ...]) -> None:
         ),
         ("흑당 버블티", "밀크티", 50.0, "tea", ("tea_base", "milk", "syrup_or_sauce", "pearl")),
         ("레드불 에이드", "음료", 80.0, "energy", ("carbonated", "energy_base")),
+        ("에스프레소 쉐이크", "쉐이크", 202.0, "coffee", ("espresso", "milk", "ice_blended")),
+        ("디카페인 아샷추", "음료", 40.0, "tea", ("espresso", "tea_base")),
+        ("저당 블랙 오리지널 티", "티", 106.0, "tea", ("tea_base",)),
+        ("블랙퍼스트", "티", 28.0, "tea", ("tea_base",)),
     ],
 )
 def test_components_and_caffeine_source(
@@ -190,18 +209,30 @@ def test_components_and_caffeine_source(
 
 
 @pytest.mark.parametrize(
-    ("name", "expected"),
+    ("name", "sugar", "volume", "expected"),
     [
-        ("제로 복숭아 아이스티", "zero"),
-        ("저당 우롱 밀크티", "less_sugar"),
-        ("아메리카노", "unsweetened"),
-        ("바닐라 아메리카노", "regular"),
-        ("캐모마일", "unsweetened"),
-        ("카페 라떼", "regular"),
+        ("제로 복숭아 아이스티", 0.0, None, "zero"),
+        ("알룰로스 바닐라 라떼", 9.0, None, "zero"),
+        ("저당 우롱 밀크티", 8.0, None, "less_sugar"),
+        ("콜드브루 딜라이트", 23.0, None, "regular"),
+        ("아메리카노", 0.0, None, "unsweetened"),
+        ("아메리카노", None, None, "unsweetened"),
+        ("바닐라 아메리카노", 10.0, None, "regular"),
+        ("캐모마일", 0.0, None, "unsweetened"),
+        # Nothing added to the milk: its sugar is lactose, up to 5.5 g per 100 ml.
+        ("카페 라떼", 15.0, 355, "unsweetened"),
+        ("카페 라떼", 30.0, 355, "regular"),
+        ("카페 라떼", 32.0, None, "regular"),
+        ("아이스크림카페라떼", 26.0, 660, "regular"),
+        ("생크림 카페라떼", 30.5, 660, "regular"),
+        ("우유", 10.0, 200, "unsweetened"),
+        # A plain-looking name with sugar published above 5 g had something sweet in it.
+        ("제주 비자림 콜드브루", 20.0, None, "regular"),
     ],
 )
-def test_sweetness(name: str, expected: Sweetness) -> None:
-    assert _tags(_drink(name, category="커피", caffeine=100.0)).sweetness == expected
+def test_sweetness(name: str, sugar: float | None, volume: int | None, expected: Sweetness) -> None:
+    drink = _drink(name, category="커피", caffeine=100.0, sugar=sugar, volume=volume)
+    assert _tags(drink).sweetness == expected
 
 
 def test_decaf_pairs_ignore_temperature_words_and_spacing() -> None:

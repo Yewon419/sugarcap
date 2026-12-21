@@ -49,6 +49,11 @@ struct TradeItem: Sendable, Identifiable {
         case "grape": return String(localized: "청포도 에이드")
         case "glass-soda": return String(localized: "유리 과일 소다")
         case "glass-beans": return String(localized: "유리 원두")
+        case "peach-tea": return String(localized: "복숭아 아이스티")
+        case "grapefruit": return String(localized: "자몽 에이드")
+        case "blue-lemonade": return String(localized: "블루 레몬에이드")
+        case "brown-sugar": return String(localized: "흑당 라떼")
+        case "caramel-macchiato": return String(localized: "카라멜 마키아또")
         default: return id
         }
     }
@@ -61,6 +66,9 @@ enum TradeCatalog {
         TradeItem(id: "cafe-latte", side: .caffeine), TradeItem(id: "choco-frappe", side: .sugar),
         TradeItem(id: "matcha", side: .caffeine), TradeItem(id: "mango", side: .sugar),
         TradeItem(id: "einspanner", side: .caffeine), TradeItem(id: "grape", side: .sugar),
+        TradeItem(id: "brown-sugar", side: .caffeine), TradeItem(id: "peach-tea", side: .sugar),
+        TradeItem(id: "caramel-macchiato", side: .caffeine), TradeItem(id: "grapefruit", side: .sugar),
+        TradeItem(id: "blue-lemonade", side: .sugar),
     ]
 
     /// 2026 특전 유리 공예 잔(2026-11-05). 거래 제안·도장 룰렛에는 안 나와 `items`와 따로 둔다. 잔 조회(`item`)는 둘 다 본다.

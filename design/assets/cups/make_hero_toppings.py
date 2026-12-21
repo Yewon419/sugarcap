@@ -35,10 +35,32 @@ REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 ASSETS = os.path.join(REPO, "SugarCap", "Resources", "Assets.xcassets")
 STEPS = (30, 50, 80, 100)
 # 토핑이 숫자 자리까지 올라오는 세트만. 나머지 세트는 수면이 숫자 바닥보다 아래다.
-SETS = ("choco-frappe", "mango", "einspanner", "glass-soda", "glass-beans")
+SETS = (
+    "choco-frappe",
+    "mango",
+    "einspanner",
+    "glass-soda",
+    "glass-beans",
+    # 블루 레몬에이드는 뺀다: 영상 속 민트가 입구 위를 한 바퀴 돌아 고정 마스크는 어느 순간이든 빈 배경에서
+    # 숫자를 자른다(2026-12-20 CI 두 번, 대표님 "블루 가림 빼"). 민트가 숫자 앞으로 오는 순간은 감수한다.
+    *("peach-tea", "grapefruit", "brown-sugar", "caramel-macchiato"),
+)
 # 세트 → 토핑을 보는 단계(없으면 `STEPS`). 유리 공예 잔은 편집 사진이라 입구 테두리 선이 진해 색 단서(1)에
 # 걸리는데, 숫자 자리까지 솟는 건 100%(민트·오렌지, 원두 더미)뿐이다(2026-11-05).
-SET_STEPS: dict[str, tuple[int, ...]] = {"glass-soda": (100,), "glass-beans": (100,)}
+SET_STEPS: dict[str, tuple[int, ...]] = {
+    "glass-soda": (100,),
+    "glass-beans": (100,),
+    # 새 컵 스킨 5종(2026-12-19)도 숫자 자리까지 오는 건 100%(얼음·민트·거품)뿐이다.
+    **{
+        s: (100,)
+        for s in (
+            "peach-tea",
+            "grapefruit",
+            "brown-sugar",
+            "caramel-macchiato",
+        )
+    },
+}
 # 세트 → 단계 → 흰 크림 윗면(사진 높이 비율, 가운데 열). `IdleCast.swift` `liquid`와 같은 값이고, 프라페 100%는
 # 크림이 입구를 덮어 입구 뒤 가장자리(`chocoFrappe.rim[100].back`, 아메리카노 잔 값)를 쓴다.
 SURFACE: dict[str, dict[int, float]] = {
@@ -47,6 +69,8 @@ SURFACE: dict[str, dict[int, float]] = {
     # 원두 더미는 콩 사이 틈으로 숫자가 비쳐 콩을 뚫고 들어간 것처럼 보였다(베타 피드백 빌드 453 대표님
     # "숫자가 유리원두 뚫는다"). 맨 위 콩 윗변 높이로 메운다.
     "glass-beans": {100: 0.30},
+    # 따뜻한 카라멜 마키아또 100%는 흰 거품이 입구 위로 볼록 솟는다. 거품 꼭대기(뒤 가장자리)를 눈으로 쟀다.
+    "caramel-macchiato": {100: 0.236},
 }
 # 크림 윗면을 색으로 잡는 단계(4). 아인슈페너 100%는 `SURFACE` 0.30(입구 타원 가운데)이면 거품 위쪽 절반이
 # 비고(빌드 372), 입구 뒤 가장자리면 입구와 크림 사이 유리 띠까지 덮었다(2026-11-03).
@@ -54,7 +78,20 @@ WARM_SURFACE = frozenset({("einspanner", 100)})
 # 색 단서(1)를 대기 영상(`CupIdle/<에셋>-idle.mp4`) 모든 프레임에서도 보는 단계. 영상 속 토핑이 사진보다 높이 떠
 # 숫자 아래 끝이 오렌지 위로 비쳤다(베타 피드백 빌드 418 대표님 "오렌지도 숫자 위에 있어야돼", 2026-11-06 CI에서
 # 사진은 오렌지 윗변 0.318, 영상은 0.313).
-VIDEO_STEPS = frozenset({("glass-soda", 100)})
+VIDEO_STEPS = frozenset(
+    {
+        ("glass-soda", 100),
+        *(
+            (s, 100)
+            for s in (
+                "peach-tea",
+                "grapefruit",
+                "brown-sugar",
+                "caramel-macchiato",
+            )
+        ),
+    }
+)
 IDLE = os.path.join(REPO, "SugarCap", "Resources", "CupIdle")
 # 위 단계에서는 오렌지 껍질 안쪽 흰 속(채도 25~70, 색상 주황)도 토핑으로 본다. 유리·벽은 채도 15 아래다.
 PEEL_HUE = 25  # HSV H(0~180). 이 이하가 주황·노랑 쪽

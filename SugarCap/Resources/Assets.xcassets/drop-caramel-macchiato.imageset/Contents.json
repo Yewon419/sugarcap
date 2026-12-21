@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "caramel-macchiato.png",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

@@ -119,6 +119,11 @@ struct WidgetCupInk: Sendable {
         // 대표님 2026-11-07 "유리과일 글자색 흰색 해봐"로 흰색 확정.
         "glass-soda": WidgetCupInk(ink: 0xFFFFFF, zero: 0x2C6430),
         "glass-beans": WidgetCupInk(ink: 0xFFF1DC, zero: 0x5A3B26),
+        "peach-tea": WidgetCupInk(ink: 0xFFFFFF, zero: 0xA8481A),
+        "grapefruit": WidgetCupInk(ink: 0xFFFFFF, zero: 0xB02A3A),
+        "blue-lemonade": WidgetCupInk(ink: 0x1F5E96, zero: 0x1F5E96),
+        "brown-sugar": WidgetCupInk(ink: 0xFFF6E6, zero: 0x4A3226),
+        "caramel-macchiato": WidgetCupInk(ink: 0x5A3B26, zero: 0x5A3B26),
     ]
 }
 

@@ -235,6 +235,9 @@ jobs:
           shoot widget-small-trade1 light large -screenshotWidget small -cupSet.sugar choco-frappe -cupSet.caffeine cafe-latte
           shoot widget-small-trade2 light large -screenshotWidget small -cupSet.sugar mango -cupSet.caffeine matcha
           shoot widget-small-trade3 light large -screenshotWidget small -cupSet.sugar grape -cupSet.caffeine einspanner
+          shoot widget-small-trade4 light large -screenshotWidget small -cupSet.sugar peach-tea -cupSet.caffeine brown-sugar
+          shoot widget-small-trade5 light large -screenshotWidget small -cupSet.sugar grapefruit -cupSet.caffeine caramel-macchiato
+          shoot widget-medium-trade5 light large -screenshotWidget medium -cupSet.sugar blue-lemonade -cupSet.caffeine caramel-macchiato
           shoot widget-small-glass light large -screenshotWidget small -cupSet.sugar glass-soda -cupSet.caffeine glass-beans
           shoot widget-medium-glass light large -screenshotWidget medium -cupSet.sugar glass-soda -cupSet.caffeine glass-beans
           shoot widget-large light large -screenshotWidget large
@@ -478,6 +481,22 @@ jobs:
           shoot grape-in-cup-30 light large -cupSet.sugar grape -idlePose in-cup -idleStep 30 -idleAt 2.5
           shoot grape-watch light large -cupSet.sugar grape -idlePose watch -idleStep 100 -idleAt 2.5
           shoot grape-feeding light large -cupSet.sugar grape -screenshotFeeding YES -screenshotFeedingStage dropped
+          # 2026-12 다섯 잔(복숭아 아이스티·자몽·블루 레몬에이드·흑당 라떼·카라멜 마키아또). 흑당·카라멜은 불투명해 헤엄을 뺀다.
+          shoot peach-tea-watch light large -cupSet.sugar peach-tea -idlePose watch -idleStep 100 -idleAt 2.5
+          shoot peach-tea-in-cup-50 light large -cupSet.sugar peach-tea -idlePose in-cup -idleStep 50 -idleAt 2.5
+          shoot peach-tea-feeding light large -cupSet.sugar peach-tea -screenshotFeeding YES -screenshotFeedingStage dropped
+          shoot grapefruit-watch light large -cupSet.sugar grapefruit -idlePose watch -idleStep 100 -idleAt 2.5
+          shoot grapefruit-in-cup-50 light large -cupSet.sugar grapefruit -idlePose in-cup -idleStep 50 -idleAt 2.5
+          shoot grapefruit-feeding light large -cupSet.sugar grapefruit -screenshotFeeding YES -screenshotFeedingStage dropped
+          shoot blue-lemonade-watch light large -cupSet.sugar blue-lemonade -idlePose watch -idleStep 100 -idleAt 2.5
+          shoot blue-lemonade-in-cup-50 light large -cupSet.sugar blue-lemonade -idlePose in-cup -idleStep 50 -idleAt 2.5
+          shoot blue-lemonade-feeding light large -cupSet.sugar blue-lemonade -screenshotFeeding YES -screenshotFeedingStage dropped
+          shoot brown-sugar-rim-stand light large -cupSet.caffeine brown-sugar -screenshotSide caffeine -idlePose rim-stand -idleStep 100 -idleAt 2.5
+          shoot brown-sugar-walk-50 light large -cupSet.caffeine brown-sugar -screenshotSide caffeine -idlePose walk -idleStep 50 -idleAt 3.2
+          shoot brown-sugar-feeding light large -cupSet.caffeine brown-sugar -screenshotTracks caffeine -screenshotFeeding YES -screenshotFeedingStage dropped
+          shoot caramel-macchiato-rim-stand light large -cupSet.caffeine caramel-macchiato -screenshotSide caffeine -idlePose rim-stand -idleStep 100 -idleAt 2.5
+          shoot caramel-macchiato-walk-50 light large -cupSet.caffeine caramel-macchiato -screenshotSide caffeine -idlePose walk -idleStep 50 -idleAt 3.2
+          shoot caramel-macchiato-feeding light large -cupSet.caffeine caramel-macchiato -screenshotTracks caffeine -screenshotFeeding YES -screenshotFeedingStage dropped
           # 2026 특전 유리 공예 잔(2026-11-05). 거래 목록 밖이라 실행 인자로만 고른다. 원두 잔은 헤엄 자세를 뺀다.
           shoot glass-soda-watch light large -cupSet.sugar glass-soda -idlePose watch -idleStep 100 -idleAt 2.5
           shoot glass-soda-in-cup-50 light large -cupSet.sugar glass-soda -idlePose in-cup -idleStep 50 -idleAt 2.5
@@ -531,6 +550,11 @@ jobs:
           shoot trade-card-mango light large -screenshotTrade card -screenshotTradeItem mango -giftRevealAt 3
           shoot trade-card-einspanner light large -screenshotTrade card -screenshotTradeItem einspanner -giftRevealAt 3
           shoot trade-card-grape light large -screenshotTrade card -screenshotTradeItem grape -giftRevealAt 3
+          shoot trade-card-peach-tea light large -screenshotTrade card -screenshotTradeItem peach-tea -giftRevealAt 3
+          shoot trade-card-grapefruit light large -screenshotTrade card -screenshotTradeItem grapefruit -giftRevealAt 3
+          shoot trade-card-blue-lemonade light large -screenshotTrade card -screenshotTradeItem blue-lemonade -giftRevealAt 3
+          shoot trade-card-brown-sugar light large -screenshotTrade card -screenshotTradeItem brown-sugar -giftRevealAt 3
+          shoot trade-card-caramel-macchiato light large -screenshotTrade card -screenshotTradeItem caramel-macchiato -giftRevealAt 3
           # 바꾼 뒤 적용 연출(대표님 2026-11-06): 방울이 떨어지는 중, 닿아 동심원·폭죽이 퍼지며 잔이 바뀐 순간.
           shoot trade-apply-fall light large -screenshotTrade apply -screenshotTradeItem cafe-latte -tradeApplyAt 0.7
           shoot trade-apply-ring light large -screenshotTrade apply -screenshotTradeItem cafe-latte -tradeApplyAt 1.05

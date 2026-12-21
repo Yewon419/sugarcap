@@ -38,6 +38,17 @@ FIT: dict[str, dict[int, tuple[float, float]]] = {
         80: (1.0, 1.0),
         100: (1.0, 1.0),
     },
+    # 새 컵 스킨 5종(2026-12-18)도 prep_skins5.py가 후보를 쓸 때 맞춘다.
+    **{
+        s: {30: (1.0, 1.0), 50: (1.0, 1.0), 80: (1.0, 1.0), 100: (1.0, 1.0)}
+        for s in (
+            "peach-tea",
+            "grapefruit",
+            "blue-lemonade",
+            "brown-sugar",
+            "caramel-macchiato",
+        )
+    },
     "glass-beans": {
         30: (0.98, 0.9906),
         50: (0.972, 0.9847),

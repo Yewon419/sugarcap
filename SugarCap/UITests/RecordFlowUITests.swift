@@ -923,7 +923,7 @@ extension RecordFlowUITests {
         XCTAssertTrue(ui.reveal(drink), "블루보틀 메뉴에 뉴올리언스가 없음")
         drink.tap()
 
-        let estimated = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@ AND label CONTAINS %@", "181 mg", "추정")).firstMatch
+        let estimated = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@ AND label CONTAINS %@", "190 mg", "추정")).firstMatch
         XCTAssertTrue(estimated.waitForExistence(timeout: 5), "뉴올리언스 카페인 줄에 추정 표시가 없음")
 
         app.navigationBars.buttons.firstMatch.tap()

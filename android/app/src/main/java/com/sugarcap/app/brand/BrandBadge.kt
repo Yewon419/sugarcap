@@ -156,6 +156,9 @@ class BrandBadgeDesign(val background: Color, val ink: Color, val marks: List<Ba
                 "#0D2F7A", "#FFFFFF",
                 listOf(BadgeMark.Frame(27f, 27f, 46f, 46f, 6f, 3f), BadgeMark.Text("B", BadgeFace.ARCHIVO, 40f, dy = 1f)),
             ),
+            // 2026-12-20: 파스쿠찌는 한국 앱이 없어(해피오더) 본사 앱 아이콘의 빨간 원·P, 바나프레소는 앱 아이콘(BANA COFFEE)의 와인색.
+            "pascucci" to make("#D72533", "#FFFFFF", listOf(BadgeMark.Text("P", BadgeFace.ARCHIVO, 52f, dy = 1f))),
+            "banapresso" to make("#802F42", "#F7E4EB", listOf(BadgeMark.Text("BANA", BadgeFace.ARCHIVO, 26f))),
             "bluebottle" to make("#FFFFFF", "#00A6E0", listOf(BadgeMark.Bottle)),
             "amasvin" to make(
                 "#1E86C8", "#1A1A1A",

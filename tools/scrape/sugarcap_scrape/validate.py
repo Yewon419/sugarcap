@@ -48,6 +48,9 @@ MIN_DRINKS_PER_BRAND = {
     # 2026-10-31: 커피빈 112 drinks, 파리바게뜨 77 drinks.
     "coffeebean": 55,
     "parisbaguette": 35,
+    # 2026-12-20: 파스쿠찌 89 drinks (129 sizes), 바나프레소 369 (menu, temperature) drinks.
+    "pascucci": 45,
+    "banapresso": 180,
     # 2026-10-31: names only (values estimated). 블루보틀 21 from the menu image, 아마스빈 71.
     "bluebottle": 21,
     "amasvin": 35,

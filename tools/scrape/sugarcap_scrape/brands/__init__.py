@@ -19,6 +19,7 @@ def registry() -> dict[str, tuple[Brand, Scraper]]:
     """Import brand modules lazily so one broken module does not block the others at import."""
     from sugarcap_scrape.brands import (
         amasvin,
+        banapresso,
         basic,
         baskin,
         bluebottle,
@@ -31,6 +32,7 @@ def registry() -> dict[str, tuple[Brand, Scraper]]:
         oozy,
         paik,
         parisbaguette,
+        pascucci,
         paulbassett,
         starbucks,
         theventi,
@@ -52,6 +54,8 @@ def registry() -> dict[str, tuple[Brand, Scraper]]:
         baskin,
         coffeebean,
         parisbaguette,
+        pascucci,
+        banapresso,
         bluebottle,
         amasvin,
         oozy,

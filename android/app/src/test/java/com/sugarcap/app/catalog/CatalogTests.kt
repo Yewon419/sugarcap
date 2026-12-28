@@ -12,7 +12,7 @@ import org.junit.Test
 
 /** iOS SugarCap/Tests/CatalogTests.swift의 CatalogTests. 여기서 깨지면 수집 파이프라인이 계약을 어긴 것이다. */
 class CatalogTests {
-    private val brandsWithSizeChoice = setOf("compose", "ediya", "twosome", "gongcha", "paulbassett", "baskin", "cvs")
+    private val brandsWithSizeChoice = setOf("compose", "ediya", "twosome", "gongcha", "paulbassett", "baskin", "pascucci", "cvs")
 
     private fun loadCatalog(): Catalog = BundledCatalogs.catalog(MenuCountry.KR)
 
@@ -22,7 +22,7 @@ class CatalogTests {
 
         assertTrue("schema_version ${catalog.schemaVersion}", catalog.schemaVersion in CatalogStore.supportedSchemaVersions)
         assertNotNull("built_at이 ISO 8601이 아님: ${catalog.builtAt}", catalog.builtAtDate)
-        assertEquals(18, catalog.brands.size)
+        assertEquals(20, catalog.brands.size)
         assertEquals("기본 메뉴가 격자 맨 앞이 아님", "basic", catalog.brands.first().id)
         assertFalse(catalog.drinks.isEmpty())
     }

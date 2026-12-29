@@ -38,7 +38,7 @@ ASC 1.1.5 ko에 들어간 값(2026-12-14 대표님 선택). 얼리버드가 끝�
 
 ## 4. 설명 (4,000자)
 
-2026-12-20 ASC 1.1.6 버전(미제출)에 입력, 다시 읽어 일치 확인. 사용자 상황 → 한 줄 정의 → 할 수 있는 일 순서(대표님 2026-12-19 레퍼런스). 1.1.5 화면과 1.1.6 화면 모두에 맞게 추정 표시는 "앱에서 따로 표시"로만 쓴다.
+2026-12-20 ASC 1.1.6 버전에 입력(2026-12-28 심사 제출, 2026-12-29 출시), 다시 읽어 일치 확인. 사용자 상황 → 한 줄 정의 → 할 수 있는 일 순서(대표님 2026-12-19 레퍼런스). 1.1.5 화면과 1.1.6 화면 모두에 맞게 추정 표시는 "앱에서 따로 표시"로만 쓴다.
 
 ```
 출근길 아아, 오후의 달달한 라떼, 편의점에서 집어 든 음료 한 병.
@@ -185,7 +185,7 @@ sugar,caffeine,coffee,drink,tracker,log,diet,cut back,limit,starbucks,dutch bros
 Cutting back should be fun. Healthy, made trendy. SugarCap, the drink tracker made for you. Start by Feb 28, 2027 for an early bird exclusive cup skin.
 ```
 
-설명(2026-12-21 ASC 1.1.6 en-US·en-GB·en-AU·en-CA에 입력, 미제출, 다시 읽어 일치 확인). 아래는 en-US. 영국·호주·캐나다는 두 줄만 다르다: 메뉴 줄(GB "Search menus from Caffè Nero, Pret, Greggs and Tim Hortons in the UK, or Insomnia in Ireland", AU "Search Starbucks and Zarraffa's Coffee menus", CA "Search Starbucks and Booster Juice menus")과 카페인 근거("EFSA and FDA guidance"). 출시 무료 기간이라 구매 정보·약관 줄은 뺐다:
+설명(2026-12-21 ASC 1.1.6 en-US·en-GB·en-AU·en-CA에 입력, 2026-12-29 출시, 다시 읽어 일치 확인). 아래는 en-US. 영국·호주·캐나다는 두 줄만 다르다: 메뉴 줄(GB "Search menus from Caffè Nero, Pret, Greggs and Tim Hortons in the UK, or Insomnia in Ireland", AU "Search Starbucks and Zarraffa's Coffee menus", CA "Search Starbucks and Booster Juice menus")과 카페인 근거("EFSA and FDA guidance"). 출시 무료 기간이라 구매 정보·약관 줄은 뺐다:
 ```
 An iced coffee on the way to work, a sweet latte in the afternoon, one more drink on the way home.
 It's easy to lose track of how much sugar and caffeine you've had.
@@ -256,7 +256,7 @@ ASC에서 "Chinese (Traditional)" 현지화를 추가하고 아래를 넣는다.
 2027 年 2 月 28 日前開始使用 SugarCap，即可獲得早鳥限定特別杯子造型。
 ```
 
-설명(2026-12-21 ASC 1.1.6 zh-Hant에 입력, 미제출, 다시 읽어 일치 확인. 번체 문장은 원어민 확인 전. 구매 정보·약관 줄은 영어판과 같은 이유로 뺐다):
+설명(2026-12-21 ASC 1.1.6 zh-Hant에 입력, 2026-12-29 출시, 다시 읽어 일치 확인. 번체 문장은 원어민 확인 전. 구매 정보·약관 줄은 영어판과 같은 이유로 뺐다):
 ```
 早上一杯拿鐵、下午一杯手搖，晚上再來一瓶便利商店的飲料。
 一天到底喝了多少糖和咖啡因，常常喝完才想到。

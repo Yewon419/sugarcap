@@ -1,1 +1,423 @@
-{}
+{
+  "bluebottle:오지:both": {
+    "family": "coffee",
+    "type": "cold_brew",
+    "components": [
+      "coffee_base"
+    ],
+    "caffeine_source": "coffee",
+    "sweetness": "unsweetened"
+  },
+  "coffeebean:그린밸런스:both": {
+    "family": "juice",
+    "type": "bottled_juice",
+    "components": [
+      "fruit_base"
+    ],
+    "caffeine_source": "none",
+    "sweetness": "regular"
+  },
+  "coffeebean:달고나-크림-ib:both": {
+    "family": "blended",
+    "type": "non_coffee_frappe",
+    "flavors": [
+      "caramel"
+    ],
+    "components": [
+      "milk",
+      "syrup_or_sauce",
+      "cream_foam",
+      "ice_blended"
+    ],
+    "caffeine_source": "none",
+    "sweetness": "regular"
+  },
+  "coffeebean:바닐라빈-오트-블랙다이몬:both": {
+    "family": "coffee",
+    "type": "flavored_latte",
+    "flavors": [
+      "vanilla"
+    ],
+    "components": [
+      "espresso",
+      "plant_milk",
+      "syrup_or_sauce"
+    ],
+    "caffeine_source": "coffee",
+    "sweetness": "regular"
+  },
+  "compose:망고치케-소프트:both": {
+    "family": "blended",
+    "type": "shake",
+    "flavors": [
+      "mango"
+    ],
+    "components": [
+      "milk",
+      "ice_blended",
+      "fruit_base"
+    ],
+    "caffeine_source": "none",
+    "sweetness": "regular"
+  },
+  "compose:올데이-오트:hot": {
+    "family": "coffee",
+    "type": "cafe_latte",
+    "components": [
+      "espresso",
+      "plant_milk"
+    ],
+    "caffeine_source": "decaf",
+    "sweetness": "unsweetened"
+  },
+  "compose:올데이-오트:iced": {
+    "family": "coffee",
+    "type": "cafe_latte",
+    "components": [
+      "espresso",
+      "plant_milk"
+    ],
+    "caffeine_source": "decaf",
+    "sweetness": "unsweetened"
+  },
+  "compose:커피엔-역시-커피빵:both": {
+    "family": "coffee",
+    "type": "cream_coffee",
+    "components": [
+      "espresso",
+      "cream_foam",
+      "syrup_or_sauce"
+    ],
+    "caffeine_source": "coffee",
+    "sweetness": "regular"
+  },
+  "ediya:달달퐁당-오트-피스타치오:hot": {
+    "family": "non_coffee_latte",
+    "type": "grain_latte",
+    "flavors": [
+      "pistachio"
+    ],
+    "components": [
+      "plant_milk",
+      "syrup_or_sauce"
+    ],
+    "caffeine_source": "none",
+    "sweetness": "regular"
+  },
+  "ediya:달달퐁당-오트-피스타치오:iced": {
+    "family": "non_coffee_latte",
+    "type": "grain_latte",
+    "flavors": [
+      "pistachio"
+    ],
+    "components": [
+      "plant_milk",
+      "syrup_or_sauce"
+    ],
+    "caffeine_source": "none",
+    "sweetness": "regular"
+  },
+  "ediya:딸기퐁당-오트-피스타치오:iced": {
+    "family": "non_coffee_latte",
+    "type": "fruit_latte",
+    "flavors": [
+      "strawberry",
+      "pistachio"
+    ],
+    "components": [
+      "plant_milk",
+      "fruit_base",
+      "syrup_or_sauce"
+    ],
+    "caffeine_source": "none",
+    "sweetness": "regular"
+  },
+  "hollys:바닐라-딜라이트:hot": {
+    "family": "coffee",
+    "type": "flavored_latte",
+    "flavors": [
+      "vanilla"
+    ],
+    "components": [
+      "espresso",
+      "milk",
+      "syrup_or_sauce"
+    ],
+    "caffeine_source": "coffee",
+    "sweetness": "regular"
+  },
+  "hollys:바닐라-딜라이트:iced": {
+    "family": "coffee",
+    "type": "flavored_latte",
+    "flavors": [
+      "vanilla"
+    ],
+    "components": [
+      "espresso",
+      "milk",
+      "syrup_or_sauce"
+    ],
+    "caffeine_source": "coffee",
+    "sweetness": "regular"
+  },
+  "hollys:애사비:iced": {
+    "family": "yogurt",
+    "type": "fermented",
+    "flavors": [
+      "apple"
+    ],
+    "components": [
+      "fruit_base"
+    ],
+    "caffeine_source": "none",
+    "sweetness": "unsweetened"
+  },
+  "hollys:저당-바닐라-딜라이트:hot": {
+    "family": "coffee",
+    "type": "flavored_latte",
+    "flavors": [
+      "vanilla"
+    ],
+    "components": [
+      "espresso",
+      "milk",
+      "syrup_or_sauce"
+    ],
+    "caffeine_source": "coffee",
+    "sweetness": "less_sugar"
+  },
+  "hollys:저당-바닐라-딜라이트:iced": {
+    "family": "coffee",
+    "type": "flavored_latte",
+    "flavors": [
+      "vanilla"
+    ],
+    "components": [
+      "espresso",
+      "milk",
+      "syrup_or_sauce"
+    ],
+    "caffeine_source": "coffee",
+    "sweetness": "less_sugar"
+  },
+  "oozy:구슬톡톡-라임펀치:both": {
+    "family": "ade_soda",
+    "type": "ade",
+    "components": [
+      "fruit_base",
+      "carbonated",
+      "pearl"
+    ],
+    "caffeine_source": "none",
+    "sweetness": "regular"
+  },
+  "oozy:구슬톡톡-자몽펀치:both": {
+    "family": "ade_soda",
+    "type": "ade",
+    "flavors": [
+      "grapefruit"
+    ],
+    "components": [
+      "fruit_base",
+      "carbonated",
+      "pearl"
+    ],
+    "caffeine_source": "none",
+    "sweetness": "regular"
+  },
+  "oozy:꿀배-비타민:both": {
+    "family": "tea",
+    "type": "fruit_tea",
+    "flavors": [
+      "honey"
+    ],
+    "components": [
+      "fruit_base",
+      "syrup_or_sauce"
+    ],
+    "caffeine_source": "none",
+    "sweetness": "regular"
+  },
+  "oozy:망고오렌망:both": {
+    "family": "juice",
+    "type": "fresh_juice",
+    "flavors": [
+      "mango",
+      "orange"
+    ],
+    "components": [
+      "fruit_base"
+    ],
+    "caffeine_source": "none",
+    "sweetness": "regular"
+  },
+  "oozy:메리크리마스구마:both": {
+    "family": "blended",
+    "type": "non_coffee_frappe",
+    "flavors": [
+      "sweet_potato"
+    ],
+    "components": [
+      "milk",
+      "ice_blended",
+      "syrup_or_sauce"
+    ],
+    "caffeine_source": "none",
+    "sweetness": "regular"
+  },
+  "oozy:선셋위스키-논알콜:both": {
+    "family": "other",
+    "type": "other",
+    "components": [
+      "fruit_base"
+    ],
+    "caffeine_source": "none",
+    "sweetness": "regular"
+  },
+  "oozy:코크펍위스키-논알콜:both": {
+    "family": "ade_soda",
+    "type": "soda",
+    "components": [
+      "carbonated"
+    ],
+    "caffeine_source": "none",
+    "sweetness": "regular"
+  },
+  "oozy:피넛-프로틴-드링크:both": {
+    "family": "blended",
+    "type": "shake",
+    "components": [
+      "milk"
+    ],
+    "caffeine_source": "none",
+    "sweetness": "regular"
+  },
+  "paik:애사비:iced": {
+    "family": "yogurt",
+    "type": "fermented",
+    "flavors": [
+      "apple"
+    ],
+    "components": [
+      "fruit_base"
+    ],
+    "caffeine_source": "none",
+    "sweetness": "unsweetened"
+  },
+  "parisbaguette:비다-민티-라임향:both": {
+    "family": "other",
+    "type": "water",
+    "flavors": [
+      "mint"
+    ],
+    "components": [
+      "carbonated"
+    ],
+    "caffeine_source": "none",
+    "sweetness": "unsweetened"
+  },
+  "parisbaguette:비타톤-사과맛:both": {
+    "family": "other",
+    "type": "other",
+    "flavors": [
+      "apple"
+    ],
+    "components": [
+      "fruit_base"
+    ],
+    "caffeine_source": "none",
+    "sweetness": "regular"
+  },
+  "parisbaguette:비타톤-포도맛:both": {
+    "family": "other",
+    "type": "other",
+    "flavors": [
+      "grape"
+    ],
+    "components": [
+      "fruit_base"
+    ],
+    "caffeine_source": "none",
+    "sweetness": "regular"
+  },
+  "parisbaguette:생생-제주-유기농-감귤:both": {
+    "family": "juice",
+    "type": "bottled_juice",
+    "flavors": [
+      "citron"
+    ],
+    "components": [
+      "fruit_base"
+    ],
+    "caffeine_source": "none",
+    "sweetness": "regular"
+  },
+  "parisbaguette:짱구는-못말려-청포도맛-pet:both": {
+    "family": "juice",
+    "type": "bottled_juice",
+    "flavors": [
+      "grape"
+    ],
+    "components": [
+      "fruit_base"
+    ],
+    "caffeine_source": "none",
+    "sweetness": "regular"
+  },
+  "paulbassett:디카페인-밀크-소프트-아포가토:both": {
+    "family": "other",
+    "type": "other",
+    "components": [
+      "espresso",
+      "milk"
+    ],
+    "caffeine_source": "decaf",
+    "sweetness": "regular"
+  },
+  "theventi:알찬-옥수수-치즈팝콘-쉐이키:iced": {
+    "family": "blended",
+    "type": "shake",
+    "flavors": [
+      "grain"
+    ],
+    "components": [
+      "milk",
+      "ice_blended",
+      "syrup_or_sauce"
+    ],
+    "caffeine_source": "none",
+    "sweetness": "regular"
+  },
+  "twosome:레몬-커피:iced": {
+    "family": "coffee",
+    "type": "americano",
+    "flavors": [
+      "lemon"
+    ],
+    "components": [
+      "espresso",
+      "fruit_base",
+      "syrup_or_sauce"
+    ],
+    "caffeine_source": "coffee",
+    "sweetness": "regular"
+  },
+  "twosome:크림-카라멜:hot": {
+    "family": "tea",
+    "type": "hot_tea",
+    "flavors": [
+      "caramel"
+    ],
+    "caffeine_source": "none",
+    "sweetness": "unsweetened"
+  },
+  "twosome:크림-카라멜:iced": {
+    "family": "tea",
+    "type": "iced_tea",
+    "flavors": [
+      "caramel"
+    ],
+    "caffeine_source": "none",
+    "sweetness": "unsweetened"
+  }
+}

@@ -2,7 +2,7 @@ import Foundation
 import OSLog
 import StoreKit
 
-/// 얼리버드 선물(2026 특전, 대표님 2026-11-05). 2026년(한국 시각)에 앱을 처음 받은 사람은 스탬프 7칸에서
+/// 얼리버드 선물(2026 특전, 대표님 2026-11-05). 2026년(기기 현지 시각, 대표님 2026-11-26)에 앱을 처음 받은 사람은 스탬프 7칸에서
 /// 유리 공예 잔 두 개(`TradeCatalog.perks`)를 받는다. 지급은 `GiftStore.grantEarlyBird`.
 enum EarlyBird {
     static let year = 2026
@@ -12,10 +12,10 @@ enum EarlyBird {
     static let seenKey = "earlyBirdSeen"
     private static let logger = Logger(subsystem: "com.sugarcap.app", category: "gift")
 
-    /// 처음 받은 날이 한국 시각으로 2026년인지.
-    static func isEarly(firstDownload: Date) -> Bool {
+    /// 처음 받은 날이 그 시간대(판정 때 기기 현지 시각)로 2026년인지.
+    static func isEarly(firstDownload: Date, in timeZone: TimeZone) -> Bool {
         var calendar = Calendar(identifier: .gregorian)
-        calendar.timeZone = TimeZone(identifier: "Asia/Seoul") ?? .current
+        calendar.timeZone = timeZone
         return calendar.component(.year, from: firstDownload) == year
     }
 
@@ -36,7 +36,7 @@ enum EarlyBird {
         do {
             switch try await AppTransaction.shared {
             case .verified(let transaction):
-                let early = transaction.environment != .production || isEarly(firstDownload: transaction.originalPurchaseDate)
+                let early = transaction.environment != .production || isEarly(firstDownload: transaction.originalPurchaseDate, in: .current)
                 defaults.set(early, forKey: key)
                 return early
             case .unverified(_, let error):

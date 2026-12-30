@@ -119,17 +119,21 @@ final class StampTests: XCTestCase {
         XCTAssertFalse(candidates.contains { $0.id.hasPrefix("glass-") }, "특전 잔은 14칸 룰렛에 없다")
     }
 
-    func testEarlyBirdYearIsKoreanTime() throws {
+    func testEarlyBirdYearIsLocalTime() throws {
         let utc = try XCTUnwrap(TimeZone(identifier: "UTC"))
+        let seoul = try XCTUnwrap(TimeZone(identifier: "Asia/Seoul"))
+        let losAngeles = try XCTUnwrap(TimeZone(identifier: "America/Los_Angeles"))
         func at(_ text: String) throws -> Date {
             let formatter = ISO8601DateFormatter()
             formatter.timeZone = utc
             return try XCTUnwrap(formatter.date(from: text))
         }
-        XCTAssertTrue(EarlyBird.isEarly(firstDownload: try at("2025-12-31T15:30:00Z")), "한국 2026-01-01 00:30")
-        XCTAssertFalse(EarlyBird.isEarly(firstDownload: try at("2025-12-31T14:59:00Z")), "한국 2025-12-31 23:59")
-        XCTAssertTrue(EarlyBird.isEarly(firstDownload: try at("2026-12-31T14:59:00Z")), "한국 2026-12-31 23:59")
-        XCTAssertFalse(EarlyBird.isEarly(firstDownload: try at("2026-12-31T15:00:00Z")), "한국 2027-01-01 00:00")
+        XCTAssertTrue(EarlyBird.isEarly(firstDownload: try at("2025-12-31T15:30:00Z"), in: seoul), "한국 2026-01-01 00:30")
+        XCTAssertFalse(EarlyBird.isEarly(firstDownload: try at("2025-12-31T14:59:00Z"), in: seoul), "한국 2025-12-31 23:59")
+        XCTAssertTrue(EarlyBird.isEarly(firstDownload: try at("2026-12-31T14:59:00Z"), in: seoul), "한국 2026-12-31 23:59")
+        XCTAssertFalse(EarlyBird.isEarly(firstDownload: try at("2026-12-31T15:00:00Z"), in: seoul), "한국 2027-01-01 00:00")
+        XCTAssertTrue(EarlyBird.isEarly(firstDownload: try at("2027-01-01T07:30:00Z"), in: losAngeles), "LA 2026-12-31 23:30")
+        XCTAssertFalse(EarlyBird.isEarly(firstDownload: try at("2027-01-01T08:00:00Z"), in: losAngeles), "LA 2027-01-01 00:00")
     }
 
     func testEarlyBirdUsesTheStoredVerdict() async throws {

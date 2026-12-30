@@ -375806,7 +375806,17 @@
      "caffeine_variants": [],
      "caffeine_range": null
     }
-   ]
+   ],
+   "taxonomy": {
+    "family": "coffee",
+    "type": "cafe_latte",
+    "components": [
+     "espresso",
+     "plant_milk"
+    ],
+    "caffeine_source": "coffee",
+    "sweetness": "unsweetened"
+   }
   },
   {
    "id": "ediya:오트-커피:iced",
@@ -375835,7 +375845,17 @@
      "caffeine_variants": [],
      "caffeine_range": null
     }
-   ]
+   ],
+   "taxonomy": {
+    "family": "coffee",
+    "type": "cafe_latte",
+    "components": [
+     "espresso",
+     "plant_milk"
+    ],
+    "caffeine_source": "coffee",
+    "sweetness": "unsweetened"
+   }
   },
   {
    "id": "ediya:오트-콜드브루:iced",
@@ -396007,7 +396027,20 @@
       "caffeine"
      ]
     }
-   ]
+   ],
+   "taxonomy": {
+    "family": "ade_soda",
+    "type": "refresher",
+    "flavors": [
+     "strawberry",
+     "orange"
+    ],
+    "components": [
+     "fruit_base"
+    ],
+    "caffeine_source": "none",
+    "sweetness": "regular"
+   }
   },
   {
    "id": "theventi:딸기-오렌지-선셋-리프레시:iced",
@@ -396031,7 +396064,20 @@
       "caffeine"
      ]
     }
-   ]
+   ],
+   "taxonomy": {
+    "family": "ade_soda",
+    "type": "refresher",
+    "flavors": [
+     "strawberry",
+     "orange"
+    ],
+    "components": [
+     "fruit_base"
+    ],
+    "caffeine_source": "none",
+    "sweetness": "regular"
+   }
   },
   {
    "id": "theventi:딸기-초코-요아떼:iced",

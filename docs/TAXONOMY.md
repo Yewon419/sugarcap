@@ -123,6 +123,11 @@
 - 용량: 둘 다 `volume_ml`이 있으면 100ml당 값으로 순위를 매기고, 화면에는 한 잔 값과 아끼는 양을 보여 준다. 한쪽이라도 null이면 한 잔 값끼리 비교.
 - 추정값(`estimated`) 메뉴는 후보에서 뺀다. 아끼는 양을 게시값이 아닌 숫자로 보여 주지 않기 위해서다. 기록하려는 음료 쪽이 추정값이면 대안은 보여 주되 아끼는 양은 표시하지 않는다.
 
+앱 구현(2026-12-30, `Recommend/LighterAlternative.swift`)에서 실제 메뉴로 돌려 보고 더한 것:
+- 이름이 같은 메뉴의 HOT/ICED는 대안으로 치지 않는다.
+- 반대쪽 값이 20% 이상이면서 당 5 g·카페인 20 mg 이상 늘어나는 후보는 뺀다(이디야 토피넛 라떼 44 mg → 바닐라빈 딥라떼 202 mg이 당 대안으로 뽑혔다).
+- 같은 단계 안에서는 같은 온도 → 같은 맛 → 낮은 값 순.
+
 ## 6. 만드는 법과 검증
 
 1. **규칙 태깅** (`tools/scrape/sugarcap_scrape/taxonomy.py`): 이름·`category` 키워드 → `family`·`type`·`flavors`·`components`·`sweetness`. `cvs`는 K-FIND 대표식품명 → `family` 대응표가 대부분을 정한다(`탄산음료`→`ade_soda/soda`, `가공우유`→`milk/flavored_milk` 등).

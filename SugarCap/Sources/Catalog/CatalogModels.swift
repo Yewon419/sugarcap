@@ -45,6 +45,8 @@ struct Drink: Decodable, Identifiable, Hashable {
     /// 썸네일 액체 색 "#RRGGBB"(SPEC §9.7). 이름으로 고른 표시용 값이다. 옛 형식 카탈로그엔 없다.
     let liquidColor: String?
     let servings: [Serving]
+    /// 표준 분류(SPEC §9.12). 한국 카페 메뉴에만 있고, 분류하지 못한 메뉴·편의점·해외는 nil이다.
+    let taxonomy: DrinkTaxonomy?
 
     enum Temperature: String, Decodable {
         case hot
@@ -52,6 +54,18 @@ struct Drink: Decodable, Identifiable, Hashable {
         /// 브랜드가 온도를 구분해 게시하지 않았다는 뜻이다. "둘 다 가능"이 아니다.
         case both
     }
+}
+
+/// 값 목록과 뜻은 `docs/TAXONOMY.md`. 원격 카탈로그에 새 값이 와도 디코딩이 깨지지 않게 문자열로 둔다.
+struct DrinkTaxonomy: Decodable, Hashable {
+    let family: String
+    let type: String
+    let flavors: [String]?
+    let caffeineSource: String
+    let sweetness: String
+    /// 이 메뉴가 디카페인·제로 버전일 때 원래 메뉴의 `drink.id`.
+    let decafOf: String?
+    let zeroOf: String?
 }
 
 struct Serving: Decodable, Identifiable, Hashable {

@@ -149,6 +149,7 @@ struct CatalogIndex {
     private let drinksByServingID: [String: Drink]
     private let searchNamesByDrinkID: [String: [DrinkSearchName]]
     private let flagshipDrinkIDs: Set<String>
+    private let drinksByType: [String: [Drink]]
 
     init(catalog: Catalog) {
         self.catalog = catalog
@@ -166,12 +167,20 @@ struct CatalogIndex {
         self.flagshipDrinkIDs = Set(
             catalog.drinks.filter { Self.flagshipMenus[$0.brandId]?.contains($0.name) == true }.map(\.id)
         )
+        var drinksByType: [String: [Drink]] = [:]
+        for drink in catalog.drinks {
+            guard let type = drink.taxonomy?.type else { continue }
+            drinksByType[type, default: []].append(drink)
+        }
+        self.drinksByType = drinksByType
     }
 
     func brand(id: String) -> Brand? { brandsByID[id] }
     func drinks(brandID: String) -> [Drink] { drinksByBrandID[brandID] ?? [] }
     func serving(id: String) -> Serving? { servingsByID[id] }
     func drink(servingID: String) -> Drink? { drinksByServingID[servingID] }
+    /// 그 표준 유형(`taxonomy.type`)의 메뉴, 카탈로그 순서.
+    func drinks(type: String) -> [Drink] { drinksByType[type] ?? [] }
 
     /// 편의점은 같은 순위 안에서 카페 뒤에 둔다. 제품이 만 개가 넘어 카페 메뉴를 밀어낸다.
     static let convenienceStoreID = "cvs"

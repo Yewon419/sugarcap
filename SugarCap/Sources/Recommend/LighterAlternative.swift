@@ -15,6 +15,8 @@ enum LighterAlternatives {
     static let limit = 2
     static let minimumSavedSugarG = 5.0
     static let minimumSavedShare = 0.2
+    /// 비율로는 20%가 넘어도 이만큼도 안 줄면 권하지 않는다(7 g → 5 g, 대표님 2026-12-30).
+    static let sugarFloorG = 3.0
 
     /// 작을수록 먼저. 같은 단계 안에서는 같은 온도 → 같은 맛 → 낮은 값 순이다.
     private struct Rank: Comparable {
@@ -34,14 +36,15 @@ enum LighterAlternatives {
     }
 
     /// 두 번 이상 기록한 음료를 자주 마신 순서로 훑어, 오늘 남은 양 안에 드는 대안을 최대 `limit`개.
+    /// - Parameter picks: 위 "지금 어울리는 음료"에 나온 음료. 대안이 그중 하나면 다시 보여 주지 않는다.
     static func forHabits(
-        profile: TasteProfile, side: CupSide, budget: DrinkBudget, catalog: CatalogIndex
+        profile: TasteProfile, side: CupSide, budget: DrinkBudget, catalog: CatalogIndex, picks: [DrinkRecommendation]
     ) -> [LighterAlternative] {
         var found: [LighterAlternative] = []
-        var seen = Set<String>()
+        var seen = Set(picks.map(\.quick.selection.drink.id))
         for logged in profile.drinks where logged.count >= 2 {
             guard let alternative = find(for: logged.quick, side: side, catalog: catalog, accepting: budget.allows),
-                seen.insert(alternative.quick.key).inserted
+                seen.insert(alternative.quick.selection.drink.id).inserted
             else { continue }
             found.append(alternative)
             if found.count == limit { break }
@@ -106,6 +109,7 @@ enum LighterAlternatives {
 
     private static func isLighter(_ amount: Double, than base: Double, side: CupSide) -> Bool {
         let saved = base - amount
+        guard side != .sugar || saved >= sugarFloorG else { return false }
         return saved >= base * minimumSavedShare || (side == .sugar && saved >= minimumSavedSugarG)
     }
 

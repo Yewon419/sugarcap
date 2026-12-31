@@ -13,6 +13,8 @@ enum EntryPath: String, Sendable {
     case brandMenu
     case favorite
     case recent
+    /// 기록 시트의 추천·더 가벼운 선택.
+    case recommend
     case manual
     /// Large 위젯 선반(앱을 열지 않고 기록).
     case widget

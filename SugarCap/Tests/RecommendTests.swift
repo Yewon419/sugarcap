@@ -1,4 +1,7 @@
 import XCTest
+#if canImport(UIKit)
+import UIKit
+#endif
 
 @testable import SugarCap
 
@@ -187,19 +190,21 @@ final class RecommendTests: XCTestCase {
     /// 분류된 메뉴 전부를 돌려 규칙을 어기는 대안이 하나도 없는지, 충분히 많은 메뉴에 대안이 나오는지 본다.
     func testAlternativesFollowTheRulesAcrossTheCatalog() throws {
         let catalog = try index()
-        for (side, minimum) in [(CupSide.sugar, 10.0), (.caffeine, 50.0)] {
+        for (side, minimum) in [(CupSide.sugar, 0.0), (.caffeine, 50.0)] {
             var bases = 0
             var found = 0
             for drink in catalog.classifiedDrinks {
                 let base = try XCTUnwrap(QuickDrink(firstServingOf: drink, catalog: catalog))
                 guard let amount = base.selection.amount(side), amount >= minimum else { continue }
-                bases += 1
+                let isCounted = side == .caffeine || amount >= 10
+                if isCounted { bases += 1 }
                 guard let alternative = LighterAlternatives.find(for: base, side: side, catalog: catalog, accepting: { _ in true })
                 else { continue }
-                found += 1
+                if isCounted { found += 1 }
                 let lighter = try XCTUnwrap(alternative.quick.selection.publishedAmount(side), alternative.id)
                 let saved = amount - lighter
                 XCTAssertTrue(saved >= amount * 0.2 || (side == .sugar && saved >= 5), alternative.id)
+                XCTAssertTrue(side == .caffeine || saved >= 3, alternative.id)
                 XCTAssertFalse(alternative.quick.brand == base.brand && alternative.quick.name == base.name, alternative.id)
                 XCTAssertEqual(alternative.saved == nil, base.selection.publishedAmount(side) == nil, alternative.id)
                 if let before = base.selection.amount(side.other), let after = alternative.quick.selection.amount(side.other) {
@@ -231,12 +236,35 @@ final class RecommendTests: XCTestCase {
         let catalog = try index()
         for persona in try personas(catalog) {
             let profile = TasteProfile(logs: persona.logs, catalog: catalog, now: persona.now, calendar: calendar)
+            let picks = recommend(persona, catalog)
             for side in persona.budget.trackedSides {
-                let found = LighterAlternatives.forHabits(profile: profile, side: side, budget: persona.budget, catalog: catalog)
+                let found = LighterAlternatives.forHabits(
+                    profile: profile, side: side, budget: persona.budget, catalog: catalog, picks: picks)
                 XCTAssertLessThanOrEqual(found.count, LighterAlternatives.limit)
                 XCTAssertTrue(found.allSatisfy { persona.budget.allows($0.quick.selection) }, persona.name)
             }
         }
+    }
+
+    /// 위에 추천으로 나온 음료는 "더 가벼운 선택"에 다시 나오지 않는다(대표님 2026-12-30).
+    func testHabitAlternativesSkipDrinksAlreadyRecommended() throws {
+        let catalog = try index()
+        var skipped = 0
+        for persona in try personas(catalog) {
+            let profile = TasteProfile(logs: persona.logs, catalog: catalog, now: persona.now, calendar: calendar)
+            for side in persona.budget.trackedSides {
+                let before = LighterAlternatives.forHabits(
+                    profile: profile, side: side, budget: persona.budget, catalog: catalog, picks: [])
+                for item in before {
+                    let pick = DrinkRecommendation(quick: item.quick, reason: .usual, score: 1)
+                    let after = LighterAlternatives.forHabits(
+                        profile: profile, side: side, budget: persona.budget, catalog: catalog, picks: [pick])
+                    XCTAssertFalse(after.contains { $0.quick.selection.drink.id == item.quick.selection.drink.id }, persona.name)
+                    skipped += 1
+                }
+            }
+        }
+        XCTAssertGreaterThan(skipped, 0)
     }
 
     // MARK: - 결과표
@@ -279,12 +307,15 @@ final class RecommendTests: XCTestCase {
         let catalog = try index()
         for persona in try personas(catalog) {
             print("[추천] ## \(persona.name)")
-            for pick in recommend(persona, catalog) {
+            let picks = recommend(persona, catalog)
+            for pick in picks {
                 print("[추천] \(pick.reason) | \(line(pick.quick))")
             }
             let profile = TasteProfile(logs: persona.logs, catalog: catalog, now: persona.now, calendar: calendar)
             for side in persona.budget.trackedSides {
-                for item in LighterAlternatives.forHabits(profile: profile, side: side, budget: persona.budget, catalog: catalog) {
+                let found = LighterAlternatives.forHabits(
+                    profile: profile, side: side, budget: persona.budget, catalog: catalog, picks: picks)
+                for item in found {
                     print("[추천] 대안 \(side.rawValue) \(line(item.base)) → \(line(item.quick))")
                 }
             }
@@ -294,4 +325,47 @@ final class RecommendTests: XCTestCase {
     private func line(_ quick: QuickDrink) -> String {
         "\(quick.meta) \(quick.name) 당 \(Amount.text(quick.selection.sugarG, unit: "g")) 카페인 \(Amount.text(quick.selection.caffeineMg, unit: "mg"))"
     }
+
+    // MARK: - 화면 문구·사진
+
+    func testLongNamesBreakBetweenWords() {
+        XCTAssertEqual(TitleLines.balanced("아이스 스타벅스 돌체 라떼"), "아이스 스타벅스\n돌체 라떼")
+        XCTAssertEqual(TitleLines.balanced("디카페인 빽사이즈 아메리카노"), "디카페인 빽사이즈\n아메리카노")
+        XCTAssertEqual(TitleLines.balanced("블랙 밀크티 + 펄"), "블랙 밀크티\n+ 펄")
+        XCTAssertEqual(TitleLines.balanced("짱구는 못말려 청포도맛(PET 병)"), "짱구는 못말려\n청포도맛(PET 병)")
+        XCTAssertNil(TitleLines.balanced("카페라떼"))
+    }
+
+    func testEveryTypeFamilyAndFlavorInCatalogHasAName() throws {
+        for drink in try index().classifiedDrinks {
+            guard let taxonomy = drink.taxonomy, taxonomy.type != "other" else { continue }
+            XCTAssertNotNil(RecommendationText.typeName(taxonomy.type), taxonomy.type)
+            XCTAssertNotNil(RecommendationText.familyName(taxonomy.family) ?? (taxonomy.family == "other" ? "" : nil), taxonomy.family)
+            for flavor in taxonomy.flavors ?? [] {
+                XCTAssertNotNil(RecommendationText.flavorName(flavor), flavor)
+            }
+        }
+    }
+
+    func testPhotoMatchesTheDrink() throws {
+        let catalog = try index()
+        let americano = try quick("starbucks", "아이스 카페 아메리카노", in: catalog).selection.drink
+        XCTAssertEqual(RecommendPhoto.card(for: americano), .coldBrew)
+        XCTAssertEqual(RecommendPhoto.lead(for: americano, side: .caffeine), .leadAmericano)
+        XCTAssertEqual(RecommendPhoto.lead(for: americano, side: .sugar), .leadAmericanoLight)
+        let ade = try quick("mega", "자몽에이드", in: catalog).selection.drink
+        XCTAssertEqual(RecommendPhoto.lead(for: ade, side: .caffeine), .leadGrapefruitAde)
+
+        for drink in catalog.classifiedDrinks where drink.temperature == .hot {
+            XCTAssertTrue([nil, .hotLatte].contains(RecommendPhoto.card(for: drink)), "\(drink.name)에 차가운 음료 사진")
+        }
+    }
+
+    #if canImport(UIKit)
+    func testEveryPhotoIsInTheAssetCatalog() {
+        for photo in RecommendPhoto.allCases {
+            XCTAssertNotNil(UIImage(named: photo.assetName, in: .main, with: nil), "\(photo.assetName) 에셋 없음")
+        }
+    }
+    #endif
 }

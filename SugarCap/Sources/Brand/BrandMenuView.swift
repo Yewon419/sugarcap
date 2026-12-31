@@ -15,7 +15,8 @@ struct BrandMenuView: View {
     let catalog: CatalogIndex
     let todayTotals: DayTotals
     let limits: DailyLimits
-    let onAdd: (ServingSelection) -> Void
+    /// 패널에서 다른 브랜드의 더 가벼운 음료로 바꿀 수 있어 브랜드도 같이 넘긴다.
+    let onAdd: (ServingSelection, Brand) -> Void
     let onManualEntry: () -> Void
     /// 메뉴를 연 화면. 결과 0개 검색어를 보낼 때 같이 보낸다(이용 기록 §9.10).
     let place: EntryPlace
@@ -58,7 +59,7 @@ struct BrandMenuView: View {
         limits: DailyLimits,
         menuQuery: String = "",
         place: EntryPlace,
-        onAdd: @escaping (ServingSelection) -> Void,
+        onAdd: @escaping (ServingSelection, Brand) -> Void,
         onManualEntry: @escaping () -> Void
     ) {
         self.brand = brand
@@ -151,10 +152,12 @@ struct BrandMenuView: View {
             Button("확인", role: .cancel) {}
         }
         .sheet(item: $panelDrink) { drink in
-            ServingPanel(drink: drink, brand: brand, todayTotals: todayTotals, limits: limits) { selection in
+            ServingPanel(
+                drink: drink, brand: brand, catalog: catalog, todayTotals: todayTotals, limits: limits, place: place
+            ) { selection, brand in
                 // 패널을 먼저 닫고 기록한다. 기록하면 오늘 루트로 돌아간다(§4.2).
                 panelDrink = nil
-                onAdd(selection)
+                onAdd(selection, brand)
             }
         }
     }

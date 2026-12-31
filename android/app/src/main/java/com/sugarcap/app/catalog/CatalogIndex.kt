@@ -21,6 +21,8 @@ class CatalogIndex(val catalog: Catalog) {
         catalog.drinks.associate { it.id to it.searchNames }
     private val flagshipDrinkIds: Set<String> =
         catalog.drinks.filter { flagshipMenus[it.brandId]?.contains(it.name) == true }.map { it.id }.toSet()
+    private val drinksByType: Map<String, List<Drink>> =
+        catalog.drinks.mapNotNull { drink -> drink.taxonomy?.let { it.type to drink } }.groupBy({ it.first }, { it.second })
 
     fun brand(id: String): Brand? = brandsById[id]
 
@@ -29,6 +31,9 @@ class CatalogIndex(val catalog: Catalog) {
     fun serving(id: String): Serving? = servingsById[id]
 
     fun drink(servingId: String): Drink? = drinksByServingId[servingId]
+
+    /** 그 표준 유형(`taxonomy.type`)의 메뉴, 카탈로그 순서. iOS `drinks(type:)`(drinks(brandId)와 시그니처가 겹쳐 이름을 바꿨다). */
+    fun drinksOfType(type: String): List<Drink> = drinksByType[type].orEmpty()
 
     /** 기록 시트 검색(브랜드 전체), 최대 `limit`개. 같은 순위 안에서는 카페 → 편의점, 그다음 브랜드 격자 순서. */
     fun search(text: String, limit: Int = 60): List<Drink> {

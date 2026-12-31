@@ -52,6 +52,8 @@ data class Drink(
     /** 썸네일 액체 색 "#RRGGBB"(SPEC §9.7). */
     @SerialName("liquid_color") val liquidColor: String? = null,
     val servings: List<Serving>,
+    /** 표준 분류(SPEC §9.12, docs/TAXONOMY.md). 한국 카페 메뉴에만 있고, 편의점·해외·정체 모를 메뉴는 null. */
+    val taxonomy: DrinkTaxonomy? = null,
 ) {
     @Serializable
     enum class Temperature {
@@ -62,6 +64,21 @@ data class Drink(
         @SerialName("both") BOTH,
     }
 }
+
+/** 값은 enum이 아니라 문자열로 읽는다. 파이프라인이 유형을 늘려도 옛 앱이 카탈로그 전체 디코딩에 실패하지 않게. */
+@Serializable
+data class DrinkTaxonomy(
+    val family: String,
+    val type: String,
+    val flavors: List<String> = emptyList(),
+    val components: List<String> = emptyList(),
+    @SerialName("caffeine_source") val caffeineSource: String,
+    val sweetness: String,
+    /** 이 메뉴가 디카페인 짝인 원래 메뉴의 drink id. */
+    @SerialName("decaf_of") val decafOf: String? = null,
+    /** 이 메뉴가 제로 짝인 원래 메뉴의 drink id. */
+    @SerialName("zero_of") val zeroOf: String? = null,
+)
 
 @Serializable
 data class Serving(

@@ -53,7 +53,8 @@ enum DrinkTutorial {
         )
         let drink = Drink(
             id: "\(brandID):strawberry-latte:iced", brandId: brandID, name: String(localized: "딸기 라떼"), nameEn: nil,
-            category: String(localized: "라떼"), temperature: .iced, liquidColor: "#F2A9BB", servings: [serving]
+            category: String(localized: "라떼"), temperature: .iced, liquidColor: "#F2A9BB", servings: [serving],
+            taxonomy: nil
         )
         return CatalogIndex(catalog: Catalog(schemaVersion: CatalogStore.supportedSchemaVersion, builtAt: "", brands: [brand], drinks: [drink]))
     }

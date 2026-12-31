@@ -45,12 +45,44 @@ struct Drink: Decodable, Identifiable, Hashable {
     /// 썸네일 액체 색 "#RRGGBB"(SPEC §9.7). 이름으로 고른 표시용 값이다. 옛 형식 카탈로그엔 없다.
     let liquidColor: String?
     let servings: [Serving]
+    /// 표준 분류(SPEC §9.12, `docs/TAXONOMY.md`). 한국 카페 메뉴에만 있고, 편의점·해외·정체 모를 메뉴는 nil.
+    let taxonomy: DrinkTaxonomy?
 
     enum Temperature: String, Decodable {
         case hot
         case iced
         /// 브랜드가 온도를 구분해 게시하지 않았다는 뜻이다. "둘 다 가능"이 아니다.
         case both
+    }
+}
+
+/// 값은 enum이 아니라 문자열로 읽는다. 파이프라인이 유형을 늘려도 옛 앱이 카탈로그 전체 디코딩에 실패하지 않게.
+struct DrinkTaxonomy: Decodable, Hashable {
+    let family: String
+    let type: String
+    let flavors: [String]
+    let components: [String]
+    let caffeineSource: String
+    let sweetness: String
+    /// 이 메뉴가 디카페인 짝인 원래 메뉴의 drink id.
+    let decafOf: String?
+    /// 이 메뉴가 제로 짝인 원래 메뉴의 drink id.
+    let zeroOf: String?
+
+    private enum CodingKeys: String, CodingKey {
+        case family, type, flavors, components, caffeineSource, sweetness, decafOf, zeroOf
+    }
+
+    init(from decoder: any Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        family = try container.decode(String.self, forKey: .family)
+        type = try container.decode(String.self, forKey: .type)
+        flavors = try container.decodeIfPresent([String].self, forKey: .flavors) ?? []
+        components = try container.decodeIfPresent([String].self, forKey: .components) ?? []
+        caffeineSource = try container.decode(String.self, forKey: .caffeineSource)
+        sweetness = try container.decode(String.self, forKey: .sweetness)
+        decafOf = try container.decodeIfPresent(String.self, forKey: .decafOf)
+        zeroOf = try container.decodeIfPresent(String.self, forKey: .zeroOf)
     }
 }
 

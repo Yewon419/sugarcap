@@ -308,6 +308,13 @@ jobs:
           shoot paywall-no-trial light large -mockPro YES -mockProNoTrial YES -screenshotPaywall YES
           shoot record light large -seedDemo YES -screenshotRecord YES
           shoot record-type-ax-xl light accessibility-extra-large -seedDemo YES -screenshotRecord YES
+          # 추천(SPEC §9.13). 데모 기록은 카탈로그 음료가 아니라 취향을 `-screenshotRecommend`로 넣는다(저장 안 함).
+          shoot record-recommend light large -seedDemo YES -screenshotRecord YES -screenshotRecommend coffee
+          shoot record-recommend-caffeine light large -seedDemo YES -screenshotSide caffeine -screenshotRecord YES -screenshotRecommend coffee
+          shoot record-recommend-fruit light large -seedDemo YES -screenshotRecord YES -screenshotRecommend fruit
+          shoot record-recommend-swaps light large -seedDemo YES -screenshotRecord YES -screenshotRecommend coffee -screenshotRecommendSwaps YES
+          shoot record-recommend-type-ax-xl light accessibility-extra-large -seedDemo YES -screenshotRecord YES -screenshotRecommend coffee
+          shoot record-recommend-panel light large -seedDemo YES -screenshotBrand starbucks -screenshotBrandQuery "돌체" -screenshotBrandPanel YES
           # 검색어가 브랜드에 걸리면 브랜드 줄이 먼저, "브랜드 + 메뉴"면 그 브랜드 안 결과(2026-11-10).
           shoot record-search-brand light large -seedDemo YES -screenshotRecord YES -screenshotRecordQuery "커피"
           shoot record-search-brand-menu light large -seedDemo YES -screenshotRecord YES -screenshotRecordQuery "스타벅스 라떼"

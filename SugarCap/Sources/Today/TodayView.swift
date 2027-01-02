@@ -243,7 +243,7 @@ struct TodayView: View {
                         limits: limits,
                         menuQuery: route.menuQuery,
                         place: .today,
-                        onAdd: { selection in
+                        onAdd: { selection, brand in
                             guard tutorial == nil else {
                                 addTutorialEntry(selection.makeEntry(brandName: brand.name, at: AppClock.now))
                                 return

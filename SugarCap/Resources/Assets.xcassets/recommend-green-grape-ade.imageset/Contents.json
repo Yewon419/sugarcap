@@ -1,0 +1,13 @@
+{
+  "images": [
+    {
+      "filename": "recommend-green-grape-ade.jpg",
+      "idiom": "universal",
+      "scale": "3x"
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  }
+}

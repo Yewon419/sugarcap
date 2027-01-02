@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>기록 시트 · 추천 (2026-12-30)</title>
+<!-- 추천 결과(DATA)는 SugarCap/Sources/Recommend 계산부를 실제 카탈로그로 돌려 뽑은 값이다. 손으로 고치지 않는다.
+     리포 루트에서 `py -m http.server --bind 127.0.0.1` → /design/proto/record-recommend.html -->
+<style>
+@font-face{font-family:P;font-weight:400;src:url(../../SugarCap/Resources/Fonts/Pretendard-Regular.otf)}
+@font-face{font-family:P;font-weight:500;src:url(../../SugarCap/Resources/Fonts/Pretendard-Medium.otf)}
+@font-face{font-family:P;font-weight:600;src:url(../../SugarCap/Resources/Fonts/Pretendard-SemiBold.otf)}
+@font-face{font-family:P;font-weight:700;src:url(../../SugarCap/Resources/Fonts/Pretendard-Bold.otf)}
+@font-face{font-family:P;font-weight:900;src:url(../../SugarCap/Resources/Fonts/Pretendard-Black.otf)}
+@font-face{font-family:Anton;src:url(../../SugarCap/Resources/Fonts/Anton-Regular.ttf)}
+@font-face{font-family:Archivo;src:url(../../SugarCap/Resources/Fonts/ArchivoBlack-Regular.ttf)}
+:root{--ink:#18181b;--sub:rgba(60,60,67,.62);--line:rgba(60,60,67,.18)}
+*{box-sizing:border-box;margin:0}
+body{font-family:P,sans-serif;background:#c9ccd2;color:#09090b;padding:32px;letter-spacing:-.01em}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;text-align:left;cursor:pointer}
+.board{display:flex;flex-wrap:wrap;gap:36px 28px;align-items:flex-start}
+.col>h2{font-size:16px;font-weight:700;margin:0 0 12px 4px}
+.phone{width:402px;height:874px;border-radius:48px;overflow:hidden;position:relative;background:#b4b6bb}
+.phone.tall{height:auto}
+.time{position:absolute;top:22px;left:52px;font-weight:600;font-size:17px}
+.island{position:absolute;top:13px;left:50%;width:126px;height:37px;margin-left:-63px;border-radius:19px;background:#000}
+.sheet{position:absolute;inset:62px 0 0;background:#f6f6f7;border-radius:38px 38px 0 0;display:flex;flex-direction:column}
+.tall .sheet{position:relative;inset:auto;margin-top:62px}
+.grab{width:36px;height:5px;border-radius:3px;background:#c0c0c4;margin:5px auto 0;flex:none}
+.head{display:flex;justify-content:space-between;padding:27px 24px 0;font-size:11px;font-weight:600;letter-spacing:1.3px}
+.head i{display:inline-block;width:5px;height:5px;border:solid var(--sub);border-width:1.6px 1.6px 0 0;transform:rotate(45deg);margin:0 0 1px 5px}
+.search{margin:28px 20px 6px;height:52px;border-radius:26px;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.05);display:flex;align-items:center;gap:12px;padding:0 17px;font-size:17px;color:#b5b5ba;flex:none}
+.scroll{overflow-y:auto;scrollbar-width:none;flex:1}
+.scroll::-webkit-scrollbar,.rail::-webkit-scrollbar{display:none}
+.kick{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:30px 24px 10px;font-size:11px;font-weight:600;letter-spacing:1.3px}
+.kick:first-child{padding-top:12px}
+.kick span{font-weight:400;font-size:12px;letter-spacing:0;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}
+.subkick{padding:16px 24px 4px;font-size:11px;font-weight:500;letter-spacing:1.2px;color:var(--sub)}
+.add{isolation:isolate;width:44px;height:44px;display:grid;place-items:center;flex:none;margin:-2px}
+.add::before{content:'';grid-area:1/1;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.7);border:1px solid rgba(24,24,27,.35)}
+.add svg{grid-area:1/1;z-index:1}
+.add,.bcard{transition:transform .12s ease-out}
+.add:active,.bcard:active{transform:scale(.97)}
+
+.why{font-size:12px;font-weight:500;color:var(--sub);line-height:16px}
+.nm{font-size:16px;font-weight:600;line-height:20px;letter-spacing:-.3px;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+.mt{font-size:12px;line-height:16px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.fig{font-size:22px;font-weight:700;letter-spacing:-.6px;line-height:26px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fig small{font-size:13px;font-weight:500;letter-spacing:0;margin-left:1px}
+
+/* 매거진 편집(대표님 2026-12-30). 페이월·월 통계의 문법: Anton 큰 숫자, 두 줄 괘선, 가장자리까지 닿는 사진.
+   recommend-img 의 새 컷은 제미나이로 뽑았다(2026-12-30). tmp-* 는 임시 사진. */
+.mast{margin:14px 20px 0;padding-bottom:9px;border-bottom:3px double var(--ink);display:flex;justify-content:space-between;align-items:flex-end}
+.mast h3{font-size:26px;line-height:30px;font-weight:900;letter-spacing:-.02em}
+.mast span{font-size:12px;color:var(--sub);padding-bottom:4px;white-space:nowrap}
+.big{font-family:Anton;font-weight:400;line-height:.95;letter-spacing:0;color:var(--data);white-space:nowrap}
+.big small{font-size:.36em;margin-left:.08em}
+.sug{--data:#698394}.cafe{--data:#4a3226}
+.lead{position:relative;height:316px;background:#f3f5f8 center/cover;margin-top:12px}
+.lead .in{position:absolute;left:20px;top:16px;bottom:18px;width:210px;display:flex;flex-direction:column}
+.lead .big{font-size:128px;margin:6px 0 auto -3px}
+.lead .nm{max-width:176px;font-size:22px;line-height:27px;font-weight:900;letter-spacing:-.02em;margin:0 0 5px}
+.lead .add,.pic .add{position:absolute;right:16px;bottom:14px}
+.lead .add::before,.pic .add::before{background:rgba(255,255,255,.92)}
+.cafe .lead .big{font-size:104px}
+.lead.dark{--data:#fff;color:#fff;background-color:#0b0806}.lead.dark .why,.lead.dark .mt{color:rgba(255,255,255,.72)}
+.pair{display:grid;grid-template-columns:1.32fr 1fr;padding:0 20px;margin-top:14px;gap:14px}
+.pic{position:relative;background:#f3f5f8 center/cover}
+.pair .pic{height:176px}.pair>div+div .pic{height:132px}
+.pair>div+div{border-left:1px solid var(--line);padding-left:14px}
+.pair .pic .add{right:6px;bottom:6px}
+.pair .big{font-size:52px;margin:10px 0 7px}.pair>div+div .big{font-size:44px;margin-top:10px}
+.pair .nm{font-weight:700;margin:2px 0 4px}
+.swap{padding:0 20px;margin-top:32px}
+.swap h4{font-size:20px;font-weight:900;letter-spacing:-.02em;padding-top:9px;border-top:3px double var(--ink);margin-bottom:12px}
+.sw{display:flex;gap:14px;align-items:stretch;min-height:136px}
+.sw+.sw{margin-top:14px;flex-direction:row-reverse}
+.sw .pic{width:132px;flex:none}.sw .pic .add{right:6px;bottom:6px}
+.sw .tx{display:flex;flex-direction:column;justify-content:center}
+.sw .inst{max-width:100%}.sw .big{font-size:58px;margin:2px 0 8px}
+.sw .nm{font-weight:700;margin-bottom:3px}
+
+/* 줄 */
+.row{display:flex;align-items:center;gap:12px;padding:12px 24px;position:relative}
+.row::after{content:'';position:absolute;left:24px;right:0;bottom:0;border-bottom:1px solid var(--line)}
+.tx{flex:1;min-width:0}
+.row .nm,.lrow .nm{margin-bottom:3px}
+.row .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .mt{white-space:normal}
+.star{width:32px;margin-left:-6px;display:grid;place-items:center;flex:none}
+/* 더 가벼운 선택 */
+.group{margin:0 20px;border-radius:16px;background:rgba(255,255,255,.85);border:1px solid #fff}
+.lrow{display:flex;align-items:center;gap:12px;padding:14px;position:relative;width:100%}
+.lrow+.lrow::before{content:'';position:absolute;top:0;left:70px;right:0;border-top:1px solid var(--line)}
+.inst{display:flex;width:max-content;max-width:calc(100% + 68px);font-size:12px;line-height:16px;color:var(--sub);margin-bottom:3px}
+.inst span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.inst b{font-weight:400;flex:none;margin-left:3px}
+
+.note{padding:8px 24px;font-size:13px;line-height:1.5;color:var(--sub);word-break:keep-all}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 20px 40px}
+.bcard{min-height:86px;border-radius:16px;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.95);padding:14px;display:flex;gap:10px}
+.bcard div{display:flex;flex-direction:column;justify-content:space-between}
+.bcard b{font-size:17px;font-weight:600;letter-spacing:-.3px}.bcard small{font-size:11px;letter-spacing:.5px;color:var(--sub)}
+.bcard.dash{background:none;border:1px dashed rgba(60,60,67,.3)}
+
+/* 음료 패널 */
+.panel{position:absolute;left:8px;right:8px;bottom:8px;height:452px;border-radius:28px 28px 40px 40px;background:#f6f6f7;padding:0 20px}
+.panel,.shade{z-index:2}
+.shade{position:absolute;inset:0;background:rgba(0,0,0,.2)}
+.ptop{display:flex;gap:12px;padding-top:13px}
+.ptop .k{font-size:11px;font-weight:600;letter-spacing:1.3px;margin:1px 0 6px}
+.ptop h3{font-size:24px;line-height:28px;font-weight:700;letter-spacing:-.5px;word-break:keep-all;text-wrap:balance}
+.ptop .x{font-size:15px;margin:12px 4px 0 6px;white-space:nowrap}
+.imp{display:flex;align-items:center;gap:12px;padding:18px 0;text-align:center;font-size:12px;line-height:17px;color:var(--sub)}
+.imp>div{flex:1}.imp img{width:74px;height:104px;object-fit:contain;object-position:bottom}
+.imp .k{font-size:11px;font-weight:600;letter-spacing:1.3px;color:#09090b}
+.imp .n{font-size:36px;line-height:44px;font-weight:700;letter-spacing:-1.2px;color:#77777b}.imp .n i{font:500 22px P;margin:0 6px}.imp .n small{font-size:15px;font-weight:500;letter-spacing:0;margin-left:2px}
+.act{display:flex;align-items:center;gap:14px}
+.act .st{width:34px;height:34px;border-radius:50%;background:#e6e6e9;display:grid;place-items:center}
+.act b{font-size:17px}.cta{flex:1;height:52px;border-radius:26px;background:var(--ink);color:#fff;font-weight:600;font-size:17px;display:grid;place-items:center;margin-left:2px}
+.panel .pk{font-size:11px;font-weight:600;letter-spacing:1.3px;padding:20px 4px 8px}
+.panel .group{margin:0}
+.panel .lrow{padding:11px 14px}
+</style>
+</head>
+<body>
+<div class="board" id="board"></div>
+<script>
+const DATA={"both":{"alts":{"caffeine":[{"base":{"brand":"starbucks","caf":150,"color":"#4A2C1D","est":false,"meta":"스타벅스 · ICED · Tall","name":"아이스 카페 아메리카노","sugar":0},"quick":{"brand":"paik","caf":1.6,"color":"#4A2C1D","est":false,"meta":"빽다방 · ICED","name":"디카페인 빽사이즈 아메리카노","sugar":0},"saved":148.4}],"sugar":[]},"picks":[{"drink":{"brand":"paik","caf":1.2,"color":"#4A2C1D","est":false,"meta":"빽다방 · ICED","name":"디카페인 아메리카노","sugar":0},"reason":"type(\"americano\")"},{"drink":{"brand":"hollys","caf":6,"color":"#4A2C1D","est":false,"meta":"할리스 · ICED · Regular","name":"디카페인콜드브루","sugar":0},"reason":"family(\"coffee\")"},{"drink":{"brand":"hollys","caf":6,"color":"#4A2C1D","est":false,"meta":"할리스 · ICED · Regular","name":"할리스 데일리 커피 디카페인","sugar":0},"reason":"family(\"coffee\")"}]},"brands":[{"id":"basic","n":34,"name":"기본 메뉴"},{"id":"starbucks","n":194,"name":"스타벅스"},{"id":"mega","n":164,"name":"메가MGC커피"},{"id":"compose","n":158,"name":"컴포즈커피"},{"id":"ediya","n":145,"name":"이디야커피"},{"id":"paik","n":252,"name":"빽다방"},{"id":"twosome","n":117,"name":"투썸플레이스"},{"id":"hollys","n":116,"name":"할리스"},{"id":"theventi","n":142,"name":"더벤티"},{"id":"gongcha","n":157,"name":"공차"},{"id":"cvs","n":17243,"name":"편의점"},{"id":"paulbassett","n":102,"name":"폴바셋"},{"id":"baskin","n":97,"name":"배스킨라빈스"},{"id":"coffeebean","n":120,"name":"커피빈"},{"id":"parisbaguette","n":77,"name":"파리바게뜨"},{"id":"bluebottle","n":21,"name":"블루보틀"},{"id":"amasvin","n":71,"name":"아마스빈"},{"id":"oozy","n":125,"name":"우지커피"}],"day":{"alts":{"caffeine":[{"base":{"brand":"starbucks","caf":150,"color":"#C49A6C","est":false,"meta":"스타벅스 · ICED · Tall","name":"아이스 스타벅스 돌체 라떼","sugar":28},"quick":{"brand":"compose","caf":12.21,"color":"#C49A6C","est":false,"meta":"컴포즈커피 · ICED","name":"디카페인 돌체라떼","sugar":30},"saved":137.79},{"base":{"brand":"starbucks","caf":150,"color":"#4A2C1D","est":false,"meta":"스타벅스 · ICED · Tall","name":"아이스 카페 아메리카노","sugar":0},"quick":{"brand":"paik","caf":1.6,"color":"#4A2C1D","est":false,"meta":"빽다방 · ICED","name":"디카페인 빽사이즈 아메리카노","sugar":0},"saved":148.4}],"sugar":[{"base":{"brand":"starbucks","caf":150,"color":"#C49A6C","est":false,"meta":"스타벅스 · ICED · Tall","name":"아이스 스타벅스 돌체 라떼","sugar":28},"quick":{"brand":"hollys","caf":93,"color":"#C49A6C","est":false,"meta":"할리스 · ICED · Regular","name":"돌체 라떼","sugar":16},"saved":12},{"base":{"brand":"starbucks","caf":100,"color":"#C49A6C","est":false,"meta":"스타벅스 · ICED · Tall","name":"자바 칩 프라푸치노","sugar":30},"quick":{"brand":"starbucks","caf":85,"color":"#B07A3B","est":false,"meta":"스타벅스 · ICED · Tall","name":"카라멜 프라푸치노","sugar":24},"saved":6}]},"picks":[{"drink":{"brand":"starbucks","caf":150,"color":"#C49A6C","est":false,"meta":"스타벅스 · ICED · Tall","name":"아이스 스타벅스 돌체 라떼","sugar":28},"reason":"usual"},{"drink":{"brand":"starbucks","caf":100,"color":"#C49A6C","est":false,"meta":"스타벅스 · ICED · Tall","name":"자바 칩 프라푸치노","sugar":30},"reason":"usual"},{"drink":{"brand":"starbucks","caf":75,"color":"#C49A6C","est":false,"meta":"스타벅스 · ICED · Tall","name":"아이스 카페 라떼","sugar":8},"reason":"family(\"coffee\")"}]},"evening":{"alts":{"caffeine":[{"base":{"brand":"starbucks","caf":150,"color":"#4A2C1D","est":false,"meta":"스타벅스 · ICED · Tall","name":"아이스 카페 아메리카노","sugar":0},"quick":{"brand":"paik","caf":1.6,"color":"#4A2C1D","est":false,"meta":"빽다방 · ICED","name":"디카페인 빽사이즈 아메리카노","sugar":0},"saved":148.4},{"base":{"brand":"starbucks","caf":150,"color":"#C49A6C","est":false,"meta":"스타벅스 · ICED · Tall","name":"아이스 스타벅스 돌체 라떼","sugar":28},"quick":{"brand":"compose","caf":12.21,"color":"#C49A6C","est":false,"meta":"컴포즈커피 · ICED","name":"디카페인 돌체라떼","sugar":30},"saved":137.79}],"sugar":[{"base":{"brand":"starbucks","caf":150,"color":"#C49A6C","est":false,"meta":"스타벅스 · ICED · Tall","name":"아이스 스타벅스 돌체 라떼","sugar":28},"quick":{"brand":"hollys","caf":93,"color":"#C49A6C","est":false,"meta":"할리스 · ICED · Regular","name":"돌체 라떼","sugar":16},"saved":12},{"base":{"brand":"starbucks","caf":100,"color":"#C49A6C","est":false,"meta":"스타벅스 · ICED · Tall","name":"자바 칩 프라푸치노","sugar":30},"quick":{"brand":"starbucks","caf":85,"color":"#B07A3B","est":false,"meta":"스타벅스 · ICED · Tall","name":"카라멜 프라푸치노","sugar":24},"saved":6}]},"picks":[{"drink":{"brand":"starbucks","caf":150,"color":"#C49A6C","est":false,"meta":"스타벅스 · ICED · Tall","name":"아이스 스타벅스 돌체 라떼","sugar":28},"reason":"usual"},{"drink":{"brand":"starbucks","caf":100,"color":"#C49A6C","est":false,"meta":"스타벅스 · ICED · Tall","name":"자바 칩 프라푸치노","sugar":30},"reason":"usual"},{"drink":{"brand":"paik","caf":1.2,"color":"#4A2C1D","est":false,"meta":"빽다방 · ICED","name":"디카페인 아메리카노","sugar":0},"reason":"type(\"americano\")"}]},"fav":[{"brand":"starbucks","caf":150,"color":"#4A2C1D","est":false,"meta":"스타벅스 · ICED · Tall","name":"아이스 카페 아메리카노","sugar":0}],"fruit":{"alts":{"caffeine":[],"sugar":[{"base":{"brand":"mega","caf":0,"color":"#F06B5B","est":false,"meta":"메가MGC커피 · ICED","name":"자몽에이드","sugar":49.6},"quick":{"brand":"mega","caf":0,"color":"#DCE8EE","est":false,"meta":"메가MGC커피 · ICED","name":"제로 부스트 에이드","sugar":0.7},"saved":48.9},{"base":{"brand":"mega","caf":0,"color":"#E8587A","est":false,"meta":"메가MGC커피 · ICED","name":"딸기라떼","sugar":58},"quick":{"brand":"coffeebean","caf":0,"color":"#E8587A","est":false,"meta":"커피빈","name":"설향 딸기 라떼","sugar":38},"saved":20}]},"picks":[{"drink":{"brand":"mega","caf":0,"color":"#F06B5B","est":false,"meta":"메가MGC커피 · ICED","name":"자몽에이드","sugar":49.6},"reason":"usual"},{"drink":{"brand":"mega","caf":0,"color":"#F7B32B","est":false,"meta":"메가MGC커피 · ICED","name":"골드망고스무디","sugar":49.5},"reason":"usual"},{"drink":{"brand":"mega","caf":13,"color":"#F7A57A","est":false,"meta":"메가MGC커피 · ICED","name":"제로 복숭아 아이스티","sugar":0.2},"reason":"type(\"iced_tea\")"}]},"fruitRecents":[{"brand":"mega","caf":0,"color":"#F06B5B","est":false,"meta":"메가MGC커피 · ICED","name":"자몽에이드","sugar":49.6},{"brand":"mega","caf":24,"color":"#F7A57A","est":false,"meta":"메가MGC커피 · ICED","name":"복숭아아이스티","sugar":55},{"brand":"mega","caf":0,"color":"#E8587A","est":false,"meta":"메가MGC커피 · ICED","name":"딸기라떼","sugar":58},{"brand":"mega","caf":0,"color":"#F7B32B","est":false,"meta":"메가MGC커피 · ICED","name":"골드망고스무디","sugar":49.5}],"low":{"alts":{"caffeine":[{"base":{"brand":"starbucks","caf":150,"color":"#4A2C1D","est":false,"meta":"스타벅스 · ICED · Tall","name":"아이스 카페 아메리카노","sugar":0},"quick":{"brand":"paik","caf":1.6,"color":"#4A2C1D","est":false,"meta":"빽다방 · ICED","name":"디카페인 빽사이즈 아메리카노","sugar":0},"saved":148.4},{"base":{"brand":"gongcha","caf":106,"color":"#C8A27C","est":false,"meta":"공차 · HOT · 라지","name":"블랙 밀크티 + 펄","sugar":7},"quick":{"brand":"gongcha","caf":0,"color":"#C8A27C","est":false,"meta":"공차 · HOT · 라지","name":"타로 밀크티 + 펄","sugar":11},"saved":106}],"sugar":[{"base":{"brand":"gongcha","caf":106,"color":"#C8A27C","est":false,"meta":"공차 · HOT · 라지","name":"블랙 밀크티 + 펄","sugar":7},"quick":{"brand":"gongcha","caf":77,"color":"#EADBC8","est":false,"meta":"공차 · ICED · 라지","name":"저당 햅쌀 미숫가루 밀크티 + 펄","sugar":4},"saved":3}]},"picks":[{"drink":{"brand":"starbucks","caf":75,"color":"#C49A6C","est":false,"meta":"스타벅스 · ICED · Tall","name":"아이스 카페 라떼","sugar":8},"reason":"family(\"coffee\")"},{"drink":{"brand":"starbucks","caf":75,"color":"#C49A6C","est":false,"meta":"스타벅스 · ICED · Tall","name":"아이스 카푸치노","sugar":9},"reason":"family(\"coffee\")"},{"drink":{"brand":"starbucks","caf":65,"color":"#4A2C1D","est":false,"meta":"스타벅스 · ICED · Tall","name":"오트 콜드 브루","sugar":14},"reason":"family(\"coffee\")"}]},"new":{"alts":{"caffeine":[],"sugar":[]},"picks":[{"drink":{"brand":"starbucks","caf":75,"color":"#C49A6C","est":false,"meta":"스타벅스 · Tall","name":"카페 라떼","sugar":13},"reason":"flagship"},{"drink":{"brand":"gongcha","caf":0,"color":"#C8A27C","est":false,"meta":"공차 · HOT · 라지","name":"타로 밀크티 + 펄","sugar":11},"reason":"flagship"},{"drink":{"brand":"hollys","caf":114,"color":"#4A2C1D","est":false,"meta":"할리스 · HOT · Regular","name":"아메리카노","sugar":0},"reason":"flagship"}]},"panel":[{"alt":{"brand":"hollys","caf":93,"color":"#C49A6C","est":false,"meta":"할리스 · ICED · Regular","name":"돌체 라떼","sugar":16},"base":{"brand":"starbucks","caf":150,"color":"#C49A6C","est":false,"meta":"스타벅스 · ICED · Tall","name":"아이스 스타벅스 돌체 라떼","sugar":28},"saved":12,"side":"sugar"},{"alt":{"brand":"starbucks","caf":85,"color":"#B07A3B","est":false,"meta":"스타벅스 · ICED · Tall","name":"카라멜 프라푸치노","sugar":24},"base":{"brand":"starbucks","caf":100,"color":"#C49A6C","est":false,"meta":"스타벅스 · ICED · Tall","name":"자바 칩 프라푸치노","sugar":30},"saved":6,"side":"sugar"},{"alt":{"brand":"gongcha","caf":77,"color":"#EADBC8","est":false,"meta":"공차 · ICED · 라지","name":"저당 햅쌀 미숫가루 밀크티 + 펄","sugar":4},"base":{"brand":"gongcha","caf":106,"color":"#C8A27C","est":false,"meta":"공차 · HOT · 라지","name":"블랙 밀크티 + 펄","sugar":7},"saved":3,"side":"sugar"},{"alt":{"brand":"paik","caf":1.6,"color":"#4A2C1D","est":false,"meta":"빽다방 · ICED","name":"디카페인 빽사이즈 아메리카노","sugar":0},"base":{"brand":"starbucks","caf":150,"color":"#4A2C1D","est":false,"meta":"스타벅스 · ICED · Tall","name":"아이스 카페 아메리카노","sugar":0},"saved":148.4,"side":"caffeine"},{"alt":null,"base":{"brand":"starbucks","caf":150,"color":"#4A2C1D","est":false,"meta":"스타벅스 · ICED · Tall","name":"아이스 카페 아메리카노","sugar":0},"saved":null,"side":"sugar"}],"recents":[{"brand":"starbucks","caf":150,"color":"#C49A6C","est":false,"meta":"스타벅스 · ICED · Tall","name":"아이스 스타벅스 돌체 라떼","sugar":28},{"brand":"starbucks","caf":100,"color":"#C49A6C","est":false,"meta":"스타벅스 · ICED · Tall","name":"자바 칩 프라푸치노","sugar":30},{"brand":"gongcha","caf":106,"color":"#C8A27C","est":false,"meta":"공차 · HOT · 라지","name":"블랙 밀크티 + 펄","sugar":7}],"zero":{"alts":{"caffeine":[{"base":{"brand":"starbucks","caf":150,"color":"#4A2C1D","est":false,"meta":"스타벅스 · ICED · Tall","name":"아이스 카페 아메리카노","sugar":0},"quick":{"brand":"paik","caf":1.6,"color":"#4A2C1D","est":false,"meta":"빽다방 · ICED","name":"디카페인 빽사이즈 아메리카노","sugar":0},"saved":148.4}],"sugar":[]},"picks":[{"drink":{"brand":"starbucks","caf":140,"color":"#4A2C1D","est":false,"meta":"스타벅스 · ICED · Tall","name":"아이스 브루드 커피","sugar":0},"reason":"family(\"coffee\")"},{"drink":{"brand":"starbucks","caf":75,"color":"#2E1B12","est":false,"meta":"스타벅스 · Tall","name":"에스프레소","sugar":0},"reason":"family(\"coffee\")"},{"drink":{"brand":"starbucks","caf":150,"color":"#4A2C1D","est":false,"meta":"스타벅스 · Tall","name":"카페 아메리카노","sugar":0},"reason":"type(\"americano\")"}]}};
+const FAMILY={coffee:'커피',tea:'티',milk_tea:'밀크티',non_coffee_latte:'논커피 라떼',blended:'블렌디드',ade_soda:'에이드',juice:'주스'};
+const TYPE={americano:'아메리카노',cafe_latte:'카페라떼',sweet_milk_latte:'돌체라떼',bubble_tea:'버블티',cold_brew:'콜드브루',coffee_frappe:'커피 프라페',iced_tea:'아이스티'};
+const UNIT={sugar:'g',caf:'mg'},LABEL={sugar:'당',caf:'카페인'};
+const n=v=>v>0&&v<10?String(Math.round(v*10)/10):String(Math.round(v));
+const why=r=>{const m=r.match(/^(\w+)(?:\("(.+)"\))?$/);
+  if(m[1]==='usual')return'자주 마시는 음료';if(m[1]==='flagship')return'대표 메뉴';if(m[1]==='light')return'가벼운 한 잔';
+  return'자주 마시는 '+(m[1]==='type'?TYPE[m[2]]:FAMILY[m[2]])};
+let uid=0;
+const liquid=(c,s=44)=>{const i='c'+uid++;return`<svg width="${s}" height="${s}" viewBox="0 0 44 44" style="flex:none"><clipPath id="${i}"><circle cx="22" cy="22" r="22"/></clipPath><g clip-path="url(#${i})"><path fill="#e2e2e5" d="M0 0h44v44H0z"/><path fill="${c}" opacity=".45" d="M0 15q11-4 22 0t22 0v29H0z"/><path fill="${c}" d="M0 16q11 5 22 0t22 0v28H0z"/></g><circle cx="22" cy="22" r="21.6" fill="none" stroke="#000" stroke-opacity=".12" stroke-width=".8"/></svg>`};
+const PLUS='<svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 1.5v13M1.5 8h13" stroke="#18181b" stroke-width="2.1" stroke-linecap="round"/></svg>';
+const star=on=>`<svg width="21" height="21" viewBox="0 0 24 24"><path d="M12 2.8l2.8 6 6.5.8-4.8 4.5 1.3 6.5L12 17.4l-5.8 3.2 1.3-6.5L2.7 9.6l6.5-.8z" fill="${on?'#18181b':'none'}" stroke="${on?'#18181b':'#a9a9ae'}" stroke-width="1.7" stroke-linejoin="round"/></svg>`;
+const add=d=>`<button class="add" aria-label="${d.name} 기록">${PLUS}</button>`;
+const amt=(d,s)=>d[s]===null?`${LABEL[s]} 미공개`:`${LABEL[s]} ${n(d[s])}\u00a0${UNIT[s]}`;
+const fig=(v,s,pre='')=>`<div class="fig">${pre}${n(v)}<small>${UNIT[s]}</small></div>`;
+const other=s=>s==='sugar'?'caf':'sugar';
+const kick=(t,r='')=>`<div class="kick">${t}${r&&`<span>${r}</span>`}</div>`;
+
+const quick=(d,s,on)=>`<div class="row"><div class="star">${star(on)}</div>${liquid(d.color)}<div class="tx"><div class="nm">${d.name}</div><div class="mt">${d.meta} · ${amt(d,s)}</div></div>${add(d)}</div>`;
+
+// 제미나이로 뽑은 컷. 아직 못 받은 컷은 뒤의 임시 사진(tmp-*)이 보인다.
+const bg=(f,tmp)=>`background-image:url(recommend-img/${f}.jpg),url(recommend-img/tmp-${tmp}.jpg)`;
+const SHOTS=[[/자몽/,'grapefruit-ade','cafe-latte'],[/딸기/,'strawberry-latte','cafe-latte'],[/망고/,'mango-smoothie','cafe-latte'],[/청포도/,'green-grape-ade','cafe-latte'],
+ [/복숭아|피치/,'peach-iced-tea','cafe-latte'],[/에이드|레몬|피지오/,'lemon-ade','cafe-latte'],[/카라멜.*프라푸치노/,'caramel-frappe','caramel-macchiato'],[/프라푸치노|프라페/,'choco-frappe','choco-frappe'],
+ [/밀크티/,'bubble-tea','brown-sugar'],[/콜드/,'cold-brew','einspanner'],[/아메리카노|커피/,'cold-brew','iced-americano']];
+const photo=d=>{const[,f,t]=SHOTS.find(([r])=>r.test(d.name))||[0,/아이스|콜드/.test(d.name)||/ICED/.test(d.meta)?'iced-latte':'hot-latte','cafe-latte'];return bg(f,t)};
+const leadPhoto=(d,s)=>s==='caf'?(/라떼|라테/.test(d.name)?bg('lead-latte-dark','lead-dark'):bg('lead-americano','lead-dark')):/자몽/.test(d.name)?bg('lead-grapefruit-ade','lead-latte'):/에이드|레몬/.test(d.name)?bg('lead-lemon-ade','lead-latte'):/아메리카노/.test(d.name)?bg('lead-americano-light','lead-americano'):bg('lead-dolce-latte','lead-latte');
+const big=(v,s,pre='')=>`<div class="big">${pre}${n(v)}<small>${UNIT[s]}</small></div>`;
+const mag=(p,s,left)=>{const [a,...r]=p,d=a.drink;return`<div class="${s==='sugar'?'sug':'cafe'}"><div class="mast"><h3>지금 어울리는 음료</h3><span>남은 ${LABEL[s]} ${left[s]}\u00a0${UNIT[s]}</span></div>
+ <div class="lead ${s==='caf'?'dark':''}" style="${leadPhoto(d,s)}"><div class="in"><div class="why">${why(a.reason)}</div>${big(d[s],s)}<div class="nm">${d.name}</div><div class="mt">${d.meta}</div><div class="mt">${amt(d,other(s))}</div></div>${add(d)}</div>
+ <div class="pair">${r.map(({drink:d,reason})=>`<div><div class="pic" style="${photo(d)}">${add(d)}</div>${big(d[s],s)}<div class="why">${why(reason)}</div><div class="nm">${d.name}</div><div class="mt" style="white-space:normal">${d.meta}</div></div>`).join('')}</div></div>`};
+const swaps=(alts,s)=>`<div class="swap ${s==='sugar'?'sug':'cafe'}"><h4>더 가벼운 선택</h4>${alts.map(a=>`<div class="sw"><div class="pic" style="${photo(a.quick)}">${add(a.quick)}</div><div class="tx"><div class="inst"><span>${a.base.name}</span><b>대신</b></div>${a.saved===null?'':big(a.saved,s,'−')}<div class="nm">${a.quick.name}</div><div class="mt" style="white-space:normal">${a.quick.meta}</div></div></div>`).join('')}</div>`;
+
+const T=(t,f,s,x,y,w=900)=>`<text x="${x}" y="${y}" font-family="${f}" font-weight="${f==='P'?w:400}" font-size="${s}" text-anchor="middle" fill="currentColor">${t}</text>`;
+const BADGE={basic:['#2C2C2E','#fff',T('기본','P',30,50,61)],starbucks:['#00A862','#fff','<circle cx="50" cy="50" r="36" fill="none" stroke="#fff" stroke-width="4"/><path fill="#fff" d="M50 31l5.6 12.6 13.7 1.4-10.3 9.1 3 13.4L50 60.600l-12 6.900 3-13.400-10.300-9.100 13.700-1.400z"/>'],
+mega:['#FFD200','#1A1A1A',T('MGC','Archivo',30,50,61)],compose:['#F6C90E','#1A1A1A','<circle cx="50" cy="50" r="31" fill="#1A1A1A"/><path fill="#F6C90E" d="M66 34L56 56 34 66l10-22z"/><circle cx="50" cy="50" r="3.500" fill="#1A1A1A"/>'],
+ediya:['#2B44C0','#fff',T('EDIYA','Archivo',19,50,57)],paik:['#FFD400','#1B3A8C',T('빽','P',52,50,70)],
+twosome:['#E31E2D','#fff','<path fill="#6D6E71" d="M0 0h50v50H0zM50 50h50v50H50z"/><path fill="#1A1A1A" d="M0 40h100v20H0z"/>'+T('TWOSOME','Archivo',12,50,54.500)],
+hollys:['#fff','#D2232A','<path fill="#D2232A" d="M27 66V42l12 10 11-16 11 16 12-10v24z"/>'],theventi:['#EEDFF2','#6A2C91',T('the','P',17,50,42,700)+T('Venti','Archivo',23,50,66)],
+gongcha:['#3B302C','#fff','<rect x="35" y="20" width="30" height="60" rx="3" fill="#C8102E"/>'+T('貢','serif',22,50,45)+T('茶','serif',22,50,71)]};
+const badge=b=>{const d=BADGE[b.id]||['#e5e5ea','#8e8e93',T(b.name[0],'P',44,50,66,700)];const i='b'+uid++;return`<svg width="40" height="40" viewBox="0 0 100 100" style="flex:none;color:${d[1]}"><clipPath id="${i}"><circle cx="50" cy="50" r="49"/></clipPath><g clip-path="url(#${i})"><path fill="${d[0]}" d="M0 0h100v100H0z"/>${d[2]}</g><circle cx="50" cy="50" r="49" fill="none" stroke="#000" stroke-opacity=".08" stroke-width="1.500"/></svg>`};
+const brands=()=>`<div class="grid">${DATA.brands.slice(0,10).map(b=>`<div class="bcard">${badge(b)}<div><b>${b.name}</b><small>메뉴 ${b.n}</small></div></div>`).join('')}<div class="bcard dash"><div><b>＋ 직접 입력</b><small>목록에 없을 때</small></div></div></div>`;
+
+function sheet(o){
+  const c=DATA[o.data],s=o.side||'sugar',alts=c.alts[s==='sugar'?'sugar':'caffeine'],isNew=o.data==='new';
+  const shown=new Set(c.picks.map(p=>p.drink.meta+p.drink.name));
+  const recents=isNew?[]:(o.data==='fruit'?DATA.fruitRecents:DATA.recents).filter(d=>!shown.has(d.meta+d.name));
+  return`<div class="sheet"><div class="grab"></div><div class="head"><span>${o.cups?`오늘 기록 · ${o.cups}잔<i></i>`:'기록'}</span><span>닫기</span></div>
+  <div class="search"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#77777b" stroke-width="1.700" stroke-linecap="round"><circle cx="7.500" cy="7.500" r="6"/><path d="M12 12l4.500 4.500"/></svg>메뉴 이름으로 찾기</div>
+  <div class="scroll">${mag(c.picks,s,o.left)}${alts.length?swaps(alts,s):''}
+  ${o.data==='fruit'?'':kick('즐겨찾기')}${isNew?'<div class="note">자주 마시는 음료는 별을 눌러 두세요. 최근 마신 음료도 여기 모여요. 한 번 눌러 바로 기록해요.</div>'
+    :(o.data==='fruit'?[]:DATA.fav).map(d=>quick(d,s,true)).join('')+(recents.length?(o.data==='fruit'?kick('최근 마신 음료'):'<div class="subkick">최근 마신 음료</div>')+recents.map(d=>quick(d,s,false)).join(''):'')}
+  ${kick('브랜드')}${brands()}</div></div>`}
+
+function panel(){
+  const p=DATA.panel[0],d=p.base;
+  return sheet({data:'day',cups:1,left:{sugar:50,caf:250}})+`<div class="shade"></div><div class="panel"><div class="grab"></div>
+  <div class="ptop">${liquid(d.color,56)}<div class="tx"><div class="k">스타벅스 · ICED · Tall</div><h3>${d.name}</h3></div><div style="padding-top:10px">${star(false)}</div><div class="x">닫기</div></div>
+  <div class="imp"><img src="../assets/cups/cutouts/cutout-strawberry-latte-100.png"><div><div class="k">마시면 남는 당</div><div class="n">50<i>→</i>22<small>g</small></div>이 잔은 당 28 g<br>카페인은 100 mg 남아요</div><img src="../assets/cups/cutouts/cutout-strawberry-latte-50.png"></div>
+  <div class="act"><span class="st">−</span><b>1</b><span class="st">+</span><span class="cta">추가</span></div>
+  <div class="pk">더 가벼운 선택</div><div class="group"><button class="lrow">${liquid(p.alt.color)}<div class="tx"><div class="nm">${p.alt.name}</div><div class="mt">${p.alt.meta} · 당 ${n(p.alt.sugar)} g</div></div>${fig(p.saved,'sugar','−')}<svg width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="#b5b5ba" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l6 6-6 6"/></svg></button></div></div>`}
+
+const phone=(title,time,body,o={})=>`<div class="col"><h2>${title}</h2><div class="phone ${o.tall?'tall':''}" ${o.w?`style="width:${o.w}px"`:''}><div class="time">${time}</div><div class="island"></div>${body}</div></div>`;
+board.innerHTML=[
+ phone('낮, 당 컵','3:12',sheet({data:'day',cups:1,left:{sugar:50,caf:250}})),
+ phone('낮, 당 컵 (전체 펼침)','3:12',sheet({data:'day',cups:1,left:{sugar:50,caf:250}}),{tall:1}),
+ phone('과일음료를 자주 마시는 사람','3:12',sheet({data:'fruit',cups:0,left:{sugar:50,caf:400}}),{tall:1}),
+ phone('카페인 컵 (전체 펼침)','3:12',sheet({data:'day',side:'caf',cups:1,left:{sugar:50,caf:250}}),{tall:1}),
+ phone('저녁 8시, 둘 다 남은 양 0','8:05',sheet({data:'both',cups:4,left:{sugar:0,caf:0}}),{tall:1}),
+ phone('처음 쓰는 사람','12:20',sheet({data:'new',cups:0,left:{sugar:50,caf:400}})),
+ phone('최소 폭 360','3:12',sheet({data:'day',side:'caf',cups:1,left:{sugar:50,caf:250}}),{w:360,tall:1}),
+ phone('음료 패널','3:12',panel()),
+].join('');
+</script>
+</body>
+</html>

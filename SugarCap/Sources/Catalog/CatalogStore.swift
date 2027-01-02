@@ -149,6 +149,8 @@ struct CatalogIndex {
     private let drinksByServingID: [String: Drink]
     private let searchNamesByDrinkID: [String: [DrinkSearchName]]
     private let flagshipDrinkIDs: Set<String>
+    /// 분류가 붙은 메뉴(카탈로그 순서). 추천 후보는 여기서만 고른다.
+    let classifiedDrinks: [Drink]
     private let drinksByType: [String: [Drink]]
 
     init(catalog: Catalog) {
@@ -167,6 +169,7 @@ struct CatalogIndex {
         self.flagshipDrinkIDs = Set(
             catalog.drinks.filter { Self.flagshipMenus[$0.brandId]?.contains($0.name) == true }.map(\.id)
         )
+        self.classifiedDrinks = catalog.drinks.filter { $0.taxonomy != nil }
         var drinksByType: [String: [Drink]] = [:]
         for drink in catalog.drinks {
             guard let type = drink.taxonomy?.type else { continue }
@@ -179,6 +182,7 @@ struct CatalogIndex {
     func drinks(brandID: String) -> [Drink] { drinksByBrandID[brandID] ?? [] }
     func serving(id: String) -> Serving? { servingsByID[id] }
     func drink(servingID: String) -> Drink? { drinksByServingID[servingID] }
+    func isFlagship(_ drink: Drink) -> Bool { flagshipDrinkIDs.contains(drink.id) }
     /// 그 표준 유형(`taxonomy.type`)의 메뉴, 카탈로그 순서.
     func drinks(type: String) -> [Drink] { drinksByType[type] ?? [] }
 

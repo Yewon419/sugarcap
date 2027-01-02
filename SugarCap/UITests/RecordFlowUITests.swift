@@ -43,8 +43,8 @@ final class RecordFlowUITests: XCTestCase {
         // 브랜드 선택은 기록 시트 안에 있다(2026-09-24 디자인).
         app.buttons["record-add"].tap()
         let starbucks = app.buttons["brand-starbucks"]
-        XCTAssertTrue(starbucks.waitForExistence(timeout: 5), "기록 시트에 브랜드가 없음")
-        starbucks.tap()
+        XCTAssertTrue(ui.findInRecordSheet(starbucks), "기록 시트에 브랜드가 없음")
+        ui.tap(starbucks)
 
         let firstDrink = app.buttons
             .matching(NSPredicate(format: "identifier BEGINSWITH %@", "drink-"))
@@ -62,8 +62,8 @@ final class RecordFlowUITests: XCTestCase {
         // 직접 입력: 당 30 g, 카페인 200 mg
         app.buttons["record-add"].tap()
         let manual = app.buttons["manual-entry"]
-        XCTAssertTrue(manual.waitForExistence(timeout: 5))
-        manual.tap()
+        XCTAssertTrue(ui.findInRecordSheet(manual), "기록 시트에 직접 입력이 없음")
+        ui.tap(manual)
         ui.type("Test drink", into: app.textFields["manual-name"])
         ui.type("30", into: app.textFields["manual-sugar"])
         ui.type("200", into: app.textFields["manual-caffeine"])
@@ -172,9 +172,10 @@ extension RecordFlowUITests {
         let summary = app.descendants(matching: .any)["cup-summary"]
         XCTAssertTrue(summary.waitForExistence(timeout: 15))
         app.buttons["record-add"].tap()
+        let ui = Driver(app: app)
         let starbucks = app.buttons["brand-starbucks"]
-        XCTAssertTrue(starbucks.waitForExistence(timeout: 5), "기록 시트에 브랜드가 없음")
-        starbucks.tap()
+        XCTAssertTrue(ui.findInRecordSheet(starbucks), "기록 시트에 브랜드가 없음")
+        ui.tap(starbucks)
         let firstDrink = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "drink-")).firstMatch
         XCTAssertTrue(firstDrink.waitForExistence(timeout: 10))
         firstDrink.tap()
@@ -212,8 +213,8 @@ extension RecordFlowUITests {
         app.buttons["daylog-close"].tap()
     }
 
-    /// 즐겨찾기·최근 음료 `+`로 바로 기록하면 큰 숫자 위에 한 줄이 뜨고, 유턴 화살표로 그 잔을 지운다(베타 피드백 빌드 654).
-    /// 토스트에는 잔 수 스테퍼가 없다. 앞선 테스트들이 남긴 기록으로 최근 음료 줄이 있다. 되돌리기로 지워 뒤 테스트의 기록은 그대로 둔다.
+    /// 추천 음료 `+`로 바로 기록하면(즐겨찾기·최근 줄도 같은 길이다) 큰 숫자 위에 한 줄이 뜨고, 유턴 화살표로 그 잔을 지운다(베타 피드백 빌드 654).
+    /// 토스트에는 잔 수 스테퍼가 없다. 되돌리기로 지워 뒤 테스트의 기록은 그대로 둔다.
     @MainActor
     func testToastUndoRemovesQuickAddedCup() throws {
         continueAfterFailure = false
@@ -227,8 +228,8 @@ extension RecordFlowUITests {
         XCTAssertTrue(summary.waitForExistence(timeout: 15))
         let before = summary.label
         app.buttons["record-add"].tap()
-        let quickAdd = app.buttons.matching(identifier: "quick-add").firstMatch
-        XCTAssertTrue(quickAdd.waitForExistence(timeout: 5), "기록 시트에 즐겨찾기·최근 음료 줄이 없음")
+        let quickAdd = app.buttons.matching(identifier: "recommend-add").firstMatch
+        XCTAssertTrue(quickAdd.waitForExistence(timeout: 10), "기록 시트에 추천 음료가 없음")
         quickAdd.tap()
 
         let undo = app.buttons["toast-undo"]
@@ -713,6 +714,21 @@ private struct Driver {
         return target.exists && frame.minY >= safeTop && frame.maxY <= safeBottom && target.isHittable
     }
 
+    /// 기록 시트는 위쪽이 추천이라 브랜드·최근 음료가 화면 밖이면 아직 만들어지지 않는다(LazyVStack).
+    /// 시트가 열린 뒤 천천히 끌어 내려가며 나타날 때까지 찾는다.
+    func findInRecordSheet(_ target: XCUIElement, maxDrags: Int = 12) -> Bool {
+        guard app.buttons["record-close"].waitForExistence(timeout: 10) else { return false }
+        let start = app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.15, dy: 0.6))
+        for _ in 0..<maxDrags {
+            if target.waitForExistence(timeout: 1) { return true }
+            start.press(
+                forDuration: 0.1, thenDragTo: start.withOffset(CGVector(dx: 0, dy: -300)),
+                withVelocity: .slow, thenHoldForDuration: 0.3
+            )
+        }
+        return target.waitForExistence(timeout: 1)
+    }
+
     func scrollToTop() {
         for _ in 0..<4 {
             app.swipeDown()
@@ -949,7 +965,7 @@ extension RecordFlowUITests {
         XCTAssertTrue(add.waitForExistence(timeout: 15))
         add.tap()
         let cvs = app.buttons["brand-cvs"]
-        XCTAssertTrue(cvs.waitForExistence(timeout: 5), "기록 시트에 편의점이 없음")
+        XCTAssertTrue(ui.findInRecordSheet(cvs), "기록 시트에 편의점이 없음")
         ui.tap(cvs)
 
         let field = app.textFields.matching(NSPredicate(format: "placeholderValue == %@", "제품 이름 검색")).firstMatch
@@ -1009,7 +1025,7 @@ extension RecordFlowUITests {
         add.tap()
         let paik = app.buttons["brand-paik"]
         let starbucks = app.buttons["brand-starbucks"]
-        XCTAssertTrue(paik.waitForExistence(timeout: 5), "기록 시트에 빽다방이 없음")
+        XCTAssertTrue(ui.findInRecordSheet(paik), "기록 시트에 빽다방이 없음")
         ui.reveal(paik)
         paik.press(forDuration: 1.0)
         // "즐겨찾기" 글자는 최근 음료 줄의 별과 겹쳐 식별자로 찾는다.
@@ -1033,6 +1049,7 @@ extension RecordFlowUITests {
 
         XCTAssertTrue(add.waitForExistence(timeout: 10))
         add.tap()
+        XCTAssertTrue(ui.findInRecordSheet(paik), "다시 연 기록 시트에 빽다방이 없음")
         XCTAssertTrue(starbucks.waitForExistence(timeout: 5))
         let back = starbucks.frame
         XCTAssertTrue(back.minY < paik.frame.minY || (back.minY == paik.frame.minY && back.minX < paik.frame.minX),
@@ -1048,14 +1065,15 @@ extension RecordFlowUITests {
         app.launchArguments += ["-idleAt", "0"]
         app.launch()
         completeOnboardingIfPresented(app)
+        let ui = Driver(app: app)
 
         let add = app.buttons["record-add"]
         XCTAssertTrue(add.waitForExistence(timeout: 15))
         add.tap()
         let off = app.buttons.matching(NSPredicate(format: "label == %@", "즐겨찾기")).firstMatch
-        XCTAssertTrue(off.waitForExistence(timeout: 5), "기록 시트에 최근 음료 별이 없음")
+        XCTAssertTrue(ui.findInRecordSheet(off), "기록 시트에 최근 음료 별이 없음")
         XCTAssertFalse(app.buttons["즐겨찾기 해제"].exists, "시작부터 즐겨찾기한 음료가 있음")
-        off.tap()
+        ui.tap(off)
 
         let on = app.buttons["즐겨찾기 해제"].firstMatch
         XCTAssertTrue(on.waitForExistence(timeout: 5), "별을 눌렀는데 즐겨찾기 줄 별이 안 켜짐")
@@ -1103,11 +1121,12 @@ extension RecordFlowUITests {
         XCTAssertTrue(open.waitForExistence(timeout: 5), "설정이 안 닫힘")
     }
 
+    @MainActor
     private func assertRecordSheetShows(_ app: XCUIApplication, brand: String, notBrand: String) {
         let add = app.buttons["record-add"]
         XCTAssertTrue(add.waitForExistence(timeout: 10), "컵(기록 열기)이 없음")
         add.tap()
-        XCTAssertTrue(app.buttons[brand].waitForExistence(timeout: 10), "기록 시트에 \(brand)가 없음")
+        XCTAssertTrue(Driver(app: app).findInRecordSheet(app.buttons[brand]), "기록 시트에 \(brand)가 없음")
         XCTAssertFalse(app.buttons[notBrand].exists, "다른 나라 브랜드 \(notBrand)가 남아 있음")
         app.buttons["record-close"].tap()
         XCTAssertTrue(app.buttons["open-settings"].waitForExistence(timeout: 5), "기록 시트가 안 닫힘")

@@ -50,7 +50,7 @@ struct FeedingRecordSheet: View {
                         limits: request.limits,
                         menuQuery: route.menuQuery,
                         place: place,
-                        onAdd: { selection in
+                        onAdd: { selection, brand in
                             UsageReporter.shared?.logEntry(path: .brandMenu, place: place, brandID: brand.id, now: Date())
                             save(selection.makeEntry(brandName: brand.name, at: loggedAt()))
                         },

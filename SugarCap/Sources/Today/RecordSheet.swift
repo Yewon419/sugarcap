@@ -2,7 +2,7 @@ import SwiftData
 import SwiftUI
 
 /// 기록 시트(2026-09-26 HTML 프로토타입 확정). `+` 버튼이 연다.
-/// 검색 먼저 → 즐겨찾기(별표한 음료 → 최근 마신 음료, `+` 한 번에 1잔 기록) → 브랜드 격자(+ 직접 입력).
+/// 검색 먼저 → 지금 어울리는 음료·더 가벼운 선택(SPEC §9.13, 오늘 화면에서 열었을 때만) → 즐겨찾기(별표한 음료 → 최근 마신 음료, `+` 한 번에 1잔 기록) → 브랜드 격자(+ 직접 입력).
 /// 오늘 기록 목록은 뺐다. 보기·지우기는 오늘 화면 큰 숫자를 누르면 뜨는 하루 기록 시트에서 한다.
 struct RecordSheet: View {
     let catalog: CatalogIndex
@@ -12,7 +12,7 @@ struct RecordSheet: View {
     let onManualEntry: () -> Void
     /// 검색 → 패널에서 추가.
     let onAdd: (ServingSelection, Brand) -> Void
-    /// 즐겨찾기·최근 줄의 `+`. 오늘 화면에 되돌리기 안내가 뜬다. 어느 줄이었는지 같이 넘긴다(이용 기록 §9.10).
+    /// 추천·즐겨찾기·최근의 `+`. 오늘 화면에 되돌리기 안내가 뜬다. 어느 줄이었는지 같이 넘긴다(이용 기록 §9.10).
     let onQuickAdd: (QuickDrink, EntryPath) -> Void
     /// 오늘 기록 잔 수. 0보다 크면 제목이 하루 기록 시트로 가는 버튼이 된다.
     let todayCount: Int
@@ -32,6 +32,9 @@ struct RecordSheet: View {
     @Environment(\.drinkTutorial) private var tutorial
 
     @State private var query = RecordSheet.initialQuery
+    /// 스크롤할 때마다 body가 다시 돌아서 계산 결과를 들고 있는다(`refreshRecommendations`).
+    @State private var picks: [DrinkRecommendation] = []
+    @State private var alternatives: [LighterAlternative] = []
     /// 첫 기록 안내에서 밝힐 첫 브랜드 칸(화면 좌표).
     @State private var firstBrandFrame: CGRect = .zero
     @State private var panelDrink: Drink?
@@ -53,8 +56,42 @@ struct RecordSheet: View {
     }
 
     private var recentRows: [QuickDrink] {
-        let keys = RecentDrinks.pick(keysNewestFirst: entries.compactMap(\.drinkKey), favorites: Set(favorites.map(\.key)))
+        // 별표했거나 위에서 이미 권한 음료는 다시 보이지 않는다.
+        let shown = Set(favorites.map(\.key)).union(picks.map(\.id))
+        let keys = RecentDrinks.pick(keysNewestFirst: entries.compactMap(\.drinkKey), favorites: shown)
         return keys.compactMap { QuickDrink(key: $0, catalog: catalog) }
+    }
+
+    /// 추천 면. 연 컵을 따르고, 한 면만 켰으면 그 면이다.
+    private var recommendSide: CupSide {
+        CupSide.shown(in: recordCup, primary: .sugar, tracked: trackedSides)
+    }
+
+    /// 별표나 기록이 바뀌면 추천을 다시 계산한다.
+    private struct RecommendInput: Equatable {
+        let favorites: [String]
+        let entryCount: Int
+    }
+
+    private func refreshRecommendations() {
+        // 정산·지난날 추가는 이미 마신 음료를 적는 자리라 권하지 않는다.
+        guard place == .today, tutorial == nil else { return }
+        var logs = entries.compactMap { entry in entry.drinkKey.map { DrinkLog(key: $0, loggedAt: entry.loggedAt) } }
+        var now = AppClock.now
+        #if DEBUG
+        if let sample = RecommendSample.current(catalog: catalog, now: now) {
+            logs = sample.logs
+            now = sample.now
+        }
+        #endif
+        let profile = TasteProfile(logs: logs, catalog: catalog, now: now)
+        let budget = DrinkBudget(totals: todayTotals, limits: limits, trackedSides: trackedSides)
+        picks = DrinkRecommender.recommend(
+            profile: profile, budget: budget, catalog: catalog, excluding: Set(favorites.map(\.key)), now: now
+        )
+        alternatives = LighterAlternatives.forHabits(
+            profile: profile, side: recommendSide, budget: budget, catalog: catalog, picks: picks
+        )
     }
 
     private var closeButton: some View {
@@ -78,18 +115,25 @@ struct RecordSheet: View {
                 .padding(.bottom, 6)
                 .accessibilityIdentifier("record-search")
 
-            ScrollView {
-                LazyVStack(alignment: .leading, spacing: 0) {
-                    if query.trimmingCharacters(in: .whitespaces).isEmpty {
-                        favoriteSection
-                        brandGrid
-                    } else {
-                        searchResults
+            ScrollViewReader { proxy in
+                ScrollView {
+                    LazyVStack(alignment: .leading, spacing: 0) {
+                        if query.trimmingCharacters(in: .whitespaces).isEmpty {
+                            recommendSection
+                            favoriteSection
+                            brandGrid
+                        } else {
+                            searchResults
+                        }
+                        Color.clear.frame(height: 40)
                     }
-                    Color.clear.frame(height: 40)
                 }
+                .scrollDismissesKeyboard(.immediately)
+                .task { await scrollForScreenshot(proxy) }
             }
-            .scrollDismissesKeyboard(.immediately)
+        }
+        .onChange(of: RecommendInput(favorites: favorites.map(\.key), entryCount: entries.count), initial: true) {
+            refreshRecommendations()
         }
         // 첫 기록 안내: 연습용 브랜드 칸만 밝힌다.
         .overlay {
@@ -109,7 +153,9 @@ struct RecordSheet: View {
         .presentationBackground(.regularMaterial)
         .sheet(item: $panelDrink) { drink in
             if let brand = catalog.brand(id: drink.brandId) {
-                ServingPanel(drink: drink, brand: brand, todayTotals: todayTotals, limits: limits) { selection in
+                ServingPanel(
+                    drink: drink, brand: brand, catalog: catalog, todayTotals: todayTotals, limits: limits, place: place
+                ) { selection, brand in
                     panelDrink = nil
                     onAdd(selection, brand)
                 }
@@ -120,13 +166,39 @@ struct RecordSheet: View {
         }
     }
 
+    // MARK: - 추천
+
+    @ViewBuilder
+    private var recommendSection: some View {
+        let side = recommendSide
+        if !picks.isEmpty {
+            RecommendPicks(picks: picks, side: side, left: side.remaining(todayTotals)) { onQuickAdd($0, .recommend) }
+        }
+        if !alternatives.isEmpty {
+            RecommendSwaps(alternatives: alternatives) { onQuickAdd($0, .recommend) }
+                .id(Self.swapsID)
+        }
+    }
+
+    private static let swapsID = "recommend-swaps"
+
+    /// CI 스크린샷이 아래쪽 "더 가벼운 선택"을 찍는다(`-screenshotRecommendSwaps YES`, Debug 빌드만).
+    private func scrollForScreenshot(_ proxy: ScrollViewProxy) async {
+        #if DEBUG
+        guard UserDefaults.standard.bool(forKey: "screenshotRecommendSwaps") else { return }
+        try? await Task.sleep(for: .seconds(1))
+        proxy.scrollTo(Self.swapsID, anchor: .top)
+        #endif
+    }
+
     // MARK: - 즐겨찾기
 
     @ViewBuilder
     private var favoriteSection: some View {
         let starred = favoriteRows
         let recents = recentRows
-        SectionKicker(title: String(localized: "즐겨찾기"), topPadding: 6)
+        let title = starred.isEmpty && !recents.isEmpty ? String(localized: "최근 마신 음료") : String(localized: "즐겨찾기")
+        SectionKicker(title: title, topPadding: picks.isEmpty ? 6 : 30)
         if starred.isEmpty, recents.isEmpty {
             CaptionNote(text: String(localized: "자주 마시는 음료는 별을 눌러 두세요. 최근 마신 음료도 여기 모여요. 한 번 눌러 바로 기록해요."))
         } else {

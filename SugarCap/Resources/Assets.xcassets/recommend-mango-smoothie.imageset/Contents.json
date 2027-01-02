@@ -1,0 +1,13 @@
+{
+  "images": [
+    {
+      "filename": "recommend-mango-smoothie.jpg",
+      "idiom": "universal",
+      "scale": "3x"
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  }
+}

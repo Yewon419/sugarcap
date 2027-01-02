@@ -3,14 +3,18 @@ import SwiftUI
 
 /// 영향 미리보기 패널(2026-09-26 HTML 프로토타입 확정, SPEC §4.2). 브랜드 메뉴와 기록 시트 검색에서 메뉴를 누르면 뜬다.
 /// 사이즈·원두 → "마시면 남는 당/카페인"(지금 → 마신 뒤, 컵 전후 사진) → 수량 + 추가.
+/// 맨 아래 "더 가벼운 선택"을 누르면 그 음료로 바뀐다(SPEC §9.13, 오늘 기록할 때만).
 /// 사이즈는 사이즈 선택 브랜드만, 원두는 더벤티만 나온다.
 struct ServingPanel: View {
-    let brand: Brand
+    let catalog: CatalogIndex
     let todayTotals: DayTotals
     let limits: DailyLimits
-    let onAdd: (ServingSelection) -> Void
+    let place: EntryPlace
+    let onAdd: (ServingSelection, Brand) -> Void
 
+    @State private var brand: Brand
     @State private var selection: ServingSelection
+    @State private var alternative: LighterAlternative?
     @Query private var favorites: [FavoriteDrink]
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
@@ -23,8 +27,13 @@ struct ServingPanel: View {
     /// 패널 맨 아래 안내(`servingNote`) 끝. 첫 기록 안내 글을 패널 내용 대신 그 아래 빈 자리에 둔다.
     @State private var noteBottom: CGFloat = 0
 
-    init(drink: Drink, brand: Brand, todayTotals: DayTotals, limits: DailyLimits, onAdd: @escaping (ServingSelection) -> Void) {
-        self.brand = brand
+    init(
+        drink: Drink, brand: Brand, catalog: CatalogIndex, todayTotals: DayTotals, limits: DailyLimits, place: EntryPlace,
+        onAdd: @escaping (ServingSelection, Brand) -> Void
+    ) {
+        _brand = State(initialValue: brand)
+        self.catalog = catalog
+        self.place = place
         self.todayTotals = todayTotals
         self.limits = limits
         self.onAdd = onAdd
@@ -40,8 +49,7 @@ struct ServingPanel: View {
 
     private var kicker: String {
         let size = selection.serving.sizeLabel == "기본" ? nil : selection.serving.sizeLabel
-        let parts = [selection.drink.temperatureLabel, size].compactMap { $0 }
-        return parts.isEmpty ? String(localized: "메뉴") : parts.joined(separator: " · ")
+        return [brand.name, selection.drink.temperatureLabel, size].compactMap { $0 }.joined(separator: " · ")
     }
 
     var body: some View {
@@ -53,7 +61,7 @@ struct ServingPanel: View {
                         .padding(.trailing, 4)
                     VStack(alignment: .leading, spacing: 6) {
                         Text(kicker).kicker()
-                        Text(selection.drink.name)
+                        DrinkTitle(name: selection.drink.name)
                             .font(AppFont.pretendard(24, .bold, relativeTo: .title2))
                             .tracking(-0.5)
                     }
@@ -91,7 +99,7 @@ struct ServingPanel: View {
                 HStack(spacing: 16) {
                     QuantityStepper(count: $selection.count)
                     Button {
-                        onAdd(selection)
+                        onAdd(selection, brand)
                     } label: {
                         Text("추가")
                             .ctaLabel()
@@ -110,6 +118,8 @@ struct ServingPanel: View {
                         .padding(.top, 12)
                         .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).maxY } action: { noteBottom = $0 }
                 }
+
+                if let alternative { lighterRow(alternative) }
             }
             .padding(.horizontal, 20)
             .padding(.top, 18)
@@ -121,10 +131,11 @@ struct ServingPanel: View {
                     hole: addFrame.insetBy(dx: -6, dy: -6), text: String(localized: "추가를 탭하면 기록돼요"),
                     meaning: String(localized: "추가하면 이 음료의 당만큼 컵에서 빠져요"), textTop: noteBottom + 24
                 ) {
-                    onAdd(selection)
+                    onAdd(selection, brand)
                 }
             }
         }
+        .onChange(of: selection.drinkKey, initial: true) { refreshAlternative() }
         .interactiveDismissDisabled(tutorial != nil)
         .presentationDetents([.medium, .large])
         .presentationDragIndicator(.visible)
@@ -133,6 +144,72 @@ struct ServingPanel: View {
         .alert(failureMessage ?? "", isPresented: Binding(get: { failureMessage != nil }, set: { if !$0 { failureMessage = nil } })) {
             Button("확인", role: .cancel) {}
         }
+    }
+
+    // MARK: - 더 가벼운 선택
+
+    private func refreshAlternative() {
+        guard place == .today, tutorial == nil, let base = QuickDrink(key: selection.drinkKey, catalog: catalog) else {
+            alternative = nil
+            return
+        }
+        let side = CupSide.shown(in: recordCup, primary: selection.primarySide, tracked: trackedSides)
+        alternative = LighterAlternatives.find(for: base, side: side, catalog: catalog, accepting: { _ in true })
+    }
+
+    /// 누르면 패널이 그 음료로 바뀐다. 잔 수는 그대로 둔다.
+    private func choose(_ quick: QuickDrink) {
+        var next = quick.selection
+        next.count = selection.count
+        brand = quick.brand
+        selection = next
+    }
+
+    private func lighterRow(_ item: LighterAlternative) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("더 가벼운 선택").kicker()
+            Button {
+                choose(item.quick)
+            } label: {
+                HStack(spacing: 12) {
+                    LiquidBadge(color: item.quick.selection.drink.liquid)
+                    VStack(alignment: .leading, spacing: 3) {
+                        DrinkTitle(name: item.quick.name)
+                            .font(AppFont.pretendard(16, .semibold, relativeTo: .callout))
+                            .tracking(-0.3)
+                        Text(verbatim: "\(item.quick.meta) · \(item.side.label) \(Amount.text(item.quick.selection.amount(item.side), unit: item.side.unit))")
+                            .font(AppFont.pretendard(12, .regular, relativeTo: .caption))
+                            .foregroundStyle(.secondary)
+                    }
+                    .multilineTextAlignment(.leading)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    if let saved = item.saved {
+                        HStack(alignment: .firstTextBaseline, spacing: 1) {
+                            Text(verbatim: "−\(Amount.number(saved))")
+                                .font(AppFont.pretendard(22, .bold, relativeTo: .title2))
+                                .tracking(-0.6)
+                            Text(verbatim: item.side.unit)
+                                .font(AppFont.pretendard(13, .medium, relativeTo: .footnote))
+                        }
+                        .monospacedDigit()
+                        .fixedSize()
+                    }
+                    Image(systemName: "chevron.right")
+                        .font(.system(size: 14, weight: .semibold))
+                        .foregroundStyle(.tertiary)
+                }
+                .padding(.horizontal, 14)
+                .padding(.vertical, 11)
+                .background {
+                    let shape = RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    shape.fill(.white.opacity(0.85)).overlay(shape.strokeBorder(.white))
+                }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(PressScaleStyle())
+            .accessibilityIdentifier("panel-lighter")
+        }
+        .padding(.top, 20)
     }
 
     // MARK: - 마시면 남는 양

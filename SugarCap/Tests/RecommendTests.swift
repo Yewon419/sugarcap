@@ -343,7 +343,7 @@ final class RecommendTests: XCTestCase {
             guard let taxonomy = drink.taxonomy, taxonomy.type != "other" else { continue }
             XCTAssertNotNil(RecommendationText.typeName(taxonomy.type), taxonomy.type)
             XCTAssertNotNil(RecommendationText.familyName(taxonomy.family) ?? (taxonomy.family == "other" ? "" : nil), taxonomy.family)
-            for flavor in taxonomy.flavors ?? [] {
+            for flavor in taxonomy.flavors {
                 XCTAssertNotNil(RecommendationText.flavorName(flavor), flavor)
             }
         }

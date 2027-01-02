@@ -62,7 +62,7 @@ struct TasteProfile {
             types[taxonomy.type, default: 0] += weight
             brands[drink.brandId, default: 0] += weight
             temperatures[drink.temperature, default: 0] += weight
-            let tags = taxonomy.flavors ?? []
+            let tags = taxonomy.flavors
             if tags.isEmpty { plain += weight }
             for flavor in tags { flavors[flavor, default: 0] += weight }
             keyWeights[drink.id, default: [:]][log.key, default: 0] += weight
@@ -102,7 +102,7 @@ struct TasteProfile {
 
     /// 맛 태그 중 가장 자주 마신 맛. 맛 태그가 없는 음료는 nil.
     func topFlavor(_ taxonomy: DrinkTaxonomy) -> (name: String, share: Double)? {
-        (taxonomy.flavors ?? []).map { (name: $0, share: share(flavors[$0])) }.max { $0.share < $1.share }
+        taxonomy.flavors.map { (name: $0, share: share(flavors[$0])) }.max { $0.share < $1.share }
     }
 
     /// 맛 태그가 없는 음료를 마신 비율.

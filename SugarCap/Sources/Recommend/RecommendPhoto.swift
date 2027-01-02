@@ -37,7 +37,7 @@ enum RecommendPhoto: String, CaseIterable {
 
     static func card(for drink: Drink) -> RecommendPhoto? {
         guard let taxonomy = drink.taxonomy else { return nil }
-        let flavors = taxonomy.flavors ?? []
+        let flavors = taxonomy.flavors
         // 타로는 분류에 맛 태그가 없어 이름으로 가린다. 사진에 얼음도 김도 없어 HOT·ICED 모두 쓴다.
         if taxonomy.type == "bubble_tea", flavors.isEmpty, drink.name.contains("타로") { return .taroMilkTea }
         if drink.temperature == .hot {

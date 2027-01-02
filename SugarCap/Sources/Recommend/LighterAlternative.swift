@@ -90,7 +90,7 @@ enum LighterAlternatives {
         if isSameBrand, drink.name == base.name { return nil }
         if other.decafOf == base.id || other.zeroOf == base.id { return 0 }
         if other.type == taxonomy.type { return isSameBrand ? 1 : 3 }
-        let sharedFlavors = Set(other.flavors ?? []).intersection(taxonomy.flavors ?? [])
+        let sharedFlavors = Set(other.flavors).intersection(taxonomy.flavors)
         return isSameBrand && other.family == taxonomy.family && !sharedFlavors.isEmpty ? 2 : nil
     }
 
@@ -123,8 +123,8 @@ enum LighterAlternatives {
     }
 
     private static func sharesFlavor(_ lhs: DrinkTaxonomy, _ rhs: DrinkTaxonomy) -> Bool {
-        let left = Set(lhs.flavors ?? [])
-        let right = Set(rhs.flavors ?? [])
+        let left = Set(lhs.flavors)
+        let right = Set(rhs.flavors)
         return left.isEmpty && right.isEmpty || !left.isDisjoint(with: right)
     }
 

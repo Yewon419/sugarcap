@@ -206,6 +206,8 @@ final class RecommendTests: XCTestCase {
                 XCTAssertTrue(saved >= amount * 0.2 || (side == .sugar && saved >= 5), alternative.id)
                 XCTAssertTrue(side == .caffeine || saved >= 3, alternative.id)
                 XCTAssertFalse(alternative.quick.brand == base.brand && alternative.quick.name == base.name, alternative.id)
+                let temperatures = [drink.temperature, alternative.quick.selection.drink.temperature]
+                XCTAssertTrue(temperatures[0] == temperatures[1] || temperatures.contains(.both), alternative.id)
                 XCTAssertEqual(alternative.saved == nil, base.selection.publishedAmount(side) == nil, alternative.id)
                 if let before = base.selection.amount(side.other), let after = alternative.quick.selection.amount(side.other) {
                     let rise = side == .sugar ? 20.0 : 5.0
@@ -356,8 +358,19 @@ final class RecommendTests: XCTestCase {
         let ade = try quick("mega", "자몽에이드", in: catalog).selection.drink
         XCTAssertEqual(RecommendPhoto.lead(for: ade, side: .caffeine), .leadGrapefruitAde)
 
+        func card(_ id: String) throws -> RecommendPhoto? {
+            RecommendPhoto.card(for: try XCTUnwrap(catalog.classifiedDrinks.first { $0.id == id }, id))
+        }
+        XCTAssertEqual(try card("gongcha:타로-밀크티-+-펄:hot"), .taroMilkTea)
+        XCTAssertEqual(try card("gongcha:타로-밀크티-+-펄:iced"), .taroMilkTea)
+        XCTAssertNil(try card("gongcha:타로-밀크티:iced"))
+        XCTAssertEqual(try card("starbucks:아이스-카푸치노:iced"), .icedCappuccino)
+        XCTAssertEqual(try card("mega:카푸치노:hot"), .hotLatte)
+        XCTAssertEqual(try card("oozy:홍시카푸치노:both"), .icedLatte)
+        XCTAssertEqual(try card("mega:제로-부스트-에이드:iced"), .lemonAde)
+
         for drink in catalog.classifiedDrinks where drink.temperature == .hot {
-            XCTAssertTrue([nil, .hotLatte].contains(RecommendPhoto.card(for: drink)), "\(drink.name)에 차가운 음료 사진")
+            XCTAssertTrue([nil, .hotLatte, .hotAmericano, .taroMilkTea].contains(RecommendPhoto.card(for: drink)), "\(drink.name)에 차가운 음료 사진")
         }
     }
 

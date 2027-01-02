@@ -9,12 +9,15 @@ enum RecommendPhoto: String, CaseIterable {
     case coldBrew = "cold-brew"
     case grapefruitAde = "grapefruit-ade"
     case greenGrapeAde = "green-grape-ade"
+    case hotAmericano = "hot-americano"
     case hotLatte = "hot-latte"
+    case icedCappuccino = "iced-cappuccino"
     case icedLatte = "iced-latte"
     case lemonAde = "lemon-ade"
     case mangoSmoothie = "mango-smoothie"
     case peachIcedTea = "peach-iced-tea"
     case strawberryLatte = "strawberry-latte"
+    case taroMilkTea = "taro-milk-tea"
     // 1순위 칸 전용. 음료가 오른쪽에 서고 왼쪽이 비어 있다.
     case leadAmericano = "lead-americano"
     case leadAmericanoLight = "lead-americano-light"
@@ -34,12 +37,21 @@ enum RecommendPhoto: String, CaseIterable {
 
     static func card(for drink: Drink) -> RecommendPhoto? {
         guard let taxonomy = drink.taxonomy else { return nil }
-        if drink.temperature == .hot { return milkCoffees.contains(taxonomy.type) ? .hotLatte : nil }
+        let flavors = taxonomy.flavors ?? []
+        // 타로는 분류에 맛 태그가 없어 이름으로 가린다. 사진에 얼음도 김도 없어 HOT·ICED 모두 쓴다.
+        if taxonomy.type == "bubble_tea", flavors.isEmpty, drink.name.contains("타로") { return .taroMilkTea }
+        if drink.temperature == .hot {
+            if blackCoffees.contains(taxonomy.type) { return .hotAmericano }
+            return milkCoffees.contains(taxonomy.type) ? .hotLatte : nil
+        }
         if blackCoffees.contains(taxonomy.type) { return .coldBrew }
+        // 홍시카푸치노처럼 맛이 든 것은 계핏가루 카푸치노 사진과 다르다.
+        if taxonomy.type == "cappuccino", flavors.isEmpty, !drink.name.contains("홍시") { return .icedCappuccino }
         if milkCoffees.contains(taxonomy.type) { return .icedLatte }
 
-        let flavors = taxonomy.flavors ?? []
         if taxonomy.type == "bubble_tea" { return flavors.isEmpty || flavors == ["brown_sugar"] ? .bubbleTea : nil }
+        // 맛 태그는 없지만 공식 사진이 레몬이 든 노란 에이드다(대표님 2027-01-02).
+        if drink.id == "mega:제로-부스트-에이드:iced" { return .lemonAde }
         guard flavors.count == 1, let flavor = flavors.first else { return nil }
         switch (taxonomy.type, flavor) {
         case ("coffee_frappe", "caramel"), ("non_coffee_frappe", "caramel"): return .caramelFrappe

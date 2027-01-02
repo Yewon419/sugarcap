@@ -18,17 +18,15 @@ enum LighterAlternatives {
     /// 비율로는 20%가 넘어도 이만큼도 안 줄면 권하지 않는다(7 g → 5 g, 대표님 2026-12-30).
     static let sugarFloorG = 3.0
 
-    /// 작을수록 먼저. 같은 단계 안에서는 같은 온도 → 같은 맛 → 낮은 값 순이다.
+    /// 작을수록 먼저. 같은 단계 안에서는 같은 맛 → 낮은 값 순이다.
     private struct Rank: Comparable {
         let tier: Int
-        let otherTemperature: Bool
         let otherFlavor: Bool
         let amount: Double
         let order: Int
 
         static func < (lhs: Rank, rhs: Rank) -> Bool {
             if lhs.tier != rhs.tier { return lhs.tier < rhs.tier }
-            if lhs.otherTemperature != rhs.otherTemperature { return rhs.otherTemperature }
             if lhs.otherFlavor != rhs.otherFlavor { return rhs.otherFlavor }
             if lhs.amount != rhs.amount { return lhs.amount < rhs.amount }
             return lhs.order < rhs.order
@@ -52,7 +50,7 @@ enum LighterAlternatives {
         return found
     }
 
-    /// 이 음료 대신 마실 만한 더 가벼운 음료 하나.
+    /// 이 음료 대신 마실 만한 더 가벼운 음료 하나. 같은 온도에서만 찾는다(대표님 2027-01-02).
     static func find(
         for base: QuickDrink, side: CupSide, catalog: CatalogIndex, accepting: (ServingSelection) -> Bool
     ) -> LighterAlternative? {
@@ -60,6 +58,7 @@ enum LighterAlternatives {
         var best: (rank: Rank, quick: QuickDrink, amount: Double)?
         for (order, drink) in catalog.classifiedDrinks.enumerated() {
             guard let other = drink.taxonomy,
+                sharesTemperature(drink, base.selection.drink),
                 let tier = findTier(of: drink, other, for: base.selection.drink, taxonomy),
                 tier <= (best?.rank.tier ?? .max),
                 let quick = comparable(drink, to: base.selection.serving, catalog: catalog),
@@ -70,7 +69,6 @@ enum LighterAlternatives {
             else { continue }
             let rank = Rank(
                 tier: tier,
-                otherTemperature: !sharesTemperature(drink, base.selection.drink),
                 otherFlavor: !sharesFlavor(other, taxonomy),
                 amount: sameVolumeAmount(lighter, quick.selection.serving, base.selection.serving),
                 order: order

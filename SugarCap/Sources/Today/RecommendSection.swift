@@ -229,7 +229,7 @@ private struct LeadCard: View {
     }
 
     private func text(isDark: Bool) -> some View {
-        let sub = isDark ? Color.white.opacity(0.72) : Color.secondary
+        let sub = isDark ? Color.white.opacity(0.72) : Color.primary.opacity(0.78)
         return VStack(alignment: .leading, spacing: 0) {
             Text(RecommendationText.reason(pick.reason))
                 .font(AppFont.pretendard(12, .medium, relativeTo: .caption))
